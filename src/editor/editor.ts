@@ -5,6 +5,7 @@
  */
 import type { Diagram, ToolbarButtonHandle } from "../core";
 import type { Diagnostic, Format, GraphDoc, NodeId } from "../model/types";
+import type { NodeBox } from "../layout";
 import type { EdgePatch, NodePatch } from "../model/ops";
 import {
   addEdge,
@@ -143,6 +144,7 @@ export class Editor implements EditorHandle {
     height: number;
     preview: HTMLDivElement;
   };
+  private linking?: { from: NodeId; pointerId: number; line: SVGPathElement };
 
   constructor(tree: Diagram, options: EditorOptions = {}) {
     this.tree = tree;
@@ -223,6 +225,7 @@ export class Editor implements EditorHandle {
     if (!this.enabled) return;
     this.enabled = false;
     this.cancelInline();
+    this.cancelLink();
     this.connect(null);
     this.endDrag();
     this.endResize();
@@ -535,11 +538,14 @@ export class Editor implements EditorHandle {
     if (target.closest(".pq-editor, .pq-toolbar, .pq-settings, .pq-detail, .pq-walk")) {
       return;
     }
-    const handle = target.closest(".pq-resize-handle");
     const node = target.closest<SVGGElement>(".pq-node");
     const id = node?.dataset.nodeId;
     if (!id) return;
-    if (handle) {
+    if (target.closest(".pq-link-handle")) {
+      this.startLink(id, event);
+      return;
+    }
+    if (target.closest(".pq-resize-handle")) {
       this.startResize(id, event);
       return;
     }
@@ -566,6 +572,17 @@ export class Editor implements EditorHandle {
   }
 
   private onPointerMove(event: PointerEvent): void {
+    if (this.linking && this.linking.pointerId === event.pointerId) {
+      const point = this.boardPoint(event.clientX, event.clientY);
+      const box = this.tree.layoutResult?.boxes.get(this.linking.from);
+      if (point && box) {
+        this.linking.line.setAttribute(
+          "d",
+          `M ${box.x + box.w} ${box.y} L ${point.x} ${point.y}`,
+        );
+      }
+      return;
+    }
     if (this.drag && this.drag.pointerId === event.pointerId) {
       const dx = (event.clientX - this.drag.startX) / Math.max(0.2, this.tree.zoom);
       const dy = (event.clientY - this.drag.startY) / Math.max(0.2, this.tree.zoom);
@@ -586,6 +603,10 @@ export class Editor implements EditorHandle {
   }
 
   private onPointerUp(event: PointerEvent): void {
+    if (this.linking && this.linking.pointerId === event.pointerId) {
+      this.endLink(event);
+      return;
+    }
     if (this.drag && this.drag.pointerId === event.pointerId) {
       const { id, moved } = this.drag;
       const node = this.nodeGroup(id);
@@ -646,6 +667,70 @@ export class Editor implements EditorHandle {
   private endResize(): void {
     this.resize?.preview.remove();
     this.resize = undefined;
+  }
+
+  private startLink(id: NodeId, event: PointerEvent): void {
+    const svg = this.tree.svg;
+    const box = this.tree.layoutResult?.boxes.get(id);
+    if (!svg || !box) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const line = this.document.createElementNS(SVG_NS, "path");
+    line.setAttribute("class", "pq-editor-link-line");
+    line.setAttribute("d", `M ${box.x + box.w} ${box.y} L ${box.x + box.w} ${box.y}`);
+    svg.append(line);
+    try {
+      (event.target as Element | null)?.setPointerCapture?.(event.pointerId);
+    } catch {
+      // The element listeners still finish the link without capture.
+    }
+    this.linking = { from: id, pointerId: event.pointerId, line };
+    this.tree.element.classList.add("pq-linking");
+  }
+
+  private endLink(event: PointerEvent): void {
+    const linking = this.linking;
+    if (!linking) return;
+    this.cancelLink();
+    const target = this.document.elementFromPoint(event.clientX, event.clientY);
+    const node = target?.closest<SVGGElement>(".pq-node");
+    const id = node?.dataset.nodeId;
+    if (id) this.addLink(linking.from, id);
+  }
+
+  private cancelLink(): void {
+    this.linking?.line.remove();
+    this.linking = undefined;
+    this.tree.element.classList.remove("pq-linking");
+  }
+
+  /** Map a screen point to the board, using any drawn node as the anchor. */
+  private boardPoint(clientX: number, clientY: number): { x: number; y: number } | null {
+    const result = this.tree.layoutResult;
+    const anchor = result ? [...result.boxes.entries()][0] : undefined;
+    if (!anchor) return null;
+    const group = this.nodeGroup(anchor[0]);
+    const shape = group?.querySelector<SVGGraphicsElement>(".pq-node-shape") ?? group;
+    const rect = shape?.getBoundingClientRect();
+    if (!rect) return null;
+    const zoom = Math.max(0.2, this.tree.zoom);
+    return {
+      x: anchor[1].x + (clientX - rect.left) / zoom,
+      y: anchor[1].y + (clientY - rect.top) / zoom,
+    };
+  }
+
+  private addNodeAt(event: MouseEvent): void {
+    const point = this.boardPoint(event.clientX, event.clientY);
+    if (!point) return;
+    const result = addNode(this.doc, { text: this.t("editor.newStep") });
+    const center = {
+      x: Math.round(point.x / 8) * 8,
+      y: Math.round(point.y / 8) * 8,
+    };
+    const id = result.id;
+    this.commit(moveNode(result.doc, id, center), id);
+    this.document.defaultView?.requestAnimationFrame(() => this.startInline(id));
   }
 
   private endDrag(): void {
@@ -730,19 +815,8 @@ export class Editor implements EditorHandle {
     for (const group of svg.querySelectorAll<SVGGElement>(".pq-node")) {
       const id = group.dataset.nodeId;
       const box = id ? this.tree.layoutResult?.boxes.get(id) : undefined;
-      if (!id || !box || group.querySelector(".pq-resize-handle")) continue;
-      const handle = this.document.createElementNS(SVG_NS, "rect");
-      handle.setAttribute("class", "pq-resize-handle");
-      handle.setAttribute("x", String(box.w - 9));
-      handle.setAttribute("y", String(box.h - 9));
-      handle.setAttribute("width", "16");
-      handle.setAttribute("height", "16");
-      handle.setAttribute("rx", "3");
-      handle.addEventListener("dblclick", (event) => {
-        event.stopPropagation();
-        this.commit(resizeNode(this.doc, id, null), id);
-      });
-      group.append(handle);
+      if (!id || !box || id !== this.selected) continue;
+      this.addNodeHandles(group, box, id);
     }
     // A broken image must not leave an empty hole: draw a placeholder frame.
     for (const image of svg.querySelectorAll<SVGImageElement>("image.pq-node-media")) {
@@ -779,17 +853,51 @@ export class Editor implements EditorHandle {
   private stripDecorations(): void {
     const svg = this.tree.svg;
     if (!svg) return;
-    for (const handle of svg.querySelectorAll(".pq-resize-handle, .pq-edge-hit")) handle.remove();
+    for (const handle of svg.querySelectorAll(".pq-resize-handle, .pq-link-handle, .pq-edge-hit, .pq-editor-link-line")) {
+      handle.remove();
+    }
     for (const group of svg.querySelectorAll(".pq-node, .pq-edge")) {
       group.classList.remove("is-edit-selected", "is-connect-target");
     }
+  }
+
+  /** Resize and link handles belong to the selected node only. */
+  private addNodeHandles(group: SVGGElement, box: NodeBox, id: NodeId): void {
+    if (group.querySelector(".pq-resize-handle")) return;
+    const handle = this.document.createElementNS(SVG_NS, "rect");
+    handle.setAttribute("class", "pq-resize-handle");
+    handle.setAttribute("x", String(box.w - 9));
+    handle.setAttribute("y", String(box.h - 9));
+    handle.setAttribute("width", "16");
+    handle.setAttribute("height", "16");
+    handle.setAttribute("rx", "3");
+    handle.addEventListener("dblclick", (event) => {
+      event.stopPropagation();
+      this.commit(resizeNode(this.doc, id, null), id);
+    });
+    group.append(handle);
+    const link = this.document.createElementNS(SVG_NS, "circle");
+    link.setAttribute("class", "pq-link-handle");
+    link.setAttribute("cx", String(box.w));
+    link.setAttribute("cy", "0");
+    link.setAttribute("r", "7");
+    group.append(link);
   }
 
   private decorateSelection(): void {
     const svg = this.tree.svg;
     if (!svg) return;
     for (const group of svg.querySelectorAll<SVGGElement>(".pq-node")) {
-      group.classList.toggle("is-edit-selected", group.dataset.nodeId === this.selected);
+      const selected = group.dataset.nodeId === this.selected;
+      group.classList.toggle("is-edit-selected", selected);
+      if (!selected) {
+        group.querySelector(".pq-resize-handle")?.remove();
+        group.querySelector(".pq-link-handle")?.remove();
+      } else {
+        const id = group.dataset.nodeId;
+        const box = id ? this.tree.layoutResult?.boxes.get(id) : undefined;
+        if (id && box) this.addNodeHandles(group, box, id);
+      }
     }
     for (const group of svg.querySelectorAll<SVGGElement>(".pq-edge")) {
       group.classList.toggle(
@@ -953,7 +1061,17 @@ export class Editor implements EditorHandle {
           event.stopPropagation();
           this.select(id);
           this.startInline(id);
+          return;
         }
+        if (
+          !target.closest(".pq-canvas") ||
+          target.closest(".pq-edge, .pq-editor, .pq-toolbar, .pq-settings, .pq-detail, .pq-walk")
+        ) {
+          return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        this.addNodeAt(event);
       },
       { capture: true, signal },
     );
@@ -1033,6 +1151,11 @@ export class Editor implements EditorHandle {
       return;
     }
     if (event.key === "Escape") {
+      if (this.linking) {
+        this.cancelLink();
+        event.preventDefault();
+        return;
+      }
       if (this.inline) {
         this.cancelInline();
         event.preventDefault();
@@ -1053,9 +1176,18 @@ export class Editor implements EditorHandle {
       }
       return;
     }
-    if ((event.key === "Delete" || event.key === "Backspace") && this.selected) {
-      event.preventDefault();
-      this.askRemove(this.selected);
+    if (event.key === "Delete" || event.key === "Backspace") {
+      if (this.selectedEdge) {
+        const { from, to } = this.selectedEdge;
+        event.preventDefault();
+        this.selectedEdge = null;
+        this.commit(removeEdge(this.doc, from, to), null);
+        return;
+      }
+      if (this.selected) {
+        event.preventDefault();
+        this.askRemove(this.selected);
+      }
     }
   }
 

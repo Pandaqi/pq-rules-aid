@@ -161,6 +161,7 @@ export class EditorPanel {
     }
 
     this.element.append(this.actions_row(state));
+    this.element.append(h(this.document, "p", "pq-editor-hint", this.t("editor.directHint")));
 
     if (state.connectFrom) {
       this.element.append(

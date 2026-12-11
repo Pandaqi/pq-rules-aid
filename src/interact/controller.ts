@@ -220,6 +220,7 @@ export class Diagram {
   private _list!: HTMLDivElement;
   private _outline?: HTMLElement;
   private _live!: HTMLParagraphElement;
+  private _inspectedEdge?: SVGGElement;
   private _status!: HTMLDivElement;
   private _diagnosticsBox!: HTMLDivElement;
   private _empty?: HTMLElement;
@@ -1581,7 +1582,13 @@ export class Diagram {
 
   private onPointerDown(event: PointerEvent): void {
     const target = event.target as Element | null;
-    if (target?.closest(".pq-node, .pq-edge-label, .pq-detail, .pq-settings, .pq-walk, .pq-toolbar")) {
+    if (
+      target?.closest(
+        ".pq-node, .pq-edge, .pq-edge-label, .pq-detail, .pq-settings, .pq-walk, .pq-toolbar",
+      )
+    ) {
+      // A line must keep its own click target: panning here captures the
+      // pointer and turns a line click into a canvas click.
       return;
     }
     if (event.pointerType === "touch") {
@@ -1685,10 +1692,32 @@ export class Diagram {
       this.centerOn(label.dataset.edgeLabelTo);
       return;
     }
+    const edge = target?.closest<SVGGElement>(".pq-edge");
+    if (edge && this._state.mode === "read") {
+      this.inspectEdge(edge);
+      return;
+    }
     if (target?.closest(".pq-node, .pq-edge-label")) return;
+    this._inspectedEdge?.classList.remove("is-inspected");
+    this._inspectedEdge = undefined;
     this.closeDetail(false);
     this.select(null);
     this._detailPinned = false;
+  }
+
+  /** Read mode: click a line to inspect the link between its two nodes. */
+  private inspectEdge(group: SVGGElement): void {
+    const fromId = group.dataset.edgeFrom;
+    const toId = group.dataset.edgeTo;
+    const from = fromId ? nodeById(this._doc, fromId) : undefined;
+    const to = toId ? nodeById(this._doc, toId) : undefined;
+    if (!from || !to) return;
+    this._inspectedEdge?.classList.remove("is-inspected");
+    this._inspectedEdge = group;
+    group.classList.add("is-inspected");
+    const edge = this._doc.edges.find((candidate) => candidate.from === from.id && candidate.to === to.id);
+    const label = edge?.label ? `${edge.label}: ` : "";
+    this.showNotice(`${label}${from.text} → ${to.text}`);
   }
 
   private activateNode(id: NodeId): void {

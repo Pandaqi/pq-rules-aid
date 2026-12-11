@@ -154,6 +154,38 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
   await page.close();
 });
 
+test("clicking a line inspects the link in read mode", { timeout: 30_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const problems = watch(page);
+  await page.goto(url("/catan-turn/"));
+  await page.waitForSelector(".pq-edge-hit");
+  // A real mouse click: a synthetic event skips pointer capture and pan.
+  const point = await page.evaluate(() => {
+    for (const hit of document.querySelectorAll<SVGPathElement>("#pq-game .pq-edge-hit")) {
+      const length = hit.getTotalLength();
+      for (let t = 0.2; t <= 0.8; t += 0.1) {
+        const local = hit.getPointAtLength(length * t);
+        const matrix = hit.getScreenCTM();
+        if (!matrix) continue;
+        const x = local.x * matrix.a + local.y * matrix.c + matrix.e;
+        const y = local.x * matrix.b + local.y * matrix.d + matrix.f;
+        if (document.elementFromPoint(x, y) === hit) return { x, y };
+      }
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.click(point!.x, point!.y);
+  await page.waitForFunction(
+    () => document.querySelectorAll("#pq-game .pq-edge.is-inspected").length === 1,
+  );
+  const note = await page.locator("#pq-game .pq-status").textContent();
+  expect(note).toContain("→");
+  expect(await page.locator("#pq-game .pq-edge.is-inspected").count()).toBe(1);
+  expect(problems).toEqual([]);
+  await page.close();
+});
+
 test("the page fits a 360 px screen", { timeout: 30_000 }, async () => {
   const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
   const problems = watch(page);

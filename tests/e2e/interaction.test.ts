@@ -333,6 +333,21 @@ test("the custom element fetches, takes inline text and reports a missing source
 
   await page.evaluate(() => {
     const tree = document.createElement("pq-gametree");
+    tree.id = "plain";
+    tree.textContent = "Plain @plain\n  [yes] Child";
+    document.body.append(tree);
+  });
+  await page.waitForFunction(() => document.querySelectorAll("#plain .pq-node").length === 2);
+  expect(await page.locator("#plain").getAttribute("data-mounted")).toBe("");
+  expect(
+    await page.locator("#plain").evaluate((element) => {
+      const tree = (element as unknown as { tree: { startId: string } }).tree;
+      return tree.startId;
+    }),
+  ).toBe("plain");
+
+  await page.evaluate(() => {
+    const tree = document.createElement("pq-gametree");
     tree.id = "async-walk";
     tree.setAttribute("src", "/tests/fixtures/simple-turn.gametree");
     tree.setAttribute("mode", "walk");

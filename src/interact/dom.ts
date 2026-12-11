@@ -41,7 +41,7 @@ export function svgIcon(
 export const TOOLBAR_ICONS: Record<string, string[]> = {
   tree: ["M12 4 V9", "M12 9 H6 V14", "M12 9 H18 V14", "M6 14 H6.01", "M18 14 H18.01"],
   list: ["M5 7 H19", "M5 12 H19", "M5 17 H19"],
-  fit: ["M9 4 H4 V9", "M15 4 H20 V9", "M9 20 H4 V15", "M15 20 H20 V15"],
+  fit: ["M4 8 V4 H8", "M16 4 H20 V8", "M20 16 V20 H16", "M8 20 H4 V16", "M9 9 H15 V15 H9 Z"],
   zoomIn: ["M10 4 A6 6 0 1 0 10 16 A6 6 0 1 0 10 4", "M14.5 14.5 L21 21", "M10 7 V13", "M7 10 H13"],
   zoomOut: ["M10 4 A6 6 0 1 0 10 16 A6 6 0 1 0 10 4", "M14.5 14.5 L21 21", "M7 10 H13"],
   rotate: ["M20 7 A9 9 0 1 0 21 13", "M20 3 V7 H16"],

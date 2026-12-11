@@ -17,3 +17,5 @@ jobs:
       - run: bun run typecheck
       - run: bun run test:unit
       - run: bun run build
+      - run: bun run docs:build
+      - run: bun run build:gallery

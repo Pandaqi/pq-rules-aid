@@ -1950,6 +1950,28 @@
   pointer-events: none;
 }
 
+.pq-link-handle {
+  fill: var(--pq-tree-node-bg);
+  stroke: var(--pq-tree-accent);
+  stroke-width: 2;
+  opacity: 0;
+  pointer-events: none;
+  cursor: crosshair;
+}
+
+.pq-node.is-edit-selected .pq-link-handle {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.pq-editor-link-line {
+  fill: none;
+  stroke: var(--pq-tree-accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  pointer-events: none;
+}
+
 .pq-resize-handle {
   fill: var(--pq-tree-accent);
   stroke: var(--pq-tree-node-bg);
@@ -1980,6 +2002,11 @@
 .pq-editing .pq-node.is-connect-target .pq-node-shape {
   stroke: var(--pq-tree-success);
   stroke-dasharray: 5 3;
+  stroke-width: 2.5;
+}
+
+.pq-edge.is-inspected .pq-edge-path {
+  stroke: var(--pq-tree-accent);
   stroke-width: 2.5;
 }
 

@@ -207,6 +207,7 @@ export const en: Messages = {
     "editor.confirmDelete": "Delete “{text}”? Its {count} children become roots. Press Delete again.",
     "editor.resetPosition": "Reset position",
     "editor.resetLayout": "Reset layout",
+    "editor.directHint": "Drag a node to move it. Double-click empty space to add a step. Drag the round handle onto another node to link them. Click a line to inspect it.",
     "editor.problems": "Problems",
     "editor.more": "and {count} more",
     "editor.help": "Syntax help",

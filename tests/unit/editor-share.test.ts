@@ -123,6 +123,27 @@ describe("editor over a Diagram", () => {
     editor.destroy();
   });
 
+  test("click a line, then Delete removes the edge", () => {
+    const { window, host, tree, editor } = makeTree();
+    const edges = tree.doc.edges.length;
+    const group = host.querySelector<SVGGElement>('.pq-edge[data-edge-from="turn"][data-edge-to="roll"]');
+    expect(group).not.toBeNull();
+    group?.dispatchEvent(
+      new window.MouseEvent("click", { bubbles: true, cancelable: true }) as unknown as Event,
+    );
+    expect(host.querySelector('[data-field="edgeStyle"]')).not.toBeNull();
+
+    tree.element.dispatchEvent(
+      new window.KeyboardEvent("keydown", { key: "Delete", bubbles: true }) as unknown as Event,
+    );
+    expect(tree.doc.edges.length).toBe(edges - 1);
+    expect(
+      tree.doc.edges.some((edge) => edge.from === "turn" && edge.to === "roll"),
+    ).toBe(false);
+    expect(tree.doc.edges.some((edge) => edge.to === "roll")).toBe(false);
+    editor.destroy();
+  });
+
   test("connect two nodes with the panel", () => {
     const { window, host, tree, editor } = makeTree();
     const before = tree.doc.edges.length;

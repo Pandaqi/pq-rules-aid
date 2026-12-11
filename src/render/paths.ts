@@ -17,47 +17,53 @@ function smoothTwo(a: Point, b: Point): string {
   let c1: Point;
   let c2: Point;
   if (Math.abs(dy) >= Math.abs(dx)) {
-    c1 = { x: a.x, y: a.y + dy * 0.45 };
-    c2 = { x: b.x, y: b.y - dy * 0.45 };
+    c1 = { x: a.x, y: a.y + dy * 0.35 };
+    c2 = { x: b.x, y: b.y - dy * 0.35 };
   } else {
-    c1 = { x: a.x + dx * 0.45, y: a.y };
-    c2 = { x: b.x - dx * 0.45, y: b.y };
+    c1 = { x: a.x + dx * 0.35, y: a.y };
+    c2 = { x: b.x - dx * 0.35, y: b.y };
   }
   return `M ${fixed(a.x)} ${fixed(a.y)} C ${fixed(c1.x)} ${fixed(c1.y)} ${fixed(c2.x)} ${fixed(c2.y)} ${fixed(b.x)} ${fixed(b.y)}`;
 }
 
-function tangentAt(points: Point[], index: number): Point {
-  const current = points[index];
-  const previous = points[Math.max(0, index - 1)];
-  const next = points[Math.min(points.length - 1, index + 1)];
-  const dx = next.x - previous.x;
-  const dy = next.y - previous.y;
-  const length = Math.hypot(dx, dy);
-  if (length < 0.01) return { x: 0, y: 0 };
-  const before = Math.hypot(current.x - previous.x, current.y - previous.y);
-  const after = Math.hypot(next.x - current.x, next.y - current.y);
-  const scale = Math.min(before || after, after || before) * 0.35;
-  return { x: (dx / length) * scale, y: (dy / length) * scale };
+function lengthOf(a: Point, b: Point): number {
+  return Math.hypot(b.x - a.x, b.y - a.y);
 }
 
-/** A smooth cubic through the waypoints. Tangents are clamped to the shorter
- * neighbour, so a right-angle waypoint never overshoots into a loop. */
+function towards(from: Point, to: Point, distance: number): Point {
+  const length = lengthOf(from, to);
+  if (length < 0.01) return { ...from };
+  return {
+    x: from.x + ((to.x - from.x) / length) * distance,
+    y: from.y + ((to.y - from.y) / length) * distance,
+  };
+}
+
+/** A polyline with small, rounded corners. It follows the waypoints exactly,
+ * so a route never overshoots or loops back on itself. */
 export function curvePath(points: Point[]): string {
   if (!points.length) return "";
   if (points.length === 1) return `M ${fixed(points[0].x)} ${fixed(points[0].y)}`;
   if (points.length === 2) return smoothTwo(points[0], points[1]);
   const parts = [`M ${fixed(points[0].x)} ${fixed(points[0].y)}`];
-  for (let index = 0; index < points.length - 1; index++) {
-    const from = points[index];
-    const to = points[index + 1];
-    const startTangent = tangentAt(points, index);
-    const endTangent = tangentAt(points, index + 1);
-    const c1 = { x: from.x + startTangent.x, y: from.y + startTangent.y };
-    const c2 = { x: to.x - endTangent.x, y: to.y - endTangent.y };
+  for (let index = 1; index < points.length - 1; index++) {
+    const before = points[index - 1];
+    const corner = points[index];
+    const after = points[index + 1];
+    const radius = Math.min(14, lengthOf(before, corner) / 2, lengthOf(corner, after) / 2);
+    if (radius < 0.6) {
+      parts.push(`L ${fixed(corner.x)} ${fixed(corner.y)}`);
+      continue;
+    }
+    const start = towards(corner, before, radius);
+    const end = towards(corner, after, radius);
     parts.push(
-      `C ${fixed(c1.x)} ${fixed(c1.y)} ${fixed(c2.x)} ${fixed(c2.y)} ${fixed(to.x)} ${fixed(to.y)}`,
+      `L ${fixed(start.x)} ${fixed(start.y)}`,
+      `Q ${fixed(corner.x)} ${fixed(corner.y)} ${fixed(end.x)} ${fixed(end.y)}`,
     );
   }
+  const last = points[points.length - 1];
+  parts.push(`L ${fixed(last.x)} ${fixed(last.y)}`);
   return parts.join(" ");
 }
 
@@ -119,6 +125,20 @@ export function pathFromPoints(points: Point[], style: EdgeStyle): string {
   if (style === "orthogonal") return orthogonalPath(points);
   if (style === "straight") return straightPath(points);
   return curvePath(points);
+}
+
+function tangentAt(points: Point[], index: number): Point {
+  const current = points[index];
+  const previous = points[Math.max(0, index - 1)];
+  const next = points[Math.min(points.length - 1, index + 1)];
+  const dx = next.x - previous.x;
+  const dy = next.y - previous.y;
+  const length = Math.hypot(dx, dy);
+  if (length < 0.01) return { x: 0, y: 0 };
+  const before = Math.hypot(current.x - previous.x, current.y - previous.y);
+  const after = Math.hypot(next.x - current.x, next.y - current.y);
+  const scale = Math.min(before || after, after || before) * 0.35;
+  return { x: (dx / length) * scale, y: (dy / length) * scale };
 }
 
 /**

@@ -97,8 +97,14 @@ export class GameTreeElement extends ElementBase {
     else if (name === "rulebook") this.toggleAttribute("data-gametree-rulebook", newValue !== null);
   }
 
+  /** Plain light-DOM text, read once before the first mount. */
+  private lightText(): string | undefined {
+    const value = (this.textContent ?? "").trim();
+    return value ? value : undefined;
+  }
+
   private mount(): void {
-    const text = inlineText(this) ?? this.inlineSource;
+    const text = inlineText(this) ?? this.inlineSource ?? this.lightText();
     if (text !== undefined) this.inlineSource = text;
     const src = this.getAttribute("src") ?? undefined;
     const format = this.getAttribute("format");

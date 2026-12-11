@@ -127,6 +127,15 @@ test("the org chart draws 12 people, a merge and two department boxes", async ()
   expect(state.groups).toEqual(["Engineering", "Product"]);
   expect(state.merge).toBe(12);
 
+  const groupOverlap = await page.evaluate(() => {
+    const groups = (window as unknown as {
+      __org: { tree: { layoutResult: { groups: { x: number; y: number; w: number; h: number }[] } } };
+    }).__org.tree.layoutResult.groups;
+    const [a, b] = groups;
+    return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  });
+  expect(groupOverlap).toBe(false);
+
   expect(await page.locator('.pq-node[data-kind="person"]').count()).toBe(12);
   expect(await page.locator(".pq-node-icon").count()).toBeGreaterThanOrEqual(1);
   expect(await page.locator(".pq-node-media").count()).toBeGreaterThan(8);
@@ -166,6 +175,31 @@ test("the process flow parses custom kinds, a tag shape, a dashed exception and 
   expect(hotfix.dash).toBe("dashed");
   expect(hotfix.icon).toBe(true);
   expect(await page.locator(".pq-edge-icon").count()).toBeGreaterThanOrEqual(1);
+
+  const loop = await page.evaluate(() => {
+    const api = (window as unknown as {
+      __flow: {
+        result: { doc: { edges: { id: string; label?: string; to: string; ports?: unknown }[] } };
+        tree: {
+          layoutResult?: {
+            boxes: Map<string, { y: number; h: number }>;
+            routes: { id: string; points: { x: number; y: number }[] }[];
+          };
+        };
+      };
+    }).__flow;
+    const edge = api.result.doc.edges.find((entry) => entry.label === "again");
+    const route = edge ? api.tree.layoutResult?.routes.find((entry) => entry.id === edge.id) : null;
+    const box = edge ? api.tree.layoutResult?.boxes.get(edge.to) : null;
+    return {
+      ports: edge?.ports ?? null,
+      endY: route?.points[route.points.length - 1]?.y ?? null,
+      bottom: box ? box.y + box.h : null,
+    };
+  });
+  expect(loop.ports).toEqual({ from: "bottom", to: "top" });
+  expect(Math.abs((loop.endY ?? 0) - (loop.bottom ?? 0))).toBeLessThan(1);
+  expect(await page.locator(".note").textContent()).toContain("safe outer side");
   expect(await page.locator('[data-action="play"]').count()).toBe(0);
   expect(await page.locator('.pq-node[data-kind="step"]').count()).toBeGreaterThanOrEqual(1);
   expect(await page.locator('.pq-node[data-kind="system"]').count()).toBeGreaterThanOrEqual(1);

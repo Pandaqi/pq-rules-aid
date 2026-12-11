@@ -247,9 +247,23 @@ describe("cycles and components", () => {
     const route = result.routes.find((candidate) => candidate.to === "turn" && candidate.from !== "turn");
     expect(route).toBeDefined();
     if (!route) return;
+    let minLeft = Infinity;
+    let minTop = Infinity;
     let maxRight = -Infinity;
-    for (const box of result.boxes.values()) maxRight = Math.max(maxRight, box.x + box.w);
-    expect(route.points.some((point) => point.x > maxRight)).toBe(true);
+    let maxBottom = -Infinity;
+    for (const box of result.boxes.values()) {
+      minLeft = Math.min(minLeft, box.x);
+      minTop = Math.min(minTop, box.y);
+      maxRight = Math.max(maxRight, box.x + box.w);
+      maxBottom = Math.max(maxBottom, box.y + box.h);
+    }
+    // The safe lane may be on any side; it must leave the node bounding box.
+    expect(
+      route.points.some(
+        (point) =>
+          point.x > maxRight || point.x < minLeft || point.y > maxBottom || point.y < minTop,
+      ),
+    ).toBe(true);
   });
 
   test("disconnected components are placed and separated", () => {
@@ -290,7 +304,7 @@ describe("groups", () => {
     }
   });
 
-  test("group boxes do not move nodes and are inside bounds", () => {
+  test("groups keep every rank and stay inside bounds", () => {
     const doc = docOf("grouped.gametree");
     const withGroups = layout(doc, { measure });
     const plain: GraphDoc = {
@@ -306,9 +320,12 @@ describe("groups", () => {
       const a = withGroups.boxes.get(node.id);
       const b = withoutGroups.boxes.get(node.id);
       if (!a || !b) continue;
-      expect(a.x).toBeCloseTo(b.x, 1);
+      // A group is a visual band: it may shift nodes sideways in their rank,
+      // never to another rank.
       expect(a.y).toBeCloseTo(b.y, 1);
+      expect(a.h).toBeCloseTo(b.h, 1);
     }
+    expect(findOverlaps(withGroups.boxes).length).toBe(0);
     for (const group of withGroups.groups ?? []) {
       expect(insideBounds({ x: group.x, y: group.y }, withGroups.bounds)).toBe(true);
       expect(

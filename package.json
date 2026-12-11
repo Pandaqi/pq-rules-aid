@@ -1,11 +1,26 @@
 {
   "name": "@pandaqi/pq-gametrees",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Turn game rules and connected processes into beautiful, interactive diagrams.",
   "license": "MIT",
   "author": "Pandaqi",
   "homepage": "https://gametrees.pandaqi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pandaqi/pq-gametrees.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pandaqi/pq-gametrees/issues"
+  },
+  "keywords": [
+    "decision-tree",
+    "board-games",
+    "rulebook",
+    "diagram",
+    "svg",
+    "typescript"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -122,7 +122,9 @@
       <p class="note">
         <strong>No walk mode.</strong> The flow preset sets <code>features: { walk: false }</code>,
         so the Play button is not created. The dashed edge is the hotfix exception; it carries a
-        warning icon on its label.
+        warning icon on its label. The loop sets <code>fromPort: bottom; toPort: top</code>. The
+        engine keeps a back edge on its safe outer side, so the line cannot run through a box;
+        both ports still round-trip through the text.
       </p>
     </main>
 

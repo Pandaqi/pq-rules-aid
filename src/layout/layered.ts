@@ -31,6 +31,7 @@ interface Item {
   dummy: boolean;
   node?: GraphNode;
   box?: NodeBox;
+  groupRank: number;
   rank: number;
   component: number;
   sortKey: number;
@@ -208,8 +209,10 @@ function preorderOf(
       if (seen.has(id)) continue;
       seen.add(id);
       order.push(id);
+      // Children keep the order they have in the document, so sibling
+      // subtrees stay together and the chart reads like the source file.
       const children = [...(next.get(id) ?? [])].sort(
-        (a, b) => (ranks.get(a) ?? 0) - (ranks.get(b) ?? 0) || a.localeCompare(b),
+        (a, b) => (ranks.get(a) ?? 0) - (ranks.get(b) ?? 0),
       );
       for (let index = children.length - 1; index >= 0; index--) stack.push(children[index]);
     }
@@ -246,7 +249,10 @@ function sweep(
     });
     keyed.sort(
       (a, b) =>
-        a.average - b.average || a.index - b.index || a.item.id.localeCompare(b.item.id),
+        a.item.groupRank - b.item.groupRank ||
+        a.average - b.average ||
+        a.index - b.index ||
+        a.item.id.localeCompare(b.item.id),
     );
     ranks.set(
       rank,
@@ -273,7 +279,10 @@ function align(
     });
     keyed.sort(
       (a, b) =>
-        a.desired - b.desired || a.index - b.index || a.item.id.localeCompare(b.item.id),
+        a.item.groupRank - b.item.groupRank ||
+        a.desired - b.desired ||
+        a.index - b.index ||
+        a.item.id.localeCompare(b.item.id),
     );
 
     let cursor = -Infinity;
@@ -284,10 +293,9 @@ function align(
       placed.push({ item, left });
       cursor = left + item.crossSize;
     }
-    const first = placed.length ? placed[0].left : 0;
-    const last = placed.length ? placed[placed.length - 1].left + placed[placed.length - 1].item.crossSize : 0;
-    const shift = -(first + last) / 2;
-    for (const entry of placed) entry.item.crossCenter = entry.left + entry.item.crossSize / 2 + shift;
+    // Keep each node near its parent or children. Do not re-center the whole
+    // rank: that pulls a small subtree (one group) under the rest of the tree.
+    for (const entry of placed) entry.item.crossCenter = entry.left + entry.item.crossSize / 2;
   }
 }
 
@@ -414,6 +422,13 @@ class LayeredEngine implements LayoutEngine {
     const rank = new Map<string, number>();
     const itemOf = new Map<string, Item>();
     const boxes = new Map<NodeId, NodeBox>();
+    // A group is a visual band: nodes of one group stay together in every
+    // rank, so their boxes do not overlap. Ranks do not change.
+    const groupRanks = new Map<string, number>();
+    for (const node of doc.nodes) {
+      if (!node.group || groupRanks.has(node.group)) continue;
+      groupRanks.set(node.group, groupRanks.size);
+    }
 
     const componentBounds = new Map<number, { x: number; y: number; w: number; h: number }>();
     const rankBands = new Map<number, Map<number, Band>>();
@@ -439,6 +454,7 @@ class LayeredEngine implements LayoutEngine {
           rank: ranks.get(id) ?? 0,
           component: componentIndex,
           sortKey: preorder.get(id) ?? 0,
+          groupRank: groupRanks.get(node.group ?? "") ?? -1,
           rankSize: 0,
           crossSize: 0,
           crossCenter: 0,
@@ -470,6 +486,7 @@ class LayeredEngine implements LayoutEngine {
             dummy: true,
             rank: step,
             component: componentIndex,
+            groupRank: source.groupRank,
             sortKey: source.sortKey + 0.01 + (step - from) * 0.001,
             rankSize: 0,
             crossSize: 0,
@@ -497,6 +514,7 @@ class LayeredEngine implements LayoutEngine {
       for (const list of rankMap.values()) {
         list.sort(
           (a, b) =>
+            a.groupRank - b.groupRank ||
             a.sortKey - b.sortKey ||
             Number(a.dummy) - Number(b.dummy) ||
             a.id.localeCompare(b.id),
@@ -732,6 +750,38 @@ class LayeredEngine implements LayoutEngine {
 
     const routes: EdgeRoute[] = [];
     const routeLabels: { text: string; x: number; y: number; icon: boolean }[] = [];
+    // Back and long edges get their own lane, and their lane spans only the
+    // ranks they touch. This keeps the loop short and stops two lines sharing
+    // one path.
+    const boxesByRank = new Map<number, NodeBox[]>();
+    for (const [id, box] of boxes) {
+      const value = rank.get(id);
+      if (value === undefined) continue;
+      const list = boxesByRank.get(value) ?? [];
+      list.push(box);
+      boxesByRank.set(value, list);
+    }
+    const spanOf = (a: number, b: number) => {
+      const lo = Math.min(a, b);
+      const hi = Math.max(a, b);
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+      for (let value = lo; value <= hi; value++) {
+        for (const box of boxesByRank.get(value) ?? []) {
+          minX = Math.min(minX, box.x);
+          minY = Math.min(minY, box.y);
+          maxX = Math.max(maxX, box.x + box.w);
+          maxY = Math.max(maxY, box.y + box.h);
+        }
+      }
+      return Number.isFinite(minX) ? { minX, minY, maxX, maxY } : null;
+    };
+    // Back and long routes share one counter: a single component never puts
+    // two outer lanes on the same axis offset, so no two lanes overlap.
+    let outerLane = 0;
+    let laneStep = 12;
     doc.edges.forEach((edge, index) => {
       const from = boxes.get(edge.from);
       const to = boxes.get(edge.to);
@@ -754,7 +804,11 @@ class LayeredEngine implements LayoutEngine {
       const axis = verticalOffset(direction);
       const laneGap = Math.max(16, options.rankGap);
       const corridor = Math.max(2, Math.min(options.edgeGap, options.siblingGap / 4));
+      laneStep = Math.max(14, Math.min(26, corridor + 10));
       const loopOut = Math.max(6, Math.min(18, options.siblingGap / 2));
+      const fallbackSpan = bounds
+        ? { minX: bounds.x, minY: bounds.y, maxX: bounds.x + bounds.w, maxY: bounds.y + bounds.h }
+        : null;
 
       let points: Point[];
       if (self && sourceBand) {
@@ -792,8 +846,12 @@ class LayeredEngine implements LayoutEngine {
       } else if (long && bounds && sourceBand && targetBand) {
         const sourceLane = laneAfter(sourceBand, direction, laneGap);
         const targetLane = laneBefore(targetBand, direction, laneGap);
+        const span = spanOf(fromRank ?? 0, toRank ?? 0) ?? fallbackSpan;
+        const outer =
+          (axis ? (span?.minX ?? bounds.x) : (span?.minY ?? bounds.y)) -
+          DUMMY_GAP -
+          outerLane++ * laneStep;
         if (axis) {
-          const outer = bounds.x - DUMMY_GAP;
           const x1 = from.x - corridor;
           points = [
             fromPoint,
@@ -805,7 +863,6 @@ class LayeredEngine implements LayoutEngine {
             toPoint,
           ];
         } else {
-          const outer = bounds.y - DUMMY_GAP;
           const y1 = from.y - corridor;
           points = [
             fromPoint,
@@ -822,10 +879,16 @@ class LayeredEngine implements LayoutEngine {
         // Approach the target from its far side, so the route goes around
         // the rank instead of running through another box in that rank.
         const targetLane = laneBefore(targetBand, direction, laneGap);
+        const span = spanOf(fromRank ?? 0, toRank ?? 0) ?? fallbackSpan;
+        const outer =
+          (axis
+            ? (span?.maxX ?? bounds.x + bounds.w)
+            : (span?.maxY ?? bounds.y + bounds.h)) +
+          DUMMY_GAP +
+          outerLane++ * laneStep;
         if (axis) {
           const x1 = from.x + from.w + corridor;
           const x2 = to.x + to.w + corridor;
-          const outer = bounds.x + bounds.w + DUMMY_GAP;
           points = [
             fromPoint,
             { x: x1, y: fromPoint.y },
@@ -839,7 +902,6 @@ class LayeredEngine implements LayoutEngine {
         } else {
           const y1 = from.y + from.h + corridor;
           const y2 = to.y + to.h + corridor;
-          const outer = bounds.y + bounds.h + DUMMY_GAP;
           points = [
             fromPoint,
             { x: fromPoint.x, y: y1 },

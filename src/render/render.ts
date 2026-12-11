@@ -448,10 +448,15 @@ export function render(
     path.setAttribute("class", "pq-edge-path");
     path.setAttribute("d", pathFromPoints(route.points, style));
     path.setAttribute("pathLength", "1");
+    // A wide invisible copy makes the thin line easy to click and inspect.
+    const hit = path.cloneNode(false) as SVGPathElement;
+    hit.setAttribute("class", "pq-edge-hit");
+    hit.removeAttribute("stroke-dasharray");
+    hit.removeAttribute("pathLength");
     if (edge?.width !== undefined) {
       path.style.setProperty("--pq-edge-width", String(edge.width));
     }
-    group.append(path);
+    group.append(path, hit);
 
     if (arrow !== "none") {
       const end = svgElement(document, "path");

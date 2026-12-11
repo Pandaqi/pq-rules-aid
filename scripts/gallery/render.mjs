@@ -69,7 +69,7 @@ ${head}</head>
     <a href="/" aria-current="${path === "/" ? "page" : "false"}">Gallery</a>
     <a href="/#syntax">Syntax</a>
     <a href="https://github.com/Pandaqi/pq-gametrees" rel="noopener">GitHub</a>
-    <a href="https://github.com/Pandaqi/pq-gametrees#readme" rel="noopener">Docs</a>
+    <a href="https://pandaqi.github.io/pq-gametrees/" rel="noopener">Docs</a>
   </nav>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
 </header>
@@ -130,7 +130,7 @@ function syntaxBlock() {
   return `<section class="syntax" id="syntax" aria-labelledby="syntax-title">
   <div class="section-head">
     <h2 id="syntax-title">A tree is a text file</h2>
-    <a class="text-link" href="https://github.com/Pandaqi/pq-gametrees#readme" rel="noopener">Read the docs</a>
+    <a class="text-link" href="https://pandaqi.github.io/pq-gametrees/" rel="noopener">Read the docs</a>
   </div>
   <p class="lede">Write an outline, or write Markdown headings. Add a jump with <code>--&gt;</code>. The tree does the rest.</p>
   <div class="syntax-grid">

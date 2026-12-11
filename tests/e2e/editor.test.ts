@@ -295,6 +295,94 @@ test("the left rail shrinks the canvas, Display settings stays usable, Reset lay
   await page.close();
 }, { timeout: 20000 });
 
+test("direct gestures: double-click adds a node and the link handle connects it", async () => {
+  const { page, problems } = await openPage();
+  page.setDefaultTimeout(8000);
+  const before = await nodes(page);
+  const point = await page.evaluate(() => {
+    const canvas = document.querySelector(".pq-canvas");
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    for (let y = rect.top + 24; y < rect.bottom - 24; y += 24) {
+      for (let x = rect.left + 24; x < rect.right - 24; x += 24) {
+        const hit = document.elementFromPoint(x, y);
+        if (
+          hit &&
+          hit.closest(".pq-canvas") &&
+          !hit.closest(".pq-node, .pq-edge, .pq-editor, .pq-toolbar, .pq-detail, .pq-status")
+        ) {
+          return { x, y };
+        }
+      }
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.dblclick(point!.x, point!.y);
+  await page.waitForFunction((count) => document.querySelectorAll(".pq-node").length === count + 1, before);
+  await page.keyboard.press("Escape");
+
+  const added = await page.evaluate(() => {
+    const doc = (window as unknown as { demo: { editor: { getDoc(): { nodes: { id: string; text: string }[] } } } })
+      .demo.editor.getDoc();
+    return doc.nodes.find((node) => node.text === "New step")?.id ?? null;
+  });
+  expect(added).not.toBeNull();
+  await page.evaluate(() => {
+    (window as unknown as { demo: { tree: { fit(): void } } }).demo.tree.fit();
+  });
+  await page.waitForTimeout(300);
+  await page.locator(`.pq-node[data-node-id="${added}"]`).click();
+  const handle = await page.locator(`.pq-node[data-node-id="${added}"] .pq-link-handle`).boundingBox();
+  const target = await page.locator('.pq-node[data-node-id="turn"]').boundingBox();
+  expect(handle).not.toBeNull();
+  expect(target).not.toBeNull();
+  await page.mouse.move(handle!.x + handle!.width / 2, handle!.y + handle!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(target!.x + target!.width / 2, target!.y + target!.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForFunction((id) => {
+    const doc = (window as unknown as { demo: { editor: { getDoc(): { edges: { from: string; to: string }[] } } } })
+      .demo.editor.getDoc();
+    return doc.edges.some((edge) => edge.from === id && edge.to === "turn");
+  }, added as string);
+
+  expect(problems).toEqual([]);
+  await page.close();
+}, { timeout: 20000 });
+
+test("a real click selects a line and Delete severs it", async () => {
+  const { page, problems } = await openPage();
+  page.setDefaultTimeout(8000);
+  await page.locator('.pq-node[data-node-id="turn"]').click();
+  expect(await page.locator(".pq-link-handle").count()).toBe(1);
+  const before = await edges(page);
+  const point = await page.evaluate(() => {
+    for (const hit of document.querySelectorAll<SVGPathElement>(".pq-edge-hit")) {
+      const length = hit.getTotalLength();
+      for (let t = 0.2; t <= 0.8; t += 0.1) {
+        const local = hit.getPointAtLength(length * t);
+        const matrix = hit.getScreenCTM();
+        if (!matrix) continue;
+        const x = local.x * matrix.a + local.y * matrix.c + matrix.e;
+        const y = local.x * matrix.b + local.y * matrix.d + matrix.f;
+        if (document.elementFromPoint(x, y) === hit) return { x, y };
+      }
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.click(point!.x, point!.y);
+  await page.waitForFunction(
+    () => document.querySelectorAll(".pq-edge.is-edit-selected").length === 1,
+  );
+  expect(await page.locator(".pq-link-handle").count()).toBe(0);
+  await page.keyboard.press("Delete");
+  await page.waitForFunction((count) => document.querySelectorAll(".pq-edge").length === count - 1, before);
+  expect(problems).toEqual([]);
+  await page.close();
+}, { timeout: 20000 });
+
 test("axe finds no serious or critical issues in the editor", async () => {
   const { page, problems } = await openPage();
   await page.addScriptTag({ path: join(ROOT, "node_modules/axe-core/axe.min.js") });
