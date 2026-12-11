@@ -1,0 +1,10 @@
+---
+title: Attributes
+start: start
+---
+
+Start @start {group: setup; class: "warn tip"; kind: step; shape: pill; note: "The first step"; rule: intro}
+  Question? {icon: question; media: left; imageWidth: 24; imageHeight: 24}
+    [yes] Go {edgeIcon: info; edgeStyle: orthogonal; edgeDash: dashed; arrow: both; width: 2; fromPort: bottom; toPort: top; labelPos: 0.3}
+    [no] "Wait {a moment}" => @wait
+  Stop @wait {shape: none; note: "Ends here"; w: 180; h: 64}

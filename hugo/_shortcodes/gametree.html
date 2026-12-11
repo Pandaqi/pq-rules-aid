@@ -1,0 +1,9 @@
+{{- /* One .gametree block. Text is inline, or comes from a page resource. */ -}}
+{{- $text := .Inner -}}
+{{- with .Get "src" -}}
+  {{- $name := . -}}
+  {{- $resource := $.Page.Resources.GetMatch $name -}}
+  {{- if not $resource -}}{{- $resource = resources.Get $name -}}{{- end -}}
+  {{- with $resource -}}{{- $text = .Content -}}{{- end -}}
+{{- end -}}
+<div class="pq-tree" data-theme="{{ .Get "theme" | default "pandaqi" }}" data-gametree>{{ $text }}</div>

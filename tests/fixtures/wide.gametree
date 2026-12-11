@@ -1,0 +1,45 @@
+---
+title: Wide flow
+start: start
+---
+
+Start @start
+  Branch 01
+    Leaf 01a
+    Leaf 01b
+  Branch 02
+    Leaf 02a
+    Leaf 02b
+  Branch 03
+    Leaf 03a
+    Leaf 03b
+  Branch 04
+    Leaf 04a
+    Leaf 04b
+  Branch 05
+    Leaf 05a
+    Leaf 05b
+  Branch 06
+    Leaf 06a
+    Leaf 06b
+  Branch 07
+    Leaf 07a
+    Leaf 07b
+  Branch 08
+    Leaf 08a
+    Leaf 08b
+  Branch 09
+    Leaf 09a
+    Leaf 09b
+  Branch 10
+    Leaf 10a
+    Leaf 10b
+  Branch 11
+    Leaf 11a
+    Leaf 11b
+  Branch 12
+    Leaf 12a
+    Leaf 12b
+  Branch 13
+    Leaf 13a
+    Leaf 13b

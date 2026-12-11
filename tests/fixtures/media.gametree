@@ -1,0 +1,9 @@
+---
+title: Media
+---
+
+Start
+  Image {image: "https://example.com/photo.jpg"; imageAlt: "A photo"; imageWidth: 120; imageHeight: 80}
+  Icon {icon: start}
+  Banner {image: "./banner.png"; media: top; imageHeight: 48}
+  Texture {image: "https://example.com/texture.png"; media: background}

@@ -1,0 +1,13 @@
+---
+title: Edge styles
+start: start
+---
+
+Start @start
+  One
+    [solid] => @end
+  Two
+    [dashed] => @end {edgeStyle: orthogonal; edgeDash: dashed}
+  Three
+    [dotted] => @end {edgeStyle: curve; edgeDash: dotted; arrow: none; width: 3}
+  End @end

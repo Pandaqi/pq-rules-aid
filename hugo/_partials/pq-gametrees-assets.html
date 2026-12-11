@@ -1,0 +1,3 @@
+{{- $base := site.Params.pqGametreesBase | default "/pq-gametrees" -}}
+<link rel="stylesheet" href="{{ printf "%s/style.css" $base | relURL }}">
+<script src="{{ printf "%s/pq-gametrees.global.js" $base | relURL }}" defer></script>

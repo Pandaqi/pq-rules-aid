@@ -1,0 +1,203 @@
+/*! pq-gametrees — structure and theme tokens (MIT) */
+
+/*
+ * The token contract. Every colour, font and distance in the library and in
+ * its chrome comes from these variables. A theme is an attribute plus a block;
+ * a host can also override any token on one container.
+ */
+.pq-tree {
+  /* Neutral defaults: system colours follow the OS light/dark setting. */
+  --pq-tree-surface: transparent;
+  --pq-tree-surface-2: ButtonFace;
+  --pq-tree-overlay: rgb(0 0 0 / 0.4);
+  --pq-tree-ink: CanvasText;
+  --pq-tree-muted: GrayText;
+  --pq-tree-inverse: Canvas;
+  --pq-tree-accent: Highlight;
+  --pq-tree-accent-strong: Highlight;
+  --pq-tree-on-accent: HighlightText;
+  --pq-tree-success: CanvasText;
+  --pq-tree-warning: CanvasText;
+  --pq-tree-danger: CanvasText;
+  --pq-tree-focus: Highlight;
+
+  --pq-tree-node-bg: Canvas;
+  --pq-tree-node-border: GrayText;
+  --pq-tree-node-border-strong: CanvasText;
+  --pq-tree-node-shadow: none;
+  --pq-tree-decision-bg: Canvas;
+  --pq-tree-decision-border: Highlight;
+  --pq-tree-end-bg: Canvas;
+  --pq-tree-media-bg: ButtonFace;
+
+  --pq-tree-edge: GrayText;
+  --pq-tree-edge-muted: GrayText;
+  --pq-tree-edge-width: 1.5;
+  --pq-tree-edge-dash: none;
+  --pq-tree-label-bg: Canvas;
+  --pq-tree-label-border: GrayText;
+
+  --pq-tree-group-bg: ButtonFace;
+  --pq-tree-group-border: GrayText;
+  --pq-tree-group-ink: CanvasText;
+
+  --pq-tree-font: system-ui, sans-serif;
+  --pq-tree-font-heading: system-ui, sans-serif;
+  --pq-tree-font-size: 15px;
+  --pq-tree-line-height: 1.35;
+  --pq-tree-font-weight: 500;
+
+  --pq-tree-rank-gap: 56px;
+  --pq-tree-sibling-gap: 28px;
+  --pq-tree-component-gap: 80px;
+  --pq-tree-padding: 24px;
+  --pq-tree-group-padding: 16px;
+  --pq-tree-node-pad-x: 14px;
+  --pq-tree-node-pad-y: 12px;
+  --pq-tree-min-node-width: 120px;
+  --pq-tree-max-node-width: 240px;
+  --pq-tree-media-gap: 8px;
+  --pq-tree-edge-gap: 12px;
+  --pq-tree-label-gap: 10px;
+  --pq-tree-radius: 8px;
+  --pq-tree-radius-sm: 4px;
+
+  --pq-tree-toolbar-bg: Canvas;
+  --pq-tree-toolbar-ink: CanvasText;
+  --pq-tree-button-bg: ButtonFace;
+  --pq-tree-button-hover: ButtonFace;
+  --pq-tree-panel-bg: Canvas;
+  --pq-tree-panel-border: GrayText;
+  --pq-tree-panel-ink: CanvasText;
+
+  --pq-tree-duration: 180ms;
+  --pq-tree-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--pq-tree-ink);
+  font-family: var(--pq-tree-font);
+  font-size: var(--pq-tree-font-size);
+  font-weight: var(--pq-tree-font-weight);
+  line-height: var(--pq-tree-line-height);
+}
+
+.pq-tree *,
+.pq-tree *::before,
+.pq-tree *::after {
+  box-sizing: inherit;
+}
+
+/* Pandaqi: maps to the site tokens and follows its light/dark mode. */
+.pq-tree[data-theme="pandaqi"] {
+  --pq-tree-surface: var(--pq-page, #faf5ea);
+  --pq-tree-surface-2: var(--pq-surface-2, #f1e8d8);
+  --pq-tree-overlay: var(--pq-overlay, rgb(48 43 53 / 0.55));
+  --pq-tree-ink: var(--pq-text, #2f2a33);
+  --pq-tree-muted: var(--pq-text-muted, #5f585e);
+  --pq-tree-inverse: var(--pq-text-inverse, #fbf7ee);
+  --pq-tree-accent: var(--pq-primary, #7954a3);
+  --pq-tree-accent-strong: var(--pq-primary-strong, #5f3f84);
+  --pq-tree-on-accent: var(--pq-on-primary, #ffffff);
+  --pq-tree-success: var(--pq-success, #3e7a4c);
+  --pq-tree-warning: var(--pq-warning, #8a5a0b);
+  --pq-tree-danger: var(--pq-error, #a03a3a);
+  --pq-tree-focus: var(--pq-focus, #6b3fa0);
+  --pq-tree-node-bg: var(--pq-surface, #fffdf7);
+  --pq-tree-node-border: var(--pq-border, #d9d0be);
+  --pq-tree-node-border-strong: var(--pq-border-strong, #b9ad99);
+  --pq-tree-node-shadow: var(--pq-shadow-1, 0 1px 2px rgb(74 58 30 / 0.1), 0 2px 6px -3px rgb(74 58 30 / 0.1));
+  --pq-tree-decision-bg: var(--pq-surface-2, #f1e8d8);
+  --pq-tree-decision-border: var(--pq-primary, #7954a3);
+  --pq-tree-end-bg: var(--pq-surface, #fffdf7);
+  --pq-tree-media-bg: var(--pq-surface-3, #e7dac2);
+  --pq-tree-edge: var(--pq-text-muted, #5f585e);
+  --pq-tree-edge-muted: var(--pq-border-strong, #b9ad99);
+  --pq-tree-label-bg: var(--pq-surface, #fffdf7);
+  --pq-tree-label-border: var(--pq-border, #d9d0be);
+  --pq-tree-group-bg: var(--pq-surface-2, #f1e8d8);
+  --pq-tree-group-border: var(--pq-border, #d9d0be);
+  --pq-tree-group-ink: var(--pq-text-muted, #5f585e);
+  --pq-tree-font: var(--pq-font-body, Raleway, "Trebuchet MS", Helvetica, sans-serif);
+  --pq-tree-font-heading: var(--pq-font-heading, Dosis, "Trebuchet MS", Helvetica, sans-serif);
+  --pq-tree-radius: var(--pq-r-md, 0.75rem);
+  --pq-tree-radius-sm: var(--pq-r-sm, 0.4rem);
+  --pq-tree-toolbar-bg: var(--pq-surface, #fffdf7);
+  --pq-tree-toolbar-ink: var(--pq-text, #2f2a33);
+  --pq-tree-button-bg: var(--pq-surface-2, #f1e8d8);
+  --pq-tree-button-hover: var(--pq-surface-3, #e7dac2);
+  --pq-tree-panel-bg: var(--pq-surface, #fffdf7);
+  --pq-tree-panel-border: var(--pq-border, #d9d0be);
+  --pq-tree-panel-ink: var(--pq-text, #2f2a33);
+  --pq-tree-duration: var(--pq-t-base, 180ms);
+  --pq-tree-ease: var(--pq-ease, cubic-bezier(0.2, 0.7, 0.3, 1));
+}
+
+/* Explicit neutral theme, for a host that wants the safe fallback. */
+.pq-tree[data-theme="neutral"] {
+  --pq-tree-surface: transparent;
+  --pq-tree-surface-2: ButtonFace;
+  --pq-tree-ink: CanvasText;
+  --pq-tree-muted: GrayText;
+  --pq-tree-accent: Highlight;
+  --pq-tree-accent-strong: Highlight;
+  --pq-tree-on-accent: HighlightText;
+  --pq-tree-focus: Highlight;
+  --pq-tree-node-bg: Canvas;
+  --pq-tree-node-border: GrayText;
+  --pq-tree-node-border-strong: CanvasText;
+  --pq-tree-decision-bg: Canvas;
+  --pq-tree-decision-border: Highlight;
+  --pq-tree-end-bg: Canvas;
+  --pq-tree-media-bg: ButtonFace;
+  --pq-tree-edge: GrayText;
+  --pq-tree-edge-muted: GrayText;
+  --pq-tree-label-bg: Canvas;
+  --pq-tree-label-border: GrayText;
+  --pq-tree-group-bg: ButtonFace;
+  --pq-tree-group-border: GrayText;
+  --pq-tree-group-ink: CanvasText;
+  --pq-tree-font: system-ui, sans-serif;
+  --pq-tree-font-heading: system-ui, sans-serif;
+  --pq-tree-node-shadow: none;
+  --pq-tree-radius: 8px;
+  --pq-tree-radius-sm: 4px;
+  --pq-tree-toolbar-bg: Canvas;
+  --pq-tree-toolbar-ink: CanvasText;
+  --pq-tree-button-bg: ButtonFace;
+  --pq-tree-button-hover: ButtonFace;
+  --pq-tree-panel-bg: Canvas;
+  --pq-tree-panel-border: GrayText;
+  --pq-tree-panel-ink: CanvasText;
+}
+
+/*
+ * Narrow-host defaults. A container cannot restyle itself, so this uses the
+ * viewport until M4 mounts the chrome inside the tree's own container.
+ */
+@media (max-width: 520px) {
+  .pq-tree {
+    --pq-tree-font-size: 14px;
+    --pq-tree-max-node-width: 200px;
+    --pq-tree-rank-gap: 40px;
+    --pq-tree-sibling-gap: 20px;
+    --pq-tree-padding: 16px;
+  }
+}
+
+.pq-tree svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media print {
+  .pq-tree {
+    --pq-tree-surface: #fff;
+    --pq-tree-ink: #000;
+    --pq-tree-node-bg: #fff;
+    --pq-tree-edge: #000;
+    --pq-tree-node-shadow: none;
+  }
+}

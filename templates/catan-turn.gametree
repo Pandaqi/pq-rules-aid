@@ -1,0 +1,27 @@
+---
+title: "Catan: one turn"
+start: turn
+theme: pandaqi
+direction: down
+players: "3-4"
+time: 60-90 min
+complexity: medium
+source: Catan
+---
+
+Your turn begins @turn
+  Roll the dice @roll
+    Rolled a 7? @seven
+      [yes] Discard, move the robber, steal => @actions
+      [no] Produce resources => @actions
+  What do you do? @actions {note: "Any number of actions, in any order. One development card per turn."}
+    Build @build
+      Pay the cost and place => @actions
+    Trade @trade
+      Swap cards with players or the bank => @actions
+    Play a development card @card
+      Resolve the card => @actions
+    Stop acting @stop
+      [Done] => @end
+  End the turn @end
+    [Next player] => @turn

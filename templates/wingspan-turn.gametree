@@ -1,0 +1,24 @@
+---
+title: "Wingspan: one turn"
+start: turn
+theme: pandaqi
+direction: down
+players: "1-5"
+time: 40-70 min
+complexity: medium
+source: Wingspan
+---
+
+Your turn begins @turn
+  What do you do? @choose
+    Play a bird @play
+      Pay its cost and place it in a habitat => @resolve
+    Gain food @food
+      Take the dice from one habitat row => @resolve
+    Lay eggs @eggs
+      Take eggs from one habitat row => @resolve
+    Draw cards @draw
+      Take one of three face-up cards, or two from the deck => @resolve
+  Resolve brown powers @resolve {note: "Every brown power in the chosen row may trigger, in order."}
+    End your turn @end
+      [Next player] => @turn

@@ -1,0 +1,102 @@
+import { describe, expect, test } from "bun:test";
+import type { GraphDoc } from "../../src/model/types";
+import {
+  childrenOf,
+  findOverlaps,
+  getDirection,
+  getStart,
+  isReachable,
+  maxDepth,
+  parentOf,
+  pathFromStart,
+  roots,
+  sources,
+} from "../../src/model/doc";
+
+function makeDoc(): GraphDoc {
+  return {
+    meta: { start: "b", direction: "right" },
+    nodes: [
+      { id: "a", text: "A", kind: "action" },
+      { id: "b", text: "B", kind: "action" },
+      { id: "c", text: "C", kind: "decision" },
+    ],
+    edges: [
+      { id: "a->b:0", from: "a", to: "b", role: "child" },
+      { id: "b->c:0", from: "b", to: "c", role: "link" },
+      { id: "c->a:0", from: "c", to: "a", role: "link" },
+    ],
+  };
+}
+
+describe("model helpers", () => {
+  test("roots only look at child edges, sources at every edge", () => {
+    const doc = makeDoc();
+    expect(roots(doc).map((node) => node.id)).toEqual(["a", "c"]);
+    expect(sources(doc).map((node) => node.id)).toEqual([]);
+  });
+
+  test("parent and children come from the single child edge", () => {
+    const doc = makeDoc();
+    expect(parentOf(doc, "b")?.id).toBe("a");
+    expect(parentOf(doc, "c")).toBeUndefined();
+    expect(childrenOf(doc, "a").map((node) => node.id)).toEqual(["b"]);
+  });
+
+  test("start follows meta, then roots, then sources", () => {
+    const doc = makeDoc();
+    expect(getStart(doc)?.id).toBe("b");
+
+    const noMeta = { ...doc, meta: {} };
+    expect(getStart(noMeta)?.id).toBe("a");
+
+    const noChildren: GraphDoc = {
+      meta: {},
+      nodes: [
+        { id: "x", text: "X", kind: "action" },
+        { id: "y", text: "Y", kind: "action" },
+      ],
+      edges: [{ id: "x->y:0", from: "x", to: "y" }],
+    };
+    expect(getStart(noChildren)?.id).toBe("x");
+
+    const cycle: GraphDoc = {
+      meta: {},
+      nodes: [
+        { id: "x", text: "X", kind: "action" },
+        { id: "y", text: "Y", kind: "action" },
+      ],
+      edges: [
+        { id: "x->y:0", from: "x", to: "y" },
+        { id: "y->x:0", from: "y", to: "x" },
+      ],
+    };
+    expect(getStart(cycle)?.id).toBe("x");
+    expect(getStart({ meta: {}, nodes: [], edges: [] })).toBeUndefined();
+  });
+
+  test("direction falls back to down", () => {
+    expect(getDirection(makeDoc())).toBe("right");
+    expect(getDirection({ meta: { direction: "sideways" }, nodes: [], edges: [] })).toBe("down");
+  });
+
+  test("paths follow every edge and stay cycle safe", () => {
+    const doc = makeDoc();
+    expect(pathFromStart(doc)).toEqual(["b", "c", "a"]);
+    expect(isReachable(doc, "a")).toBe(true);
+  });
+
+  test("maxDepth counts the child chain", () => {
+    expect(maxDepth(makeDoc())).toBe(2);
+    expect(maxDepth({ meta: {}, nodes: [], edges: [] })).toBe(0);
+  });
+
+  test("findOverlaps names intersecting boxes", () => {
+    const boxes = new Map([
+      ["a", { x: 0, y: 0, w: 10, h: 10 }],
+      ["b", { x: 5, y: 5, w: 10, h: 10 }],
+      ["c", { x: 20, y: 0, w: 5, h: 5 }],
+    ]);
+    expect(findOverlaps(boxes)).toEqual([{ a: "a", b: "b" }]);
+  });
+});

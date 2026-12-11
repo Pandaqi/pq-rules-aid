@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees — parser</title>
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 1.5rem;
+        background: #faf5ea;
+        color: #2f2a33;
+        font-family: Raleway, "Trebuchet MS", Helvetica, sans-serif;
+      }
+      main {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        max-width: 72rem;
+        margin: 0 auto;
+      }
+      h1 {
+        grid-column: 1 / -1;
+        font-family: Dosis, "Trebuchet MS", Helvetica, sans-serif;
+        margin: 0;
+      }
+      section {
+        background: #fffdf7;
+        border: 1px solid #d9d0be;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        min-width: 0;
+      }
+      h2 {
+        font-size: 1rem;
+        margin: 0 0 0.5rem;
+      }
+      textarea {
+        width: 100%;
+        min-height: 22rem;
+        box-sizing: border-box;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        border: 1px solid #d9d0be;
+        border-radius: 0.4rem;
+        padding: 0.75rem;
+        background: #fffdf7;
+        color: inherit;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 0.85rem;
+        line-height: 1.5;
+        margin: 0;
+      }
+      .error {
+        color: #a03a3a;
+      }
+      .warning {
+        color: #8a5a0b;
+      }
+      .muted {
+        color: #5f585e;
+      }
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>pq-gametrees parser</h1>
+      <section>
+        <h2>Source</h2>
+        <textarea id="source" spellcheck="false"></textarea>
+        <p class="muted" id="summary"></p>
+      </section>
+      <section>
+        <h2>Diagnostics</h2>
+        <div id="diagnostics"></div>
+        <h2>Canonical text</h2>
+        <pre id="canonical"></pre>
+      </section>
+    </main>
+    <script src="../dist/pq-gametrees.global.js"></script>
+    <script>
+      const SAMPLE = [
+        "---",
+        "title: Taking a Turn",
+        "start: turn",
+        "theme: pandaqi",
+        "direction: down",
+        "---",
+        "",
+        "Your turn begins @turn",
+        "  Roll the dice",
+        "    Rolled a 7? @seven",
+        "      [yes] Move the robber => @act",
+        "      [no] Produce resources => @act",
+        '  Take one action @act {note: "Exactly one action per turn."; rule: gameplay}',
+        "    Build",
+        "      Pay the cost => @act",
+        "    Trade",
+        "    Play a development card",
+        "  End your turn",
+        "    [Next player] => @turn",
+      ].join("\n");
+
+      const api = window.PQ_GAMETREES;
+      const source = document.getElementById("source");
+      const summary = document.getElementById("summary");
+      const diagnosticsBox = document.getElementById("diagnostics");
+      const canonical = document.getElementById("canonical");
+
+      function render() {
+        diagnosticsBox.replaceChildren();
+        canonical.textContent = "";
+
+        if (!api) {
+          summary.textContent = "The bundle did not load. Run `bun run build` first.";
+          return;
+        }
+
+        const { doc, diagnostics } = api.parse(source.value);
+        const errors = diagnostics.filter((entry) => entry.severity === "error").length;
+        summary.textContent =
+          doc.nodes.length +
+          " nodes · " +
+          doc.edges.length +
+          " edges · " +
+          doc.format +
+          " · " +
+          errors +
+          " error(s) · " +
+          (diagnostics.length - errors) +
+          " warning(s)";
+
+        if (!diagnostics.length) {
+          const quiet = document.createElement("p");
+          quiet.className = "muted";
+          quiet.textContent = "No problems found.";
+          diagnosticsBox.append(quiet);
+        }
+        for (const entry of diagnostics) {
+          const row = document.createElement("p");
+          row.className = entry.severity;
+          row.textContent =
+            entry.code + " · line " + entry.line + ":" + entry.column + " · " + entry.message;
+          diagnosticsBox.append(row);
+        }
+
+        canonical.textContent = api.stringifyChecked(doc).text;
+      }
+
+      source.value = SAMPLE;
+      source.addEventListener("input", render);
+      render();
+    </script>
+  </body>
+</html>
