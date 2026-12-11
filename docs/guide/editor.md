@@ -37,13 +37,19 @@ The graph itself is the editor. There is no separate dialog for common work.
   size.
 - **Type**: double-click a node and type over it. Enter or blur saves, Escape cancels.
 - **Add**: double-click empty space. A new step appears at that point, ready to type.
-- **Link**: drag the round handle at the node's top-right onto another node. A dashed line
-  follows the pointer; release on the target to connect them.
+- **Link**: hover a node and drag its round handle onto another node. A dashed line
+  follows the pointer. Alt+drag anywhere on a node does the same. Release on the target
+  to connect. Drop on empty space to create a new connected step there. Drop on the same
+  node to make a self loop.
+- **Split a line**: double-click it. A new step appears in the middle and the line becomes
+  two edges.
 - **Inspect a line**: click it. The edge panel shows the label, style, dash, arrow, ports
-  and both endpoints. Press Delete to remove it, or use the panel's Delete button.
+  and both endpoints. Press Delete to remove it.
+- **Remove a node**: select it and press Delete. Undo restores it. Its children become roots.
 - **Connect without dragging**: the Connect button, then click the target. Escape cancels.
-- **Sever**: delete the edge (a child becomes a root) or delete the node (its children
-  become roots).
+- **Sever by dragging**: pull a line away from its place by about 20 px. It is removed
+  when you let go. A click without movement still selects it.
+- **Sever**: delete the edge, or delete the node.
 
 Below 720 px the panel becomes a bottom sheet. The canvas keeps its full width.
 
@@ -95,6 +101,8 @@ trusted.
 
 ## Keyboard and mobile
 
-Undo, redo, Delete (with confirmation), Escape (cancel connect, inline edit, link drag) and
-Enter (commit inline text) all work. Every panel control has a label and a logical tab
-order. Drag and resize use pointer events with `setPointerCapture`.
+Undo, redo, Delete and Escape (cancel connect, inline edit, link drag) and Enter (commit
+inline text) all work. Delete on the canvas removes the selection at once; undo is the
+safety net. The panel's remove button keeps its two-click confirmation. Every panel
+control has a label and a logical tab order. Drag and resize use pointer events with
+`setPointerCapture`.

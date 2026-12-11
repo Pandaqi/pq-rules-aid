@@ -96,6 +96,8 @@ export class SettingsPanel {
     if (edge) edge.value = settings.edgeStyle;
     const motion = this.element.querySelector<HTMLSelectElement>("[data-setting='motion']");
     if (motion) motion.value = settings.motion;
+    const strict = this.element.querySelector<HTMLInputElement>("[data-setting='strictSeparation']");
+    if (strict) strict.checked = settings.strictSeparation;
     const locale = this.element.querySelector<HTMLSelectElement>("[data-setting='locale']");
     if (locale) locale.value = settings.locale;
   }
@@ -136,6 +138,7 @@ export class SettingsPanel {
         EDGES.map((value) => [value, this.t(`edge.${value}`)]),
       ),
     );
+    form.append(this.checkboxField("strictSeparation"));
     form.append(
       this.selectField(
         "motion",
@@ -159,6 +162,26 @@ export class SettingsPanel {
     form.append(footer);
     this.element.append(form);
     this.setValues(this.settings);
+  }
+
+  private checkboxField(key: "strictSeparation"): HTMLElement {
+    const field = h(this.document, "div", "pq-field pq-field--check");
+    const id = uniqueId(`pq-${key}`);
+    const label = h(this.document, "label", "pq-check-label");
+    const input = this.document.createElement("input");
+    input.type = "checkbox";
+    input.id = id;
+    input.dataset.setting = key;
+    input.checked = this.settings[key];
+    input.addEventListener("change", () => {
+      this.actions.onChange({ [key]: input.checked } as Partial<ViewSettings>);
+    });
+    label.htmlFor = id;
+    label.append(input, this.document.createTextNode(` ${this.t("settings.strictSeparation")}`));
+    field.append(label);
+    const hint = h(this.document, "p", "pq-field-hint", this.t("settings.strictSeparationHint"));
+    field.append(hint);
+    return field;
   }
 
   private themeOptions(): [string, string][] {

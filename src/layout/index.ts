@@ -41,6 +41,7 @@ export const LAYOUT_DEFAULTS = {
   lineHeight: 1.35,
   padX: 14,
   padY: 12,
+  strictSeparation: false,
 } as const;
 
 export type ResolvedLayoutOptions = Required<LayoutOptions>;

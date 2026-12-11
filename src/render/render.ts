@@ -260,18 +260,22 @@ function drawText(
   metrics: Metrics,
 ): void {
   const style = metrics.style;
-  let textX = style.padX;
+  let textLeft = style.padX;
   let textTop = style.padY;
   const reservation = mediaReservation(box.media);
-  if (reservation?.position === "left") textX += reservation.width + metrics.mediaGap;
+  if (reservation?.position === "left") textLeft += reservation.width + metrics.mediaGap;
   if (reservation?.position === "top") textTop += reservation.height + metrics.mediaGap;
+  // Center every line in the space the text owns. A node with a fixed or
+  // pinned width then reads as one block, not as left-aligned text in a box.
+  const textCenter = (textLeft + (box.w - style.padX)) / 2;
 
   const text = svgElement(document, "text");
   text.setAttribute("class", "pq-node-text");
+  text.setAttribute("text-anchor", "middle");
   const baseline = textTop + style.fontSize * 0.8;
   box.lines.forEach((line, index) => {
     const lineElement = svgElement(document, "tspan");
-    lineElement.setAttribute("x", String(textX));
+    lineElement.setAttribute("x", String(textCenter));
     lineElement.setAttribute(
       "y",
       String(baseline + index * style.fontSize * style.lineHeight),

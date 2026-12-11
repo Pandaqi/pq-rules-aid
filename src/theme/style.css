@@ -1169,6 +1169,32 @@
   font-variant-numeric: tabular-nums;
 }
 
+.pq-field--check {
+  gap: 0.3rem;
+}
+
+.pq-check-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--pq-tree-ink) !important;
+  font-size: 0.85em !important;
+}
+
+.pq-check-label input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--pq-tree-accent);
+}
+
+.pq-field-hint {
+  margin: 0;
+  color: var(--pq-tree-muted);
+  font-size: 0.72em;
+  line-height: 1.35;
+}
+
 .pq-field input[type="range"] {
   width: 100%;
   accent-color: var(--pq-tree-accent);
@@ -1959,9 +1985,16 @@
   cursor: crosshair;
 }
 
-.pq-node.is-edit-selected .pq-link-handle {
+.pq-node.is-edit-selected .pq-link-handle,
+.pq-editing .pq-node:hover .pq-link-handle,
+.pq-editing .pq-node:focus-visible .pq-link-handle {
   opacity: 1;
   pointer-events: all;
+}
+
+.pq-edge.is-pulling .pq-edge-path {
+  stroke: var(--pq-tree-danger);
+  stroke-dasharray: 4 3;
 }
 
 .pq-editor-link-line {

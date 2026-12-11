@@ -43,6 +43,9 @@ async function openPage(): Promise<{ page: Page; problems: string[] }> {
       ?.tree?.doc?.nodes?.length,
   );
   await page.waitForSelector(".pq-node");
+  // Edit mode fits the tree after the panel column appears. Wait for that
+  // layout to settle, or a captured box can move under the pointer.
+  await page.waitForTimeout(250);
   return { page, problems };
 }
 
@@ -355,7 +358,7 @@ test("a real click selects a line and Delete severs it", async () => {
   const { page, problems } = await openPage();
   page.setDefaultTimeout(8000);
   await page.locator('.pq-node[data-node-id="turn"]').click();
-  expect(await page.locator(".pq-link-handle").count()).toBe(1);
+  expect(await page.locator('.pq-node[data-node-id="turn"] .pq-link-handle').count()).toBe(1);
   const before = await edges(page);
   const point = await page.evaluate(() => {
     for (const hit of document.querySelectorAll<SVGPathElement>(".pq-edge-hit")) {
@@ -376,12 +379,173 @@ test("a real click selects a line and Delete severs it", async () => {
   await page.waitForFunction(
     () => document.querySelectorAll(".pq-edge.is-edit-selected").length === 1,
   );
-  expect(await page.locator(".pq-link-handle").count()).toBe(0);
+  expect(await page.locator(".pq-node.is-edit-selected").count()).toBe(0);
   await page.keyboard.press("Delete");
   await page.waitForFunction((count) => document.querySelectorAll(".pq-edge").length === count - 1, before);
   expect(problems).toEqual([]);
   await page.close();
 }, { timeout: 20000 });
+
+test("drag a hover handle between nodes, onto empty space and onto itself", async () => {
+  const { page, problems } = await openPage();
+  page.setDefaultTimeout(8000);
+  const nodeCount = await nodes(page);
+  const edgeCount = await edges(page);
+
+  // 1. Drag from a node that is not selected onto another node.
+  await page.hover('.pq-node[data-node-id="trade"]');
+  const handle = await page.locator('.pq-node[data-node-id="trade"] .pq-link-handle').boundingBox();
+  const target = await page.locator('.pq-node[data-node-id="turn"]').boundingBox();
+  expect(handle).not.toBeNull();
+  await page.mouse.move(handle!.x + handle!.width / 2, handle!.y + handle!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(target!.x + target!.width / 2, target!.y + target!.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForFunction(() => {
+    const doc = (window as unknown as { demo: { editor: { getDoc(): { edges: { from: string; to: string }[] } } } })
+      .demo.editor.getDoc();
+    return doc.edges.some((edge) => edge.from === "trade" && edge.to === "turn");
+  });
+  expect(await edges(page)).toBe(edgeCount + 1);
+
+  // 2. Drag onto empty space: a connected step appears there.
+  const blank = await page.evaluate(() => {
+    const canvas = document.querySelector(".pq-canvas");
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    for (let y = rect.top + 24; y < rect.bottom - 24; y += 24) {
+      for (let x = rect.left + 24; x < rect.right - 24; x += 24) {
+        const hit = document.elementFromPoint(x, y);
+        if (hit?.closest(".pq-canvas") && !hit.closest(".pq-node, .pq-edge, .pq-editor, .pq-toolbar, .pq-detail, .pq-status")) {
+          return { x, y };
+        }
+      }
+    }
+    return null;
+  });
+  expect(blank).not.toBeNull();
+  await page.hover('.pq-node[data-node-id="trade"]');
+  const dragOut = await page.locator('.pq-node[data-node-id="trade"] .pq-link-handle').boundingBox();
+  await page.mouse.move(dragOut!.x + dragOut!.width / 2, dragOut!.y + dragOut!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(blank!.x, blank!.y, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForFunction((count) => document.querySelectorAll(".pq-node").length === count + 1, nodeCount);
+  await page.keyboard.press("Escape");
+  const connectedToNew = await page.evaluate(() => {
+    const doc = (window as unknown as { demo: { editor: { getDoc(): { edges: { from: string; to: string }[]; nodes: { id: string; text: string }[] } } } })
+      .demo.editor.getDoc();
+    const fresh = doc.nodes.find((node) => node.text === "New step");
+    return !!fresh && doc.edges.some((edge) => edge.from === "trade" && edge.to === fresh.id);
+  });
+  expect(connectedToNew).toBe(true);
+
+  // 3. Drag onto the same node: a self loop.
+  await page.hover('.pq-node[data-node-id="trade"]');
+  const selfHandle = await page.locator('.pq-node[data-node-id="trade"] .pq-link-handle').boundingBox();
+  const selfTarget = await page.locator('.pq-node[data-node-id="trade"]').boundingBox();
+  await page.mouse.move(selfHandle!.x + selfHandle!.width / 2, selfHandle!.y + selfHandle!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(selfTarget!.x + selfTarget!.width / 2, selfTarget!.y + selfTarget!.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForFunction(() => {
+    const doc = (window as unknown as { demo: { editor: { getDoc(): { edges: { from: string; to: string }[] } } } })
+      .demo.editor.getDoc();
+    return doc.edges.some((edge) => edge.from === "trade" && edge.to === "trade");
+  });
+
+  expect(problems).toEqual([]);
+  await page.close();
+}, { timeout: 30000 });
+
+test("Alt+drag links two nodes, Delete removes a node and undo restores it", async () => {
+  const { page, problems } = await openPage();
+  page.setDefaultTimeout(8000);
+  const source = await page.locator('.pq-node[data-node-id="build"]').boundingBox();
+  const target = await page.locator('.pq-node[data-node-id="actions"]').boundingBox();
+  expect(source).not.toBeNull();
+  await page.keyboard.down("Alt");
+  await page.mouse.move(source!.x + source!.width / 2, source!.y + source!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(target!.x + target!.width / 2, target!.y + target!.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await page.keyboard.up("Alt");
+  await page.waitForFunction(() => {
+    const doc = (window as unknown as { demo: { editor: { getDoc(): { edges: { from: string; to: string }[] } } } })
+      .demo.editor.getDoc();
+    return doc.edges.some((edge) => edge.from === "build" && edge.to === "actions");
+  });
+
+  const before = await nodes(page);
+  await page.locator('.pq-node[data-node-id="trade"]').click();
+  await page.keyboard.press("Delete");
+  await page.waitForFunction(() => !document.querySelector('.pq-node[data-node-id="trade"]'));
+  expect(await nodes(page)).toBe(before - 1);
+  await page.keyboard.press("Control+z");
+  await page.waitForSelector('.pq-node[data-node-id="trade"]');
+  expect(await nodes(page)).toBe(before);
+
+  expect(problems).toEqual([]);
+  await page.close();
+}, { timeout: 30000 });
+
+test("pull a line away to sever it", async () => {
+  const { page, problems } = await openPage();
+  page.setDefaultTimeout(8000);
+  const before = await edges(page);
+  const point = await page.evaluate(() => {
+    for (const hit of document.querySelectorAll<SVGPathElement>(".pq-edge-hit")) {
+      const length = hit.getTotalLength();
+      for (let t = 0.3; t <= 0.7; t += 0.1) {
+        const local = hit.getPointAtLength(length * t);
+        const matrix = hit.getScreenCTM();
+        if (!matrix) continue;
+        const x = local.x * matrix.a + local.y * matrix.c + matrix.e;
+        const y = local.x * matrix.b + local.y * matrix.d + matrix.f;
+        if (document.elementFromPoint(x, y) === hit) return { x, y };
+      }
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.move(point!.x, point!.y);
+  await page.mouse.down();
+  await page.mouse.move(point!.x + 26, point!.y + 26, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForFunction((count) => document.querySelectorAll(".pq-edge").length === count - 1, before);
+  await page.keyboard.press("Control+z");
+  await page.waitForFunction((count) => document.querySelectorAll(".pq-edge").length === count, before);
+  expect(problems).toEqual([]);
+  await page.close();
+}, { timeout: 20000 });
+
+test("double-click a line inserts a step in the middle", async () => {
+  const { page, problems } = await openPage();
+  page.setDefaultTimeout(8000);
+  const before = await nodes(page);
+  const edgeCount = await edges(page);
+  const point = await page.evaluate(() => {
+    for (const hit of document.querySelectorAll<SVGPathElement>(".pq-edge-hit")) {
+      const length = hit.getTotalLength();
+      for (let t = 0.25; t <= 0.75; t += 0.1) {
+        const local = hit.getPointAtLength(length * t);
+        const matrix = hit.getScreenCTM();
+        if (!matrix) continue;
+        const x = local.x * matrix.a + local.y * matrix.c + matrix.e;
+        const y = local.x * matrix.b + local.y * matrix.d + matrix.f;
+        if (document.elementFromPoint(x, y) === hit) return { x, y };
+      }
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.dblclick(point!.x, point!.y);
+  await page.waitForFunction((count) => document.querySelectorAll(".pq-node").length === count + 1, before);
+  await page.keyboard.press("Escape");
+  expect(await edges(page)).toBe(edgeCount + 1);
+  expect(problems).toEqual([]);
+  await page.close();
+}, { timeout: 30000 });
 
 test("axe finds no serious or critical issues in the editor", async () => {
   const { page, problems } = await openPage();

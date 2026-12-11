@@ -62,6 +62,8 @@ export interface ViewSettings {
   edgeStyle: EdgeStyle;
   motion: MotionPreference;
   locale: string;
+  /** Wider lanes and a deconflict pass. Off by default. */
+  strictSeparation: boolean;
 }
 
 export interface ViewOptions {

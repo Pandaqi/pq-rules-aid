@@ -850,6 +850,7 @@ export class Diagram {
       edgeStyle: isEdgeStyle(edgeValue) ? edgeValue : "curve",
       motion: motion === "full" || motion === "reduced" || motion === "none" ? motion : "auto",
       locale: this.messages.locale,
+      strictSeparation: this._options.layout?.strictSeparation === true,
     };
   }
 
@@ -874,6 +875,7 @@ export class Diagram {
       edgeStyle,
       motion,
       locale: settings.locale || this.messages.locale,
+      strictSeparation: settings.strictSeparation === true,
     };
   }
 
@@ -1191,6 +1193,7 @@ export class Diagram {
       padX: number("--pq-tree-node-pad-x", LAYOUT_DEFAULTS.padX),
       padY: number("--pq-tree-node-pad-y", LAYOUT_DEFAULTS.padY),
       shapeFor: (node) => node.shape ?? this.preset?.shapeFor?.(node.kind) ?? "rounded",
+      strictSeparation: this._settings.strictSeparation,
     };
     const options: LayoutOptions = {
       ...base,
@@ -1198,6 +1201,8 @@ export class Diagram {
       measure: this._measure,
       direction: this._settings.direction,
       edgeStyle: this._settings.edgeStyle,
+      // The display setting wins over the mount option, or the checkbox lies.
+      strictSeparation: this._settings.strictSeparation,
     };
     const style: TextStyle = {
       fontFamily: options.fontFamily ?? fontFamily,
@@ -1226,6 +1231,7 @@ export class Diagram {
       options.mediaGap,
       radius,
       options.direction,
+      options.strictSeparation === true ? "strict" : "normal",
     ].join("|");
     return { options, radius, signature, style };
   }

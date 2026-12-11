@@ -81,6 +81,20 @@ describe("nodes and edges", () => {
     expect(shape?.getAttribute("d")).toContain("M 0 0");
   });
 
+  test("every text line is centered in its node box", () => {
+    const { result, svg } = make(docOf("simple-turn.gametree"));
+    for (const group of svg.querySelectorAll(".pq-node")) {
+      const id = group.getAttribute("data-node-id") ?? "";
+      const box = result.boxes.get(id);
+      const text = group.querySelector(".pq-node-text");
+      expect(box).toBeDefined();
+      expect(text?.getAttribute("text-anchor")).toBe("middle");
+      for (const line of text?.querySelectorAll("tspan") ?? []) {
+        expect(Number(line.getAttribute("x"))).toBeCloseTo((box?.w ?? 0) / 2, 5);
+      }
+    }
+  });
+
   test("script text stays literal text", () => {
     const doc = emptyDoc();
     doc.nodes.push({ id: "a", text: "<script>alert(1)</script>", kind: "action" });

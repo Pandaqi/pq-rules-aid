@@ -79,9 +79,11 @@ selects that form. Both produce the same graph.
 - Read mode with hover, trace, a detail card and an outline list.
 - Walk mode: one choice at a time, keyboard support, reduced motion.
 - One-page print, SVG and PNG export.
-- Two themes (`pandaqi`, `neutral`), custom themes in CSS, dark mode.
-- An editor entry: drag nodes, drag the round handle to link, double-click empty space to
-  add, type inline, undo, drafts, format switch, share links.
+- Two themes (`pandaqi`, `neutral`), custom themes in CSS, dark mode, centered node text.
+- Strict line separation as an optional display setting (off by default).
+- An editor entry: drag nodes, drag a node's handle (or Alt+drag) to link, drop on empty
+  space to create a connected step, self loops, double-click a line to split it, type
+  inline, Delete to remove, undo, drafts, format switch, share links.
 - A generic core for org charts, process flows and lore maps. No parser and no game preset.
 
 ## Package layout

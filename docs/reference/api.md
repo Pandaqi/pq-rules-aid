@@ -59,7 +59,9 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 
 `layout` options: `engine` (`layered` or `manual` or a `LayoutEngine`), `fontSize`,
 `maxNodeWidth`, `rankGap`, `siblingGap`, `padding`, `edgeGap`, `labelGap`, `groupPadding`,
-`componentGap`. Text measurement is the top-level `measure` option.
+`componentGap`, `strictSeparation` (off by default). Text measurement is the top-level
+`measure` option. The display panel writes the same values into `ViewSettings`; a
+`strictSeparation` change redraws the tree.
 
 ## Getters
 

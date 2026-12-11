@@ -145,6 +145,15 @@ export class Editor implements EditorHandle {
     preview: HTMLDivElement;
   };
   private linking?: { from: NodeId; pointerId: number; line: SVGPathElement };
+  private edgePull?: {
+    from: NodeId;
+    to: NodeId;
+    pointerId: number;
+    startX: number;
+    startY: number;
+    group: SVGGElement;
+    moved: boolean;
+  };
 
   constructor(tree: Diagram, options: EditorOptions = {}) {
     this.tree = tree;
@@ -226,6 +235,7 @@ export class Editor implements EditorHandle {
     this.enabled = false;
     this.cancelInline();
     this.cancelLink();
+    this.edgePull = undefined;
     this.connect(null);
     this.endDrag();
     this.endResize();
@@ -365,10 +375,6 @@ export class Editor implements EditorHandle {
   }
 
   private addLink(from: NodeId, to: NodeId): void {
-    if (from === to) {
-      this.setMessage(this.t("editor.noSelfLink"));
-      return;
-    }
     const added = addEdge(this.doc, from, to);
     if (!added.added) {
       this.setMessage(this.t("editor.alreadyConnected"));
@@ -538,10 +544,29 @@ export class Editor implements EditorHandle {
     if (target.closest(".pq-editor, .pq-toolbar, .pq-settings, .pq-detail, .pq-walk")) {
       return;
     }
+    const edge = target.closest<SVGGElement>(".pq-edge");
+    if (edge?.dataset.edgeFrom && edge.dataset.edgeTo) {
+      // Pull a line away to sever it. A click without movement still selects.
+      this.edgePull = {
+        from: edge.dataset.edgeFrom,
+        to: edge.dataset.edgeTo,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        group: edge,
+        moved: false,
+      };
+      // No pointer capture here: it would retarget the following click and
+      // double-click, so line selection and line split would stop working.
+      return;
+    }
     const node = target.closest<SVGGElement>(".pq-node");
     const id = node?.dataset.nodeId;
     if (!id) return;
-    if (target.closest(".pq-link-handle")) {
+    if (target.closest(".pq-link-handle") || event.altKey) {
+      // The round handle on hover, or Alt+drag anywhere on the node, starts a
+      // link. Drag onto another node, back onto this node for a self loop, or
+      // onto empty canvas to create a connected step.
       this.startLink(id, event);
       return;
     }
@@ -572,6 +597,15 @@ export class Editor implements EditorHandle {
   }
 
   private onPointerMove(event: PointerEvent): void {
+    if (this.edgePull && this.edgePull.pointerId === event.pointerId) {
+      if (
+        Math.hypot(event.clientX - this.edgePull.startX, event.clientY - this.edgePull.startY) > 16
+      ) {
+        this.edgePull.moved = true;
+        this.edgePull.group.classList.add("is-pulling");
+      }
+      return;
+    }
     if (this.linking && this.linking.pointerId === event.pointerId) {
       const point = this.boardPoint(event.clientX, event.clientY);
       const box = this.tree.layoutResult?.boxes.get(this.linking.from);
@@ -603,6 +637,18 @@ export class Editor implements EditorHandle {
   }
 
   private onPointerUp(event: PointerEvent): void {
+    if (this.edgePull && this.edgePull.pointerId === event.pointerId) {
+      const pull = this.edgePull;
+      this.edgePull = undefined;
+      pull.group.classList.remove("is-pulling");
+      if (pull.moved) {
+        event.preventDefault();
+        this.selectedEdge = null;
+        this.commit(removeEdge(this.doc, pull.from, pull.to), null);
+        this.setMessage(this.t("editor.deletedEdge"));
+      }
+      return;
+    }
     if (this.linking && this.linking.pointerId === event.pointerId) {
       this.endLink(event);
       return;
@@ -695,7 +741,22 @@ export class Editor implements EditorHandle {
     const target = this.document.elementFromPoint(event.clientX, event.clientY);
     const node = target?.closest<SVGGElement>(".pq-node");
     const id = node?.dataset.nodeId;
-    if (id) this.addLink(linking.from, id);
+    if (id) {
+      this.addLink(linking.from, id);
+      return;
+    }
+    // Released on empty canvas: add a step at that point and connect it.
+    if (!target?.closest(".pq-canvas")) return;
+    const point = this.boardPoint(event.clientX, event.clientY);
+    if (!point) return;
+    const result = addNode(this.doc, { text: this.t("editor.newStep") });
+    let next = moveNode(result.doc, result.id, {
+      x: Math.round(point.x / 8) * 8,
+      y: Math.round(point.y / 8) * 8,
+    });
+    next = addEdge(next, linking.from, result.id).doc;
+    this.commit(next, result.id);
+    this.document.defaultView?.requestAnimationFrame(() => this.startInline(result.id));
   }
 
   private cancelLink(): void {
@@ -731,6 +792,25 @@ export class Editor implements EditorHandle {
     const id = result.id;
     this.commit(moveNode(result.doc, id, center), id);
     this.document.defaultView?.requestAnimationFrame(() => this.startInline(id));
+  }
+
+  /** Double-click a line: put a new step in the middle of that link. */
+  private insertOnEdge(from: NodeId, to: NodeId, event: MouseEvent): void {
+    const edge = this.doc.edges.find((candidate) => candidate.from === from && candidate.to === to);
+    if (!edge) return;
+    const point = this.boardPoint(event.clientX, event.clientY);
+    if (!point) return;
+    const result = addNode(this.doc, { text: this.t("editor.newStep") });
+    let next = moveNode(result.doc, result.id, {
+      x: Math.round(point.x / 8) * 8,
+      y: Math.round(point.y / 8) * 8,
+    });
+    next = removeEdge(next, from, to);
+    next = addEdge(next, from, result.id, edge.label).doc;
+    next = addEdge(next, result.id, to).doc;
+    this.commit(next, result.id);
+    this.setMessage(this.t("editor.splitEdge"));
+    this.document.defaultView?.requestAnimationFrame(() => this.startInline(result.id));
   }
 
   private endDrag(): void {
@@ -815,8 +895,9 @@ export class Editor implements EditorHandle {
     for (const group of svg.querySelectorAll<SVGGElement>(".pq-node")) {
       const id = group.dataset.nodeId;
       const box = id ? this.tree.layoutResult?.boxes.get(id) : undefined;
-      if (!id || !box || id !== this.selected) continue;
-      this.addNodeHandles(group, box, id);
+      if (!id || !box) continue;
+      this.addLinkHandle(group, box);
+      if (id === this.selected) this.addResizeHandle(group, box, id);
     }
     // A broken image must not leave an empty hole: draw a placeholder frame.
     for (const image of svg.querySelectorAll<SVGImageElement>("image.pq-node-media")) {
@@ -861,8 +942,19 @@ export class Editor implements EditorHandle {
     }
   }
 
-  /** Resize and link handles belong to the selected node only. */
-  private addNodeHandles(group: SVGGElement, box: NodeBox, id: NodeId): void {
+  /** Every node can start a link; the handle shows on hover and on selection. */
+  private addLinkHandle(group: SVGGElement, box: NodeBox): void {
+    if (group.querySelector(".pq-link-handle")) return;
+    const link = this.document.createElementNS(SVG_NS, "circle");
+    link.setAttribute("class", "pq-link-handle");
+    link.setAttribute("cx", String(box.w));
+    link.setAttribute("cy", "0");
+    link.setAttribute("r", "7");
+    group.append(link);
+  }
+
+  /** The resize grip belongs to the selected node only. */
+  private addResizeHandle(group: SVGGElement, box: NodeBox, id: NodeId): void {
     if (group.querySelector(".pq-resize-handle")) return;
     const handle = this.document.createElementNS(SVG_NS, "rect");
     handle.setAttribute("class", "pq-resize-handle");
@@ -876,12 +968,6 @@ export class Editor implements EditorHandle {
       this.commit(resizeNode(this.doc, id, null), id);
     });
     group.append(handle);
-    const link = this.document.createElementNS(SVG_NS, "circle");
-    link.setAttribute("class", "pq-link-handle");
-    link.setAttribute("cx", String(box.w));
-    link.setAttribute("cy", "0");
-    link.setAttribute("r", "7");
-    group.append(link);
   }
 
   private decorateSelection(): void {
@@ -892,11 +978,13 @@ export class Editor implements EditorHandle {
       group.classList.toggle("is-edit-selected", selected);
       if (!selected) {
         group.querySelector(".pq-resize-handle")?.remove();
-        group.querySelector(".pq-link-handle")?.remove();
       } else {
         const id = group.dataset.nodeId;
         const box = id ? this.tree.layoutResult?.boxes.get(id) : undefined;
-        if (id && box) this.addNodeHandles(group, box, id);
+        if (id && box) {
+          this.addLinkHandle(group, box);
+          this.addResizeHandle(group, box, id);
+        }
       }
     }
     for (const group of svg.querySelectorAll<SVGGElement>(".pq-edge")) {
@@ -1063,6 +1151,13 @@ export class Editor implements EditorHandle {
           this.startInline(id);
           return;
         }
+        const edge = target.closest<SVGGElement>(".pq-edge");
+        if (edge?.dataset.edgeFrom && edge.dataset.edgeTo) {
+          event.preventDefault();
+          event.stopPropagation();
+          this.insertOnEdge(edge.dataset.edgeFrom, edge.dataset.edgeTo, event);
+          return;
+        }
         if (
           !target.closest(".pq-canvas") ||
           target.closest(".pq-edge, .pq-editor, .pq-toolbar, .pq-settings, .pq-detail, .pq-walk")
@@ -1186,7 +1281,9 @@ export class Editor implements EditorHandle {
       }
       if (this.selected) {
         event.preventDefault();
-        this.askRemove(this.selected);
+        const text = nodeById(this.doc, this.selected)?.text ?? "";
+        this.commit(removeNode(this.doc, this.selected), null);
+        this.setMessage(this.t("editor.deletedNode", { text: text.slice(0, 40) }));
       }
     }
   }

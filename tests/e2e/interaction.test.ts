@@ -255,6 +255,35 @@ test("display settings change the layout and persist, then reset", { timeout: 20
   await page.close();
 });
 
+test("strict line separation is an off-by-default display setting", { timeout: 20000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(url("/examples/basic.html"));
+  await page.waitForSelector(".pq-node");
+  await page.locator('[data-action="settings"]').click();
+  const toggle = page.locator('[data-setting="strictSeparation"]');
+  expect(await toggle.isChecked()).toBe(false);
+  const before = await page.evaluate(() => {
+    const tree = (document.querySelector("pq-gametree") as unknown as { tree: { layoutResult: { bounds: { w: number } } } }).tree;
+    return tree.layoutResult.bounds.w;
+  });
+  await toggle.check();
+  await page.waitForFunction(() => {
+    const tree = (document.querySelector("pq-gametree") as unknown as { tree: { settings: { strictSeparation: boolean } } }).tree;
+    return tree.settings.strictSeparation === true;
+  });
+  const after = await page.evaluate(() => {
+    const tree = (document.querySelector("pq-gametree") as unknown as { tree: { layoutResult: { bounds: { w: number } } } }).tree;
+    return tree.layoutResult.bounds.w;
+  });
+  expect(after).not.toBe(before);
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await page.waitForFunction(() => {
+    const tree = (document.querySelector("pq-gametree") as unknown as { tree: { settings: { strictSeparation: boolean } } }).tree;
+    return tree.settings.strictSeparation === false;
+  });
+  await page.close();
+});
+
 test("the detail is a panel above 520px and a sheet below it", { timeout: 15000 }, async () => {
   const wide = await browser.newPage({ viewport: { width: 600, height: 800 } });
   await wide.goto(url("/examples/basic.html"));
