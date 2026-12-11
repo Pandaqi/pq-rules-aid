@@ -12,12 +12,12 @@ tags: trade, dice, build
 source: https://www.catan.com/board-games
 ---
 
-# turn: Your turn begins
+# turn: What do you want to do on your turn?
 ## roll: Roll the dice
 ### seven: Rolled a 7?
 #### [yes] Discard, move the robber, steal --> @actions
 #### [no] Produce resources --> @actions
-## actions: What do you do?
+## actions: What do you want to do now?
 note => Any number of actions, in any order. One development card per turn.
 ### build: Build
 #### Pay the cost and place --> @actions

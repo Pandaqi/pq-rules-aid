@@ -1,5 +1,7 @@
 # M0 — Foundations
 
+> **Status:** done. Typecheck, unit tests, the package build and the pack check pass.
+
 **Goal:** a green, nearly empty repository with the big decisions locked, so every later milestone only adds one island.
 
 **Time:** half a day. **Depends on:** nothing. **Unlocks:** all other milestones.

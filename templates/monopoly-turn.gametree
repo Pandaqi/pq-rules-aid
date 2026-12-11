@@ -16,18 +16,22 @@ Roll the dice @roll
   Move that many spaces @move
     Which space? @space
       [Property] Buy it or leave it for auction --> @end
-      [Rent] Pay the owner --> @end
-      [Tax] Pay the bank --> @end
+      [Rent] Pay the owner --> @pay
+      [Tax] Pay the bank --> @pay
       [Card] Draw Chance or Community Chest --> @card
       [Go to Jail] Move there and end the turn --> @end
   Resolve the card @card
     Follow the card text @follow
       End the turn --> @end
+  Pay what you owe @pay
+    Can you pay? @afford
+      [Yes] --> @end
+      [No] --> @bankrupt
   End your turn @end
-    Doubles? @doubles
+    Doubles? @doubles {note: "Three doubles in a row send you to jail."}
       [Yes] Roll and move again --> @roll
       [No] The next player rolls --> @roll
-  Bankrupt? @bankrupt
-    [Yes] You are out; your property goes to the bank or a creditor --> @stop
+  Go bankrupt @bankrupt
+    You are out; your property goes to the bank or a creditor --> @stop
   Last player standing @stop
     [New game] --> @roll

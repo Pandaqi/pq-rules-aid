@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/rummy/
 Draw a card @draw
   [Deck] Draw from the stock --> @meld
   [Discard] Take the top discard --> @meld
-  Meld or lay off cards @meld
+  You may meld or lay off cards @meld
     A set is three or four of one rank @set
     A run is three or more in one suit @run
       Lay off on an existing meld if it fits --> @discard
@@ -25,6 +25,6 @@ Draw a card @draw
       [No] The next player draws --> @draw
   Score the round @score
     Everyone adds the value of their deadwood @points
-      Adding up to 100 loses --> @over
+      The first player to 100 points loses --> @over
   Game over @over
     [New game] --> @draw

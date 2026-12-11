@@ -13,15 +13,11 @@ source: https://www.alderac.com/cascadia/
 ---
 
 Take a habitat tile and a wildlife token @pair
-  Place the habitat tile @tile
-    It must touch another tile @rule
-      Match or ignore the terrain? @terrain
-        [Match] Keep the habitat connected --> @wildlife
-        [Ignore] Start a new habitat --> @wildlife
-  Place the wildlife token @wildlife
-    Legal habitat for that animal? @legal
-      [Yes] Add it to the tile --> @end
-      [No] Swap the token for another --> @wildlife
+  Place the habitat tile @tile {note: "It must touch another tile. The terrain does not need to match."}
+    Place the wildlife token @wildlife
+      Legal habitat for that animal? @legal
+        [Yes] Add it to the tile --> @end
+        [No] Discard the token, or spend a nature token --> @end
   End your turn @end
     Bag empty? @empty
       [Yes] Score habitats, wildlife and bonuses --> @score

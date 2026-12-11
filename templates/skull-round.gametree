@@ -12,23 +12,24 @@ tags: bluffing, party
 source: https://boardgamegeek.com/boardgame/92415/skull
 ---
 
-Place a disc face down @place
-  Or start the bid @bid
-    Every player bids or passes @bidding
-      Highest bid wins the right to flip @flip
-        Flip that many discs, starting with your own
-  Flip the discs @attempt
-    A skull? @skull
-      [Yes] The attempt fails and costs a disc --> @end
-      [No] Keep flipping --> @attempt
-  Complete the bid @success
-    Two successful bids win the game @win
-      [Yes] You win --> @stop
-      [No] The next round starts --> @place
-  End the round @end
-    Choose a disc to lose @lose
+Place one disc face down @place
+  Everyone places one disc too @others
+    The opening bid starts @bid
+      The highest bid wins the right to flip @flip
+        Flip that many discs, starting with your own stack @attempt
+          A skull? @skull
+            [Yes] You lose a disc --> @lose
+            [No] All discs flipped? @done
+              [Yes] You win the round --> @win
+              [No] Flip another disc --> @attempt
+  Win the round @win
+    Two won rounds? @over
+      [Yes] You win the game --> @stop
+      [No] Start the next round --> @place
+  Lose a disc @lose
+    Choose one of your own discs to discard @discard
       No discs left? @out
         [Yes] You are out --> @stop
-        [No] The next round starts --> @place
+        [No] Start the next round --> @place
   Game over @stop
     [New game] --> @place

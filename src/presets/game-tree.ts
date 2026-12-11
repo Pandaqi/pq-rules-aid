@@ -10,10 +10,16 @@ import { readShare } from "../share";
 export const gameTreePreset: Preset = {
   id: "game-tree",
   name: "Game tree",
-  defaults: { theme: "pandaqi", direction: "down", edgeStyle: "curve", arrow: "end" },
+  defaults: {
+    theme: "pandaqi",
+    direction: "down",
+    edgeStyle: "curve",
+    arrow: "end",
+    loopbacks: "auto",
+  },
   kinds: {
     action: { shape: "rounded" },
-    decision: { shape: "chamfer" },
+    decision: { shape: "rounded" },
     end: { shape: "pill" },
   },
   features: { walk: true, editor: true },
@@ -37,6 +43,41 @@ export interface GameTreeOptions extends Omit<DiagramOptions, "preset"> {
 
 type LoadOptions = ParseOptions & { source?: boolean };
 
+const LOCALIZED_FILE = /^(.*)\.([a-z]{2}(?:-[a-z]{2,8})?)(\.gametree(?:\.md)?)([?#].*)?$/i;
+
+/** `trees/turn.en.gametree` -> `trees/turn.gametree`. */
+export function baseSource(src: string): string | undefined {
+  const match = src.match(LOCALIZED_FILE);
+  return match ? `${match[1]}${match[3]}${match[4] ?? ""}` : undefined;
+}
+
+/** The language segment of a file name, if it has one. */
+export function localeOfSource(src: string): string | undefined {
+  return src.match(LOCALIZED_FILE)?.[2].toLowerCase();
+}
+
+/**
+ * `trees/turn.gametree` + `nl` -> `trees/turn.nl.gametree`.
+ * `trees/turn.en.gametree` + `nl` -> `trees/turn.nl.gametree`.
+ */
+export function localizedSource(src: string, locale: string): string | undefined {
+  const code = locale.split("-")[0].toLowerCase();
+  if (!code) return undefined;
+  const match = src.match(LOCALIZED_FILE);
+  if (match) {
+    if (match[2].toLowerCase() === code) return src;
+    return `${match[1]}.${code}${match[3]}${match[4] ?? ""}`;
+  }
+  if (code === "en") return src;
+  if (/\.gametree\.md(?:[?#].*)?$/i.test(src)) {
+    return src.replace(/\.gametree\.md/i, `.${code}.gametree.md`);
+  }
+  if (/\.gametree(?:[?#].*)?$/i.test(src)) {
+    return src.replace(/\.gametree/i, `.${code}.gametree`);
+  }
+  return undefined;
+}
+
 function looksLikeSource(value: string): boolean {
   const trimmed = value.trim();
   if (!trimmed || trimmed.includes("\n")) return false;
@@ -52,12 +93,27 @@ function looksLikeSource(value: string): boolean {
 export class GameTree extends Diagram {
   static readonly preset = gameTreePreset;
 
+  private readonly texts?: Record<string, string>;
+  private readonly filename?: string;
+  private readonly silentErrors: boolean;
+  private source?: string;
+  private sourceLocale?: string;
+  private localeToken = 0;
+
   constructor(element: HTMLElement, options: GameTreeOptions = {}) {
+    const locale = options.locale ?? "en";
+    const initialText = options.texts?.[locale] ?? options.text;
     super(element, {
       ...options,
+      locale: options.locale,
       preset: gameTreePreset,
       settingsKey: options.settingsKey ?? options.src,
     });
+    this.texts = options.texts;
+    this.filename = options.filename ?? options.src;
+    this.silentErrors = options.silentErrors === true;
+    this.source = options.src;
+    this.sourceLocale = options.src ? "en" : undefined;
     if (options.rulebook) element.setAttribute("data-gametree-rulebook", "");
     const view = element.ownerDocument.defaultView;
     const shared = view ? readShare(view.location.hash) : undefined;
@@ -74,13 +130,18 @@ export class GameTree extends Diagram {
           );
         },
       });
-    } else if (options.text !== undefined) {
-      this.setText(options.text, {
+    } else if (initialText !== undefined) {
+      this.setText(initialText, {
         filename: options.filename,
         format: options.format,
       });
     } else if (options.src) {
-      void this.loadSource(options.src).catch(() => undefined);
+      const initial = options.locale;
+      if (initial && initial.split("-")[0].toLowerCase() !== "en") {
+        void this.loadLocalized(options.src, initial).catch(() => undefined);
+      } else {
+        void this.loadSource(options.src).catch(() => undefined);
+      }
     }
     if (options.view === "list") this.setView("list");
   }
@@ -105,6 +166,7 @@ export class GameTree extends Diagram {
 
   /** Fetch a `.gametree` file and parse it. Errors are shown inline and rethrown. */
   async loadSource(src: string, options: ParseOptions = {}): Promise<ParseResult> {
+    this.source = src;
     this.clearError();
     this.element.setAttribute("aria-busy", "true");
     try {
@@ -121,14 +183,63 @@ export class GameTree extends Diagram {
     } catch (error) {
       this.element.setAttribute("aria-busy", "false");
       const message = translate(this.messages, "error.fetch", { url: src });
-      this.showError(message);
+      if (this.silentErrors) console.error("[pq-gametrees]", error);
+      else this.showError(message);
       throw error;
     }
   }
 
-  /** Canonical text for the current document. */
+  /**
+   * Switch the tree text with the interface. A `texts` entry wins. A `src`
+   * file is loaded as `name.<locale>.gametree`, with the base file as fallback.
+   */
+  protected override onLocaleChange(locale: string): void {
+    const text = this.texts?.[locale];
+    if (text !== undefined) {
+      this.setText(text, { filename: this.filename });
+      return;
+    }
+    if (this.source && locale !== this.sourceLocale) {
+      void this.loadLocalized(this.source, locale).catch(() => undefined);
+    }
+  }
+
+  private async loadLocalized(source: string, locale: string): Promise<ParseResult> {
+    const token = ++this.localeToken;
+    const localized = localizedSource(source, locale);
+    const view = this.element.ownerDocument.defaultView;
+    const fetcher = view?.fetch ?? (globalThis as { fetch?: typeof fetch }).fetch;
+    if (!localized || !fetcher) return this.setText(this.toText(), {});
+    const candidates = [localized, baseSource(source), source].filter(
+      (url, index, all): url is string => !!url && all.indexOf(url) === index,
+    );
+    const read = async (url: string): Promise<string> => {
+      const response = await fetcher(url);
+      if (!response.ok) throw new Error(`${response.status} ${response.statusText}`.trim());
+      return response.text();
+    };
+    let lastError: unknown;
+    for (const url of candidates) {
+      try {
+        const text = await read(url);
+        if (token !== this.localeToken) return this.setText(this.toText(), {});
+        this.sourceLocale = url === localized ? locale : (localeOfSource(url) ?? "en");
+        return this.setText(text, { filename: url });
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    if (token !== this.localeToken) return this.setText(this.toText(), {});
+    // No translation and no base: report the original source, not the variant.
+    const message = translate(this.messages, "error.fetch", { url: source });
+    if (this.silentErrors) console.error("[pq-gametrees]", lastError);
+    else this.showError(message);
+    throw lastError;
+  }
+
+  /** Canonical text for the current document. The short view never exports. */
   toText(options: StringifyOptions = {}): string {
-    return stringify(this.doc, options);
+    return stringify(this.fullDoc, options);
   }
 
   static parse(text: string, options: ParseOptions = {}): ParseResult {

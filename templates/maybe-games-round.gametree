@@ -13,23 +13,18 @@ source: https://pandaqi.com/maybe-games/
 ---
 
 One player proposes @propose
-  [Maybe Movies] Pitch a film from the market --> @movies
-  [Maybe Missions] Prepare a mission --> @missions
-  [Maybe Minister] Propose 2 to 5 law cards --> @minister
-  Everyone votes at the same time @vote
-    Yes adds, no subtracts @tally
-      Maybe Movies: reaching the budget succeeds --> @movies
-      Maybe Missions: the majority decides --> @missions
-  Resolve Maybe Movies @movies
-    Success? @film
+  [Maybe Movies] Pitch a film from the market --> @vote
+  [Maybe Missions] Prepare a mission --> @vote
+  [Maybe Minister] Propose 2 to 5 law cards --> @vote
+Everyone votes at the same time @vote
+  Yes adds, no subtracts @tally
+    Maybe Movies: reaching the budget succeeds @movies
       [Yes] Yes voters collect vote cards --> @end
       [No] No payout --> @end
-  Resolve Maybe Missions @missions
-    Success? @mission
+    Maybe Missions: the majority decides @missions
       [Yes] Yes voters take green cards --> @end
       [No] Yes voters take red cards --> @end
-  Resolve Maybe Minister @minister
-    Accepted laws become permanent rules @law
+    Maybe Minister: accepted laws become permanent rules @minister
       First to 25 points wins --> @end
   End the round @end
     Votes run out? @over

@@ -35,13 +35,36 @@ describe("public element classes", () => {
     expect(tree.toText()).toContain("Start @start");
   });
 
+  test("front matter display hints apply until the host changes one", () => {
+    const window = new Window();
+    const host = makeHost(window);
+    const tree = new GameTree(host, {});
+    tree.load(
+      "---\nstart: start\ntheme: neutral\ndirection: right\nedgeStyle: orthogonal\nmotion: reduced\n---\n\nStart @start\n  Next\n",
+    );
+    expect(host.getAttribute("data-theme")).toBe("neutral");
+    expect(tree.direction).toBe("right");
+    expect(tree.edgeStyle).toBe("orthogonal");
+    expect(tree.settings.motion).toBe("reduced");
+
+    tree.setDirection("down");
+    tree.load("---\nstart: start\ndirection: right\n---\n\nStart @start\n  Next\n");
+    expect(tree.direction).toBe("down");
+
+    // A second document without hints returns the hints to their defaults.
+    tree.load("---\n---\n\nStart @start\n  Next\n");
+    expect(host.getAttribute("data-theme")).toBe("pandaqi");
+    expect(tree.direction).toBe("down");
+    expect(tree.edgeStyle).toBe("curve");
+  });
+
   test("options override the theme and locale", () => {
     const window = new Window();
     const host = makeHost(window);
     const tree = new GameTree(host, { theme: "neutral", locale: "nl" });
     expect(host.getAttribute("data-theme")).toBe("neutral");
-    expect(host.getAttribute("lang")).toBe("en");
-    expect(tree.messages.locale).toBe("en");
+    expect(host.getAttribute("lang")).toBe("nl");
+    expect(tree.messages.locale).toBe("nl");
   });
 
   test("auto mounts data-gametree hosts and skips rulebook content", async () => {

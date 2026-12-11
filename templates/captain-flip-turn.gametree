@@ -20,13 +20,13 @@ Flip one tile @flip
     Score a facedown tile? @score
       [Yes] Move it to your score pile --> @refill
       [No] Leave it on the map --> @clear
-  Refill the gap with a facedown tile @refill
-    A full row or column? @clear
+  Refill the gap with a faceup tile @refill
+    A full faceup row or column? @clear
       [Yes] Clear it and refill with facedown tiles --> @end
       [No] --> @end
   End your turn @end
     Is the map empty? @empty
-      [Yes] Add your scored tile values --> @winner
+      [Yes] Add every tile in your score pile --> @winner
       [No] The next player flips --> @flip
   Highest score wins @winner
     [New game] --> @flip

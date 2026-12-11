@@ -1,5 +1,7 @@
 # M5 — Rulebook and page integration
 
+> **Status:** done in this repo. One real Pandaqi-Studio rulebook still needs the site-side steps in [the pandaqi guide](../guide/pandaqi.md).
+
 **Goal:** put a tree on any web page with one link and one script, and bind it to pq-rulebook — including Pandaqi-Studio's Hugo Markdown rulebooks — so the rules and the tree move together.
 
 **Time:** half a day. **Depends on:** [M4](04-interaction.md). **Unlocks:** [M6](06-editor.md) (rulebook section IDs), [M7](07-gallery.md).

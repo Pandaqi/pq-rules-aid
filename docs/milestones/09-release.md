@@ -1,5 +1,7 @@
 # M9 — Docs, release and launch
 
+> **Status:** the code, the docs and the release workflow are done. npm publish, GitHub Pages, the launch post and the pandaqi.com loader change are manual release steps. The last one is covered by [the pandaqi guide](../guide/pandaqi.md).
+
 **Goal:** ship it: documentation for both syntaxes and the generic core, a clean npm release, final accessibility/print/Hugo checks, and one real Pandaqi rulebook that uses a tree.
 
 **Time:** about one day. **Depends on:** [M6](06-editor.md), [M7](07-gallery.md), [M8](08-generality.md).

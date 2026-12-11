@@ -12,7 +12,7 @@ tags: family, cards, matching
 source: https://www.mattelgames.com/en-us/cards/uno
 ---
 
-Your turn begins @turn
+What do you want to play? @turn
   Match the top card @match
     [number] Play the same number --> @action
     [colour] Play the same colour --> @action
@@ -29,4 +29,8 @@ Your turn begins @turn
       [yes] Play it now --> @action
       [no] Keep it and end your turn --> @end
   End your turn @end
-    [Next player] --> @turn
+    No cards left? @win
+      [Yes] You win the round --> @stop
+      [No] --> @turn
+  Game over @stop
+    [New game] --> @turn

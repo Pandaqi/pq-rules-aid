@@ -5,13 +5,13 @@
 | Import | What it gives you |
 | --- | --- |
 | `@pandaqi/pq-gametrees` | `GameTree`, `gameTreePreset`, `parse`, `stringify`, `stringifyChecked` and the core |
-| `@pandaqi/pq-gametrees/core` | `Diagram`, the model, layout, renderer, messages, presets; no parser |
+| `@pandaqi/pq-gametrees/core` | `Diagram`, the model, layout, renderer, messages and preset types. No parser |
 | `@pandaqi/pq-gametrees/parser` | `parse`, `stringify`, `stringifyChecked` |
-| `@pandaqi/pq-gametrees/auto` | mount `[data-gametree]` and `<pq-gametree>` on load |
-| `@pandaqi/pq-gametrees/editor` | `enableEditing`, `Editor`, `EditorPanel`, the pure ops and share helpers |
+| `@pandaqi/pq-gametrees/auto` | Mount `[data-gametree]` and `<pq-gametree>` on load |
+| `@pandaqi/pq-gametrees/editor` | `enableEditing`, `Editor`, `EditorPanel`, the pure operations and share helpers |
 | `@pandaqi/pq-gametrees/rulebook` | `mountRulebookTrees` |
 | `@pandaqi/pq-gametrees/global` | ESM bundle that assigns `globalThis.PQ_GAMETREES` |
-| `@pandaqi/pq-gametrees/style.css` | tokens, layout and print styles |
+| `@pandaqi/pq-gametrees/style.css` | Tokens, layout and print styles |
 
 ## `new GameTree(element, options)`
 
@@ -19,14 +19,24 @@
 
 | Option | Type | Meaning |
 | --- | --- | --- |
-| `text` | string | inline source; mounts without a request |
-| `src` | string | file URL, loaded after the first paint |
-| `filename` | string | format inference for `text` |
-| `format` | `outline` \| `headings` | overrides the front matter |
-| `rulebook` | boolean | marks the tree for the rulebook adapter |
+| `text` | string | Inline source. Mounts without a request |
+| `src` | string | Base file URL. The loader also tries a language variant |
+| `filename` | string | Format inference for `text` |
+| `format` | `outline` or `headings` | Overrides the front matter |
+| `texts` | `Record<string, string>` | Tree text per locale. A `locale` switch picks the entry |
+| `rulebook` | boolean | Marks the tree for the rulebook adapter |
 
-`GameTree` methods on top of `Diagram`: `setText(text, options?)`,
-`load(textOrSource, options?)`, `loadSource(src, options?)` and `toText(options?)`.
+Extra methods:
+
+| Method | Effect |
+| --- | --- |
+| `setText(text, options?)` | Parse text and set the document. Returns the parse result |
+| `load(textOrSource, options?)` | Load inline text or a URL |
+| `loadSource(src, options?)` | Fetch and parse a file. Returns a promise |
+| `toText(options?)` | Canonical text for the current document |
+
+Static helpers: `GameTree.parse(text, options?)` and `GameTree.stringify(doc, options?)`.
+
 The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Diagram`.
 
 ## `Diagram` options
@@ -34,21 +44,24 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 | Option | Type | Default |
 | --- | --- | --- |
 | `doc` | `GraphDoc` | empty |
-| `theme` | string | `neutral` |
-| `direction` | `down` \| `right` \| `up` \| `left` | `down` |
-| `mode` | `read` \| `walk` \| `edit` | `read` |
-| `view` | `tree` \| `list` | `tree` |
+| `theme` | string | `pandaqi` |
+| `direction` | `down`, `right`, `up`, `left` | `down` |
+| `mode` | `read`, `walk`, `edit` | `read` |
+| `view` | `tree`, `list` | `tree` |
 | `toolbar` | boolean | `true` |
 | `settings` | boolean | `true` |
 | `locale` | string | `en` |
+| `locales` | string[] | `en` and `nl` |
 | `messages` | `Partial<Messages>` | `{}` |
-| `motion` | `auto` \| `full` \| `reduced` \| `none` | `auto` |
-| `dir` | `ltr` \| `rtl` | page direction |
-| `layout` | `Partial<LayoutOptions>` | see below |
+| `brief` | boolean | `false` |
+| `loopbacks` | `auto`, `full` | `auto` in a game tree, `full` in a plain diagram |
+| `motion` | `auto`, `full`, `reduced`, `none` | `auto` |
+| `dir` | `ltr`, `rtl` | page direction |
+| `layout` | `Partial<LayoutOptions>` | theme tokens |
 | `preset` | `Preset` | none |
 | `title` | string | document title |
 | `description` | string | SVG description |
-| `edgeStyle` | `curve` \| `orthogonal` \| `straight` | `curve` |
+| `edgeStyle` | `curve`, `orthogonal`, `straight` | `curve` |
 | `showStart` | boolean | `true` |
 | `measure` | `Measure` | canvas text measure |
 | `onNodeClick` | `(node) => void` | none |
@@ -57,10 +70,13 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 | `settingsKey` | string | `src`, else a text hash |
 | `height` | string | CSS default |
 
-`layout` options: `engine` (`layered` or `manual` or a `LayoutEngine`), `fontSize`,
-`maxNodeWidth`, `rankGap`, `siblingGap`, `padding`, `edgeGap`, `labelGap`, `groupPadding`,
-`componentGap`. Text measurement is the top-level
-`measure` option. The display panel writes the same values into `ViewSettings`.
+`layout` accepts `engine` (`layered`, `manual` or a `LayoutEngine`), `fontSize`,
+`minNodeWidth`, `maxNodeWidth`, `rankGap`, `siblingGap`, `padding`, `groupPadding`,
+`edgeGap`, `labelGap`, `mediaGap`, `componentGap`, `edgeStyle`, `fontFamily`,
+`fontWeight`, `lineHeight`, `padX` and `padY`.
+
+Text measurement is the top-level `measure` option.
+The display panel writes the same values into `ViewSettings`.
 
 ## Getters
 
@@ -72,29 +88,31 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 
 | Method | Effect |
 | --- | --- |
-| `setDoc(doc, diagnostics?)` | replace the document and redraw |
-| `setTheme(name)`, `setDirection(dir)`, `setEdgeStyle(style)` | display setting |
-| `setMode("read" \| "walk" \| "edit")` | switch mode; the editor calls this |
-| `setView("tree" \| "list")` | canvas or outline |
-| `setLocale(locale, messages?)`, `setMessages(patch)` | chrome text |
-| `setLayoutOptions(patch)` | layout metrics |
-| `setSettings(patch)`, `resetSettings()` | display settings, persisted |
-| `select(id \| null)` | select a node |
-| `fit({ maxScale? })` | fit the tree to the canvas |
-| `play(from?)`, `stop()` | walk mode |
-| `print()` | print the page with `pq-printing` |
-| `downloadSVG()`, `downloadPNG()` | export |
-| `setHeight(css)` | set the CSS height |
-| `showError(text)`, `showNotice(text, action?)`, `clearError()` | status line |
-| `addToolbarButton({ id, label, onClick })` | one extra button; returns a handle |
-| `on(name, listener)` | subscribe; returns an unsubscribe function |
-| `destroy()` | remove listeners and chrome |
+| `setDoc(doc, diagnostics?)` | Replace the document and redraw |
+| `setTheme(name)`, `setDirection(dir)`, `setEdgeStyle(style)` | Change one display setting |
+| `setMode("read" or "walk" or "edit")` | Switch mode. The editor calls this |
+| `setView("tree" or "list")` | Show the canvas or the outline |
+| `setLocale(locale, messages?)`, `setMessages(patch)` | Change chrome text |
+| `setBrief(brief)` | Show or hide the short view |
+| `setLayoutOptions(patch)` | Change layout metrics |
+| `setSettings(patch)`, `resetSettings()` | Change display settings. They persist |
+| `select(id or null)` | Select a node |
+| `fit({ maxScale?, minScale? })` | Fit the tree to the canvas |
+| `play(from?)`, `stop()` | Walk mode |
+| `print()` | Print the page with `pq-printing` |
+| `downloadSVG()`, `downloadPNG()` | Export |
+| `setHeight(css)` | Set the CSS height |
+| `setToolbarVisible(visible)`, `setSettingsVisible(visible)` | Hide the chrome |
+| `showError(text)`, `showNotice(text, action?)`, `clearError()` | Status line |
+| `addToolbarButton({ id, label, onClick })` | Add one button. Returns a handle |
+| `on(name, listener)` | Subscribe. Returns an unsubscribe function |
+| `destroy()` | Remove listeners and chrome |
 
 ## Events
 
 ```ts
-const off = tree.on("nodeclick", ({ node }) => console.log(node.id));
-const off2 = tree.on("change", ({ doc, diagnostics }) => {});
+const off = tree.on("nodeclick", ({ node }) => console.log(node.id))
+const offChange = tree.on("change", ({ doc, diagnostics }) => {})
 ```
 
 | Event | Payload |
@@ -103,41 +121,74 @@ const off2 = tree.on("change", ({ doc, diagnostics }) => {});
 | `walkstep` | `{ node, edge?, path }` |
 | `walkend` | `{ node, path }` |
 | `change` | `{ doc, diagnostics }` |
-| `render` | `{ doc }`; after every SVG render |
+| `render` | `{ doc }`. After every SVG render |
 | `settings` | `{ settings }` |
 | `ruleclick` | `{ rule, node? }` |
 
-`setDoc` also dispatches a DOM event `pq:doc` on the host with `{ doc, diagnostics }`.
+`setDoc` also sends a DOM event `pq:doc` on the host with `{ doc, diagnostics }`.
 
 ## Editor
 
 ```ts
 const editor = enableEditing(tree, {
-  text?, src?, filename?, format?, storage?, docKey?, onChange?,
-});
+  text, src, filename, format, storage, docKey, onChange,
+})
 
-editor.enable(); editor.disable(); editor.isEnabled;
-editor.getText(); editor.getDoc(); editor.select(id); editor.destroy();
+editor.enable()
+editor.disable()
+editor.isEnabled
+editor.getText()
+editor.getDoc()
+editor.select(id)
+editor.destroy()
 ```
 
-`enableEditing` enables immediately and adds an Edit/Done toolbar button. Pure operations
-(`addNode`, `updateNode`, `removeNode`, `addEdge`, `removeEdge`, `moveNode`, `resizeNode`,
-`setStart`, `setMeta`, `setDocFormat`) return a new document and never mutate.
+`enableEditing` enables the editor immediately and adds an Edit or Done button.
+
+Pure operations return a new document and never change the input:
+
+`addNode`, `updateNode`, `removeNode`, `addEdge`, `removeEdge`, `moveNode`,
+`resizeNode`, `setStart`, `setMeta`, `setDocFormat`.
 
 Share helpers: `encodeShare`, `decodeShare`, `readShare`, `hashHasShare`, `hashText`,
-`SHARE_HASH_KEY` (`pq-tree`), `SHARE_MAX_LENGTH` (8000).
+`SHARE_HASH_KEY` (`pq-tree`) and `SHARE_MAX_LENGTH` (8000).
+
+## Rulebook
+
+```ts
+import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook"
+
+mountRulebookTrees({ api, follow: true, autoBind: true, onError })
+```
+
+See [pq-rulebook and pandaqi.com](/guide/pandaqi) for the full setup.
+
+## Auto mount
+
+```ts
+import { mountAll } from "@pandaqi/pq-gametrees/auto"
+
+mountAll(root?, { onError, force, tree })
+```
+
+`mountAll` scans `[data-gametree]` and `<pq-gametree>` once.
+It skips `pre`, `code`, `[data-gametree-skip]` and, unless `force` is true,
+`#rulebook-content` and `.rulebook-shell`.
 
 ## Types
 
 `GraphDoc`, `GraphNode`, `GraphEdge`, `NodeId`, `Direction`, `EdgeStyle`, `EdgeDash`,
 `Arrow`, `Port`, `Shape`, `Media`, `Diagnostic`, `LayoutEngine`, `LayoutResult`, `NodeBox`,
-`Preset`, `DiagramOptions`, `GameTreeOptions`, `Messages`, `EditorOptions`, `EditorHandle`.
+`Preset`, `PresetDefaults`, `DiagramOptions`, `GameTreeOptions`, `Messages`, `EditorOptions`,
+`EditorHandle`, `ViewSettings`, `DetailLevel`, `LoopbackStyle`, `RulebookOptions`.
 
 `VERSION` is exported from `./core`.
 
 ## Errors
 
-`parse` never throws. It returns `E_*` and `W_*` diagnostics with `code`, `severity`,
-`message`, `line`, `column` and an optional `nodeId`. `stringifyChecked` adds
-`W_FORMAT_FALLBACK` when a headings document is too deep. `downloadPNG` shows a readable
-error in the status line when a remote image taints the canvas.
+`parse` never throws on user text.
+It returns `E_*` and `W_*` diagnostics with `code`, `severity`, `message`, `line`,
+`column` and an optional `nodeId`.
+
+`stringifyChecked` adds `W_FORMAT_FALLBACK` when a headings document is too deep.
+`downloadPNG` shows a readable error in the status line when a remote image blocks the canvas.

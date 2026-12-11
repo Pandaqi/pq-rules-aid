@@ -312,6 +312,7 @@ function addEdges(
     if (edge.width !== undefined) result.width = edge.width;
     if (edge.ports !== undefined) result.ports = edge.ports;
     if (edge.labelPos !== undefined) result.labelPos = edge.labelPos;
+    if (edge.stub !== undefined) result.stub = edge.stub;
     if (Object.keys(edge.extra).length) result.attrs = { ...edge.extra };
     edges.push(result);
   };

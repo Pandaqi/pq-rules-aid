@@ -15,13 +15,12 @@ source: https://www.fide.com/
 Make one legal move @move
   Move a piece @piece
     Does it give check? @check
-      [Yes] The king must answer --> @answer
+      [Yes] The opponent must answer the check --> @answer
       [No] The opponent moves --> @move
   The king is in check @answer
-    Three ways out: move, block or capture @out
+    Move the king, block or capture the attacker @out
       No legal move? @mate
         [Yes] Checkmate ends the game --> @end
         [No] The opponent moves --> @move
-  Game over @end
-    Draw by agreement, stalemate or repetition @draw
-      [New game] --> @move
+  Game over @end {note: "Stalemate, repetition or agreement is a draw."}
+    [New game] --> @move

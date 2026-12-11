@@ -18,8 +18,8 @@ Play a matching tile @play
     [No] Draw from the boneyard --> @draw
   Draw a tile @draw
     Does it match? @drawn
-      [Yes] You may play it --> @end
-      [No] The turn passes --> @end
+      [Yes] Play it --> @end
+      [No] Draw again or pass if the boneyard is empty --> @draw
   End your turn @end
     Hand empty? @empty
       [Yes] You win the round --> @stop

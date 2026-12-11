@@ -20,10 +20,14 @@ Draw a secret word @word
     Anyone may guess or ask questions @guess
       Correct? @correct
         [Yes] Score 5 points --> @end
-        [No] Time runs out and scores 0 --> @end
+        [No] Keep guessing until the timer ends --> @guess
   End the turn @end
-    Ten rounds played? @over
-      [Yes] Add the table's points, or each team's points --> @score
+    Correct guess? @scored
+      [Yes] Score 5 points --> @next
+      [No] Score 0 points --> @next
+  Next turn @next
+    Ten rounds played? @score
+      [Yes] Add the table's points --> @stop
       [No] The next player draws a word --> @word
-  Highest score wins @score
+  Game over @stop
     [New game] --> @word

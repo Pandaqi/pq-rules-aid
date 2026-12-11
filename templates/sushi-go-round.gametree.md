@@ -21,9 +21,9 @@ source: https://www.gamewright.com/sushi-go/
 #### [yes] Score the round --> @score
 #### [no] Pick from the new hand --> @pick
 ## score: Score the round
-note => Nigiri scores now. Maki and tempura score at the end of the round.
+note => Every card scores now. Nigiri, maki, tempura, sashimi and dumplings all count.
 ### sets: Count your sets
-#### Add up nigiri, maki and tempura --> @ending
+#### Add up nigiri, maki, tempura, sashimi and dumplings --> @ending
 ### ending: Is this the third round?
 #### [yes] Also count the pudding --> @end
 #### [no] Deal a new round --> @pick

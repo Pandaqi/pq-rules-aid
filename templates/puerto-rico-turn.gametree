@@ -12,7 +12,7 @@ tags: board, economics, strategy
 source: https://boardgamegeek.com/boardgame/3076/puerto-rico
 ---
 
-The governor chooses a role @role
+The current player chooses a role @role
   Everyone may take the role action @choose
     [Settler] Take a plantation tile --> @place
     [Mayor] Place colonists on buildings --> @place
@@ -30,7 +30,7 @@ The governor chooses a role @role
   Sell a good @sell
     Take the trader's price in doubloons --> @end
   Ship goods @ship
-    Load one good per turn @load
+    Load goods onto the ships @load
       Earn victory points for shipped goods --> @end
   End the round @end
     Every player has chosen a role? @next

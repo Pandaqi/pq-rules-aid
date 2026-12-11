@@ -19,16 +19,24 @@ Take an action @turn
     [coup] Pay seven coins and remove a card --> @end
     [character] Claim a character action --> @claim
   Take foreign aid @aid
-    Anyone block? @block
-      [yes] No coins this turn --> @end
-      [no] Take two coins --> @end
+    Anyone block with the Duke? @block
+      [Yes] No coins this turn --> @end
+      [No] Take two coins --> @end
   Claim a character @claim
     Anyone challenge? @challenge
-      [yes] Reveal the card --> @reveal
-      [no] Resolve the action --> @end
-  Reveal the card @reveal
-    Was the claim true? @truth
-      [yes] The challenger loses a card --> @end
-      [no] You lose a card --> @end
+      [Yes] Reveal the card @reveal
+        Was the claim true? @truth
+          [Yes] The challenger loses a card --> @resolve
+          [No] You lose a card --> @end
+      [No] Resolve the action --> @resolve
+  Resolve the action @resolve
+    Can it be blocked? @canblock {note: "Duke blocks foreign aid, Contessa blocks assassination, Captain or Ambassador blocks steal."}
+      [Yes] Anyone block? @blockit
+        [Yes] The blocker reveals the card @counter
+          Was the block true? @blocktrue
+            [Yes] The action fails --> @end
+            [No] The blocker loses a card, the action resolves --> @end
+        [No] The action resolves --> @end
+      [No] The action resolves --> @end
   End your turn @end
     [Next player] --> @turn

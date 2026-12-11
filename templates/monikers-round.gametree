@@ -12,13 +12,13 @@ tags: party, words
 source: https://www.monikersgame.com/
 ---
 
-Your team guesses the name @clue
+Your team guesses the name @clue {note: "The round lasts 60 seconds."}
   Give clues without saying the name @give
     Your team guesses right? @right
       [Yes] Keep the card and guess another --> @next
       [No] Pass; the card goes to the discard --> @next
   Next card @next
-    Start the 60-second timer again? @repeat
+    Time left? @repeat
       [Yes] --> @clue
       [No] Count your cards --> @tally
   Tally the round @tally

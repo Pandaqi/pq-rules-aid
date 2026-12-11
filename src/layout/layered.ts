@@ -954,6 +954,53 @@ class LayeredEngine implements LayoutEngine {
       }
       points = simplifyPoints(points);
 
+      const targetNode = byId.get(edge.to);
+      const targetText = (targetNode?.text ?? edge.to)
+        .replace(/\*\*\*|\*\*|\*|__/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      const shortText =
+        edge.to === start
+          ? "Start"
+          : targetText.length > 14
+            ? `${targetText.slice(0, 13)}…`
+            : targetText;
+      // A return edge becomes a short tagged stump by default. The tag still
+      // names the target, so the reader knows where the branch goes without a
+      // long line that crosses the whole tree. `{stub: false}` keeps one full.
+      const stub =
+        edge.stub === true ||
+        (edge.stub !== false && back && options.loopbacks === "auto");
+
+      if (stub) {
+        const gap = Math.max(22, options.siblingGap * 0.8);
+        const outward = verticalOffset(direction)
+          ? { x: gap, y: gap * 0.55 }
+          : { x: gap * 0.55, y: gap };
+        const end = { x: fromPoint.x + outward.x, y: fromPoint.y + outward.y };
+        points = simplifyPoints([
+          fromPoint,
+          { x: fromPoint.x + outward.x * 0.45, y: fromPoint.y + outward.y * 0.1 },
+          end,
+        ]);
+        const route: EdgeRoute = {
+          id: edge.id,
+          from: edge.from,
+          to: edge.to,
+          points,
+          back,
+          style: (edge.style ?? options.edgeStyle) as EdgeStyle,
+          stub: true,
+          stubText: `↩ ${shortText}`,
+        };
+        if (edge.icon !== undefined) route.icon = edge.icon;
+        const label = { x: end.x + gap * 0.6, y: end.y + gap * 0.35 };
+        route.label = label;
+        routeLabels.push({ text: route.stubText ?? shortText, x: label.x, y: label.y, icon: false });
+        routes.push(route);
+        return;
+      }
+
       const route: EdgeRoute = {
         id: edge.id,
         from: edge.from,

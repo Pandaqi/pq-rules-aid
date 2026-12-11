@@ -113,13 +113,16 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
   const problems = watch(page);
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-node");
-  expect(await page.locator(".pq-node").count()).toBeGreaterThan(5);
+  expect(await page.locator(".pq-node").count()).toBe(4);
   expect(await page.locator("h1").first().textContent()).toContain("Catan");
+
+  await page.click("#detail-tree");
+  await page.waitForFunction(() => document.querySelectorAll(".pq-node").length > 5);
 
   await page.click(".source-block summary");
   const source = await page.locator("#pq-source-text").textContent();
   expect(source).toContain("---");
-  expect(source).toContain("Your turn begins");
+  expect(source).toContain("What do you want to do on your turn?");
 
   await page.evaluate(() => {
     window.print = () => undefined;

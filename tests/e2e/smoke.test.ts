@@ -3,6 +3,7 @@ import { chromium, type Browser } from "playwright";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "../..");
+const pkg = (await Bun.file(join(ROOT, "package.json")).json()) as { version: string };
 
 let server: ReturnType<typeof Bun.serve>;
 let browser: Browser;
@@ -39,7 +40,9 @@ test("the blank example loads the global bundle without errors", async () => {
     document.getElementById("status")?.textContent?.startsWith("Loaded pq-gametrees"),
   );
 
-  expect(await page.locator("#status").textContent()).toContain("Loaded pq-gametrees 0.1.0.");
+  expect(await page.locator("#status").textContent()).toContain(
+    `Loaded pq-gametrees ${pkg.version}.`,
+  );
   expect(await page.locator("#parse").textContent()).toContain(
     "Parsed 3 nodes, 2 edges, 0 diagnostics.",
   );

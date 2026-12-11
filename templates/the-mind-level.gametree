@@ -22,7 +22,7 @@ Play a card or wait @play
     Level over? @level
       [Yes] Advance to the next level --> @advance
       [No] The next player plays a card --> @play
-  Life or shuriken @life
+  Lose a life @life
     No lives left? @lost
       [Yes] The team loses --> @stop
       [No] Recover and keep playing --> @next

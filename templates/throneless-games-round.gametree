@@ -17,7 +17,7 @@ Choose a game @game
   [Smallseat] The Teller calls one Animal --> @smallseat
   [Queenseat] Hold the Queenseat when voting ends --> @queenseat
   [Kaizerseat] The Seeker with the most votes wins --> @kaizerseat
-  Kingseat: give one card @kingseat
+  Kingseat: give one card @kingseat {note: "The winning Prince scores with every matching Loyalty."}
     Direction alternates each round @give
       Everyone secretly votes @vote
         The Prince with the most votes wins --> @actions
@@ -26,11 +26,15 @@ Choose a game @game
       Other players use their action or swap seats and a hand card --> @end
   Smallseat @smallseat
     The Teller starts without cards and calls one Animal @call
-      The most common Animal in the Teller's cards wins --> @end
+      Count only the secret cards in the Teller's hand @count
+        The most common Animal wins @common
+          If it is the called Animal, the Teller wins alone @alone
   Queenseat @queenseat
-    Whoever sits on the Queenseat when nobody can vote wins --> @end
+    Whoever sits on the Queenseat when nobody can vote wins @seatwin
+      The win needs the right Loyalty too --> @end
   Kaizerseat @kaizerseat
-    The Seeker with the most votes wins, matching Loyalties also win --> @end
+    The Seeker with the most votes wins, and matching Loyalties also win @seekerwin
+      The win needs the right Loyalty too --> @end
   Round over @end
     Hands empty? @over
       [Yes] Check the win condition for that game --> @stop

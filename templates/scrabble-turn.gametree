@@ -26,8 +26,8 @@ Play a word from your rack @play
       Use all seven tiles? Add 50 --> @end
   End your turn @end
     Draw back to seven tiles @draw
-      Bag empty? @bag
-        [Yes] The game ends after the last play --> @final
+      Bag empty and a player used every tile? @bag
+        [Yes] The game ends --> @final
         [No] The next player plays --> @play
   Final scores @final
     Subtract the tiles left in hand @win

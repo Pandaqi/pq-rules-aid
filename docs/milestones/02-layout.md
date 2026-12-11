@@ -1,5 +1,7 @@
 # M2 — Layout
 
+> **Status:** done. The layout tests and the line-separation test pass.
+
 **Goal:** turn a document into tidy, deterministic boxes and edge routes. No DOM, no dependencies, no surprises. The same engine lays out a turn tree, an org chart or a process flow.
 
 **Time:** one day. **Depends on:** [M1](01-format-parser.md). **Unlocks:** [M3](03-renderer.md).

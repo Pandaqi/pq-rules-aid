@@ -16,6 +16,7 @@ The psychic draws a target and spectrum @clue
   Give one clue @say
     Your team turns the dial to the target @dial
       Closer scores more: four at the centre, two at the edge @score
+        The other team may guess --> @guess
   The other team may guess left or right @guess
     Correct side? @side
       [Yes] They score one bonus point --> @check

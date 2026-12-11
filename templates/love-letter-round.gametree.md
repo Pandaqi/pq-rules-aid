@@ -23,8 +23,8 @@ source: https://www.zmangames.com/en/games/love-letter/
 ### [other] other: Resolve the card
 #### Apply its effect --> @end
 ## end: Check the round
-### over: Is only one player left?
-#### [yes] That player wins the round --> @next
+### over: One player left, or the deck is empty?
+#### [yes] The last player or highest card wins the round --> @next
 #### [no] Next player --> @turn
 ## next: Next round
 [Deal again] --> @turn

@@ -34,6 +34,8 @@ const FRONT_MATTER_ORDER = [
   "direction",
   "locale",
   "motion",
+  "brief",
+  "loopbacks",
 ];
 
 const NODE_KEY_ORDER = [
@@ -64,6 +66,7 @@ const EDGE_KEY_ORDER = [
   "fromPort",
   "toPort",
   "labelPos",
+  "stub",
 ];
 
 const NODE_KEY_SET = new Set(NODE_KEY_ORDER);
@@ -158,6 +161,7 @@ function nodeAttributePairs(node: GraphNode, incoming: GraphEdge | undefined): A
     if (incoming.dash) values.edgeDash = incoming.dash;
     if (incoming.arrow) values.arrow = incoming.arrow;
     if (incoming.width !== undefined) values.width = String(incoming.width);
+    if (incoming.stub === true) values.stub = "true";
     if (incoming.ports) {
       values.fromPort = incoming.ports.from;
       values.toPort = incoming.ports.to;

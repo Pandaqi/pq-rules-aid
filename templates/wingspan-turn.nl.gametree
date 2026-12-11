@@ -1,0 +1,25 @@
+---
+title: "Wingspan: één beurt"
+slug: wingspan-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 1-5
+time: 40-70
+complexity: medium
+tags: vogels, engine, dobbelstenen
+source: https://stonemaiergames.com/games/wingspan/
+---
+
+Wat wil je deze beurt doen? @turn
+  Speel een vogel @played {note: "Betaal de kosten en leg de vogel in een leefgebied."}
+    Voer de bruine kracht uit --> @end
+  Pak voedsel @food {note: "Neem een dobbelsteen uit de voederbak."}
+    Voer de bruine krachten in die leefgebiedrij uit --> @end
+  Leg eieren @eggs {note: "Neem eieren uit één leefgebiedrij."}
+    Voer de bruine krachten in die rij uit --> @end
+  Pak kaarten @draw {note: "Neem een van de drie open kaarten, of twee van de stapel."}
+    Voer de bruine krachten in die rij uit --> @end
+  Einde van je beurt @end
+    [Volgende speler] --> @turn

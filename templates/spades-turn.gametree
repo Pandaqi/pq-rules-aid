@@ -29,8 +29,8 @@ Look at your hand and bid @bid
       [No] Lose 10 per bid --> @nil
   Check the nil bid @nil
     Nil bidder took no tricks? @nils
-      [Yes] Bonus 100, or minus 100 --> @end
-      [No] --> @end
+      [Yes] Add 100 points --> @end
+      [No] Subtract 100 points --> @end
   Round over @end
     Someone reached 500? @over
       [Yes] That team wins --> @stop

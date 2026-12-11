@@ -21,10 +21,12 @@ Take one action @action
       The market refills from the deck --> @end
   Sell goods @sell
     The sale value depends on how many were sold before @value
-      Diamonds, gold and silver need two cards to sell --> @bonus
-  Take the bonus token @bonus
-    Add the coins to your total @coins
-      End your turn --> @end
+      Three or more cards? @bonuscards
+        [Yes] Take a bonus token --> @coins
+        [No] --> @coins
+    Diamonds, gold and silver need two cards to sell @minimum
+  Add the coins to your total @coins
+    End your turn --> @end
   End your turn @end
     Three goods types empty, or deck empty? @over
       [Yes] Count the camels and bonus tokens --> @score

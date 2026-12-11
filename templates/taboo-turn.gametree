@@ -16,8 +16,8 @@ Take a card and start the timer @clue
   Describe the word without using the forbidden words @describe
     Your team guesses @guess
       [Correct] Score one point --> @next
-      [Pass] Skip the card for a penalty --> @next
-      [Buzzed] Lose the card and a point --> @next
+      [Pass] Skip the card, no point --> @next
+      [Buzzed] Discard the card, no point --> @next
   Next card @next
     Time left? @time
       [Yes] --> @clue

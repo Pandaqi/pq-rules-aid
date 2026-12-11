@@ -13,21 +13,21 @@ source: https://en.wikipedia.org/wiki/Bananagrams
 ---
 
 Turn all letters face down @split
-  Each player takes 21 tiles @take
+  Each player takes a starting hand @take {note: "21 tiles for 2-4 players, 15 for 5-6, 11 for 7-8."}
   Say "Split" and start @race
     Build your own word grid @build
-      Can you use every tile? @stuck
+      Used every tile? @stuck
         [Yes] Say "Peel" --> @peel
         [No] Swap one tile for three --> @dump
   Peel a tile from the bunch @peel
     Did the bunch run out? @empty
       [Yes] Everyone checks the grids --> @check
-      [No] Add the tile to your grid --> @build
+      [No] Everyone adds the tile to their grid --> @build
   Swap one tile for three @dump
     Return the tile face down --> @race
   Check every grid @check
-    Any misspelled or invalid word? @invalid
+    Any invalid word? @invalid
       [Yes] That player is out --> @winner
       [No] The first valid grid wins --> @winner
-  Winner takes the bunch @winner
+  Winner is the first valid grid @winner
     [New round] --> @split

@@ -22,9 +22,13 @@ Add a higher card or auction the offer @add
         [No] Ask in bid order --> @ask
   Ask: who wants the offer? @ask
     [Take it] Add every offer card to your score pile --> @next
-    [Pass] Discard a random scored card, add a hand card to the offer --> @ask
+    [Pass] Discard a random scored card, add a hand card to the offer @pass
+      Last player left? @last
+        [Yes] --> @must
+        [No] Ask the next player --> @ask
   The last player must take the offer @must
-    Lowest bidder starts the next offer --> @next
+    Add every offer card to their score pile
+      The lowest bidder starts the next offer --> @next
   Next offer @next
     Every other bid is discarded @discard
       All players out of cards? @end

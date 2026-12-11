@@ -14,18 +14,16 @@ source: https://www.planbgames.com/en/azul
 
 Pick tiles @turn
   Choose a factory or the centre @pick
-    Take all tiles of one colour @take
-      Place them on a pattern line @place
-        Is the line complete? @line
-          [yes] It scores at the end of the round --> @next
-          [no] Wait for more tiles --> @next
-  The first player from the centre takes the marker @marker
-    End of round? @round
-      [yes] Score the wall and clear the boards --> @score
-      [no] Next player --> @turn
-  Score the round @score
-    Any pattern line complete? @complete
-      [yes] Move tiles to the wall and score --> @next
-      [no] Discard the surplus --> @next
-  Start the next round @next
+    Take all tiles of one colour @take {note: "The first take from the centre also takes the marker and loses 1 point."}
+      Place them on one pattern line @line
+        Is the line full? @full
+          [Yes] It scores at the end of the round --> @round
+          [No] Extra tiles go to the lid --> @round
+  All factories and the centre empty? @round
+    [Yes] Score the wall --> @score
+    [No] The next player picks --> @turn
+  Score the wall @score
+    Move one tile from each full line to the wall @wall
+      Score each completed row, column and colour --> @refill
+  Refill the factories @refill
     [New round] --> @turn

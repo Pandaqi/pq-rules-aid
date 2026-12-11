@@ -1,11 +1,12 @@
-# Generic core
+# Generic diagrams
 
-`./core` is the diagram engine without the game parser or the game preset. It draws any
-connected graph: org charts, process flows, lore maps.
+The core entry draws any connected graph.
+It has no game parser and no game preset.
+Use it for an org chart, a process flow or a lore map.
 
 ```ts
-import { Diagram } from "@pandaqi/pq-gametrees/core";
-import type { GraphDoc, Preset } from "@pandaqi/pq-gametrees/core";
+import { Diagram } from "@pandaqi/pq-gametrees/core"
+import type { GraphDoc } from "@pandaqi/pq-gametrees/core"
 
 const doc: GraphDoc = {
   meta: { title: "Release flow" },
@@ -14,18 +15,18 @@ const doc: GraphDoc = {
     { id: "b", text: "Review", kind: "step" },
   ],
   edges: [{ id: "a->b:0", from: "a", to: "b", role: "child", style: "orthogonal" }],
-};
+}
 
-new Diagram(host, { doc, direction: "right" });
+new Diagram(host, { doc, direction: "right" })
 ```
 
-`Diagram` is the same class that `GameTree` wraps. The game preset adds the parser,
-`setText`, walk mode and the rulebook defaults.
+`Diagram` is the class that `GameTree` wraps.
+The game preset adds the parser, `setText`, walk mode and rulebook defaults.
 
 ## A preset
 
-A preset is presentation defaults, shapes and messages. It cannot carry a document, a
-parser, a measure function or an event handler.
+A preset holds presentation defaults, kinds, shapes, icons and messages.
+It cannot carry a document, a parser, a measure function or an event handler.
 
 ```ts
 const flowPreset: Preset = {
@@ -40,63 +41,70 @@ const flowPreset: Preset = {
   kinds: { step: { shape: "rounded" }, document: { shape: "tag" } },
   shapes: {
     tag(box) {
-      const notch = Math.min(18, box.h / 3, box.w / 4);
-      return `M ${notch} 0 H ${box.w} V ${box.h} H ${notch} L 0 ${box.h / 2} Z`;
+      const notch = Math.min(18, box.h / 3, box.w / 4)
+      return `M ${notch} 0 H ${box.w} V ${box.h} H ${notch} L 0 ${box.h / 2} Z`
     },
   },
   icons: { ship: ["M4 12 L20 4 L14 20 L11 13 Z"] },
   messages: { "toolbar.fit": "Fit" },
-};
+}
 
-new Diagram(host, { doc, preset: flowPreset });
+new Diagram(host, { doc, preset: flowPreset })
 ```
 
 | Field | Effect |
 | --- | --- |
-| `defaults` | theme, direction, edge style, font size, gaps, padding, motion, locale |
-| `features` | `walk` and `rulebook`; the core only creates a Play button when `walk` is true |
-| `kinds` | shape per kind; also `shapeFor(kind)` |
-| `shapes` | a path function per custom shape; see `NodeBox` |
-| `icons` | path strings per icon token |
-| `messages` | a partial bundle |
+| `defaults` | Theme, direction, edge style, font size, gaps, padding, motion, locale |
+| `features` | `walk` and `rulebook`. The Play button appears only when `walk` is true |
+| `kinds` | A shape per kind |
+| `shapes` | A path function per custom shape |
+| `icons` | Path strings per icon token |
+| `messages` | A partial message bundle |
 
-## Custom layout
+## A custom layout
 
 ```ts
-import type { LayoutEngine } from "@pandaqi/pq-gametrees/core";
+import type { LayoutEngine } from "@pandaqi/pq-gametrees/core"
 
 const radial: LayoutEngine = {
   layout(doc, context) {
-    // BFS depth, place on rings, then return { boxes, routes, groups, bounds }
+    // BFS depth, place nodes on rings, return boxes, routes, groups and bounds.
   },
-};
+}
 ```
 
-The interface gets the document and a context with the measure function and options. It
-returns boxes, routes, group boxes and bounds. The renderer draws the result; nothing is
-cached between engines. `examples/generality/radial.ts` is a working 60-line engine and
-the unit test uses it.
+The engine gets the document and a context with the measure function and the options.
+It returns boxes, routes, optional group boxes and bounds.
+The renderer draws the result.
+
+`examples/generality/radial.ts` is a working 60-line engine.
+The unit test uses it.
 
 ## Themes are CSS
 
-There is no theme object. `theme` sets `data-theme` on the host and your CSS reads the
-tokens. The process flow defines a dark `blueprint` theme in a page-local `<style>` block.
-See [Themes](/guide/themes).
+There is no theme object.
+`theme` sets `data-theme` on the host.
+Your CSS reads the tokens.
 
-## The three demos
+The process flow demo defines a dark `blueprint` theme in a page-local style block.
+Read [Themes](/guide/themes) for the token list.
 
-| Page | Proves |
+## Three examples
+
+| Page | What it shows |
 | --- | --- |
-| `examples/generality/org.html` | layered down, 12 people, a matrix merge, two group boxes, images and icons |
-| `examples/generality/flow.html` | parser + custom kinds, a tag shape, a custom theme, a dashed exception, no walk |
-| `examples/generality/lore.html` | manual layout, cycles, a self-loop, Dutch messages, a dark theme, group boxes |
+| `examples/generality/org.html` | A layered org chart, a matrix merge, two group boxes, images and icons |
+| `examples/generality/flow.html` | A parsed flow with custom kinds, a custom shape, a custom theme and no walk |
+| `examples/generality/lore.html` | Manual layout, cycles, a self loop, Dutch messages, a dark theme and group boxes |
 
-None imports `GameTree`, the rulebook adapter or the editor. The flow page uses the generic
-`parse()` from `./parser`; the other two build a `GraphDoc` by hand.
+None of them imports `GameTree`, the rulebook adapter or the editor.
+The flow page uses the generic parser entry.
+The other two build a `GraphDoc` by hand.
 
 ## Island rules
 
-`src/index.ts` does not import the editor. `src/core.ts` does not import the parser, the
-game preset, the rulebook adapter or the editor. An architecture test enforces both. A
-page that imports `./core` downloads no game-specific code, and a page that imports only
-the viewer downloads no editor.
+The core never imports the parser, the game preset, the rulebook adapter or the editor.
+The architecture test enforces this.
+
+A page that imports the core downloads no game code.
+A page that imports only the viewer downloads no editor.

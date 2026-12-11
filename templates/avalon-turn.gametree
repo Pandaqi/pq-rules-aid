@@ -20,8 +20,8 @@ The leader proposes a team @leader
   The mission runs in secret @mission
     How many fail cards? @fails
       [None] Good wins the mission --> @good
-      [One] Evil wins, unless this is mission four --> @evil
-      [Two or more] Evil wins, including mission four --> @evil
+      [One] Evil wins, unless mission four needs two --> @evil
+      [Two or more] Evil wins --> @evil
   Count the missions @good
     Three good missions? @goodwin
       [Yes] Evil may assassinate Merlin --> @assassin

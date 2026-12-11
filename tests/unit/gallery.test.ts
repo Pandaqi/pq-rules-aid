@@ -8,7 +8,7 @@ const TEMPLATES = join(ROOT, "templates");
 
 // The gallery build scripts are plain JS; the tests share their functions.
 // @ts-ignore -- no declaration file for the build helper
-import { buildManifest, templateFiles } from "../../scripts/gallery/manifest.mjs";
+import { buildManifest, isLocaleVariant, templateFiles } from "../../scripts/gallery/manifest.mjs";
 // @ts-ignore -- plain JS build helper, there are no declarations
 import { embedSource, escapeHTML, renderGamePage, renderIndex } from "../../scripts/gallery/render.mjs";
 
@@ -71,7 +71,7 @@ describe("gallery templates", () => {
   test("slugs are unique and files exist", () => {
     const slugs = manifest.entries.map((entry) => entry.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    const files = templateFiles(TEMPLATES);
+    const files = templateFiles(TEMPLATES).filter((file: string) => !isLocaleVariant(file));
     expect(files.length).toBe(manifest.entries.length);
   });
 

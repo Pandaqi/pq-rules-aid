@@ -19,12 +19,11 @@ Play cards or draw @action
       [No] Resolve the card --> @action
   Draw a card @draw
     Is it an Exploding Kitten? @kitten
-      [Yes] Use a Defuse --> @defuse
+      [Yes] Do you have a Defuse? --> @defuse
       [No] Add it to your hand --> @end
   Defuse the kitten @defuse
-    Place it back in the deck at a secret spot @replace
-      No Defuse? @dead
-        [Yes] You are out --> @end
+    [Yes] Place it back in the deck at a secret spot --> @end
+    [No] You are out of the game --> @end
   End your turn @end
     [Next player] --> @action
   One player left @win

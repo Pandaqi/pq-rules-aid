@@ -20,14 +20,19 @@ Deal six cards each @deal
         [Other] --> @play
   Play the pegging round @play
     Lay a card that keeps the count at 31 or less @card
-      Count is 15 or 31? @count
-        [15] Score 2 --> @card
-        [31] Score 2 and reset --> @card
-        [Pair] Score 2 for a pair, 6 for three --> @card
-        [Run] Score the run at once --> @card
+      Score any points @count
+        [15] Score 2
+        [31] Score 2 and reset
+        [Pair] Score 2 for a pair, 6 for three
+        [Run] Score the run at once
+      Both players out of cards? @out
+        [Yes] --> @hands
+        [No] The next player lays a card --> @card
   Count the hands @hands
     Non-dealer hand, then dealer hand, then crib @score
       Fifteens, pairs, runs and the flush score @points
-        First to 121 wins --> @end
+        Anyone at 121? @win
+          [Yes] --> @end
+          [No] The next deal starts --> @deal
   Game over @end
-    [Next deal] --> @deal
+    [New game] --> @deal

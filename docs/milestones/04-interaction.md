@@ -1,5 +1,7 @@
 # M4 — Interaction
 
+> **Status:** done. Keyboard, zoom, settings, panels and the axe checks pass in e2e.
+
 **Goal:** turn the drawing into something you want to touch. Hover for detail, trace a path, walk a turn, zoom, pan, rotate the layout, tune the visuals, and use it with a keyboard and a screen reader.
 
 **Time:** one day. **Depends on:** [M3](03-renderer.md). **Unlocks:** [M5](05-integration.md), [M6](06-editor.md).

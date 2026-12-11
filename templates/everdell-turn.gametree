@@ -23,7 +23,7 @@ Take one action @action
     It may trigger a production or destination @trigger
       Your city has room? @room
         [Yes] Keep it --> @end
-        [No] You must prepare for season --> @season
+        [No] Choose another action --> @action
   Prepare for season @season
     Recover your workers and gain a bonus @bonus
       Keep your city and cards --> @end

@@ -15,19 +15,17 @@ source: https://pandaqi.com/waterfall/
 Play any number of hand cards @play
   Their numbers sum to your fall distance @sum
     For each space, choose down-left or down-right @fall
-      Execute the tile you land on @tile
-  Execute the tile
-    Empty space? @empty
-      [Yes] You exit the waterfall and reset to the top --> @end
-      [No] Score or bank a gemstone tile --> @end
-  Score action @banking
-    Bank up to 2 hand tiles whose gemstone matches your path @bank
-      Occupied tile? @blocked
-        [Blocked] You may not enter unless both choices are blocked --> @fall
-        [Open] Keep falling --> @fall
+      Execute the tile you land on --> @tile
+  Execute the tile @tile
+    [Empty] Exit the waterfall and reset to the top --> @end
+    [Gemstone] You may bank it later --> @score
+    [Occupied] You may not enter unless both choices are blocked --> @fall
+  Score from your hand @score
+    Bank up to 2 hand tiles that match a gemstone you visited @bank
+      Their values score at the end --> @end
   End your turn @end
-    Deck empty or 20 tiles? @over
-      [Yes] Add your scored tile values --> @score
+    Deck empty or 20 tiles placed? @over
+      [Yes] Add your scored tile values --> @final
       [No] The next player plays cards --> @play
-  Highest score wins @score
+  Highest score wins @final
     [New game] --> @play

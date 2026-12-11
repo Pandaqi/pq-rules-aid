@@ -1,5 +1,7 @@
 # M3 — Renderer and themes
 
+> **Status:** done. SVG, themes, print, SVG export and PNG export are covered by unit and e2e tests.
+
 **Goal:** draw a document and a layout as a beautiful SVG that looks native on pandaqi.com, on a neutral host page, and on paper — with images, icons and the line styles the host asks for.
 
 **Time:** one day. **Depends on:** [M2](02-layout.md). **Unlocks:** [M4](04-interaction.md).

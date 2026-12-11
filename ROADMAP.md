@@ -1,5 +1,23 @@
 # Roadmap
 
+## Status
+
+All ten milestones are implemented and checked in this repository.
+
+- Typecheck, 319 unit tests, the package build, the gallery build and the docs build pass.
+- The Playwright suite covers smoke, interaction, editor, print, gallery and the three generality demos.
+- The gallery has 102 trees for 100 distinct games.
+- Every template was read in this pass. The bulk-written trees had the most corrections.
+- The public docs were rewritten with a practical quickstart first.
+- `docs/guide/pandaqi.md` explains the pq-rulebook setup for pandaqi.com.
+
+Still manual, because they need accounts or a live site:
+
+- Publish the package to npm with the release workflow.
+- Deploy the gallery to Cloudflare Pages and set `gametrees.pandaqi.com`.
+- Enable GitHub Pages for the docs workflow.
+- Add the pandaqi.com loader change and test one real rulebook page.
+
 1. [Foundations](docs/milestones/00-foundations.md)
 2. [Format, model and parser](docs/milestones/01-format-parser.md)
 3. [Layout](docs/milestones/02-layout.md)

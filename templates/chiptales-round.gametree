@@ -15,28 +15,28 @@ source: https://pandaqi.com/chiptales/
 Choose a game @choose
   [Six of Sparrows] Bid on a card pattern --> @sparrows
   [Noble Flood] Pick contracts and build the map --> @flood
-  [Pietenpoker] Bet on suit or number --> @pieten
+  [Pietenpoker] Bet on a suit or a number --> @pieten
   Six of Sparrows @sparrows
     Receive cards as they arrive @arrive
       Bid on the final pattern @bid
         Exact? @exact
-          [Yes] Score the value divided by cards held --> @check
+          [Yes] Score the pattern value divided by your bid --> @check
           [No] Lose 10 points --> @check
   Noble Flood @flood
     Choose a contract @contract
       Build the shared map up to 5 by 5 @build
         Contract met? @met
-          [Yes] Score plus --> @floodend
-          [No] Score minus --> @floodend
+          [Yes] Score plus --> @check
+          [No] Score minus --> @check
   Pietenpoker @pieten
-    Bet on same suit or same number @bet
+    Bet on the same suit or the same number @bet
       Reveal and compare @reveal
-        Best hand takes the pot --> @check
-  Check the game end @check
+        The best hand takes the pot --> @check
+  Check the end @check
     [Six of Sparrows] 500 points reached? --> @end
-    [Pietenpoker] Deck cannot deal? --> @end
-    [No] Play another round --> @choose
-  Game over @floodend
     [Noble Flood] Contract deck empty? --> @end
-  Highest total wins @end
-    [New game] --> @choose
+    [Pietenpoker] Cannot deal enough cards? --> @end
+    [No] Play another round --> @choose
+  Game over @end
+    Highest total wins @stop
+      [New game] --> @choose

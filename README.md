@@ -1,61 +1,63 @@
 # pq-gametrees
 
-Decision trees and connected diagrams for game rules. Write text, get a clear tree you
-can read, print, walk, edit and share.
+Draw a decision tree for a game's turn.
+Write plain text.
+Get a clear diagram you can read, print, walk and edit in the page.
+
+- Made by [Pandaqi](https://pandaqi.com).
+- Gallery: <https://gametrees.pandaqi.com>.
+- Docs: <https://pandaqi.github.io/pq-gametrees/>.
+- npm: <https://www.npmjs.com/package/@pandaqi/pq-gametrees>.
 
 ![The Catan turn tree in the gallery](docs/public/screenshot.png)
 
-Rulebooks are walls of text. A tree shows the next choice, not every rule. One turn per
-tree is enough to start playing tonight.
+## Quickstart
 
-Made by [Pandaqi](https://pandaqi.com). Gallery: <https://gametrees.pandaqi.com>.
-Docs: <https://pandaqi.github.io/pq-gametrees/>.
-npm: <https://www.npmjs.com/package/@pandaqi/pq-gametrees>.
-
-## Install
+Install the package:
 
 ```sh
 bun add @pandaqi/pq-gametrees
-# or
+```
+
+With npm:
+
+```sh
 npm install @pandaqi/pq-gametrees
 ```
 
-```ts
-import { GameTree } from "@pandaqi/pq-gametrees";
-import "@pandaqi/pq-gametrees/style.css";
-```
-
-## Three ways to mount
-
-**Programmatic.**
-
-```ts
-new GameTree(document.querySelector("#tree")!, {
-  text: "Your turn begins @turn\n  Roll the dice\n  Take one action @act\n",
-});
-```
-
-**Declarative.** Load `dist/auto.js` once; the element reads its own text.
+Add a host element with a height:
 
 ```html
-<pq-gametree theme="pandaqi" height="520px">
-Your turn begins @turn
+<div id="tree" style="height: 560px"></div>
+```
+
+Mount the tree:
+
+```ts
+import { GameTree } from "@pandaqi/pq-gametrees"
+import "@pandaqi/pq-gametrees/style.css"
+
+const tree = new GameTree(document.querySelector("#tree")!, {
+  text: `What do you want to do? @turn
   Roll the dice
-  Take one action @act
-</pq-gametree>
+  Take one action @act`,
+})
 ```
 
-**Global bundle.**
+That is the whole setup.
+The tree fills its container and reacts to size changes.
 
-```html
-<script src="pq-gametrees.global.js"></script>
-<script>new PQ_GAMETREES.GameTree(document.querySelector("#tree"), { text });</script>
-```
+The [quickstart](https://pandaqi.github.io/pq-gametrees/guide/getting-started) also shows the `<pq-gametree>` element and the global bundle.
 
-## The syntax in ten lines
+## Write a tree
 
-```
-Your turn begins @turn
+- Indentation makes children.
+- `@id` names a step.
+- `[yes]` labels a choice.
+- `-->` jumps to another step.
+
+```gametree
+What do you want to do? @turn
   Roll the dice
     Rolled a 7? @seven
       [yes] Move the robber --> @act
@@ -63,42 +65,82 @@ Your turn begins @turn
   Take one action @act
 ```
 
+Markdown headings work too.
+Both forms make the same graph.
+
 ```markdown
-# turn: Your turn begins
+# turn: What do you want to do?
 ## Roll the dice
 ### seven: Rolled a 7?
 #### [yes] Move the robber --> @act
 ```
 
-Indentation makes children. `@id` names a node, `[yes]` labels the edge, `-->` jumps to
-another node. Markdown headings work too; `format: headings` or a `.gametree.md` extension
-selects that form. Both produce the same graph.
+- Use a `.gametree` file for the outline form.
+- Use `.gametree.md` for the heading form.
+- Set `format: headings` in the front matter if the file has another extension.
 
 ## What you get
 
-- Read mode with hover, trace, a detail card and an outline list.
-- Walk mode: one choice at a time, keyboard support, reduced motion.
-- One-page print, SVG and PNG export.
-- Two themes (`pandaqi`, `neutral`), custom themes in CSS, dark mode, centered node text.
-- Strict line separation as an optional display setting (off by default).
-- An editor entry: drag nodes, drag a node's handle (or Alt+drag) to link, drop on empty
-  space to create a connected step, self loops, double-click a line to split it, type
-  inline, Delete to remove, undo, drafts, format switch, share links.
-- A generic core for org charts, process flows and lore maps. No parser and no game preset.
+- Read mode with hover, a detail card and an outline list.
+- Walk mode with one choice at a time and keyboard support.
+- A short view that keeps the first choices and tags the rest.
+- Short loopback stubs instead of long arrows across the tree.
+- One-page print, SVG export and PNG export.
+- Edit mode with drag, resize, inline text, undo, drafts and share links.
+- Friendly `pandaqi` and `neutral` themes, custom themes in CSS and dark mode.
+- English and Dutch interface, plus one tree file per language.
+- A generic core for org charts, process flows and lore maps.
+
+## Languages
+
+The interface ships in English and Dutch.
+Set `locale: "nl"` to use Dutch.
+
+A tree file can have one variant per language:
+
+```text
+turn.gametree
+turn.nl.gametree
+```
+
+The base file is the fallback.
+The loader picks `turn.nl.gametree` when the locale is Dutch.
+The [language guide](https://pandaqi.github.io/pq-gametrees/guide/i18n) covers inline texts, the custom element and new languages.
+
+The gallery switches the interface with `?lang=nl`.
+It shows a tree's Dutch file when one exists and a note when it does not.
+
+## Use it with pq-rulebook
+
+Add a section ID to a node:
+
+```gametree
+Take one action @act {rule: gameplay}
+```
+
+Mount the tree after the rulebook is ready:
+
+```ts
+import { loadRulebook } from "@pandaqi/pq-rulebook"
+import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook"
+
+loadRulebook({
+  onReady: (api) => {
+    mountRulebookTrees({ api, autoBind: true, follow: true })
+  },
+})
+```
+
+A node click opens its section.
+A section header click highlights the matching node.
+
+The full pandaqi.com setup is in
+[docs/guide/pandaqi.md](docs/guide/pandaqi.md).
+It lists the exact files to change and the order to change them.
 
 ## Package layout
 
-| Entry | What it is |
-| --- | --- |
-| `.` | `GameTree`, the game preset, the core and the parser |
-| `./core` | generic `Diagram`, model, layout, renderer, messages. No parser |
-| `./parser` | `parse`, `stringify`, `stringifyChecked` |
-| `./auto` | mount `[data-gametree]` and `<pq-gametree>` on load |
-| `./editor` | editor, pure operations, share helpers |
-| `./rulebook` | pq-rulebook adapter |
-| `./global` | ESM bundle for `globalThis.PQ_GAMETREES` |
-| `./style.css` | tokens, structure and print styles |
-| `./hugo/*` | shortcode and partial |
+The [API reference](https://pandaqi.github.io/pq-gametrees/reference/api) lists every entry point.
 
 ## Development
 
@@ -112,20 +154,30 @@ bun run docs:build
 bun run dev        # http://127.0.0.1:4173/examples/blank.html
 ```
 
-`bun run test:e2e` builds and runs Playwright in Chromium (`bunx playwright install chromium`
-once). `bun run docs:dev` serves the docs.
+- `bun run test:e2e` builds the package and runs Playwright in Chromium.
+- Run `bunx playwright install chromium` once.
+- `bun run docs:dev` serves the docs.
 
 ## Bundle sizes
 
-Gzip: main entry 45 KB, generic core 36 KB, global bundle 46 KB, editor 26 KB, CSS
-7.5 KB. Source maps are included in the package. The core draws with no parser.
+Gzipped, measured from `dist/`:
+
+- Main entry: 51.1 KB
+- Generic core: 40.9 KB
+- Global bundle: 51.9 KB
+- Editor entry: 29.9 KB
+- Stylesheet: 8.2 KB
+
+Source maps are included in the package.
 
 ## Browser support
 
-Current Chrome, Firefox and Safari. No Internet Explorer, no polyfills.
+Current Chrome, Firefox and Safari.
+No Internet Explorer and no polyfills.
 
 ## License
 
 MIT. See [LICENSE.md](LICENSE.md).
 
-The core is generic; `GameTree` is the game preset.
+The core is generic.
+`GameTree` is the game preset.

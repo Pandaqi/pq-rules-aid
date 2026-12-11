@@ -1,108 +1,121 @@
-# Editor
+# Edit in the page
 
-The editor is a separate entry. Pages that only show a tree never download it.
-
-```ts
-import { GameTree } from "@pandaqi/pq-gametrees";
-import { enableEditing } from "@pandaqi/pq-gametrees/editor";
-import "@pandaqi/pq-gametrees/style.css";
-
-const tree = new GameTree(host, { text });
-const editor = enableEditing(tree, { storage: true });
-```
-
-`enableEditing` adds an Edit button, switches the controller to edit mode and returns a
-handle:
+The editor is a separate entry.
+Pages that only show a tree never download it.
 
 ```ts
-editor.enable();
-editor.disable();
-editor.isEnabled;          // boolean
-editor.getText();          // canonical text
-editor.getDoc();           // the current document
-editor.select("turn");     // select and open the panel
-editor.destroy();
+import { GameTree } from "@pandaqi/pq-gametrees"
+import { enableEditing } from "@pandaqi/pq-gametrees/editor"
+import "@pandaqi/pq-gametrees/style.css"
+
+const tree = new GameTree(host, { text })
+const editor = enableEditing(tree, { storage: true })
 ```
 
-If the toolbar is hidden, call `editor.enable()` yourself. The core exposes
-`setMode("edit")`; all edit UI lives in the editor entry.
+`enableEditing` adds an Edit button, switches the tree to edit mode and returns a handle.
 
-## Direct gestures
+```ts
+editor.enable()
+editor.disable()
+editor.isEnabled
+editor.getText()
+editor.getDoc()
+editor.select("turn")
+editor.destroy()
+```
 
-The graph itself is the editor. There is no separate dialog for common work.
+If the toolbar is hidden, call `editor.enable()` yourself.
 
-- **Move**: drag a node. It snaps to 8 px and becomes pinned. The panel shows the pin and
-  offers "Reset position".
-- **Resize**: drag the square at the bottom-right. Double-click it to return to automatic
-  size.
-- **Type**: double-click a node and type over it. Enter or blur saves, Escape cancels.
-- **Add**: double-click empty space. A new step appears at that point, ready to type.
-- **Link**: hover a node and drag its round handle onto another node. A dashed line
-  follows the pointer. Alt+drag anywhere on a node does the same. Release on the target
-  to connect. Drop on empty space to create a new connected step there. Drop on the same
-  node to make a self loop.
-- **Split a line**: double-click it. A new step appears in the middle and the line becomes
-  two edges.
-- **Inspect a line**: click it. The edge panel shows the label, style, dash, arrow, ports
-  and both endpoints. Press Delete to remove it.
-- **Remove a node**: select it and press Delete. Undo restores it. Its children become roots.
-- **Connect without dragging**: the Connect button, then click the target. Escape cancels.
-- **Sever by dragging**: pull a line away from its place by about 20 px. It is removed
-  when you let go. A click without movement still selects it.
-- **Sever**: delete the edge, or delete the node.
+## Edit with the mouse
 
-Below 720 px the panel becomes a bottom sheet. The canvas keeps its full width.
+- **Move** a node by dragging it. It snaps to 8 px and becomes pinned.
+- **Resize** a node with the square at the bottom-right.
+- **Type** over a node by double-clicking it. Enter or blur saves. Escape cancels.
+- **Add** a step by double-clicking empty space.
+- **Link** two nodes by dragging the round handle on a node. Alt+drag does the same.
+- **Drop on empty space** to create a connected step there.
+- **Split a line** by double-clicking it.
+- **Remove a node** by selecting it and pressing Delete.
+- **Remove an edge** by opening it and pressing Delete, or by dragging it away.
+
+Undo is the safety net for all of these.
 
 ## The panel
 
-One panel for the selection. It offers:
+The panel shows the selection.
 
-- Text, Kind, Shape, Note, Rule (with a datalist when a rulebook is present), Class chips,
-  Group, Start and Media (URL, icon, alt, position, size). No upload.
-- Outgoing edges as rows with label, icon, target, style, dash, arrow and ports. Incoming
-  edges are read-only.
-- Add link (a select of every node), Delete with a two-click confirmation, Reset position.
-- Format (outline or headings), and the Save/Share area: Download, Copy text, Share link,
-  Load file, Print, SVG, PNG.
+- Text, kind, shape, note, rule, class, group and start.
+- Media: URL, icon, alt, position and size.
+- Outgoing edges as rows with label, icon, target, style, dash, arrow and ports.
+- Incoming edges as read-only rows.
+- Add link, Delete and Reset position.
+- Format, Download, Copy text, Share link, Load file, Print, SVG and PNG.
 
-Above 720 px the panel is a left rail: the canvas shrinks to fit, so no node or handle
-hides under it. Display settings stays usable.
+- Above 720 px the panel is a left rail.
+- The canvas shrinks to fit, so no node hides under the panel.
+- Below 720 px the panel becomes a bottom sheet.
 
-## Undo, drafts and files
+## Undo and drafts
 
-- `Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z`. 50 snapshots. A text field takes one snapshot on focus
-  and commits one change on blur.
-- The canonical text autosaves to `localStorage` under `pq-gametrees:<key>` after 300 ms.
-  On open, a restore bar appears if a draft differs from the source. It never overwrites a
-  `src` tree silently.
-- "Saved locally at HH:MM" appears in the panel; the status line is a hidden live region.
-- `src` documents are read-only on disk. A banner says to download the changes.
-- Load a file with the button or drop it on the tree. Invalid text shows a diagnostic and
-  Download still works.
+- `Ctrl+Z` or `Cmd+Z` undoes.
+- `Ctrl+Shift+Z` or `Cmd+Shift+Z` redoes.
+- The editor keeps 50 snapshots.
+- A text field takes one snapshot on focus and commits one change on blur.
 
-## Format switching
+The canonical text is saved to `localStorage` under `pq-gametrees:<key>` after 300 ms.
+On open, a restore bar appears if a draft differs from the source.
+It never overwrites a `src` tree without asking.
 
-Outline ↔ headings rewrites the document and keeps the graph. A tree deeper than six
-levels cannot be headings: the writer falls back to outline and the editor explains why.
+`src` files are read-only on disk.
+A banner says to download the changes.
+
+## Load and save
+
+| Action | Result |
+| --- | --- |
+| Download | A `.gametree` or `.gametree.md` file in the current format |
+| Copy text | The canonical text on the clipboard |
+| Share link | `#pq-tree=<base64url(text)>` in the URL |
+| Load file | A file picker, or drop a file on the tree |
+| Print | The current document on one page |
+| SVG or PNG | The current document as an image |
+
+A share link is limited to 8,000 characters.
+Above that the editor says to download the file instead.
+The text keeps `format: headings` when the tree uses it.
+
+## Switch format
+
+Outline and headings are two views of the same graph.
+
+- Switching to headings rewrites the document.
+- A tree deeper than six levels cannot use headings.
+- The writer then falls back to outline and the editor explains why.
+
 Add child and add link work in both formats.
 
-## Share links
+## Errors
 
-`Share link` puts `#pq-tree=<base64url(text)>` in the URL. A page with
-`GameTree` reads that hash before `text` or `src`, shows "Shared tree" and offers a
-download. The limit is 8,000 characters; above that the editor says to download instead.
-The text keeps `format: headings` when needed.
+The parser never throws on user text.
+A broken file shows a banner with the severity, the message and the line.
+Click a row to select the node.
+
+Export and share stay available with errors.
+Your text is not lost.
+
+## Keyboard
+
+- `Ctrl+Z` and `Ctrl+Shift+Z` for undo and redo.
+- `Delete` removes the selection. Undo brings it back.
+- `Escape` cancels connect, inline edit or a link drag.
+- `Enter` commits inline text.
+
+Every panel control has a label.
+The tab order follows the panel.
 
 ## Security
 
-Text is inserted as text, never HTML. Share links are parsed and length-limited. Image and
-icon URLs pass the same scheme check as the parser. `localStorage` values are parsed, not
-trusted.
-
-## Keyboard and mobile
-
-Undo, redo, Delete and Escape (cancel connect, inline edit, link drag) and Enter (commit
-inline text) all work. Delete on the canvas removes the selection at once; undo is the
-safety net. The panel's remove button keeps its two-click confirmation. Every panel
-control has a label and a logical tab order. Drag and resize use pointer events with
-`setPointerCapture`.
+- Text goes into the DOM as text, never as HTML.
+- Share links are parsed and length-limited.
+- Image and icon URLs pass the same scheme check as the parser.
+- `localStorage` values are parsed, not trusted.

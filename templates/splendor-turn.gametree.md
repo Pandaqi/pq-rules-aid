@@ -14,16 +14,18 @@ source: https://www.spacecowboys.fr/splendor
 
 # turn: Take your turn
 ## action: Choose one action
-### [take] take: Take three gems
-#### Three different colours, or two of one --> @refill
+### [take] take: Take tokens
+#### Three different colours, or two of one from a pile of four --> @check
 ### [buy] buy: Buy a development card
-#### [can pay] Pay and place it --> @refill
-#### [cannot pay] Take tokens instead --> @refill
+#### [can pay] Pay its cost and place it --> @check
+#### [cannot pay] Choose another action --> @turn
 ### [reserve] reserve: Reserve a card
-#### Take one gold token too --> @refill
-## refill: Refill the board
-### ending: Do you have 15 points?
-#### [yes] Play until the end of the round --> @final
-#### [no] Next player --> @turn
-### final: Final round
-[Next player] --> @turn
+#### Take one gold token too --> @check
+## check: End your turn
+### limit: More than ten tokens?
+#### [yes] Return the extra tokens --> @points
+#### [no] Keep your tokens --> @points
+### points: Do you have 15 points?
+#### [yes] Finish the round, then highest score wins --> @final
+#### [no] The next player takes a turn --> @turn
+## final: Game over

@@ -19,8 +19,10 @@ Take a card and start the timer @clue
         [Yes] Score one point --> @end
         [No] No point this turn --> @end
   End the turn @end
-    Same team again or rotate? @rotate
-      [Rotate] The other team acts --> @clue
-      [Same team] A new actor acts --> @clue
+    Reached the target score? @target
+      [Yes] --> @win
+      [No] Same team again or rotate? @rotate
+        [Rotate] The other team acts --> @clue
+        [Same team] A new actor acts --> @clue
   First team to the target wins @win
     [New game] --> @clue

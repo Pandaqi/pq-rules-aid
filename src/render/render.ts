@@ -338,6 +338,18 @@ function drawNode(
     }),
   );
 
+  // A transparent plate makes the whole node card clickable, not only the
+  // painted shape and its text.
+  const hit = svgElement(document, "rect");
+  hit.setAttribute("class", "pq-node-hit");
+  hit.setAttribute("x", "0");
+  hit.setAttribute("y", "0");
+  hit.setAttribute("width", String(box.w));
+  hit.setAttribute("height", String(box.h));
+  hit.setAttribute("fill", "transparent");
+  hit.setAttribute("pointer-events", "all");
+  group.append(hit);
+
   drawBackground(document, group, box, metrics.radius);
 
   const custom = options.shapes?.[box.shape];
@@ -353,6 +365,34 @@ function drawNode(
 
   drawMedia(document, group, box, metrics);
   drawText(document, group, box, metrics);
+
+  if (node.briefMore && node.briefMore > 0) {
+    const fontSize = metrics.style.fontSize * 0.72;
+    const moreTemplate = options.messages?.strings?.["brief.more"] ?? en.strings["brief.more"];
+    const moreText = formatMessage(moreTemplate, { count: node.briefMore });
+    const badgeWidth = Math.min(box.w - 8, estimateTextWidth(moreText, fontSize) + 14);
+    const badgeHeight = fontSize + 8;
+    const badge = svgElement(document, "g");
+    badge.setAttribute("class", "pq-node-more");
+    badge.setAttribute("aria-hidden", "true");
+    const pill = svgElement(document, "rect");
+    pill.setAttribute("class", "pq-node-more-bg");
+    pill.setAttribute("x", String(box.w - badgeWidth - 4));
+    pill.setAttribute("y", String(box.h - badgeHeight - 4));
+    pill.setAttribute("width", String(badgeWidth));
+    pill.setAttribute("height", String(badgeHeight));
+    pill.setAttribute("rx", String(badgeHeight / 2));
+    const label = svgElement(document, "text");
+    label.setAttribute("class", "pq-node-more-text");
+    label.setAttribute("x", String(box.w - badgeWidth / 2 - 4));
+    label.setAttribute("y", String(box.h - badgeHeight / 2 - 2));
+    label.setAttribute("text-anchor", "middle");
+    label.setAttribute("dominant-baseline", "central");
+    label.textContent = moreText;
+    badge.append(pill, label);
+    group.append(badge);
+    group.classList.add("has-more");
+  }
 
   const outgoing = doc.edges.some((edge) => edge.from === node.id);
   if (!outgoing) group.classList.add("is-end");
@@ -440,7 +480,10 @@ export function render(
     const arrow = edge?.arrow ?? "end";
 
     const group = svgElement(document, "g");
-    group.setAttribute("class", `pq-edge${route.back ? " is-back" : ""}`);
+    group.setAttribute(
+      "class",
+      `pq-edge${route.back ? " is-back" : ""}${route.stub ? " is-stub" : ""}`,
+    );
     group.setAttribute("data-edge-id", route.id);
     group.setAttribute("data-edge-from", route.from);
     group.setAttribute("data-edge-to", route.to);
@@ -475,15 +518,16 @@ export function render(
       group.append(begin);
     }
 
-    if (edge?.label && route.label) {
+    if (route.label && (route.stub || edge?.label)) {
+      const labelText = route.stub ? (route.stubText ?? edge?.label ?? "") : (edge?.label ?? "");
       const fontSize = metrics.style.fontSize * 0.85;
-      const icon = route.icon ?? edge.icon;
+      const icon = route.stub ? undefined : (route.icon ?? edge?.icon);
       const iconSize = 14;
-      const textWidth = estimateTextWidth(edge.label, fontSize);
+      const textWidth = estimateTextWidth(labelText, fontSize);
       const width = Math.max(24, textWidth + (icon ? iconSize + 4 : 0) + 16);
       const height = fontSize + 10;
       const labelGroup = svgElement(document, "g");
-      labelGroup.setAttribute("class", "pq-edge-label");
+      labelGroup.setAttribute("class", `pq-edge-label${route.stub ? " is-stub-label" : ""}`);
       labelGroup.setAttribute("transform", `translate(${route.label.x} ${route.label.y})`);
       labelGroup.setAttribute("data-edge-label-to", route.to);
       labelGroup.setAttribute("role", "button");
@@ -493,9 +537,11 @@ export function render(
       const edgeLabelA11y =
         messages?.strings?.["a11y.edge"] ?? en.strings["a11y.edge"] ?? "Go to {text}.";
       const edgeName = formatMessage(edgeLabelA11y, { text: targetText });
+      const stubBackTo =
+        messages?.strings?.["loopback.backTo"] ?? en.strings["loopback.backTo"] ?? "Back to {text}.";
       labelGroup.setAttribute(
         "aria-label",
-        edge.label ? `${edge.label}. ${edgeName}` : edgeName,
+        route.stub ? formatMessage(stubBackTo, { text: targetText }) : edge?.label ? `${edge.label}. ${edgeName}` : edgeName,
       );
 
       const hit = svgElement(document, "rect");
@@ -535,7 +581,7 @@ export function render(
       text.setAttribute("y", "0");
       text.setAttribute("text-anchor", icon ? "start" : "middle");
       text.setAttribute("dominant-baseline", "central");
-      text.textContent = edge.label;
+      text.textContent = labelText;
       labelGroup.append(text);
       group.append(labelGroup);
     }

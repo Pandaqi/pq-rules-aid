@@ -14,7 +14,7 @@ source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
 
 Draw one ingredient from your bag @draw
   Add its value to your cauldron @cauldron
-    More than seven in the explosion colour? @boom
+    Total value above seven? @boom
       [Yes] Your pot explodes; stop drawing --> @buy
       [No] Keep the ingredient and choose again --> @choice
   Draw again? @choice

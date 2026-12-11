@@ -53,6 +53,8 @@ function snapshot(result: LayoutResult) {
       back: route.back,
       label: route.label,
       style: route.style,
+      stub: route.stub,
+      stubText: route.stubText,
     })),
     groups: result.groups,
     bounds: result.bounds,
@@ -144,6 +146,8 @@ describe("layered layout", () => {
         expect(to).toBeDefined();
         if (!from || !to) continue;
         expect(onBoundary(route.points[0], from)).toBe(true);
+        // A stub ends at a tag, not at the far node. That is the point.
+        if (route.stub) continue;
         expect(onBoundary(route.points[route.points.length - 1], to)).toBe(true);
       }
     }
@@ -242,8 +246,8 @@ describe("cycles and components", () => {
     expect(back?.back).toBe(true);
   });
 
-  test("a cycle-closing edge runs around the outside", () => {
-    const result = run("branch-loop.gametree");
+  test("a cycle-closing edge runs around the outside when loopbacks are full", () => {
+    const result = run("branch-loop.gametree", { loopbacks: "full" });
     const route = result.routes.find((candidate) => candidate.to === "turn" && candidate.from !== "turn");
     expect(route).toBeDefined();
     if (!route) return;
@@ -264,6 +268,40 @@ describe("cycles and components", () => {
           point.x > maxRight || point.x < minLeft || point.y > maxBottom || point.y < minTop,
       ),
     ).toBe(true);
+  });
+
+  test("return edges become a short tagged stub by default", () => {
+    const result = run("branch-loop.gametree");
+    const route = result.routes.find((candidate) => candidate.to === "turn" && candidate.from !== "turn");
+    expect(route?.back).toBe(true);
+    expect(route?.stub).toBe(true);
+    expect(route?.stubText).toContain("↩");
+    const from = result.boxes.get(route?.from ?? "");
+    expect(from).toBeDefined();
+    if (!route || !from) return;
+    const first = route.points[0];
+    const last = route.points[route.points.length - 1];
+    expect(Math.hypot(last.x - first.x, last.y - first.y)).toBeLessThan(100);
+  });
+
+  test("an explicit stub tag stays short and names its target", () => {
+    const doc = parse(
+      "---\nstart: a\n---\n\nA @a\n  B @b\n    C @c\n      --> @a {stub: true}\n",
+    ).doc;
+    const result = layout(doc, { measure });
+    const back = result.routes.find((route) => route.to === "a" && route.from !== "a");
+    expect(back?.stub).toBe(true);
+    expect(back?.stubText).toContain("Start");
+  });
+
+  test("stub false keeps one full return path", () => {
+    const doc = parse(
+      "---\nstart: a\n---\n\nA @a\n  B @b\n    C @c\n      --> @a {stub: false}\n",
+    ).doc;
+    const result = layout(doc, { measure });
+    const back = result.routes.find((route) => route.to === "a" && route.from !== "a");
+    expect(back?.stub).toBeUndefined();
+    expect(back?.points.length).toBeGreaterThan(2);
   });
 
   test("disconnected components are placed and separated", () => {

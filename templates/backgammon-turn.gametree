@@ -16,15 +16,16 @@ Roll two dice @roll
   Doubles? @doubles
     [Yes] Play each die twice --> @move
     [No] Play each die once --> @move
-  Move a checker @move
-    Is the point open? @open
-      [Yes] Place the checker there --> @again
-      [No] You may hit a lone checker --> @hit
-  Hit the blot @hit
-    Send it to the bar @bar
-      The owner must re-enter first --> @again
+  Move a checker @move {note: "Use both dice when you can. If only one die works, play the higher one."}
+    [Open point] Move there --> @again
+    [Blot] Hit it and send it to the bar --> @bar
+    [All home] Bear a checker off --> @again
+    [Blocked] Play another checker or pass --> @again
+  The hit checker re-enters from the bar @bar
+    Re-enter before any other move @enter
+      Then use the rest of the dice --> @again
   More moves? @again
-    [Yes] --> @move
-    [No] --> @end
+    [Yes] Use the next die --> @move
+    [No] End the turn --> @end
   End the turn @end
     [Next player] --> @roll

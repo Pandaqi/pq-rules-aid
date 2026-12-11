@@ -1,5 +1,7 @@
 # M6 — Editor and sharing
 
+> **Status:** done. Editor operations, drafts, share links and the editor e2e pass.
+
 **Goal:** edit a tree in the page, without a build step. Fix a typo, add a step, connect it, restyle it, undo, save a draft, and share or download the result.
 
 **Time:** one day. **Depends on:** [M1](01-format-parser.md), [M4](04-interaction.md). **Unlocks:** [M7](07-gallery.md).

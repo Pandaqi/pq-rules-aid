@@ -1,4 +1,5 @@
 import type { Messages } from "../types";
+import { nl } from "./nl";
 
 export const en: Messages = {
   locale: "en",
@@ -56,6 +57,12 @@ export const en: Messages = {
     "settings.edgeStyle": "Edge style",
     "settings.motion": "Motion",
     "settings.locale": "Language",
+    "settings.detail": "Detail",
+    "settings.detail.brief": "Brief",
+    "settings.detail.full": "Full",
+    "settings.loopbacks": "Loops",
+    "loopbacks.auto": "Short",
+    "loopbacks.full": "Full",
     "settings.reset": "Reset",
     "settings.close": "Close settings",
     "settings.theme.pandaqi": "Pandaqi",
@@ -123,6 +130,14 @@ export const en: Messages = {
     "shape.ellipse": "Ellipse",
     "shape.diamond": "Diamond",
     "shape.none": "None",
+    "brief.more": "{count} more",
+    "brief.showFull": "Show the full tree",
+    "brief.showBrief": "Show the short tree",
+    "brief.hint": "This is the short version. Open the full tree if you want every step.",
+    "loopback.backTo": "Back to {text}",
+    "loopback.short": "↩ {text}",
+    "language.en": "English",
+    "language.nl": "Nederlands",
     "share.loaded": "This tree came from a share link.",
     "share.download": "Download the tree",
     "editor.edit": "Edit",
@@ -245,7 +260,10 @@ export const en: Messages = {
   },
 };
 
-export const messages: Record<string, Messages> = { en };
+export const messages: Record<string, Messages> = { en, nl };
+
+/** Locales with a complete message table, in picker order. */
+export const LOCALES = ["en", "nl"] as const;
 
 const RTL = new Set(["ar", "fa", "he", "ur", "yi", "dv", "ku"]);
 

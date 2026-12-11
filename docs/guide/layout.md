@@ -1,12 +1,16 @@
 # Layout
 
-The default engine is layered: longest-path ranks, barycenter ordering, and routes that
-never run through a node box. The second engine is manual: every node has an `x`/`y`.
+The layout is automatic by default.
+It places the steps, routes the lines and fits the result.
+Two engines are built in.
 
-## Direction and spacing
+- **Layered** for trees, merges, loops and disconnected parts.
+- **Manual** for a freeform diagram with your own positions.
+
+## Change the direction and spacing
 
 ```ts
-new GameTree(host, {
+const tree = new GameTree(host, {
   text,
   direction: "right",
   layout: {
@@ -19,48 +23,104 @@ new GameTree(host, {
     groupPadding: 16,
     componentGap: 48,
   },
-});
+})
 ```
 
-`direction` is `down` (default), `right`, `up` or `left`. `rankGap` is the distance
-between levels, `siblingGap` between nodes in one level. The same layout runs for every
-direction; a rotated tree is not a second implementation.
+- `direction` is `down`, `right`, `up` or `left`.
+- `rankGap` is the space between levels.
+- `siblingGap` is the space between steps in one level.
 
-The display panel edits font size, node width, both gaps, padding and edge style. The
-values persist per document unless `persist: false`.
+The same engine runs in every direction.
+A rotated tree is laid out again, not turned with CSS.
+Text stays upright.
+
+The display panel edits the font size, the node width, both gaps, the padding and the edge style.
+Those values are stored per document unless `persist: false`.
+
+## Change the metrics from CSS
+
+Every distance is a token.
+You can set them on the host or on any ancestor.
+
+```css
+#tree {
+  --pq-tree-font-size: 14px;
+  --pq-tree-rank-gap: 40px;
+  --pq-tree-sibling-gap: 20px;
+  --pq-tree-max-node-width: 200px;
+}
+```
+
+The tree reads the tokens again when its container changes size.
+A container query works too.
 
 ## Order and groups
 
-Children keep the order they have in the file. The layout does not sort them by text.
-A group (`group: Engineering`) is a visual band: nodes of one group stay together in every
-rank, so their boxes do not overlap. A group never changes a rank; it only shifts nodes
-sideways inside their rank.
+Children keep the order they have in the file.
+The layout does not sort them by text.
 
-Group boxes are drawn behind the graph. They are annotations, not swimlanes.
+A group is a visual box:
 
-## Ports and edge styles
-
-```ts
-edge.ports = { from: "bottom", to: "top" };
+```text
+Engineering @lead {group: Engineering}
 ```
 
-Ports are `auto`, `top`, `right`, `bottom` or `left`. Forward edges honour an explicit
-port. A long edge keeps its safe side; a back edge runs around the outside of the ranks it
-touches and uses the safe outer side. This is what makes loops readable.
+Nodes with the same `group` get one box behind them.
+The box does not change ranks or turn the graph into swimlanes.
 
-Edge styles are `curve`, `orthogonal` and `straight`. All three share the same waypoints,
-so switching style never moves a node. `curve` is a polyline with small rounded corners:
-no overshoot, no loops.
+## Ports
 
-## Line separation
+A port decides where a line leaves or enters:
 
-The router gives every line its own lane in each gap between ranks, including return
-lines. Return lines leave their source on the outer side, so they go around the graph
-instead of through it. Across all 102 gallery trees, no two unrelated lines share a
-segment. The Catan and Pandemic trees also have no crossings. The layout test enforces
-this on every gallery tree, so a change that makes two lines share a path fails.
+```text
+[hotfix] --> @ship {fromPort: bottom; toPort: top}
+```
+
+- Ports are `auto`, `top`, `right`, `bottom` and `left`.
+- `auto` picks the side by the direction to the other node.
+- Explicit ports anchor at the middle of that side.
+
+Several lines on one side are spread apart.
+Their order follows the other endpoint.
+Labels do not stack on top of each other.
+
+## Edge styles
+
+The three styles share the same waypoints:
+
+- `curve` is a line with small rounded corners.
+- `orthogonal` turns at right angles.
+- `straight` draws direct lines.
+
+Switching the style never moves a node.
+
+## Lines that go back
+
+- An edge that goes up a rank is a return edge.
+- A game tree cuts it to a short stub by default.
+- A plain diagram draws every return path by default.
+- Set `loopbacks: "auto"` to cut return edges in any diagram.
+- The tag names the target.
+- A return to the start shows `↩ Start`.
+- This stops a loop from covering the tree.
+
+```ts
+new GameTree(host, { text, loopbacks: "full" })
+```
+
+`loopbacks: "full"` draws every return path.
+Per edge, `{stub: true}` forces a stub and `{stub: false}` blocks one.
+See [Write a tree](/guide/syntax) for the file syntax.
+
+A self loop is a small loop on the side of the node.
+
+The router gives every line its own lane between ranks.
+Long edges get a safe path around the boxes.
+The test suite checks every gallery tree for shared segments between unrelated lines.
 
 ## Manual layout
+
+Set `engine: "manual"` and give each node a position:
 
 ```ts
 const doc: GraphDoc = {
@@ -70,44 +130,59 @@ const doc: GraphDoc = {
     { id: "b", text: "B", pos: { x: 320, y: 180 } },
   ],
   edges: [{ id: "a->b:0", from: "a", to: "b", role: "link", style: "curve" }],
-};
-new Diagram(host, { doc, layout: { engine: "manual" } });
+}
 
-// Pure operations: they return a new document.
-import { moveNode } from "@pandaqi/pq-gametrees/editor";
-const pinned = moveNode(doc, "a", { x: 200, y: 120 }); // pin, in board units
-const free = moveNode(pinned, "a", null);               // unpin
+new Diagram(host, { doc, layout: { engine: "manual" } })
 ```
 
-A pinned node is a centre point, not a top-left corner. Unpinned nodes in a manual graph
-fall back into a grid to the right of the pins. "Reset layout" in the editor clears every
-pin and size.
+A position is the centre of the node.
+Nodes without a position go into a grid to the right of the pinned nodes.
 
-## No overlaps
+Pure helpers are exported by the editor entry:
 
-The engine places nodes in bands and checks the result. `findOverlaps(boxes)` reports a
-pair that still overlaps; the editor's "Reset layout" and the demos print the count. Node
-sizes come from measured text, so a long note can push a box wider until it wraps at
-`maxNodeWidth`.
+```ts
+import { moveNode } from "@pandaqi/pq-gametrees/editor"
+
+const pinned = moveNode(doc, "a", { x: 200, y: 120 })
+const free = moveNode(pinned, "a", null)
+```
+
+`moveNode` returns a new document.
+`Reset layout` in the editor clears every pin and size.
+
+## Overlaps
+
+The automatic engine places nodes in bands and checks the result.
+`findOverlaps(boxes)` reports any pair that still overlaps.
+
+Manual layout can overlap because you choose the positions.
+The editor reports it and offers a reset.
+It does not move your nodes without asking.
 
 ## Huge graphs
 
-200 nodes lay out in tens of milliseconds on a laptop. There is no virtualization: the
-SVG holds every node and edge. Above roughly 500 nodes the print fit and the hit areas get
-slow. That is a known limit, not a promise.
+200 nodes lay out in tens of milliseconds on a laptop.
+The SVG holds every node and line.
+Above about 500 nodes the print fit and the hit areas get slow.
+That is a known limit, not a promise.
 
-## Custom engine
+## Use your own engine
 
 ```ts
-import type { LayoutEngine, LayoutResult } from "@pandaqi/pq-gametrees/core";
+import type { LayoutEngine, LayoutResult } from "@pandaqi/pq-gametrees/core"
 
 const radial: LayoutEngine = {
   layout(doc, context): LayoutResult {
-    // place nodes on rings, then return boxes, routes, groups and bounds
+    // Place nodes on rings and return boxes, routes, groups and bounds.
   },
-};
-new Diagram(host, { doc, layout: { engine: radial } });
+}
+
+new Diagram(host, { doc, layout: { engine: radial } })
 ```
 
-The contract is `LayoutEngine`. `examples/generality/radial.ts` is a 60-line ring engine
-and the unit test proves the interface is enough for a non-layered layout.
+The contract is one object with a `layout` function.
+It gets the document and a context with the measure function and the options.
+It returns boxes, routes, optional group boxes and bounds.
+
+`examples/generality/radial.ts` is a working 60-line ring engine.
+The unit test shows that the interface is enough for a non-layered layout.

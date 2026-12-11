@@ -1,4 +1,5 @@
 import type { Direction, EdgeStyle } from "../model/types";
+import type { DetailLevel, LoopbackStyle } from "./types";
 import type { Messages } from "../i18n/types";
 import { translate } from "../i18n/translate";
 import type { ViewSettings } from "./types";
@@ -29,6 +30,8 @@ const NUMBER_FIELDS: {
 const DIRECTIONS: Direction[] = ["down", "right", "up", "left"];
 const EDGES: EdgeStyle[] = ["curve", "orthogonal", "straight"];
 const MOTIONS: ViewSettings["motion"][] = ["auto", "full", "reduced", "none"];
+const DETAILS: DetailLevel[] = ["brief", "full"];
+const LOOPBACKS: LoopbackStyle[] = ["auto", "full"];
 
 /** The display panel: one control per serializable ViewSettings field. */
 export class SettingsPanel {
@@ -96,6 +99,10 @@ export class SettingsPanel {
     if (edge) edge.value = settings.edgeStyle;
     const motion = this.element.querySelector<HTMLSelectElement>("[data-setting='motion']");
     if (motion) motion.value = settings.motion;
+    const detail = this.element.querySelector<HTMLSelectElement>("[data-setting='detail']");
+    if (detail) detail.value = settings.detail;
+    const loopbacks = this.element.querySelector<HTMLSelectElement>("[data-setting='loopbacks']");
+    if (loopbacks) loopbacks.value = settings.loopbacks;
     const locale = this.element.querySelector<HTMLSelectElement>("[data-setting='locale']");
     if (locale) locale.value = settings.locale;
   }
@@ -138,18 +145,34 @@ export class SettingsPanel {
     );
     form.append(
       this.selectField(
+        "detail",
+        "settings.detail",
+        DETAILS.map((value) => [value, this.t(`settings.detail.${value}`)]),
+      ),
+    );
+    form.append(
+      this.selectField(
+        "loopbacks",
+        "settings.loopbacks",
+        LOOPBACKS.map((value) => [value, this.t(`loopbacks.${value}`)]),
+      ),
+    );
+    form.append(
+      this.selectField(
         "motion",
         "settings.motion",
         MOTIONS.map((value) => [value, this.t(`motion.${value}`)]),
       ),
     );
-    form.append(
-      this.selectField(
-        "locale",
-        "settings.locale",
-        this.locales.map((value) => [value, value.toUpperCase()]),
-      ),
-    );
+    if (this.locales.length > 1) {
+      form.append(
+        this.selectField(
+          "locale",
+          "settings.locale",
+          this.locales.map((value) => [value, this.t(`language.${value}`)]),
+        ),
+      );
+    }
 
     const footer = h(this.document, "div", "pq-settings-actions");
     const reset = h(this.document, "button", "pq-button", this.t("settings.reset"));
@@ -197,6 +220,10 @@ export class SettingsPanel {
         this.actions.onChange({ edgeStyle: select.value as EdgeStyle });
       } else if (key === "motion") {
         this.actions.onChange({ motion: select.value as ViewSettings["motion"] });
+      } else if (key === "detail") {
+        this.actions.onChange({ detail: select.value as DetailLevel });
+      } else if (key === "loopbacks") {
+        this.actions.onChange({ loopbacks: select.value as LoopbackStyle });
       } else if (key === "locale") {
         this.actions.onChange({ locale: select.value });
       } else if (key === "theme") {

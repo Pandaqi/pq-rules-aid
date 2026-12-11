@@ -12,9 +12,9 @@ tags: dice, pandaqi, strategy
 source: https://pandaqi.com/the-luck-legends/
 ---
 
-Shuffle the deck and reveal the top card @roll
-  The card is your die result @result
-    Resolve it for your game @resolve
+Take the top card of your own die deck @roll
+  Look at it in secret, or reveal it if the game says so @result
+    Resolve the result for your game @resolve
       [Champions of Chance] Empty your hand first --> @check
       [A Little White Die] Hold the most cards when someone runs out --> @check
       [Lucky Lions] Reach 10 points --> @check
@@ -25,6 +25,6 @@ Shuffle the deck and reveal the top card @roll
   Check the ending @check
     Game over? @over
       [Yes] That game's winner is decided --> @stop
-      [No] The next player reveals a card --> @roll
+      [No] The next player takes their turn --> @roll
   Game over @stop
     [New game] --> @roll

@@ -1,5 +1,7 @@
 # M7 — Gallery and templates
 
+> **Status:** done locally. The build makes 104 pages. The Cloudflare deploy and the custom domain are manual.
+
 **Goal:** a public gallery at `gametrees.pandaqi.com` where someone picks their game, sees a clear tree, prints it, and plays tonight — in the same visual language as the rest of Pandaqi.
 
 **Time:** about two days. Most of that is writing good templates, not code. **Depends on:** [M3](03-renderer.md), [M5](05-integration.md), [M6](06-editor.md). **Unlocks:** [M8](08-generality.md).

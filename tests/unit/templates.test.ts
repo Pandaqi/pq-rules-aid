@@ -33,8 +33,14 @@ function formatOf(name: string): Format {
   return name.endsWith(".md") ? "headings" : "outline";
 }
 
-function baseName(name: string): string {
-  return name.replace(/\.gametree(\.md)?$/, "");
+const LOCALE_VARIANT = /\.[a-z]{2}(?:-[a-z]{2,8})?\.gametree(?:\.md)?$/i;
+
+function isLocaleVariant(name: string): boolean {
+  return LOCALE_VARIANT.test(name);
+}
+
+function gameName(name: string): string {
+  return name.replace(/(?:\.[a-z]{2}(?:-[a-z]{2,8})?)?\.gametree(?:\.md)?$/i, "");
 }
 
 const ENTRIES = FILES.map((name) => {
@@ -51,7 +57,7 @@ describe("gallery templates", () => {
 
   test("slugs are unique", () => {
     const seen = new Map<string, string>();
-    for (const { name, result } of ENTRIES) {
+    for (const { name, result } of ENTRIES.filter((entry) => !isLocaleVariant(entry.name))) {
       const slug = result.doc.meta.slug;
       expect(slug).toBeTruthy();
       const other = seen.get(slug);
@@ -82,7 +88,8 @@ describe("gallery templates", () => {
       expect(meta.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
       // The two legacy Markdown twins keep a "…-markdown" slug, because the
       // base name already belongs to the outline file of the same game.
-      const expectedSlug = [baseName(name), `${baseName(name)}-markdown`];
+      const stem = gameName(name);
+      const expectedSlug = [stem, `${stem}-markdown`];
       expect(expectedSlug).toContain(meta.slug);
       expect(meta.players).toMatch(/^\d+(-\d+)?$/);
       expect(meta.time).toMatch(/^\d+(-\d+)?$/);

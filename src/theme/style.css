@@ -15,6 +15,7 @@
   --pq-tree-inverse: Canvas;
   --pq-tree-accent: Highlight;
   --pq-tree-accent-strong: Highlight;
+  --pq-tree-accent-soft: color-mix(in srgb, Highlight 16%, Canvas);
   --pq-tree-on-accent: HighlightText;
   --pq-tree-success: CanvasText;
   --pq-tree-warning: CanvasText;
@@ -28,6 +29,7 @@
   --pq-tree-decision-bg: Canvas;
   --pq-tree-decision-border: Highlight;
   --pq-tree-end-bg: Canvas;
+  --pq-tree-end-border: GrayText;
   --pq-tree-media-bg: ButtonFace;
 
   --pq-tree-edge: GrayText;
@@ -99,30 +101,39 @@
   --pq-tree-inverse: var(--pq-text-inverse, #fbf7ee);
   --pq-tree-accent: var(--pq-primary, #7954a3);
   --pq-tree-accent-strong: var(--pq-primary-strong, #5f3f84);
+  --pq-tree-accent-soft: var(--pq-primary-soft, #ebe1f4);
   --pq-tree-on-accent: var(--pq-on-primary, #ffffff);
   --pq-tree-success: var(--pq-success, #3e7a4c);
   --pq-tree-warning: var(--pq-warning, #8a5a0b);
   --pq-tree-danger: var(--pq-error, #a03a3a);
   --pq-tree-focus: var(--pq-focus, #6b3fa0);
   --pq-tree-node-bg: var(--pq-surface, #fffdf7);
-  --pq-tree-node-border: var(--pq-border, #d9d0be);
-  --pq-tree-node-border-strong: var(--pq-border-strong, #b9ad99);
-  --pq-tree-node-shadow: var(--pq-shadow-1, 0 1px 2px rgb(74 58 30 / 0.1), 0 2px 6px -3px rgb(74 58 30 / 0.1));
-  --pq-tree-decision-bg: var(--pq-surface-2, #f1e8d8);
-  --pq-tree-decision-border: var(--pq-primary, #7954a3);
-  --pq-tree-end-bg: var(--pq-surface, #fffdf7);
+  --pq-tree-node-border: var(--pq-border, #ddcfb8);
+  --pq-tree-node-border-strong: var(--pq-border-strong, #bfa98c);
+  --pq-tree-node-shadow: 0 2px 0 rgb(143 112 58 / 0.12), 0 8px 18px -12px rgb(74 58 30 / 0.32);
+  --pq-tree-decision-bg: color-mix(in srgb, #e0a33a 20%, var(--pq-surface, #fffdf7));
+  --pq-tree-decision-border: color-mix(in srgb, #e0a33a 72%, var(--pq-text, #2f2a33));
+  --pq-tree-end-bg: color-mix(in srgb, #6aa878 18%, var(--pq-surface, #fffdf7));
+  --pq-tree-end-border: color-mix(in srgb, #6aa878 68%, var(--pq-text, #2f2a33));
   --pq-tree-media-bg: var(--pq-surface-3, #e7dac2);
-  --pq-tree-edge: var(--pq-text-muted, #5f585e);
-  --pq-tree-edge-muted: var(--pq-border-strong, #b9ad99);
-  --pq-tree-label-bg: var(--pq-surface, #fffdf7);
-  --pq-tree-label-border: var(--pq-border, #d9d0be);
-  --pq-tree-group-bg: var(--pq-surface-2, #f1e8d8);
-  --pq-tree-group-border: var(--pq-border, #d9d0be);
-  --pq-tree-group-ink: var(--pq-text-muted, #5f585e);
+  --pq-tree-edge: var(--pq-text-muted, #9b8b74);
+  --pq-tree-edge-muted: var(--pq-border-strong, #c4b7a3);
+  --pq-tree-edge-width: 2;
+  --pq-tree-label-bg: var(--pq-surface, #fff8e9);
+  --pq-tree-label-border: var(--pq-border, #e4d3b8);
+  --pq-tree-group-bg: var(--pq-surface-2, #f6ecd9);
+  --pq-tree-group-border: var(--pq-border, #ddcfb8);
+  --pq-tree-group-ink: var(--pq-text-muted, #7a6a55);
   --pq-tree-font: var(--pq-font-body, Raleway, "Trebuchet MS", Helvetica, sans-serif);
   --pq-tree-font-heading: var(--pq-font-heading, Dosis, "Trebuchet MS", Helvetica, sans-serif);
-  --pq-tree-radius: var(--pq-r-md, 0.75rem);
-  --pq-tree-radius-sm: var(--pq-r-sm, 0.4rem);
+  --pq-tree-font-weight: 550;
+  --pq-tree-radius: 16px;
+  --pq-tree-radius-sm: 10px;
+  --pq-tree-node-pad-x: 16px;
+  --pq-tree-node-pad-y: 13px;
+  --pq-tree-rank-gap: 64px;
+  --pq-tree-sibling-gap: 34px;
+  --pq-tree-padding: 28px;
   --pq-tree-toolbar-bg: var(--pq-surface, #fffdf7);
   --pq-tree-toolbar-ink: var(--pq-text, #2f2a33);
   --pq-tree-button-bg: var(--pq-surface-2, #f1e8d8);
@@ -136,40 +147,87 @@
 
 /* Explicit neutral theme, for a host that wants the safe fallback. */
 .pq-tree[data-theme="neutral"] {
-  --pq-tree-surface: transparent;
-  --pq-tree-surface-2: ButtonFace;
-  --pq-tree-ink: CanvasText;
-  --pq-tree-muted: GrayText;
-  --pq-tree-accent: Highlight;
-  --pq-tree-accent-strong: Highlight;
-  --pq-tree-on-accent: HighlightText;
-  --pq-tree-focus: Highlight;
-  --pq-tree-node-bg: Canvas;
-  --pq-tree-node-border: GrayText;
-  --pq-tree-node-border-strong: CanvasText;
-  --pq-tree-decision-bg: Canvas;
-  --pq-tree-decision-border: Highlight;
-  --pq-tree-end-bg: Canvas;
-  --pq-tree-media-bg: ButtonFace;
-  --pq-tree-edge: GrayText;
-  --pq-tree-edge-muted: GrayText;
-  --pq-tree-label-bg: Canvas;
-  --pq-tree-label-border: GrayText;
-  --pq-tree-group-bg: ButtonFace;
-  --pq-tree-group-border: GrayText;
-  --pq-tree-group-ink: CanvasText;
-  --pq-tree-font: system-ui, sans-serif;
-  --pq-tree-font-heading: system-ui, sans-serif;
-  --pq-tree-node-shadow: none;
-  --pq-tree-radius: 8px;
-  --pq-tree-radius-sm: 4px;
-  --pq-tree-toolbar-bg: Canvas;
-  --pq-tree-toolbar-ink: CanvasText;
-  --pq-tree-button-bg: ButtonFace;
-  --pq-tree-button-hover: ButtonFace;
-  --pq-tree-panel-bg: Canvas;
-  --pq-tree-panel-border: GrayText;
-  --pq-tree-panel-ink: CanvasText;
+  --pq-tree-surface: #fffaf1;
+  --pq-tree-surface-2: #f6edde;
+  --pq-tree-ink: #32303a;
+  --pq-tree-muted: #6c6674;
+  --pq-tree-inverse: #fffaf1;
+  --pq-tree-accent: #4f7fb5;
+  --pq-tree-accent-strong: #35618f;
+  --pq-tree-accent-soft: #e3eefb;
+  --pq-tree-on-accent: #ffffff;
+  --pq-tree-focus: #35618f;
+  --pq-tree-node-bg: #fffdf8;
+  --pq-tree-node-border: #ddd3c4;
+  --pq-tree-node-border-strong: #b9ac99;
+  --pq-tree-node-shadow: 0 2px 0 rgb(107 91 66 / 0.1), 0 8px 16px -12px rgb(60 50 35 / 0.28);
+  --pq-tree-decision-bg: #fff0c7;
+  --pq-tree-decision-border: #d9a032;
+  --pq-tree-end-bg: #e3f4e6;
+  --pq-tree-end-border: #6aa878;
+  --pq-tree-media-bg: #f1e7d7;
+  --pq-tree-edge: #9a8e7d;
+  --pq-tree-edge-muted: #c3b8a8;
+  --pq-tree-edge-width: 2;
+  --pq-tree-label-bg: #fff8e9;
+  --pq-tree-label-border: #ded2bf;
+  --pq-tree-group-bg: #f7efe1;
+  --pq-tree-group-border: #ded2bf;
+  --pq-tree-group-ink: #776b5c;
+  --pq-tree-font: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --pq-tree-font-heading: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --pq-tree-font-weight: 550;
+  --pq-tree-node-pad-x: 16px;
+  --pq-tree-node-pad-y: 13px;
+  --pq-tree-radius: 16px;
+  --pq-tree-radius-sm: 10px;
+  --pq-tree-rank-gap: 62px;
+  --pq-tree-sibling-gap: 34px;
+  --pq-tree-padding: 28px;
+  --pq-tree-toolbar-bg: #fffaf1;
+  --pq-tree-toolbar-ink: #32303a;
+  --pq-tree-button-bg: #f6edde;
+  --pq-tree-button-hover: #eee0cb;
+  --pq-tree-panel-bg: #fffaf1;
+  --pq-tree-panel-border: #ddd3c4;
+  --pq-tree-panel-ink: #32303a;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pq-tree[data-theme="neutral"] {
+    --pq-tree-surface: #211f26;
+    --pq-tree-surface-2: #2c2933;
+    --pq-tree-ink: #f1ecf5;
+    --pq-tree-muted: #b9b1c2;
+    --pq-tree-inverse: #211f26;
+    --pq-tree-accent: #9dc2ea;
+    --pq-tree-accent-strong: #c0dbf5;
+    --pq-tree-accent-soft: #2f3f52;
+    --pq-tree-focus: #c0dbf5;
+    --pq-tree-node-bg: #2a2732;
+    --pq-tree-node-border: #4a4555;
+    --pq-tree-node-border-strong: #666075;
+    --pq-tree-node-shadow: 0 2px 0 rgb(0 0 0 / 0.3), 0 8px 18px -12px rgb(0 0 0 / 0.7);
+    --pq-tree-decision-bg: #3d3422;
+    --pq-tree-decision-border: #d9a94b;
+    --pq-tree-end-bg: #22382a;
+    --pq-tree-end-border: #7fb08c;
+    --pq-tree-media-bg: #36313f;
+    --pq-tree-edge: #8b8198;
+    --pq-tree-edge-muted: #5f5969;
+    --pq-tree-label-bg: #2e2936;
+    --pq-tree-label-border: #514a5d;
+    --pq-tree-group-bg: #2b2733;
+    --pq-tree-group-border: #4a4555;
+    --pq-tree-group-ink: #b9b1c2;
+    --pq-tree-toolbar-bg: #26232d;
+    --pq-tree-toolbar-ink: #f1ecf5;
+    --pq-tree-button-bg: #322e3b;
+    --pq-tree-button-hover: #3c3747;
+    --pq-tree-panel-bg: #26232d;
+    --pq-tree-panel-border: #4a4555;
+    --pq-tree-panel-ink: #f1ecf5;
+  }
 }
 
 /*
@@ -213,10 +271,9 @@
 .pq-group-label {
   fill: var(--pq-tree-group-ink);
   font-family: var(--pq-tree-font-heading);
-  font-size: calc(var(--pq-tree-font-size) * 0.78);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: calc(var(--pq-tree-font-size) * 0.82);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 /* ---- Edges ------------------------------------------------------------- */
@@ -259,6 +316,28 @@
   fill: var(--pq-tree-label-bg);
   stroke: var(--pq-tree-label-border);
   stroke-width: 1;
+  filter: drop-shadow(0 1px 1px rgb(40 32 24 / 0.12));
+}
+
+.pq-edge.is-stub .pq-edge-path {
+  stroke: var(--pq-tree-accent);
+  stroke-width: 2;
+  stroke-dasharray: 2 3;
+}
+
+.pq-edge.is-stub .pq-edge-arrow {
+  fill: var(--pq-tree-accent);
+}
+
+.pq-edge-label.is-stub-label .pq-edge-label-bg {
+  fill: var(--pq-tree-accent-soft);
+  stroke: var(--pq-tree-accent);
+  stroke-width: 1.5;
+}
+
+.pq-edge-label.is-stub-label .pq-edge-label-text {
+  fill: var(--pq-tree-accent-strong);
+  font-weight: 700;
 }
 
 .pq-edge-label-text {
@@ -281,21 +360,39 @@
 .pq-node-shape {
   fill: var(--pq-tree-node-bg);
   stroke: var(--pq-tree-node-border);
-  stroke-width: 1;
-  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--pq-tree-ink) 12%, transparent));
+  stroke-width: 1.5;
+  filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--pq-tree-ink) 8%, transparent));
   transition: stroke var(--pq-tree-duration) var(--pq-tree-ease);
 }
 
 .pq-node--decision .pq-node-shape {
   fill: var(--pq-tree-decision-bg);
   stroke: var(--pq-tree-decision-border);
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 
 .pq-node--end .pq-node-shape,
 .pq-node.is-end .pq-node-shape {
   fill: var(--pq-tree-end-bg);
-  stroke: var(--pq-tree-node-border-strong);
+  stroke: var(--pq-tree-end-border, var(--pq-tree-node-border-strong));
+  stroke-width: 1.5;
+}
+
+.pq-node.is-start .pq-node-shape {
+  stroke-width: 2.5;
+}
+
+.pq-node-more-bg {
+  fill: var(--pq-tree-accent-soft);
+  stroke: var(--pq-tree-accent);
+  stroke-width: 1;
+}
+
+.pq-node-more-text {
+  fill: var(--pq-tree-accent-strong);
+  font-family: var(--pq-tree-font-heading);
+  font-size: calc(var(--pq-tree-font-size) * 0.72);
+  font-weight: 700;
 }
 
 .pq-node.is-pinned .pq-node-shape {
@@ -354,14 +451,15 @@
 .pq-node-start-ring {
   fill: none;
   stroke: var(--pq-tree-accent);
-  stroke-width: 1.5;
-  opacity: 0.55;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  opacity: 0.8;
 }
 
 .pq-start-dot {
   fill: var(--pq-tree-accent);
   stroke: var(--pq-tree-surface);
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 
 /* ---- Chrome ------------------------------------------------------------ */
@@ -513,6 +611,7 @@
     --pq-tree-decision-bg: #fff;
     --pq-tree-decision-border: #000;
     --pq-tree-end-bg: #fff;
+    --pq-tree-end-border: #000;
     --pq-tree-media-bg: #fff;
     --pq-tree-edge: #000;
     --pq-tree-edge-muted: #000;

@@ -12,17 +12,18 @@ tags: birds, engine, dice
 source: https://stonemaiergames.com/games/wingspan/
 ---
 
-# turn: Your turn begins
-## choose: What do you do?
-### play: Play a bird
-#### Pay its cost and place it in a habitat --> @resolve
-### food: Gain food
-#### Take the dice from one habitat row --> @resolve
-### eggs: Lay eggs
-#### Take eggs from one habitat row --> @resolve
-### draw: Draw cards
-#### Take one of three face-up cards, or two from the deck --> @resolve
-## resolve: Resolve brown powers
-note => Every brown power in the chosen row may trigger, in order.
-### end: End your turn
+# turn: What do you want to do this turn?
+## played: Play a bird
+note => Pay its cost and place it in a habitat.
+### Resolve its brown power --> @end
+## food: Gain food
+note => Take a die from the birdfeeder.
+### Resolve the brown powers in that habitat row --> @end
+## eggs: Lay eggs
+note => Take eggs from one habitat row.
+### Resolve the brown powers in that row --> @end
+## draw: Draw cards
+note => Take one of three face-up cards, or two from the deck.
+### Resolve the brown powers in that row --> @end
+## end: End your turn
 [Next player] --> @turn

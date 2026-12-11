@@ -18,7 +18,7 @@ Play or discard one card @play
   Add to an expedition @expedition
     Cards must ascend in that colour @ascend
       A wager card must come first --> @draw
-  Draw a card @draw
+  Draw a card @draw {note: "Not the card you just discarded."}
     [Deck] Draw from the face-down deck --> @end
     [Discard] Take the top card of any discard pile --> @end
   End your turn @end
@@ -26,7 +26,7 @@ Play or discard one card @play
       [Yes] Score each expedition --> @score
       [No] The other player plays --> @play
   Score the expeditions @score
-    Add the cards, subtract 20, add 20 for eight cards, multiply by wagers @points
+    Add the cards, subtract 20, add 20 for eight cards, multiply by wagers plus one @points
       Highest total wins --> @winner
   Game over @winner
     [New round] --> @play

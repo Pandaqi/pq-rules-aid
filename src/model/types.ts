@@ -78,6 +78,8 @@ export interface GraphNode {
   pos?: { x: number; y: number };
   size?: { w: number; h: number };
   attrs?: Record<string, string>;
+  /** View-only: how many child branches the short view hides here. */
+  briefMore?: number;
   line?: number;
 }
 
@@ -97,6 +99,8 @@ export interface GraphEdge {
   width?: number;
   ports?: { from: Port; to: Port };
   labelPos?: number;
+  /** Draw a short marker instead of the full path. The label names the target. */
+  stub?: boolean;
   attrs?: Record<string, string>;
   line?: number;
 }

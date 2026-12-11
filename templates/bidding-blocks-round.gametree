@@ -15,7 +15,7 @@ source: https://pandaqi.com/bidding-blocks/rules/
 Deal eight cards @deal
   Bid or pass @bid {note: "Write BID / CARDS: your guess and how many cards you held."}
     [bid] Say how many challenges you will win --> @play
-    [pass] Wait for the next card --> @deal
+    [pass] The next player bids --> @bid
   Play a challenge @play
     [together] Everyone plays facedown at once --> @win
     [in-turn] Play in order on top of the last card --> @win

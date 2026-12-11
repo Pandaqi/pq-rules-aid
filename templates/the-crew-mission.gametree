@@ -14,16 +14,18 @@ source: https://www.kosmos.de/
 
 The commander leads the first trick @lead
   Follow suit if you can @follow
-    [Yes] Play the led suit, or trump --> @trick
+    [Yes] Play a card of the led suit --> @trick
     [No] Play any card --> @trick
   One communication per player @talk
     Put one card and one token on the table @signal
       The card says which one of yours it is --> @trick
   The trick ends @trick
     Highest trump, or highest led suit, wins @winner
-      The winner leads the next trick --> @lead
+      Cards left? @cards
+        [Yes] The winner leads the next trick --> @lead
+        [No] --> @task
   Check the tasks @task
-    Every task won by the right player, in order? @complete
+    Every task won by the right player? @complete
       [Yes] The mission is complete --> @stop
       [No] The mission fails and is retried --> @start
   Retry or change mission @start

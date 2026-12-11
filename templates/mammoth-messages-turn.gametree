@@ -17,11 +17,11 @@ Draw the choice tile @draw
     Those are your two secret words @words
       Reveal up to five cave drawings @reveal
         Start the 60-second timer @timer
-  The table guesses @guess
-    Say and tap both words @answer
-      Both correct? @correct
-        [Yes] Score 10 minus the drawings you revealed --> @end
-        [No] Score 0 for this turn --> @end
+          The table guesses @guess
+            Say and tap both words @answer
+              Both correct? @correct
+                [Yes] Score 10 minus the drawings you revealed --> @end
+                [No] Score 0 for this turn --> @end
   End the turn @end
     Ten rounds played? @over
       [Yes] Add the table's points --> @score

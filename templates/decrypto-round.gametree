@@ -18,15 +18,17 @@ The clue giver writes a three-number code @code
       Right order? @right
         [Yes] No token --> @intercept
         [No] Take a miscommunication token --> @intercept
-  The other team may intercept from round two @intercept
-    They name their guess @theirs
-      Correct? @caught
-        [Yes] They take an interception token --> @check
-        [No] Nothing happens --> @check
+  The other team may intercept @intercept
+    Do they try? @try
+      [Yes] They name their guess @theirs
+        Correct? @caught
+          [Yes] They take an interception token --> @check
+          [No] Nothing happens --> @check
+      [No] --> @check
   Check the tokens @check
-    Two interception tokens? @end
+    Two interception tokens? @win
       [Yes] That team wins --> @stop
-    Two miscommunication tokens?
+    Two miscommunication tokens? @lose
       [Yes] That team loses --> @stop
     No end yet? @next
       [Yes] Pass the clue giver --> @code

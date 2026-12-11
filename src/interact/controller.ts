@@ -9,6 +9,7 @@ import type {
 } from "../model/types";
 import { DIRECTIONS, emptyDoc, isDirection, isEdgeStyle } from "../model/types";
 import { getStart, nodeById, outgoing } from "../model/doc";
+import { briefDoc, isLargeTree } from "../model/brief";
 import type {
   LayoutOptions,
   LayoutResult,
@@ -26,7 +27,7 @@ import {
   render as renderSvg,
 } from "../render";
 import type { Messages } from "../i18n/types";
-import { directionForLocale, getMessages } from "../i18n/messages/en";
+import { directionForLocale, getMessages, LOCALES } from "../i18n/messages/en";
 import { formatDiagnostic, mergeMessages, translate } from "../i18n/translate";
 import { VERSION } from "../version";
 import type {
@@ -81,6 +82,9 @@ export interface ToolbarButtonHandle {
 }
 
 const ZOOM_MIN = 0.2;
+// Auto-fit keeps wide trees readable and lets the reader pan. The fit button
+// still shows the whole tree.
+const FIT_MIN = 0.6;
 const ZOOM_MAX = 3;
 const NUMBER_TOKENS = {
   fontSize: "--pq-tree-font-size",
@@ -184,6 +188,7 @@ export class Diagram {
   readonly preset?: DiagramPresetLike;
 
   private _doc: GraphDoc;
+  private _fullDoc: GraphDoc;
   private _diagnostics: Diagnostic[] = [];
   private _layoutResult?: LayoutResult;
   private _svg?: SVGSVGElement;
@@ -206,6 +211,7 @@ export class Diagram {
   private _inlineSettings = new Set<NumberSetting>();
   private _settingsKey = "";
   private _loadedSettingsKey = "";
+  private readonly _explicitSettings = new Set<keyof ViewSettings>();
   private _destroyed = false;
   private _fullscreen = false;
   private _detailPinned = false;
@@ -256,6 +262,7 @@ export class Diagram {
     this._options = options;
     this.preset = options.preset;
     this._doc = options.doc ?? emptyDoc();
+    this._fullDoc = this._doc;
     this._toolbarVisible = options.toolbar !== false;
     this._settingsVisible = options.settings !== false;
     this._silentErrors = options.silentErrors === true;
@@ -301,8 +308,22 @@ export class Diagram {
     if (this._modeRequest === "walk" && this.hasWalk) this.play();
   }
 
+  /** The complete document, also while the short view is active. */
   get doc(): GraphDoc {
+    return this._fullDoc;
+  }
+
+  /** The document that is on screen now. */
+  get visibleDoc(): GraphDoc {
     return this._doc;
+  }
+
+  get fullDoc(): GraphDoc {
+    return this._fullDoc;
+  }
+
+  get isBrief(): boolean {
+    return this._settings.detail === "brief";
   }
 
   get diagnostics(): Diagnostic[] {
@@ -362,6 +383,7 @@ export class Diagram {
     if (this._destroyed) return;
     const mode = this._modeRequest;
     this.clearError();
+    this._fullDoc = doc;
     this._doc = doc;
     this._diagnostics = [...diagnostics];
     if (this._silentErrors && this.errors.length) {
@@ -376,19 +398,26 @@ export class Diagram {
     this._walkStartId = undefined;
     this._settingsKey = this.settingsKey();
     this.maybeLoadPersisted();
+    this.applyDocMeta();
+    this._doc = this._settings.detail === "brief" ? briefDoc(this._fullDoc) : this._fullDoc;
     this.applySettingsAttributes();
     this.applyDoc(false, mode);
     if (mode === "walk" && this.hasWalk && this._doc.nodes.length) this.play();
-    this.emit("change", { doc, diagnostics: this.diagnostics });
+    this.emit("change", { doc: this._fullDoc, diagnostics: this.diagnostics });
     const EventConstructor =
       this.element.ownerDocument?.defaultView?.CustomEvent ?? CustomEvent;
     this.element.dispatchEvent(
-      new EventConstructor("pq:doc", { detail: { doc, diagnostics: this.diagnostics } }),
+      new EventConstructor("pq:doc", { detail: { doc: this._fullDoc, diagnostics: this.diagnostics } }),
     );
   }
 
   getDoc(): GraphDoc {
-    return this._doc;
+    return this._fullDoc;
+  }
+
+  /** Switch between the friendly short view and the complete tree. */
+  setBrief(brief: boolean): void {
+    this.setSettings({ detail: brief ? "brief" : "full" });
   }
 
   setTheme(theme: string): void {
@@ -406,6 +435,12 @@ export class Diagram {
   }
 
   setMode(mode: Mode): void {
+    if (mode === "edit") {
+      this._explicitSettings.add("detail");
+      this._settings.detail = "full";
+      this._doc = this._fullDoc;
+      this._settingsPanel.setValues(this._settings);
+    }
     if (mode === "walk") {
       this._modeRequest = "walk";
       this.play();
@@ -467,12 +502,17 @@ export class Diagram {
 
   setLocale(locale: string, messages?: Partial<Messages>): void {
     if (messages) this.mergeCustomMessages(messages);
+    this._explicitSettings.add("locale");
     this._settings.locale = locale;
     this.reloadMessages();
+    this.onLocaleChange(locale);
     this._settingsPanel.setValues(this._settings);
     this.persist();
     this.emit("settings", { settings: this.getSettings() });
   }
+
+  /** Hook for a preset that also translates the tree text. */
+  protected onLocaleChange(_locale: string): void {}
 
   setMessages(messages: Partial<Messages>): void {
     this.mergeCustomMessages(messages);
@@ -490,10 +530,25 @@ export class Diagram {
   }
 
   setSettings(patch: Partial<ViewSettings>): void {
+    for (const key of Object.keys(patch) as (keyof ViewSettings)[]) {
+      this._explicitSettings.add(key);
+    }
     const next = this.sanitize({ ...this._settings, ...patch });
     const localeChanged = next.locale !== this._settings.locale;
     const directionChanged = next.direction !== this._settings.direction;
+    const detailChanged = next.detail !== this._settings.detail;
     this._settings = next;
+    if (detailChanged) {
+      this._doc = next.detail === "brief" ? briefDoc(this._fullDoc) : this._fullDoc;
+      this._state.selected = null;
+      this._state.path = [];
+      this._state.walk = null;
+      this._state.mode = "read";
+      this._modeRequest = "read";
+      this._detail.close();
+      this._walkBar.hide();
+      this._toolbar?.setPlaying(false);
+    }
     for (const key of Object.keys(patch) as (keyof ViewSettings)[]) {
       if (key in NUMBER_TOKENS) {
         const numeric = key as NumberSetting;
@@ -501,7 +556,10 @@ export class Diagram {
       }
     }
     this.applySettingsAttributes();
-    if (localeChanged) this.reloadMessages();
+    if (localeChanged) {
+      this.reloadMessages();
+      this.onLocaleChange(next.locale);
+    }
     this._settingsPanel.setValues(this._settings);
     // Rotating always fits; other setting changes keep a manual zoom.
     this.draw(directionChanged || !this._state.userZoomed);
@@ -515,6 +573,10 @@ export class Diagram {
     }
     this._inlineSettings.clear();
     this._settings = { ...this._defaults };
+    this._explicitSettings.clear();
+    this._doc = this._fullDoc;
+    this.applyDocMeta();
+    this._doc = this._settings.detail === "brief" ? briefDoc(this._fullDoc) : this._fullDoc;
     this.applySettingsAttributes();
     this.reloadMessages();
     this._settingsPanel.setValues(this._settings);
@@ -558,22 +620,47 @@ export class Diagram {
     this.draw(true);
   }
 
-  fit(options: { maxScale?: number } = {}): void {
+  fit(options: { maxScale?: number; minScale?: number } = {}): void {
     if (!this._layoutResult || !this._svg) return;
     const width = this.canvasWidth();
     const height = this.canvasHeight();
     const bounds = this._layoutResult.bounds;
     const maxScale = options.maxScale ?? 1;
-    const zoom = clamp(
-      Math.min(width / Math.max(1, bounds.w), height / Math.max(1, bounds.h), maxScale),
-      ZOOM_MIN,
-      ZOOM_MAX,
+    const fitted = Math.min(
+      width / Math.max(1, bounds.w),
+      height / Math.max(1, bounds.h),
+      maxScale,
     );
+    const zoom = clamp(fitted, options.minScale ?? ZOOM_MIN, ZOOM_MAX);
     this._state.zoom = zoom;
-    this._state.pan = {
-      x: (width - bounds.w * zoom) / 2,
-      y: (height - bounds.h * zoom) / 2,
-    };
+    const focusId = this._state.walk?.current ?? this.startId;
+    const focus = focusId ? this._layoutResult.boxes.get(focusId) : undefined;
+    if (zoom > fitted && focus) {
+      // The readability floor made the tree larger than the canvas. Keep the
+      // full width when it fits and put the current step, or the start, at the
+      // top-left of the overflowing direction.
+      const margin = 24;
+      const scaledW = bounds.w * zoom;
+      const scaledH = bounds.h * zoom;
+      this._state.pan = {
+        x:
+          scaledW <= width
+            ? (width - scaledW) / 2
+            : margin - (focus.x - bounds.x) * zoom,
+        y:
+          scaledH <= height
+            ? margin
+            : margin - (focus.y - bounds.y) * zoom,
+      };
+    } else {
+      // A short tree sits near the top, so its first step is visible without
+      // scrolling. A tree taller than the canvas stays centred.
+      const spare = height - bounds.h * zoom;
+      this._state.pan = {
+        x: (width - bounds.w * zoom) / 2,
+        y: spare > 0 ? Math.min(spare * 0.25, 36) : spare / 2,
+      };
+    }
     this._state.userZoomed = false;
     this.applyViewport();
   }
@@ -812,8 +899,12 @@ export class Diagram {
     const theme = this._options.theme ?? meta.theme ?? defaults?.theme ?? "pandaqi";
     const directionValue =
       this._options.direction ?? meta.direction ?? defaults?.direction ?? "down";
+    const fromMeta = meta.edgeStyle;
     const edgeValue =
-      this._options.edgeStyle ?? defaults?.edgeStyle ?? LAYOUT_DEFAULTS.edgeStyle;
+      this._options.edgeStyle ??
+      (isEdgeStyle(fromMeta) ? fromMeta : undefined) ??
+      defaults?.edgeStyle ??
+      LAYOUT_DEFAULTS.edgeStyle;
     const motion =
       this._options.motion ??
       (meta.motion as MotionPreference | undefined) ??
@@ -850,6 +941,14 @@ export class Diagram {
       edgeStyle: isEdgeStyle(edgeValue) ? edgeValue : "curve",
       motion: motion === "full" || motion === "reduced" || motion === "none" ? motion : "auto",
       locale: this.messages.locale,
+      detail: this._options.brief ? "brief" : "full",
+      loopbacks:
+        this._options.loopbacks ??
+        (meta.loopbacks === "full"
+          ? "full"
+          : meta.loopbacks === "auto"
+            ? "auto"
+            : (this._options.preset?.defaults?.loopbacks ?? "full")),
     };
   }
 
@@ -874,6 +973,8 @@ export class Diagram {
       edgeStyle,
       motion,
       locale: settings.locale || this.messages.locale,
+      detail: settings.detail === "brief" ? "brief" : "full",
+      loopbacks: settings.loopbacks === "full" ? "full" : "auto",
     };
   }
 
@@ -964,8 +1065,7 @@ export class Diagram {
   }
 
   private localeOptions(): string[] {
-    const values = new Set<string>(["en", ...(this._options.locales ?? [])]);
-    values.add(this.messages.locale);
+    const values = new Set<string>([...LOCALES, ...(this._options.locales ?? []), this.messages.locale]);
     return [...values];
   }
 
@@ -1064,7 +1164,7 @@ export class Diagram {
 
   private settingsKey(): string {
     if (this._options.settingsKey) return this._options.settingsKey;
-    return `doc-${hashDoc(this._doc)}`;
+    return `doc-${hashDoc(this._fullDoc)}`;
   }
 
   private storageAvailable(): Storage | undefined {
@@ -1089,6 +1189,7 @@ export class Diagram {
       const next = this.sanitize({ ...this._settings, ...parsed });
       this._settings = next;
       for (const key of Object.keys(parsed) as (keyof ViewSettings)[]) {
+        this._explicitSettings.add(key);
         if (key in NUMBER_TOKENS) this.writeNumeric(key as NumberSetting, next[key as NumberSetting]);
       }
       this._settingsPanel.setValues(this._settings);
@@ -1118,6 +1219,53 @@ export class Diagram {
   }
 
   // ---- document and layout ---------------------------------------------
+
+  /** Adopt the front matter display hints until the host or the reader changes one. */
+  private applyDocMeta(): void {
+    const meta = this._doc.meta;
+    const patch: Partial<ViewSettings> = {};
+    if (this._options.theme === undefined && !this._explicitSettings.has("theme")) {
+      patch.theme = meta.theme || this._defaults.theme;
+    }
+    if (this._options.direction === undefined && !this._explicitSettings.has("direction")) {
+      patch.direction = isDirection(meta.direction) ? meta.direction : this._defaults.direction;
+    }
+    if (this._options.edgeStyle === undefined && !this._explicitSettings.has("edgeStyle")) {
+      patch.edgeStyle = isEdgeStyle(meta.edgeStyle) ? meta.edgeStyle : this._defaults.edgeStyle;
+    }
+    if (this._options.motion === undefined && !this._explicitSettings.has("motion")) {
+      const motion = meta.motion;
+      patch.motion =
+        motion === "auto" || motion === "full" || motion === "reduced" || motion === "none"
+          ? motion
+          : this._defaults.motion;
+    }
+    if (this._options.locale === undefined && !this._explicitSettings.has("locale")) {
+      patch.locale = meta.locale || this._defaults.locale;
+    }
+    if (this._options.brief === undefined && !this._explicitSettings.has("detail")) {
+      const hint = meta.brief;
+      patch.detail =
+        hint === "true" || (hint === "auto" && isLargeTree(this._fullDoc))
+          ? "brief"
+          : hint === "false" || hint === "full"
+            ? "full"
+            : this._defaults.detail;
+    }
+    if (this._options.loopbacks === undefined && !this._explicitSettings.has("loopbacks")) {
+      patch.loopbacks =
+        meta.loopbacks === "full"
+          ? "full"
+          : meta.loopbacks === "auto"
+            ? "auto"
+            : this._defaults.loopbacks;
+    }
+    if (!Object.keys(patch).length) return;
+    const localeChanged = patch.locale !== undefined && patch.locale !== this._settings.locale;
+    this._settings = this.sanitize({ ...this._settings, ...patch });
+    if (localeChanged) this.reloadMessages();
+    this._settingsPanel.setValues(this._settings);
+  }
 
   private applyDoc(withEvent: boolean, mode: Mode = "read"): void {
     this._settingsKey = this.settingsKey();
@@ -1174,6 +1322,7 @@ export class Diagram {
       measure: this._measure,
       direction: this._settings.direction,
       edgeStyle: this._settings.edgeStyle,
+      loopbacks: this._settings.loopbacks,
       minNodeWidth: number("--pq-tree-min-node-width", LAYOUT_DEFAULTS.minNodeWidth),
       maxNodeWidth: number("--pq-tree-max-node-width", LAYOUT_DEFAULTS.maxNodeWidth),
       rankGap: number("--pq-tree-rank-gap", LAYOUT_DEFAULTS.rankGap),
@@ -1198,6 +1347,7 @@ export class Diagram {
       measure: this._measure,
       direction: this._settings.direction,
       edgeStyle: this._settings.edgeStyle,
+      loopbacks: this._settings.loopbacks,
     };
     const style: TextStyle = {
       fontFamily: options.fontFamily ?? fontFamily,
@@ -1226,6 +1376,7 @@ export class Diagram {
       options.mediaGap,
       radius,
       options.direction,
+      options.loopbacks,
     ].join("|");
     return { options, radius, signature, style };
   }
@@ -1285,7 +1436,7 @@ export class Diagram {
     this.syncOutline();
     this.renderDiagnostics();
     this._renderState();
-    if (fitAfter) this.fit();
+    if (fitAfter) this.fit({ minScale: this._state.mode === "edit" ? ZOOM_MIN : FIT_MIN });
     else if (this._state.selected) this.centerOn(this._state.selected);
     else this.applyViewport();
     if (!this._introTimer && this._state.motion === "full") {
@@ -1861,7 +2012,7 @@ export class Diagram {
     }
     if (event.key === "0") {
       event.preventDefault();
-      this.fit();
+      this.fit({ minScale: ZOOM_MIN });
     }
   }
 
@@ -1925,7 +2076,7 @@ export class Diagram {
         this.setView("list");
         break;
       case "fit":
-        this.fit();
+        this.fit({ minScale: ZOOM_MIN });
         break;
       case "zoom-in":
         this.zoomBy(1.25);
@@ -1966,9 +2117,9 @@ export class Diagram {
     this._toolbar?.setFullscreen(this._fullscreen);
     if (this._fullscreen) {
       this._canvas.focus?.({ preventScroll: true });
-      this.window.requestAnimationFrame(() => this.fit());
+      this.window.requestAnimationFrame(() => this.fit({ minScale: ZOOM_MIN }));
     } else {
-      this.fit();
+      this.fit({ minScale: ZOOM_MIN });
     }
   }
 
@@ -2134,8 +2285,11 @@ export class Diagram {
       return;
     }
     this.syncSvgSize();
-    if (!this._state.userZoomed) this.fit();
-    else this.applyViewport();
+    if (!this._state.userZoomed) {
+      this.fit({ minScale: this._state.mode === "edit" ? ZOOM_MIN : FIT_MIN });
+    } else {
+      this.applyViewport();
+    }
   }
 
   private afterResize(): void {
@@ -2151,7 +2305,7 @@ export class Diagram {
       this._canvasObserver = new Observer(() => {
         if (this._destroyed) return;
         this.syncSvgSize();
-        if (!this._state.userZoomed) this.fit();
+        if (!this._state.userZoomed) this.fit({ minScale: FIT_MIN });
         else this.applyViewport();
       });
       this._canvasObserver.observe(this._canvas);

@@ -16,8 +16,8 @@ Make a bid or call @bid
   [Bid] Name a quantity and a face value --> @raise
   [Doubt] Challenge the last bid --> @reveal
   Raise the bid @raise
-    Higher quantity, or same quantity and higher value @rule
-      Aces are wild unless already bid @aces
+    Higher quantity, or the same quantity and a higher face @rule
+      Aces are wild until someone bids them @aces
         The next player bids or doubts --> @bid
   Reveal all dice @reveal
     Count the face value, plus aces if wild @count
@@ -25,7 +25,7 @@ Make a bid or call @bid
         [Yes] The doubter loses a die --> @end
         [No] The bidder loses a die --> @end
   End the round @end
-    One die left? @over
+    Only one player has dice left? @over
       [Yes] That player wins --> @stop
       [No] A new round starts --> @bid
   Game over @stop

@@ -48,6 +48,7 @@ const EDGE_KEYS = new Set([
   "fromPort",
   "toPort",
   "labelPos",
+  "stub",
 ]);
 
 const KNOWN_ATTRS = new Map<string, string>(
@@ -78,6 +79,7 @@ export interface ParsedEdgeAttrs {
   width?: number;
   ports?: { from: Port; to: Port };
   labelPos?: number;
+  stub?: boolean;
   extra: Record<string, string>;
 }
 
@@ -185,6 +187,10 @@ export function parseEdgeAttrs(pairs: AttrPair[], sink: AttrSink): ParsedEdgeAtt
       case "toPort":
         if (isPort(value)) toPort = value;
         else pushDiagnostic(sink.diagnostics, "W_UNKNOWN_EDGE", sink.line, sink.column, { value });
+        break;
+      case "stub":
+        if (value === "true" || value === "yes" || value === "1") edge.stub = true;
+        else if (value === "false" || value === "no" || value === "0") edge.stub = false;
         break;
       default:
         if (NODE_KEYS.has(key)) {

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { GraphDoc } from "../../src/model/types";
+import { briefDoc, isLargeTree } from "../../src/model/brief";
 import {
   childrenOf,
   findOverlaps,
@@ -28,6 +29,46 @@ function makeDoc(): GraphDoc {
     ],
   };
 }
+
+describe("brief view", () => {
+  test("keeps the first levels and tags each cut branch", () => {
+    const doc: GraphDoc = {
+      meta: { start: "a" },
+      nodes: [
+        { id: "a", text: "A", kind: "action" },
+        { id: "b", text: "B", kind: "action" },
+        { id: "c", text: "C", kind: "decision" },
+        { id: "d", text: "D", kind: "action" },
+        { id: "e", text: "E", kind: "end" },
+      ],
+      edges: [
+        { id: "a-b", from: "a", to: "b", role: "child" },
+        { id: "b-c", from: "b", to: "c", role: "child" },
+        { id: "b-d", from: "b", to: "d", role: "child" },
+        { id: "c-e", from: "c", to: "e", role: "child" },
+      ],
+    };
+    const brief = briefDoc(doc, { depth: 1 });
+    expect(brief.nodes.map((node) => node.id)).toEqual(["a", "b"]);
+    expect(brief.nodes[1].briefMore).toBe(2);
+    expect(doc.nodes[1].briefMore).toBeUndefined();
+    expect(brief.edges.map((edge) => edge.id)).toEqual(["a-b"]);
+  });
+
+  test("auto marks a big or deep tree", () => {
+    const small = makeDoc();
+    expect(isLargeTree(small)).toBe(false);
+    const big = {
+      ...small,
+      nodes: Array.from({ length: 20 }, (_, index) => ({
+        id: `n${index}`,
+        text: `N${index}`,
+        kind: "action",
+      })),
+    };
+    expect(isLargeTree(big)).toBe(true);
+  });
+});
 
 describe("model helpers", () => {
   test("roots only look at child edges, sources at every edge", () => {

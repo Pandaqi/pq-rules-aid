@@ -8,8 +8,19 @@
 {{- end -}}
 {{- $theme := .Get "theme" -}}
 {{- $direction := .Get "direction" -}}
+{{- $height := .Get "height" -}}
+{{- $toolbar := .Get "toolbar" -}}
+{{- $locale := .Get "locale" -}}
+{{- if not $locale }}{{ $locale = .Page.Language.Lang }}{{ end -}}
+{{- $brief := .Get "brief" -}}
+{{- $loopbacks := .Get "loopbacks" -}}
 {{- $url := $src | relURL -}}
 {{- with $res }}{{ $url = .RelPermalink }}{{ end -}}
 <pq-gametree src="{{ $url }}"
   {{- with $theme }} theme="{{ . }}"{{ end }}
-  {{- with $direction }} direction="{{ . }}"{{ end }}></pq-gametree>
+  {{- with $direction }} direction="{{ . }}"{{ end }}
+  {{- with $height }} height="{{ . }}"{{ end }}
+  {{- with $toolbar }} toolbar="{{ . }}"{{ end }}
+  {{- with $locale }} locale="{{ . }}"{{ end }}
+  {{- with $brief }} brief="{{ . }}"{{ end }}
+  {{- with $loopbacks }} loopbacks="{{ . }}"{{ end }}></pq-gametree>

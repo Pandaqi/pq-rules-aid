@@ -22,6 +22,8 @@ source: https://www.zmangames.com/en/games/pandemic/
 #### Give or take a matching card --> @actions
 ### [build] build: Build a research station
 #### Spend the matching card --> @actions
+### [cure] cure: Discover a cure
+#### Spend five cards of one colour at a research station --> @actions
 ## draw: Draw two player cards
 ### epidemic: Draw an epidemic?
 #### [yes] Resolve the epidemic --> @infect

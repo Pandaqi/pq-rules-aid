@@ -13,19 +13,13 @@ source: https://boardgamegeek.com/boardgame/237182/root
 ---
 
 Follow your faction's turn order @phase
-  [Birdsong] Gain resources or place pieces --> @birdsong
-  [Daylight] Take actions and craft --> @daylight
-  [Evening] Draw and discard, then end --> @evening
   Birdsong @birdsong
-    Resolve the listed steps in order @steps
-      Move to Daylight --> @daylight
+    Gain resources or place pieces --> @daylight
   Daylight @daylight
-    Take up to three actions @act
-      Each action has its own rule @rule
-        Craft cards if you have the workshops --> @evening
+    Take actions and craft @act
+      Each action has its own rule --> @evening
   Evening @evening
-    Draw a card and discard down to five @draw
-      Score points for your faction's goal --> @end
+    Draw a card, discard down to five and score --> @end
   End your turn @end
     Another faction reached 30 points? @over
       [Yes] That faction wins --> @stop

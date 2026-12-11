@@ -14,12 +14,12 @@ source: https://boardgamegeek.com/boardgame/178900/codenames
 
 The spymaster gives a clue @clue
   Say one word and one number @say
-    The team guesses up to that many words @guess
+    The team may guess up to that number plus one @guess
       Which word? @word
-        [Our agent] Cover it, guess again if you like --> @again
+        [Our agent] Cover it and guess again or stop --> @again
         [Bystander] End the turn --> @end
         [Their agent] End the turn, they are closer --> @end
-        [Assassin] The other team wins --> @end
+        [Assassin] The other team wins --> @stop
   Guess again? @again
     [Yes] --> @word
     [No] End the turn --> @end

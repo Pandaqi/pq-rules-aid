@@ -41,7 +41,7 @@ export function canonicalFor(path) {
 function page({ title, description, path, content, bodyClass = "", head = "" }) {
   const canonical = canonicalFor(path);
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,32 +56,39 @@ function page({ title, description, path, content, bodyClass = "", head = "" }) 
 <meta property="og:image" content="${BASE_URL}/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@500;600;700&family=Elsie&family=Nunito:wght@400;600;700;800&family=Raleway:wght@400;500;600;700&display=swap">
 <script>(function(){try{var m=localStorage.getItem("pq-gallery:display");if(!m){m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.displayMode=m;}catch(e){}})();</script>
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/tree.css">
 <link rel="stylesheet" href="/style.css">
 ${head}</head>
 <body class="${escapeHTML(bodyClass)}">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-head">
   <a class="wordmark" href="/"><span class="wordmark-mark" aria-hidden="true">PQ</span> <span>Game&nbsp;Trees</span></a>
   <nav class="site-nav" aria-label="Site">
-    <a href="/" aria-current="${path === "/" ? "page" : "false"}">Gallery</a>
-    <a href="/#syntax">Syntax</a>
+    <a href="/" aria-current="${path === "/" ? "page" : "false"}" data-i18n="nav.gallery">Gallery</a>
+    <a href="/#syntax" data-i18n="nav.syntax">Syntax</a>
     <a href="https://github.com/Pandaqi/pq-gametrees" rel="noopener">GitHub</a>
-    <a href="https://pandaqi.github.io/pq-gametrees/" rel="noopener">Docs</a>
+    <a href="https://pandaqi.github.io/pq-gametrees/" rel="noopener" data-i18n="nav.docs">Docs</a>
   </nav>
+  <select class="lang-toggle" id="lang-toggle" aria-label="Language" data-i18n-aria-label="language.label">
+    <option value="en">English</option>
+    <option value="nl">Nederlands</option>
+  </select>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
 </header>
 ${content}
 <footer class="site-foot">
   <nav aria-label="Footer">
-    <a href="/">Gallery</a>
+    <a href="/" data-i18n="nav.gallery">Gallery</a>
     <a href="https://github.com/Pandaqi/pq-gametrees" rel="noopener">GitHub</a>
-    <a href="${BASE_URL}/sitemap.xml">Sitemap</a>
+    <a href="${BASE_URL}/sitemap.xml" data-i18n="footer.sitemap">Sitemap</a>
     <span>MIT</span>
   </nav>
-  <p>${escapeHTML(NOTE)}</p>
+  <p data-i18n="footer.note">${escapeHTML(NOTE)}</p>
 </footer>
 <script type="module" src="/app.js"></script>
 </body>
@@ -89,15 +96,15 @@ ${content}
 }
 
 function filters() {
-  return `<form class="filters" role="search" id="gallery-filters" aria-label="Filter the trees">
+  return `<form class="filters" role="search" id="gallery-filters" aria-label="Filter the trees" data-i18n-aria-label="filter.label">
   <label class="field field--search">
-    <span>Search</span>
-    <input id="filter-q" type="search" name="q" autocomplete="off" placeholder="Game, tag or idea">
+    <span data-i18n="filter.search">Search</span>
+    <input id="filter-q" type="search" name="q" autocomplete="off" placeholder="Game, tag or idea" data-i18n-placeholder="filter.placeholder">
   </label>
   <label class="field">
-    <span>Players</span>
+    <span data-i18n="filter.players">Players</span>
     <select id="filter-players" name="players">
-      <option value="any">Any</option>
+      <option value="any" data-i18n="filter.any">Any</option>
       <option value="2">2</option>
       <option value="3">3</option>
       <option value="4">4</option>
@@ -105,37 +112,37 @@ function filters() {
     </select>
   </label>
   <label class="field">
-    <span>Time</span>
+    <span data-i18n="filter.time">Time</span>
     <select id="filter-time" name="time">
-      <option value="any">Any</option>
-      <option value="under30">Under 30 min</option>
-      <option value="30-60">30–60 min</option>
-      <option value="60plus">60+ min</option>
+      <option value="any" data-i18n="filter.any">Any</option>
+      <option value="under30" data-i18n="filter.under30">Under 30 min</option>
+      <option value="30-60" data-i18n="filter.30-60">30–60 min</option>
+      <option value="60plus" data-i18n="filter.60plus">60+ min</option>
     </select>
   </label>
   <label class="field">
-    <span>Complexity</span>
+    <span data-i18n="filter.complexity">Complexity</span>
     <select id="filter-complexity" name="complexity">
-      <option value="any">Any</option>
-      <option value="light">Light</option>
-      <option value="medium">Medium</option>
-      <option value="heavy">Heavy</option>
+      <option value="any" data-i18n="filter.any">Any</option>
+      <option value="light" data-i18n="filter.light">Light</option>
+      <option value="medium" data-i18n="filter.medium">Medium</option>
+      <option value="heavy" data-i18n="filter.heavy">Heavy</option>
     </select>
   </label>
-  <button class="button button--quiet" id="filter-clear" type="button">Clear</button>
+  <button class="button button--quiet" id="filter-clear" type="button" data-i18n="filter.clear">Clear</button>
 </form>`;
 }
 
 function syntaxBlock() {
   return `<section class="syntax" id="syntax" aria-labelledby="syntax-title">
   <div class="section-head">
-    <h2 id="syntax-title">A tree is a text file</h2>
-    <a class="text-link" href="https://pandaqi.github.io/pq-gametrees/" rel="noopener">Read the docs</a>
+    <h2 id="syntax-title" data-i18n="syntax.title">A tree is a text file</h2>
+    <a class="text-link" href="https://pandaqi.github.io/pq-gametrees/" rel="noopener" data-i18n="syntax.docs">Read the docs</a>
   </div>
-  <p class="lede">Write an outline, or write Markdown headings. Add a jump with <code>--&gt;</code>. The tree does the rest.</p>
+  <p class="lede" data-i18n="syntax.lede">Write an outline, or write Markdown headings. Add a jump with <code>--&gt;</code>. The tree does the rest.</p>
   <div class="syntax-grid">
     <figure class="syntax-card">
-      <figcaption>Outline</figcaption>
+      <figcaption data-i18n="syntax.outline">Outline</figcaption>
       <pre tabindex="0"><code>Your turn begins @turn
   Roll the dice
     Rolled a 7? @seven
@@ -144,7 +151,7 @@ function syntaxBlock() {
   Take one action @act</code></pre>
     </figure>
     <figure class="syntax-card">
-      <figcaption>Markdown headings</figcaption>
+      <figcaption data-i18n="syntax.headings">Markdown headings</figcaption>
       <pre tabindex="0"><code>## turn: Your turn begins
 ### roll: Roll the dice
 #### seven: Rolled a 7?
@@ -172,12 +179,12 @@ export function renderIndex({ entries, heroSource = "", heroEntry }) {
   const content = `<main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">Board game rulebooks, turned into trees</p>
-      <h1 id="hero-title">Follow one turn. Skip the wall of text.</h1>
-      <p class="lede">Clear, printable decision trees for the games on your shelf. Pick a game, read one turn, play tonight.</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Board game rulebooks, turned into trees</p>
+      <h1 id="hero-title" data-i18n="hero.title">Follow one turn. Skip the wall of text.</h1>
+      <p class="lede" data-i18n="hero.lede">Clear, printable decision trees for the games on your shelf. Pick a game, read one turn, play tonight.</p>
       <div class="hero-actions">
-        <a class="button button--primary" href="#gallery">Browse the trees</a>
-        <a class="button" href="https://github.com/Pandaqi/pq-gametrees#readme" rel="noopener">Make your own</a>
+        <a class="button button--primary" href="#gallery" data-i18n="hero.browse">Browse the trees</a>
+        <a class="button" href="https://github.com/Pandaqi/pq-gametrees#readme" rel="noopener" data-i18n="hero.make">Make your own</a>
       </div>
     </div>
     <div class="hero-art">
@@ -187,18 +194,18 @@ export function renderIndex({ entries, heroSource = "", heroEntry }) {
       <script type="text/plain" id="pq-hero-source">${embedSource(heroSource)}</script>`
           : ""
       }
-      <noscript><p class="muted">JavaScript draws the example tree. Every tree below has a downloadable source file.</p></noscript>
+      <noscript><p class="muted" data-i18n="hero.nojs">JavaScript draws the example tree. Every tree below has a downloadable source file.</p></noscript>
     </div>
   </section>
 
   <section class="gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="section-head">
-      <h2 id="gallery-title">The trees</h2>
+      <h2 id="gallery-title" data-i18n="gallery.title">The trees</h2>
       <p class="result-count" id="result-count" role="status" aria-live="polite">${entries.length} trees</p>
     </div>
     ${filters()}
     <div class="grid" id="gallery-grid"></div>
-    <p class="empty" id="gallery-empty" hidden>No trees match. <button class="text-link" id="empty-clear" type="button">Clear the filters.</button></p>
+    <p class="empty" id="gallery-empty" hidden><span data-i18n="empty.text">No trees match.</span> <button class="text-link" id="empty-clear" type="button" data-i18n="empty.clear">Clear the filters.</button></p>
     <noscript>
       <ul class="noscript-list">
       ${noscriptList}
@@ -219,78 +226,115 @@ export function renderIndex({ entries, heroSource = "", heroEntry }) {
   });
 }
 
+/** Both language sources and the small metadata a page needs to switch live. */
+function gameMeta(entry, source) {
+  const texts = { en: source };
+  const files = { en: entry.file };
+  const i18n = {
+    en: {
+      title: entry.title,
+      description: entry.description || `${entry.title}: one turn as a decision tree.`,
+      tags: entry.tags,
+      format: entry.format,
+    },
+  };
+  for (const [lang, variant] of Object.entries(entry.variants ?? {})) {
+    if (variant.text) texts[lang] = variant.text;
+    if (variant.file) files[lang] = variant.file;
+    i18n[lang] = {
+      title: variant.title,
+      description: variant.description || `${variant.title}: one turn as a decision tree.`,
+      tags: variant.tags ?? entry.tags,
+      format: entry.format,
+    };
+  }
+  return {
+    slug: entry.slug,
+    file: entry.file,
+    direction: entry.direction,
+    players: entry.players,
+    time: entry.time,
+    complexity: entry.complexity,
+    texts,
+    files,
+    i18n,
+    lang: "en",
+  };
+}
+
 export function renderGamePage({ entry, source, prev, next }) {
   const syntax = titleCase(entry.format);
-  const unit = /round/i.test(entry.title) ? "round" : "turn";
   const fileUrl = `/trees/${encodeURIComponent(entry.file)}`;
   const downloadLabel = `Download .${entry.file.endsWith(".md") ? "gametree.md" : "gametree"}`;
   const headingNote =
     entry.format === "headings"
-      ? `<p class="muted">This tree uses Markdown headings. The same graph would work as an outline.</p>`
+      ? `<p class="muted" data-i18n="game.headingNote">This tree uses Markdown headings. The same graph would work as an outline.</p>`
       : "";
-  const pager = `<nav class="pager" aria-label="More trees">
+  const pager = `<nav class="pager" aria-label="More trees" data-i18n-aria-label="game.more">
     ${
       prev
-        ? `<a class="pager-link" href="${gameUrl(prev.slug)}"><span class="pager-kicker">Previous</span>${escapeHTML(prev.title)}</a>`
+        ? `<a class="pager-link" href="${gameUrl(prev.slug)}"><span class="pager-kicker" data-i18n="game.prev">Previous</span>${escapeHTML(prev.title)}</a>`
         : `<span></span>`
     }
     ${
       next
-        ? `<a class="pager-link pager-link--next" href="${gameUrl(next.slug)}"><span class="pager-kicker">Next</span>${escapeHTML(next.title)}</a>`
+        ? `<a class="pager-link pager-link--next" href="${gameUrl(next.slug)}"><span class="pager-kicker" data-i18n="game.next">Next</span>${escapeHTML(next.title)}</a>`
         : `<span></span>`
     }
   </nav>`;
   const content = `<main id="main">
   <div class="print-header">
     <p class="eyebrow">Pandaqi Game Trees</p>
-    <h1>${escapeHTML(entry.title)}</h1>
-    <p>${escapeHTML(summaryLine(entry))} · ${escapeHTML(syntax)}</p>
+    <h1 id="print-title">${escapeHTML(entry.title)}</h1>
+    <p id="print-summary">${escapeHTML(summaryLine(entry))} · ${escapeHTML(syntax)}</p>
     <p class="print-url">${escapeHTML(canonicalFor(`/${slugify(entry.slug)}/`))}</p>
-    <p class="print-note">${escapeHTML(NOTE)}</p>
+    <p class="print-note" data-i18n="footer.note">${escapeHTML(NOTE)}</p>
   </div>
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Gallery</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(entry.title)}</span>
+    <a href="/" data-i18n="game.gallery">Gallery</a><span aria-hidden="true">/</span><span aria-current="page" id="pq-game-crumb">${escapeHTML(entry.title)}</span>
   </nav>
   <header class="game-head">
     <div class="game-intro">
-      <p class="eyebrow">Game tree · ${escapeHTML(syntax)}</p>
-      <h1>${escapeHTML(entry.title)}</h1>
+      <p class="eyebrow" id="pq-game-eyebrow">Game tree · ${escapeHTML(syntax)}</p>
+      <h1 id="pq-game-title">${escapeHTML(entry.title)}</h1>
       <ul class="meta-row">
-        <li><span class="meta-label">Players</span> ${escapeHTML(humanRange(entry.players))}</li>
-        <li><span class="meta-label">Time</span> ${escapeHTML(humanRange(entry.time))} min</li>
-        <li><span class="meta-label">Complexity</span> ${escapeHTML(titleCase(entry.complexity))}</li>
-        <li><span class="meta-label">Syntax</span> ${escapeHTML(syntax)}</li>
+        <li><span class="meta-label" data-i18n="game.players">Players</span> ${escapeHTML(humanRange(entry.players))}</li>
+        <li><span class="meta-label" data-i18n="game.time">Time</span> ${escapeHTML(humanRange(entry.time))} <span data-i18n="game.min">min</span></li>
+        <li><span class="meta-label" data-i18n="game.complexity">Complexity</span> <span id="pq-game-complexity">${escapeHTML(titleCase(entry.complexity))}</span></li>
+        <li><span class="meta-label" data-i18n="game.syntax">Syntax</span> <span id="pq-game-syntax">${escapeHTML(syntax)}</span></li>
       </ul>
-      <p class="lede">One ${unit}, from the first choice to the next player. The rulebook covers the rest.</p>
-      <p class="tags">${entry.tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join(" ")}</p>
+      <p class="tags" id="pq-game-tags">${entry.tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join(" ")}</p>
     </div>
     <div class="game-actions">
-      <button class="button button--primary" id="play-tree" type="button">Play</button>
-      <button class="button" id="print-tree" type="button">Print</button>
-      <button class="button" id="edit-tree" type="button">Edit</button>
+      <button class="button button--primary" id="play-tree" type="button" data-i18n="game.play">Play</button>
+      <button class="button" id="print-tree" type="button" data-i18n="game.print">Print</button>
+      <button class="button" id="edit-tree" type="button" data-i18n="game.edit">Edit</button>
+      <button class="button" id="detail-tree" type="button" data-i18n="game.brief">Show the full tree</button>
       <a class="button" id="download-tree" href="${escapeHTML(fileUrl)}" download>${escapeHTML(downloadLabel)}</a>
     </div>
   </header>
   <p class="status" id="pq-game-status" role="status" aria-live="polite"></p>
+  <p class="tree-hint" id="pq-tree-hint" data-i18n="game.shortHint">This is the short version. Open the full tree for every step.</p>
+  <p class="tree-hint tree-hint--note" id="pq-tree-lang-note" hidden data-i18n="game.englishOnly">This tree is not translated yet. You see the English version.</p>
   <div id="pq-game" class="game-tree"></div>
   <noscript>
-    <p class="notice">JavaScript draws the tree. You can still <a href="${escapeHTML(fileUrl)}" download>download the source file</a> and read it as text.</p>
+    <p class="notice"><span data-i18n="game.nojs">JavaScript draws the tree. You can still</span> <a href="${escapeHTML(fileUrl)}" download>download the source file</a> and read it as text.</p>
   </noscript>
   <details class="source-block">
-    <summary>View the tree source <span class="badge">${escapeHTML(syntax)}</span></summary>
+    <summary><span data-i18n="game.source">View the tree source</span> <span class="badge">${escapeHTML(syntax)}</span></summary>
     <div class="source-actions">
-      <button class="button button--quiet" id="copy-source" type="button">Copy text</button>
-      <a class="text-link" href="${escapeHTML(fileUrl)}" download>${escapeHTML(downloadLabel)}</a>
+      <button class="button button--quiet" id="copy-source" type="button" data-i18n="game.copy">Copy text</button>
+      <a class="text-link" id="source-download" href="${escapeHTML(fileUrl)}" download>${escapeHTML(downloadLabel)}</a>
     </div>
     <pre id="pq-source-text" tabindex="0"></pre>
     ${headingNote}
   </details>
   ${pager}
   <aside class="rules-note">
-    <p><strong>Not official rules.</strong> This tree is an original summary to help you play. <a href="${escapeHTML(entry.source)}" rel="noopener">Read the rules source</a>.</p>
+    <p><strong data-i18n="game.notOfficial">Not official rules.</strong> <span data-i18n="game.notOfficialBody">This tree is an original summary to help you play.</span> <a href="${escapeHTML(entry.source)}" rel="noopener" data-i18n="game.readRules">Read the rules source</a>.</p>
   </aside>
   <script type="text/plain" id="pq-tree-source">${embedSource(source)}</script>
-  <script type="application/json" id="pq-game-meta">${embedJSON({ slug: entry.slug, file: entry.file, direction: entry.direction })}</script>
+  <script type="application/json" id="pq-game-meta">${embedJSON(gameMeta(entry, source))}</script>
 </main>`;
   return page({
     title: `${entry.title} — Pandaqi Game Trees`,
@@ -308,14 +352,14 @@ export function render404(entries) {
     .join("");
   const content = `<main id="main" class="narrow">
   <p class="eyebrow">404</p>
-  <h1>Tree not found</h1>
-  <p class="lede">This page is not in the gallery. It may have moved, or the link has a typo.</p>
-  <p><a class="button button--primary" href="/">Back to the gallery</a></p>
-  <h2>Try one of these</h2>
+  <h1 data-i18n="notfound.title">Tree not found</h1>
+  <p class="lede" data-i18n="notfound.lede">This page is not in the gallery. It may have moved, or the link has a typo.</p>
+  <p><a class="button button--primary" href="/" data-i18n="notfound.back">Back to the gallery</a></p>
+  <h2 data-i18n="notfound.try">Try one of these</h2>
   <ul class="plain-list">${links}</ul>
 </main>`;
   return page({
-    title: "Tree not found — Pandaqi Game Trees",
+    title: "Tree not found - Pandaqi Game Trees",
     description: "This tree is not in the gallery.",
     path: "/404.html",
     content,

@@ -12,16 +12,16 @@ tags: card, family
 source: https://www.mattelgames.com/
 ---
 
-Draw a card @draw
+Draw one card @draw
+  [Deck] Take the top card of the deck --> @phase
+  [Discard] Take the top card of the discard pile --> @phase
   Can you complete your phase? @phase
     [Yes] Lay the cards down --> @hit
     [No] Keep the cards in hand --> @hit
-  Hit or discard @hit
-    [Hit] Take the top discard? @discard
-      [Yes] Add it to your hand --> @end
-      [No] Draw from the deck --> @end
-    [Discard] End your turn by discarding one card --> @end
-  End your turn @end
+  Hit or skip @hit
+    [Hit] Add a card to a laid phase --> @discard
+    [Skip] Do not hit --> @discard
+  Discard one card @discard
     Went out this turn? @out
       [Yes] Score the cards left in other hands --> @next
       [No] The next player draws --> @draw

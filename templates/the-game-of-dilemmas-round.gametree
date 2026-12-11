@@ -18,16 +18,16 @@ Start a round @turn
       Build one dilemma from your hand --> @reveal
   Reveal the dilemmas @reveal
     Vote with yes and no tokens @vote
-      Did your dilemma get the most votes? @most
-        [yes] You score the round --> @score
-        [no] You score nothing this round --> @score
-  Add up the votes @count
-    Any tie for first place? @tie
-      [yes] Tied players share the points --> @next
-      [no] The top player takes the points --> @next
+      Add up the votes @count
+        Any tie for first place? @tie
+          [yes] Tied players share the points --> @score
+          [no] The top player takes the points --> @score
   Score the round @score
-    Start the next round @next
-      Five rounds played? @rounds
-        [yes] Highest score wins --> @end
-        [no] --> @turn
+    Did your dilemma get the most votes? @most
+      [yes] You score the round --> @next
+      [no] You score nothing this round --> @next
+  Start the next round @next
+    Five rounds played? @rounds
+      [yes] Highest score wins --> @end
+      [no] --> @turn
   End the game @end

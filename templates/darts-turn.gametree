@@ -21,11 +21,15 @@ Throw three darts @throw
       [Bull] 25, or 50 for the inner bull --> @total
   Add the visit total @total
     Playing 501? @count
-      [Yes] Subtract from your score --> @end
+      [Yes] Subtract from your score --> @bust
       [No] Add to your score --> @end
+  Check the score @bust
+    Went below zero or left 1? @reset
+      [Yes] The visit scores nothing --> @end
+      [No] Zero with a double? @win
+        [Yes] You win the leg --> @stop
+        [No] The next player throws --> @throw
   End the visit @end
-    Checkout at zero with a double? @win
-      [Yes] You win the leg --> @stop
-      [No] The next player throws --> @throw
+    [Next player] --> @throw
   Game over @stop
     [New leg] --> @throw

@@ -111,7 +111,9 @@ test("walk mode advances, backs up, restarts and exits", { timeout: 15000 }, asy
   expect(await page.locator(".pq-detail").isHidden()).toBe(true);
 
   // A node that is not an outgoing choice must not overwrite the walk path.
-  await page.locator('.pq-node[data-node-id="turn"]').click();
+  // The current step stays visible while the rest of the tree may pan away.
+  await page.waitForTimeout(250);
+  await page.locator('.pq-node[data-node-id="seven"]').click();
   expect(await page.locator(".pq-walk-title").textContent()).toBe("Rolled a 7?");
 
   await page.getByRole("button", { name: "Back", exact: true }).click();
@@ -258,8 +260,8 @@ test("display settings change the layout and persist, then reset", { timeout: 20
 test("the detail is a panel above 520px and a sheet below it", { timeout: 15000 }, async () => {
   const wide = await browser.newPage({ viewport: { width: 600, height: 800 } });
   await wide.goto(url("/examples/basic.html"));
-  await wide.waitForSelector('.pq-node[data-node-id="seven"]');
-  await wide.locator('.pq-node[data-node-id="seven"]').click();
+  await wide.waitForSelector('.pq-node[data-node-id="turn"]');
+  await wide.locator('.pq-node[data-node-id="turn"]').click();
   expect(await wide.locator(".pq-detail").evaluate((element) => getComputedStyle(element).position)).toBe(
     "static",
   );
@@ -267,8 +269,8 @@ test("the detail is a panel above 520px and a sheet below it", { timeout: 15000 
 
   const narrow = await browser.newPage({ viewport: { width: 480, height: 800 } });
   await narrow.goto(url("/examples/basic.html"));
-  await narrow.waitForSelector('.pq-node[data-node-id="seven"]');
-  await narrow.locator('.pq-node[data-node-id="seven"]').click();
+  await narrow.waitForSelector('.pq-node[data-node-id="turn"]');
+  await narrow.locator('.pq-node[data-node-id="turn"]').click();
   expect(await narrow.locator(".pq-detail").evaluate((element) => getComputedStyle(element).position)).toBe(
     "fixed",
   );
@@ -292,7 +294,7 @@ test("the layout stays usable at 320px and the detail is a sheet", { timeout: 15
     }),
   ).toBe(false);
 
-  await page.locator('.pq-node[data-node-id="seven"]').click();
+  await page.locator('.pq-node[data-node-id="turn"]').click();
   expect(await page.locator(".pq-detail").isVisible()).toBe(true);
   const position = await page.locator(".pq-detail").evaluate((element) => getComputedStyle(element).position);
   expect(position).toBe("fixed");

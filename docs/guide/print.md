@@ -1,55 +1,58 @@
 # Print and export
 
-Print puts one tree on one sheet. The toolbar Print button calls `tree.print()`, which
-adds `pq-printing` to the host and opens the browser print dialog. The stylesheet removes
-the toolbar, panel, walk bar and print hint, and scales the tree to fit.
+You can print a tree on one sheet.
+You can also save it as SVG or PNG.
 
-## Page setup
+## Print
 
-- A4 portrait, unless `direction` is `right` or `left`; the gallery uses landscape for
-  those.
-- The title, players, page URL and the "not official rules" note come from the page, not
-  from the tree. Keep that note.
-- A very large tree shows a hint before the dialog. A scale below 0.55 means the text will
-  be small; split the tree or print the source instead.
+Use the Print button in the toolbar, or call:
 
 ```ts
-tree.print();             // same as the toolbar button
+tree.print()
 ```
+
+The method adds `pq-printing` to the host and opens the browser print dialog.
+The print stylesheet removes the toolbar, the panels and the walk bar.
+It scales the tree to one page.
+
+The page title, the player count and the page URL come from your page, not from the tree.
+Keep the "not official rules" note when you print a summary.
+
+## One page
+
+A very large tree shows a hint before the dialog.
+A scale below 0.55 means the text will be small.
+Split the tree or print the source instead.
+
+There is no automatic page split.
+A diagram cut across two pages is worse than a small one.
 
 ## SVG
 
 ```ts
-tree.downloadSVG();
+tree.downloadSVG()
 ```
 
-The SVG is self-contained for text, shapes and local images. Remote images stay remote
-URLs; a viewer without network access shows a gap. Fonts fall back to the browser's stack
-unless you embed them yourself.
+The SVG contains the tree as vectors.
+Text stays text, so it prints sharply.
 
 ## PNG
 
 ```ts
-await tree.downloadPNG();  // 2x scale
+await tree.downloadPNG()
 ```
 
-PNG draws the SVG onto a canvas. A remote image without CORS headers taints the canvas.
-The export then stops and shows the error in the status line. Use local or CORS-enabled
-images for PNG.
-
-## Print from the gallery
-
-The gallery page has its own Print button. It calls the same print path and prints the
-page title, the metadata and the tree. It does not print the site navigation, the source
-block or the footer.
-
-## One sheet
-
-The print fit measures the tree and the page box. If the tree is taller than the page, it
-scales down; below 0.55 the hint appears. There is no automatic page split: a diagram cut
-across two pages is worse than a small one.
+PNG is drawn at 2x scale.
+If a remote image taints the canvas, the export stops and the status line explains why.
 
 ## PDF
 
-Use the browser's print dialog and choose "Save as PDF". There is no PDF library in the
-package, and no server render.
+Use the browser print dialog and choose "Save as PDF".
+The package has no PDF library and no server render.
+The browser's print engine gives the best text quality.
+
+## Gallery print
+
+A gallery page prints the title, the players, the tree, the page URL and the short note.
+It does not print the navigation, the source block or the footer.
+A left-to-right tree prints in landscape.

@@ -14,7 +14,7 @@ source: https://cephalofair.com/
 
 Choose two cards and set initiative @cards
   The lowest initiative acts first @order
-    On your turn, play the top action of one card @top
+    Play the top action of one card @top {note: "Play the top of one card and the bottom of the other, in either order."}
       Move, attack, or use the action @act
         Attack: draw a modifier and compare @attack
           Damage the target, or miss on a null --> @bottom
@@ -26,7 +26,7 @@ Choose two cards and set initiative @cards
       Take damage or lose a card to negate it --> @end
   End your turn @end
     Rest to recover cards? @rest
-      [Yes] Short rest: lose one card, or long rest for two --> @next
+      [Yes] Short rest loses one card, long rest heals 2 --> @next
       [No] --> @next
   Round over @next
     Scenario goal met? @goal

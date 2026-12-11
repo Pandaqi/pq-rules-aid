@@ -1,5 +1,7 @@
 # M8 — Generality proof
 
+> **Status:** done. The three demos pass e2e at desktop and 360 px, and axe finds no serious issues.
+
 **Goal:** prove — with running pages, not promises — that the core is a flexible diagram engine and not a game-tree-only renderer. Fix any missing seam here, before the release, not after.
 
 **Time:** one to one and a half days. **Depends on:** [M3](03-renderer.md), [M5](05-integration.md), [M6](06-editor.md), [M7](07-gallery.md). **Unlocks:** [M9](09-release.md).

@@ -14,22 +14,23 @@ source: https://pandaqi.com/death-by-digits/
 
 Choose one action @action
   [Guess] Name a player's highest or lowest card --> @guess
-  [Combo] Play cards to the Evidence --> @combo
-  [Name the Murder] Say the three numbers --> @solve
+  [Combo] Play one, two or three cards to the Evidence --> @combo
   Guess a card @guess
     Right? @right
       [Yes] Take the card --> @end
       [No] Nothing happens --> @end
   Play a combo @combo
     What did you play? @kind
-      [One card] Steal 3 random cards --> @end
-      [Two cards] They must add or subtract to the Midnumber, take 2 from the Evidence --> @end
+      [One card] Steal 3 random cards, unless someone calls Stop --> @end
+      [Two cards] Add or subtract to the Midnumber and take 2 from the Evidence --> @end
       [Three of a kind] Look at one Murder card --> @end
-  Name the three Murder numbers @solve
-    Correct? @correct
-      [Yes] You win at once --> @end
-      [No] You are out of the game --> @end
   End your turn @end
-    You may name the Murder now @optional
-      [Yes] --> @solve
+    Name the three Murder numbers? @optional
+      [Yes] Say them out loud --> @solve
       [No] The next player acts --> @action
+  Name the Murder @solve
+    Correct? @correct
+      [Yes] You win at once --> @stop
+      [No] You are out of the game --> @stop
+  Game over @stop
+    [New game] --> @action

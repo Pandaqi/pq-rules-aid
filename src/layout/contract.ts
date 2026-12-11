@@ -45,6 +45,8 @@ export interface LayoutOptions {
   padY?: number;
   /** Shape per node. Defaults to `node.shape ?? "rounded"`. */
   shapeFor?: (node: GraphNode) => Shape;
+  /** Shorten return edges to a tagged stub. Default `auto`. */
+  loopbacks?: "auto" | "full";
 }
 
 export interface LayoutContext {
@@ -88,6 +90,10 @@ export interface EdgeRoute {
   label?: { x: number; y: number };
   icon?: string;
   style: EdgeStyle;
+  /** A short marker with a target tag instead of a full path. */
+  stub?: boolean;
+  /** The tag shown on a stub, for example “↩ Start”. */
+  stubText?: string;
 }
 
 /** A visual box around nodes with the same group. It does not affect ranking. */

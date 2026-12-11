@@ -13,17 +13,17 @@ source: https://boardgamegeek.com/boardgame/163412/patchwork
 ---
 
 Choose a patch or pass @choose
-  [Take a patch] Pay its buttons and place it on your board
+  [Take a patch] Pay its buttons and place it on your board --> @fit
   [Pass] Take buttons equal to the spaces ahead --> @advance
-  Place the patch @place
-    It must not overlap another patch @fit
+  Check the placement @fit
+    It must not overlap another patch @fitrule
       Covering a button? Take that many buttons --> @advance
   Advance the time track @advance
     Pass a button income space? @income
       [Yes] Take buttons equal to your covered buttons --> @end
       [No] --> @end
   End your turn @end
-    Both players have passed the last space? @over
+    Both players passed in a row? @over
       [Yes] Score buttons minus empty spaces --> @score
       [No] The other player chooses --> @choose
   Highest score wins @score

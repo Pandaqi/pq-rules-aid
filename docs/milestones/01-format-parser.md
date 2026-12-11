@@ -1,5 +1,7 @@
 # M1 — Format, model and parser
 
+> **Status:** done. Both formats parse, round-trip and produce the same graph in the tests.
+
 **Goal:** a `.gametree` file that reads like rules — or like Markdown — goes in; a clean graph document comes out; and the same text comes back out without surprises.
 
 **Time:** one day. **Depends on:** [M0](00-foundations.md). **Unlocks:** [M2](02-layout.md), [M6](06-editor.md).

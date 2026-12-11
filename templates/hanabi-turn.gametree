@@ -21,9 +21,8 @@ Choose one action @choice
       Name a colour or a number, and every matching card @name
         A clue token is spent --> @end
   Discard a card @discard
-    It must not be the last copy @safe
-      [Safe] Discard it and gain a clue --> @end
-      [Last copy] You may not discard it --> @choice
+    Any card may be discarded @safe {note: "The last copy may make a firework impossible."}
+      Discard it and gain a clue --> @end
   Play a card @play
     Is it the next card in its colour? @next
       [Yes] Add it to the fireworks --> @end

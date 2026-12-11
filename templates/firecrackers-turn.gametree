@@ -27,7 +27,7 @@ Reveal the top card or stop @reveal
       [No] The next player reveals --> @reveal
   Round over @next
     The shop empty? @shop
-      [Yes] Add the numbers of all cards in your deck --> @score
+      [Yes] Finish the round, then add all deck numbers --> @score
       [No] A new round starts --> @reveal
   Highest score wins @score
     [New game] --> @reveal

@@ -1,0 +1,30 @@
+---
+title: "Catan: één beurt"
+slug: catan-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-4
+time: 60-90
+complexity: medium
+tags: ruilen, dobbelstenen, bouwen
+source: https://www.catan.com/board-games
+---
+
+Wat wil je deze beurt doen? @turn
+  Gooi de dobbelstenen @roll
+    Een 7 gegooid? @seven
+      [ja] Leg af, verplaats de rover, steel --> @actions
+      [nee] Produceer grondstoffen --> @actions
+  Wat wil je nu doen? @actions {note: "Zoveel acties als je wilt, in elke volgorde. Eén ontwikkelingskaart per beurt."}
+    Bouwen @build
+      Betaal de kosten en plaats --> @actions
+    Ruilen @trade
+      Ruil kaarten met spelers of de bank --> @actions
+    Speel een ontwikkelingskaart @card
+      Voer de kaart uit --> @actions
+    Stop met acties @stop
+      [Klaar] --> @end
+  Beëindig de beurt @end
+    [Volgende speler] --> @turn

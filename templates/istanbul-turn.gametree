@@ -12,12 +12,11 @@ tags: board, trading, worker-placement
 source: https://boardgamegeek.com/boardgame/148949/istanbul
 ---
 
-Move your merchant up to two tiles @move
-  Or stay on your tile @stay
-    Resolve the tile action @action
-      [Market] Buy or sell goods --> @goods
-      [Mosque or fountain] Gain a bonus --> @bonus
-      [Post office or wainwright] Use the special action --> @bonus
+Move your merchant one or two tiles @move
+  Resolve the tile action you land on @action
+    [Market] Buy or sell goods --> @goods
+    [Mosque or fountain] Gain a bonus --> @bonus
+    [Post office or wainwright] Use the special action --> @bonus
   Buy or sell goods @goods
     Fill your cart and pay the price @trade
       Note that the market price changes --> @end

@@ -65,21 +65,12 @@ function mountDataHost(
   const tree = new GameTree(element, {
     ...options.tree,
     ...dataOptions(element, src),
+    src,
+    text: text.trim() ? text : undefined,
+    filename,
+    format,
   });
   element.dataset.pqMounted = "";
-  const silent = element.hasAttribute("data-silent-errors");
-  if (text.trim() || !src) {
-    tree.setText(text, { filename, format });
-    return tree;
-  }
-  tree.setText("", { filename, format });
-  void tree.loadSource(src, { filename: src, format }).catch((error) => {
-    if (silent) {
-      tree.clearError();
-      console.error("[pq-gametrees]", error);
-    }
-    options.onError?.(error, element);
-  });
   return tree;
 }
 

@@ -16,8 +16,11 @@ export function kindLabel(messages: Messages, kind: string): string {
 export function nodeAriaLabel(messages: Messages, node: GraphNode, outcomes: number): string {
   const text = plainText(node.text) || node.id;
   const extra = node.media?.alt ? ` ${node.media.alt}` : "";
+  const more = node.briefMore
+    ? ` ${translate(messages, "brief.more", { count: node.briefMore })}`
+    : "";
   return translate(messages, "a11y.node", {
-    text: `${text}${extra}`,
+    text: `${text}${extra}${more}`,
     kind: kindLabel(messages, node.kind),
     count: outcomes,
   });

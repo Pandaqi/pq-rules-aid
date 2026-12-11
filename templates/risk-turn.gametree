@@ -17,14 +17,16 @@ Reinforce your territories @reinforce
     Place your armies @place
       Attack a neighbouring territory @attack
         Roll attacker and defender dice @roll
-          Defender loses? @defender
-            [Yes] Remove one defender --> @attack
-            [No] Remove one attacker --> @attack
-  Move troops in @move
-    Claim the territory if it is empty @claim
+          Compare the highest dice @compare
+            The lower die loses one army, ties to the defender @loss
+              Defender has no armies left? @defender
+                [Yes] Take the territory and move in --> @move
+                [No] Attack again or stop --> @attack
+  Move troops into the new territory @move
+    At least the number of dice you used @rule
       Fortify one border at the end of the turn --> @end
   End your turn @end
-    Draw a territory card if you took one @card
+    Conquered a territory? Draw a card @card
       Control every territory? @win
         [Yes] You win --> @stop
         [No] The next player reinforces --> @reinforce

@@ -28,6 +28,8 @@ export interface PresetDefaults {
   padding?: number;
   motion?: MotionPreference;
   locale?: string;
+  /** `auto` shortens return edges. Plain diagrams keep full paths. */
+  loopbacks?: LoopbackStyle;
 }
 
 /** The part of a preset the interaction layer needs. Every field is optional but `id`. */
@@ -49,6 +51,8 @@ export type Mode = "read" | "walk" | "edit";
 export type ViewKind = "tree" | "list";
 export type MotionPreference = "auto" | "full" | "reduced" | "none";
 export type ResolvedMotion = "full" | "reduced" | "none";
+export type DetailLevel = "brief" | "full";
+export type LoopbackStyle = "auto" | "full";
 
 /** The serializable subset that the display panel edits. */
 export interface ViewSettings {
@@ -62,6 +66,10 @@ export interface ViewSettings {
   edgeStyle: EdgeStyle;
   motion: MotionPreference;
   locale: string;
+  /** `brief` keeps the first levels and tags the rest. */
+  detail: DetailLevel;
+  /** `auto` shortens return edges to a tagged stub. */
+  loopbacks: LoopbackStyle;
 }
 
 export interface ViewOptions {
@@ -75,6 +83,11 @@ export interface ViewOptions {
   locale?: string;
   messages?: Partial<Messages>;
   motion?: MotionPreference;
+  /** Start in the short, friendly view. */
+  brief?: boolean;
+  /** Texts per locale. A language switch takes the matching entry. */
+  texts?: Record<string, string>;
+  loopbacks?: LoopbackStyle;
   dir?: "ltr" | "rtl";
   locales?: string[];
   layout?: Partial<Omit<LayoutOptions, "measure">>;

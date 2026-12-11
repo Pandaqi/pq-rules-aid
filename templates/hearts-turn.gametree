@@ -12,12 +12,12 @@ tags: card, trick-taking
 source: https://buddy.pandaqi.com/template/hearts/
 ---
 
-The first trick: pass three cards @pass
-  Play the two of clubs @lead
+Pass three cards @pass
+  The player with the two of clubs leads @lead
     Follow suit if you can @follow
       [Yes] Play a club --> @trick
       [No] Play any card --> @trick
-  Trick ends @trick
+  The trick ends @trick
     Highest card of the led suit wins @win
       Hearts have been broken? @broken
         [Yes] Hearts and the queen of spades may be led --> @lead

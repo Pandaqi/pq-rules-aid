@@ -26,6 +26,8 @@ The guesser closes their eyes @word
         [No] No point this round --> @end
   End the round @end
     Pass the guesser clockwise @rotate
-      [New word] --> @word
-  Thirteen points wins @win
+      Thirteen rounds played? @over
+        [Yes] The final score is your points --> @win
+        [No] [New word] --> @word
+  Final score @win
     [New game] --> @word

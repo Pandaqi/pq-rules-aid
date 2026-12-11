@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/363641/splendor-duel
 ---
 
 Take one action @action
-  [Take tokens] Take up to three different tokens --> @tokens
+  [Take tokens] Take up to three tokens --> @tokens
   [Buy a card] Pay its cost and take it --> @card
   [Reserve] Hold a card and take a gold --> @reserve
   Take tokens @tokens
@@ -29,7 +29,9 @@ Take one action @action
       [Yes] You win --> @stop
     Ten crowns? @crowns
       [Yes] You win --> @stop
+    Ten points in one colour? @colour
+      [Yes] You win --> @stop
     No win yet? @next
-      [Yes] The other player acts --> @action
+      [No] The other player acts --> @action
   Game over @stop
     [New game] --> @action

@@ -6,6 +6,17 @@
  */
 import { GameTree } from "../../src/index";
 import type { Direction } from "../../src/core";
+import { applyStaticLanguage, getLang, onLanguage, setLang, t, type Lang } from "./i18n";
+
+let lang: Lang = "en";
+
+interface GalleryVariant {
+  file: string;
+  title: string;
+  description: string;
+  tags: string[];
+  text: string;
+}
 
 interface GalleryGame {
   slug: string;
@@ -19,6 +30,8 @@ interface GalleryGame {
   source: string;
   file: string;
   direction: string;
+  variants?: Record<string, GalleryVariant>;
+  locales?: string[];
 }
 
 interface GalleryData {
@@ -26,10 +39,24 @@ interface GalleryData {
   heroSlug: string;
 }
 
+interface GameText {
+  title: string;
+  description: string;
+  tags: string[];
+  format: string;
+}
+
 interface GameMeta {
   slug: string;
   file: string;
   direction: string;
+  players: string;
+  time: string;
+  complexity: string;
+  texts: Record<string, string>;
+  files: Record<string, string>;
+  i18n: Record<string, GameText>;
+  lang: string;
 }
 
 interface EditorHandle {
@@ -79,8 +106,52 @@ function titleCase(value: string): string {
   return value ? value.charAt(0).toUpperCase() + value.slice(1) : value;
 }
 
+const TITLE_SUFFIX: Record<string, string> = {
+  turn: "één beurt",
+  round: "één ronde",
+  trick: "één slag",
+  deal: "één deal",
+  mission: "één missie",
+  word: "één woord",
+  visit: "één beurt",
+  room: "één kamer",
+  game: "één spel",
+  race: "één race",
+  card: "één kaart",
+  offer: "één bod",
+  proposal: "één voorstel",
+  action: "één actie",
+};
+
+/** The title after the colon is generic, so it can be Dutch without a full tree translation. */
+function localizedTitleFor(locale: string, title: string): string {
+  if (locale !== "nl") return title;
+  return title.replace(/: one ([a-z]+)$/i, (match, word: string) => {
+    const suffix = TITLE_SUFFIX[word.toLowerCase()];
+    return suffix ? `: ${suffix}` : match;
+  });
+}
+
+function localizedTitle(title: string): string {
+  return localizedTitleFor(lang, title);
+}
+
+function localized(game: GalleryGame): GalleryGame {
+  const variant = game.variants?.[lang];
+  if (variant) return { ...game, title: variant.title, tags: variant.tags ?? game.tags };
+  return { ...game, title: localizedTitle(game.title) };
+}
+
+function complexityLabel(value: string): string {
+  return t(lang, `filter.${value}`);
+}
+
 function rangeLabel(game: GalleryGame): string {
-  return `${humanRange(game.players)} players · ${humanRange(game.time)} min · ${titleCase(game.complexity)}`;
+  return `${humanRange(game.players)} ${t(lang, "filter.players").toLowerCase()} · ${humanRange(game.time)} ${t(lang, "game.min")} · ${complexityLabel(game.complexity)}`;
+}
+
+function setMetaDescription(text: string): void {
+  document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute("content", text);
 }
 
 // ---- theme ----------------------------------------------------------------
@@ -97,7 +168,7 @@ function applyTheme(mode: "light" | "dark"): void {
   const toggle = byId<HTMLButtonElement>("theme-toggle");
   if (!toggle) return;
   toggle.setAttribute("aria-pressed", String(mode === "dark"));
-  toggle.textContent = mode === "dark" ? "Light mode" : "Dark mode";
+  toggle.textContent = t(lang, mode === "dark" ? "theme.light" : "theme.dark");
 }
 
 function initTheme(): void {
@@ -123,13 +194,18 @@ async function mountPreview(host: HTMLElement, game: GalleryGame): Promise<void>
   host.dataset.previewMounted = "1";
   if (host.closest("[inert]")) return;
   try {
-    const response = await fetch(`/trees/${encodeURIComponent(game.file)}`);
-    if (!response.ok) return;
-    const text = await response.text();
+    let text = game.variants?.[lang]?.text;
+    if (!text) {
+      const response = await fetch(`/trees/${encodeURIComponent(game.file)}`);
+      if (!response.ok) return;
+      text = await response.text();
+    }
     new GameTree(host, {
       text,
       theme: "pandaqi",
       direction: game.direction as Direction,
+      locale: lang,
+      brief: true,
       toolbar: false,
       settings: false,
       persist: false,
@@ -233,7 +309,7 @@ function cardElement(game: GalleryGame): HTMLElement {
 
   const cta = document.createElement("span");
   cta.className = "card-cta";
-  cta.textContent = "View tree";
+  cta.textContent = t(lang, "card.view");
 
   body.append(title, meta, cta);
   link.append(preview, body);
@@ -268,21 +344,22 @@ function initIndex(): void {
     if (filters.players !== "any") params.set("players", filters.players);
     if (filters.time !== "any") params.set("time", filters.time);
     if (filters.complexity !== "any") params.set("complexity", filters.complexity);
+    if (lang !== "en") params.set("lang", lang);
     const query = params.toString();
     history.replaceState(null, "", query ? `?${query}` : location.pathname);
   };
 
   const render = (): void => {
     const filters = readFilters();
-    const visible = games.filter((game) => matches(game, filters));
+    const visible = games.map(localized).filter((game) => matches(game, filters));
     grid.replaceChildren(...visible.map(cardElement));
-    const noun = visible.length === 1 ? "tree" : "trees";
-    if (count) count.textContent = `${visible.length} ${noun}`;
+    const countKey = visible.length === 1 ? "gallery.count.one" : "gallery.count.many";
+    if (count) count.textContent = t(lang, countKey, { count: visible.length });
     if (empty) empty.hidden = visible.length > 0;
     writeURL(filters);
     watchPreviews(
       [...grid.querySelectorAll<HTMLElement>(".card-preview")],
-      games,
+      visible,
     );
   };
 
@@ -317,16 +394,32 @@ function initIndex(): void {
   form?.addEventListener("submit", (event) => event.preventDefault());
   byId("filter-clear")?.addEventListener("click", reset);
   byId("empty-clear")?.addEventListener("click", reset);
+  onLanguage((next) => {
+    lang = next;
+    render();
+  });
 }
+
+let heroTree: GameTree | undefined;
 
 function initHero(): void {
   const host = byId("pq-hero");
   const source = textOf<HTMLScriptElement>("pq-hero-source");
   if (!host || !source.trim()) return;
   try {
-    new GameTree(host, {
-      text: decodeSource(source),
+    const data = readJSON<GalleryData>("pq-gallery-data");
+    const hero = data?.games.find((game) => game.slug === data.heroSlug);
+    const base = decodeSource(source);
+    const texts: Record<string, string> = { en: base };
+    for (const [key, variant] of Object.entries(hero?.variants ?? {})) {
+      if (variant.text) texts[key] = variant.text;
+    }
+    heroTree = new GameTree(host, {
+      text: texts[lang] ?? base,
+      texts,
+      locale: lang,
       theme: "pandaqi",
+      brief: true,
       toolbar: false,
       settings: false,
       persist: false,
@@ -339,6 +432,16 @@ function initHero(): void {
   }
 }
 
+function applyPageMeta(): void {
+  if (document.body.classList.contains("page-home")) {
+    document.title = t(lang, "meta.title");
+    setMetaDescription(t(lang, "meta.description"));
+  } else if (document.body.classList.contains("page-404")) {
+    document.title = t(lang, "notfound.meta");
+    setMetaDescription(t(lang, "notfound.description"));
+  }
+}
+
 // ---- game page ------------------------------------------------------------
 
 function mountGame(): void {
@@ -347,11 +450,23 @@ function mountGame(): void {
   if (!host || !source.trim()) return;
 
   const meta = readJSON<GameMeta>("pq-game-meta");
+  const texts: Record<string, string> = { ...(meta?.texts ?? {}) };
+  if (!texts.en) texts.en = source;
+  const files: Record<string, string> = { ...(meta?.files ?? {}) };
+  if (!files.en) files.en = meta?.file ?? "";
+  const activeText = (): string => texts[lang] ?? texts.en ?? source;
+  const activeFile = (): string => files[lang] ?? files.en ?? "";
+  const baseTitle = byId("pq-game-title")?.textContent?.trim() ?? "";
   const tree = new GameTree(host, {
-    text: source,
+    text: activeText(),
+    texts,
+    locale: lang,
     theme: "pandaqi",
-    direction: (meta?.direction ?? "down") as Direction,
+    direction: (window.matchMedia("(max-width: 720px)").matches
+      ? "right"
+      : (meta?.direction ?? "down")) as Direction,
     height: "70vh",
+    brief: true,
     persist: false,
   });
 
@@ -359,38 +474,116 @@ function mountGame(): void {
   const say = (message: string): void => {
     if (status) status.textContent = message;
   };
+  const detail = byId<HTMLButtonElement>("detail-tree");
+  const hint = byId<HTMLElement>("pq-tree-hint");
+  const sourceText = byId<HTMLPreElement>("pq-source-text");
+  const edit = byId<HTMLButtonElement>("edit-tree");
+  let stopEditing: (() => void) | undefined;
+
+  const syncDetail = (): void => {
+    if (detail) detail.textContent = t(lang, tree.isBrief ? "game.brief" : "game.full");
+    if (hint) hint.hidden = !tree.isBrief;
+  };
+
+  const syncSource = (): void => {
+    const file = activeFile();
+    const ext = file.endsWith(".md") ? "gametree.md" : "gametree";
+    const href = file ? `/trees/${encodeURIComponent(file)}` : "#";
+    for (const id of ["download-tree", "source-download"]) {
+      const link = byId<HTMLAnchorElement>(id);
+      if (!link) continue;
+      link.href = href;
+      link.textContent = t(lang, "game.download", { ext });
+    }
+    if (sourceText) sourceText.textContent = activeText();
+  };
+
+  const applyLanguage = (next: Lang): void => {
+    const info =
+      meta?.i18n?.[next] ??
+      meta?.i18n?.en ?? {
+        title: baseTitle,
+        description: t(next, "meta.description"),
+        tags: [],
+        format: "outline",
+      };
+    const hasTranslation = !!meta?.i18n?.[next];
+    const title = hasTranslation ? info.title || baseTitle : localizedTitleFor(next, baseTitle);
+    const titleNode = byId("pq-game-title");
+    if (titleNode) titleNode.textContent = title;
+    const crumb = byId("pq-game-crumb");
+    if (crumb) crumb.textContent = title;
+    const printTitle = byId("print-title");
+    if (printTitle) printTitle.textContent = title;
+    const printSummary = byId("print-summary");
+    if (printSummary && meta) {
+      printSummary.textContent = `${humanRange(meta.players)} ${t(next, "filter.players").toLowerCase()} · ${humanRange(meta.time)} ${t(next, "game.min")} · ${t(next, `filter.${meta.complexity}`)}`;
+    }
+    document.title = `${title} - Pandaqi Game Trees`;
+    setMetaDescription(info.description);
+    const format = t(next, `game.format.${info.format || "outline"}`);
+    const eyebrow = byId("pq-game-eyebrow");
+    if (eyebrow) eyebrow.textContent = t(next, "game.eyebrow", { format });
+    const complexity = byId("pq-game-complexity");
+    if (complexity && meta?.complexity) complexity.textContent = t(next, `filter.${meta.complexity}`);
+    const syntax = byId("pq-game-syntax");
+    if (syntax) syntax.textContent = format;
+    const tags = byId("pq-game-tags");
+    if (tags) {
+      tags.replaceChildren(
+        ...(info.tags ?? []).map((tag: string) => {
+          const span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = tag;
+          return span;
+        }),
+      );
+    }
+    const langNote = byId("pq-tree-lang-note");
+    if (langNote) langNote.hidden = next === "en" || !!texts[next];
+    syncDetail();
+    syncSource();
+    if (edit) edit.textContent = t(next, stopEditing ? "game.done" : "game.edit");
+  };
+
+  syncSource();
+  applyLanguage(lang);
+
+  detail?.addEventListener("click", () => {
+    tree.setBrief(!tree.isBrief);
+    syncDetail();
+    say(tree.isBrief ? t(lang, "game.shortHint") : "");
+  });
 
   byId<HTMLButtonElement>("play-tree")?.addEventListener("click", () => {
+    if (tree.isBrief) {
+      tree.setBrief(false);
+      syncDetail();
+    }
     tree.play();
-    say("Walk the tree: choose an outcome at each step.");
+    say(t(lang, "status.walk"));
   });
 
   byId<HTMLButtonElement>("print-tree")?.addEventListener("click", () => {
     tree.print();
-    say("The print dialog shows one page.");
+    say(t(lang, "status.print"));
   });
-
-  const sourceText = byId<HTMLPreElement>("pq-source-text");
-  if (sourceText) sourceText.textContent = source;
 
   byId<HTMLButtonElement>("copy-source")?.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(source);
-      say("Source copied.");
+      await navigator.clipboard.writeText(activeText());
+      say(t(lang, "status.copied"));
     } catch {
-      say("Copy failed. Select the text in the source block.");
+      say(t(lang, "status.copyFailed"));
     }
   });
-
-  const edit = byId<HTMLButtonElement>("edit-tree");
-  let stopEditing: (() => void) | undefined;
 
   const endEditing = (): void => {
     stopEditing?.();
     stopEditing = undefined;
     document.body.classList.remove("is-editing");
-    if (edit) edit.textContent = "Edit";
-    say("Editing is local only. Download the file to keep your changes.");
+    if (edit) edit.textContent = t(lang, "game.edit");
+    say(t(lang, "status.editing"));
   };
 
   edit?.addEventListener("click", async () => {
@@ -399,36 +592,60 @@ function mountGame(): void {
       return;
     }
     edit.disabled = true;
-    say("Loading the editor…");
+    say(t(lang, "status.loadingEditor"));
     try {
       const module = (await import("../../src/editor")) as unknown as EditorModule;
       if (typeof module.enableEditing !== "function") {
-        say("The editor is not part of this build yet. Download the source and edit it as text.");
+        say(t(lang, "status.noEditor"));
         return;
       }
-      const editor = module.enableEditing(tree, { text: source, storage: true });
+      const editor = module.enableEditing(tree, { text: activeText(), storage: true });
       stopEditing = () => {
         editor.disable?.();
       };
       editor.enable?.();
       document.body.classList.add("is-editing");
-      edit.textContent = "Done";
-      say("Editing is local only. Download the file to keep your changes.");
+      edit.textContent = t(lang, "game.done");
+      say(t(lang, "status.editing"));
     } catch {
-      say("The editor could not be loaded. You can still download the source.");
+      say(t(lang, "status.editorFailed"));
     } finally {
       edit.disabled = false;
     }
+  });
+
+  onLanguage((next) => {
+    lang = next;
+    tree.setLocale(next);
+    applyLanguage(next);
   });
 }
 
 // ---- boot -----------------------------------------------------------------
 
 function boot(): void {
+  lang = getLang();
+  const toggle = byId<HTMLSelectElement>("lang-toggle");
+  if (toggle) {
+    toggle.value = lang;
+    toggle.addEventListener("change", () => {
+      const next = toggle.value;
+      if (next === "en" || next === "nl") setLang(next);
+    });
+  }
+  applyStaticLanguage(lang);
+  applyPageMeta();
   initTheme();
   initHero();
   if (document.body.classList.contains("page-home")) initIndex();
   if (document.body.classList.contains("page-game")) mountGame();
+  onLanguage((next) => {
+    lang = next;
+    applyStaticLanguage(lang);
+    applyPageMeta();
+    applyTheme(currentTheme());
+    heroTree?.setLocale(lang);
+  });
 }
 
 if (document.readyState === "loading") {

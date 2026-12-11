@@ -21,7 +21,8 @@ test("the core export exists and has no parser", () => {
 });
 
 test("messages fall back to English and fill placeholders", () => {
-  expect(getMessages("nl")).toBe(en);
+  expect(getMessages("nl").locale).toBe("nl");
+  expect(getMessages("xx")).toBe(en);
   expect(getMessages("en-GB")).toBe(en);
   expect(formatMessage("Line {line}: {message}", { line: 3, message: "bad" })).toBe("Line 3: bad");
   expect(formatMessage("Keep {unknown}", {})).toBe("Keep {unknown}");

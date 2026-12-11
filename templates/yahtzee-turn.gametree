@@ -22,12 +22,12 @@ Roll all five dice @roll
       [Score] Write the value in an open box --> @end
       [Cross out] Write zero and block the box --> @end
   End your turn @end
-    Did you score 63 or more in the upper section? @bonus
-      [Yes] Bonus 35 points --> @next
-      [No] --> @next
-  Next turn @next
     Every box filled? @over
-      [Yes] Add the totals --> @winner
+      [Yes] Add the totals --> @final
       [No] The next player rolls --> @roll
+  Final score @final
+    Upper section 63 or more? @bonus
+      [Yes] Add the 35 point bonus --> @winner
+      [No] --> @winner
   Highest score wins @winner
     [New game] --> @roll

@@ -18,6 +18,7 @@ const COMPLEXITIES = new Set(["light", "medium", "heavy"]);
 const FORMATS = new Set(["outline", "headings"]);
 const DIRECTIONS = new Set(["down", "right", "up", "left"]);
 const GRAPH_WARNINGS = new Set(["W_UNREACHABLE", "W_NO_OUTCOMES", "W_DUP_EDGE", "W_FORMAT_FALLBACK"]);
+const VARIANT = /^(.+)\.([a-z]{2})\.gametree(\.md)?$/;
 
 /** Lowercase, ASCII, hyphenated. The same rule as the parser's auto IDs. */
 export function slugify(value) {
@@ -41,6 +42,17 @@ export function templateFiles(directory) {
     .sort((a, b) => a.localeCompare(b));
 }
 
+/** `wingspan-turn.nl.gametree` -> base `wingspan-turn.gametree`, locale `nl`. */
+export function variantOfFile(file) {
+  const match = VARIANT.exec(file);
+  if (!match) return undefined;
+  return { base: `${match[1]}.gametree${match[3] ?? ""}`, locale: match[2] };
+}
+
+export function isLocaleVariant(file) {
+  return variantOfFile(file) !== undefined;
+}
+
 function asRange(value) {
   const [low, high] = String(value).split("-").map(Number);
   return { min: low, max: Number.isFinite(high) ? high : low };
@@ -52,6 +64,7 @@ function asRange(value) {
  */
 export function readTemplate(directory, file) {
   const text = readFileSync(join(directory, file), "utf8");
+  const variant = variantOfFile(file);
   const problems = [];
   let doc;
   let diagnostics = [];
@@ -150,16 +163,28 @@ export function readTemplate(directory, file) {
     description: (meta.description ?? "").trim(),
   };
 
-  return { file, text, doc, diagnostics, entry, problems };
+  return { file, text, doc, diagnostics, entry, problems, locale: variant?.locale, baseFile: variant?.base };
 }
 
 /** Every template plus every problem, unsorted. Build and tests share this. */
 export function buildManifest(directory = GALLERY_DIR) {
   const records = templateFiles(directory).map((file) => readTemplate(directory, file));
   const problems = records.flatMap((record) => record.problems);
-  const slugs = new Map();
+  const baseRecords = records.filter((record) => record.entry && !record.locale);
+  const locales = new Map(baseRecords.map((record) => [record.file, []]));
+
   for (const record of records) {
-    if (!record.entry) continue;
+    if (!record.locale || !record.entry) continue;
+    const group = locales.get(record.baseFile);
+    if (!group) {
+      problems.push(`${record.file}: no base file ${record.baseFile} for this translation`);
+      continue;
+    }
+    group.push(record);
+  }
+
+  const slugs = new Map();
+  for (const record of baseRecords) {
     const existing = slugs.get(record.entry.slug);
     if (existing) {
       problems.push(`${record.file}: slug "${record.entry.slug}" is also used by ${existing}`);
@@ -167,9 +192,24 @@ export function buildManifest(directory = GALLERY_DIR) {
       slugs.set(record.entry.slug, record.file);
     }
   }
-  const entries = records
-    .filter((record) => record.entry)
-    .map((record) => record.entry)
+
+  const entries = baseRecords
+    .map((record) => {
+      const variants = {};
+      for (const variant of locales.get(record.file) ?? []) {
+        if (!variant.entry) continue;
+        variants[variant.locale] = {
+          file: variant.file,
+          title: variant.entry.title,
+          description: variant.entry.description,
+          tags: variant.entry.tags,
+          text: variant.text,
+        };
+      }
+      const entry = { ...record.entry, variants };
+      if (Object.keys(variants).length) entry.locales = ["en", ...Object.keys(variants)];
+      return entry;
+    })
     .sort((a, b) => a.title.localeCompare(b.title));
   return { records, entries, problems };
 }

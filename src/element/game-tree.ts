@@ -17,6 +17,8 @@ export const GAME_TREE_ATTRIBUTES = [
   "motion",
   "format",
   "rulebook",
+  "brief",
+  "loopbacks",
 ];
 
 // Keeps the module importable in Node and Bun; the class is only used after
@@ -95,6 +97,10 @@ export class GameTreeElement extends ElementBase {
     else if (name === "toolbar") this.instance.setToolbarVisible(readBoolean(this, "toolbar"));
     else if (name === "settings") this.instance.setSettingsVisible(readBoolean(this, "settings"));
     else if (name === "rulebook") this.toggleAttribute("data-gametree-rulebook", newValue !== null);
+    else if (name === "brief") this.instance.setBrief(readBoolean(this, "brief", false));
+    else if (name === "loopbacks") {
+      this.instance.setSettings({ loopbacks: newValue === "full" ? "full" : "auto" });
+    }
   }
 
   /** Plain light-DOM text, read once before the first mount. */
@@ -109,6 +115,7 @@ export class GameTreeElement extends ElementBase {
     const src = this.getAttribute("src") ?? undefined;
     const format = this.getAttribute("format");
     const options: GameTreeOptions = {
+      src,
       text,
       filename: this.getAttribute("data-filename") ?? src,
       format: format === "outline" || format === "headings" ? (format as Format) : undefined,
@@ -127,6 +134,13 @@ export class GameTreeElement extends ElementBase {
       settings: readBoolean(this, "settings"),
       height: this.getAttribute("height") ?? undefined,
       title: this.getAttribute("title") ?? undefined,
+      brief: this.hasAttribute("brief") ? readBoolean(this, "brief", false) : undefined,
+      loopbacks:
+        this.getAttribute("loopbacks") === "full"
+          ? "full"
+          : this.getAttribute("loopbacks") === "auto"
+            ? "auto"
+            : undefined,
       settingsKey: src,
       rulebook: this.hasAttribute("rulebook"),
       silentErrors: this.hasAttribute("data-silent-errors"),
@@ -134,26 +148,6 @@ export class GameTreeElement extends ElementBase {
     this.instance = new GameTree(this, options);
     this.dataset.pqMounted = "";
     this.setAttribute("data-mounted", "");
-    if (src && text === undefined) {
-      const token = ++this.loadToken;
-      this.setAttribute("aria-busy", "true");
-      void this.instance
-        .loadSource(src, {
-          format: this.getAttribute("format") === "outline" || this.getAttribute("format") === "headings"
-            ? (this.getAttribute("format") as Format)
-            : undefined,
-        })
-        .catch((error) => {
-          if (token !== this.loadToken) return;
-          if (this.hasAttribute("data-silent-errors")) {
-            this.instance?.clearError();
-            console.error("[pq-gametrees]", error);
-          }
-        })
-        .finally(() => {
-          if (token === this.loadToken) this.setAttribute("aria-busy", "false");
-        });
-    }
   }
 
   private reload(): void {

@@ -1,48 +1,72 @@
----
-layout: home
+# PQ Gametrees
 
-hero:
-  name: PQ Gametrees
-  text: Follow one turn. Skip the wall of text.
-  tagline: Decision trees and connected diagrams for game rules. Write text, get a clear tree you can read, print, walk and edit in the page.
-  image:
-    src: /screenshot.png
-    alt: The Catan turn tree in the gallery
-  actions:
-    - theme: brand
-      text: Get started
-      link: /guide/getting-started
-    - theme: alt
-      text: Open the gallery
-      link: https://gametrees.pandaqi.com
+Write a game's turn as a short text file.
+Get a clean tree you can read, print, walk and edit in the page.
 
-features:
-  - title: Two syntaxes, one graph
-    details: Write an outline or Markdown headings. Jumps use -->, labels use [yes]. Both forms parse to the same graph.
-  - title: Built for the page
-    details: A web component, a programmatic class, a global bundle and a Hugo shortcode. The core has no parser, so non-game pages stay small.
-  - title: Read, walk, print
-    details: Hover and trace, a step-by-step walk with keyboard support, one-page print, SVG and PNG export, and reduced motion.
-  - title: Edit in place
-    details: Enter edit mode, drag nodes, drag the round handle to link two nodes, type inline, undo, and download or share the text.
-  - title: Not only game trees
-    details: The generic core draws org charts, process flows and lore graphs. Presets add kinds, shapes, icons and messages.
-  - title: No new dependencies
-    details: The package is plain TypeScript and SVG. The gallery and docs are static builds; there is no server.
----
+This works for board game rules, but the core is a general diagram engine.
+You can also draw an org chart, a process flow or a lore map.
 
-## Thirty seconds
+[Read the quickstart](/guide/getting-started) · [Open the gallery](https://gametrees.pandaqi.com)
 
-```ts
-import { GameTree } from "@pandaqi/pq-gametrees";
+## Start with a file
 
-const tree = new GameTree(document.querySelector("#tree"), {
-  text: "Your turn begins\n  Roll the dice\n    Rolled a 7? @seven\n      [yes] Move the robber --> @act\n  Take one action @act",
-});
+Create a file called `turn.gametree`:
+
+```text
+What do you want to do? @turn
+  Roll the dice
+    Rolled a 7? @seven
+      [yes] Move the robber --> @action
+      [no] Produce resources --> @action
+  Take one action @action
+    End your turn
+      [Next player] --> @turn
 ```
 
-The tree mounts, fits its container, follows the theme tokens and offers read and walk
-modes. Add `import "@pandaqi/pq-gametrees/style.css"` once in your app.
+- Indentation makes children.
+- `@id` names a step.
+- `[yes]` labels a choice.
+- `-->` jumps to another step.
 
-See [Getting started](/guide/getting-started) for the element form and the parser, or
-[the syntax](/guide/syntax) for every format rule.
+You can also write Markdown headings.
+Both forms make the same graph.
+
+```markdown
+# turn: What do you want to do?
+## Roll the dice
+### seven: Rolled a 7?
+#### [yes] Move the robber --> @action
+```
+
+## Put it on a page
+
+```ts
+import { GameTree } from "@pandaqi/pq-gametrees"
+import "@pandaqi/pq-gametrees/style.css"
+
+const tree = new GameTree(document.querySelector("#tree")!, {
+  src: "/trees/turn.gametree",
+})
+```
+
+That is the whole setup.
+The tree fills its container and reacts to size changes.
+
+## What you get
+
+- Read mode with hover, a detail card and an outline list.
+- Walk mode with one choice at a time and keyboard support.
+- A short view that keeps the first choices and tags the rest.
+- Short loopback stubs instead of long arrows across the tree.
+- One-page print, SVG and PNG export.
+- Edit mode with drag, resize, inline text, undo, drafts and share links.
+- Friendly Pandaqi and neutral themes, custom themes in CSS, and light or dark tokens.
+- English and Dutch interface, plus one tree file per language.
+- A generic core for diagrams that are not game trees.
+
+## Where to go next
+
+- [Quickstart](/guide/getting-started): a tree on your page in a few minutes.
+- [Write a tree](/guide/syntax): every syntax rule with short examples.
+- [pq-rulebook and pandaqi.com](/guide/pandaqi): connect a tree to a rulebook.
+- [API reference](/reference/api): every option, method and event.

@@ -27,11 +27,11 @@ Play cards under living suspects @play
       A murdered suspect is turned facedown --> @eliminate
   Resolve the murder @eliminate
     Your secret suspect died? @out
-      [Yes] You are out --> @end
-      [No] Refill your hand to 4 --> @end
+      [Yes] You are out --> @check
+      [No] Refill your hand to 4 --> @check
   Check the players @check
     One player left? @win
       [Yes] That player wins --> @stop
-      [No] The next player acts --> @play
+      [No] --> @end
   Game over @stop
     [New game] --> @play

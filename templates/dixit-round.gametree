@@ -19,8 +19,8 @@ The storyteller gives a clue @teller
         Everyone else votes for the storyteller's card @vote
   Score the votes @score
     Storyteller's card found by some but not all? @normal
-      [Yes] Storyteller and correct voters score 3 --> @next
-      [No] Everyone else scores 2, or the storyteller gains nothing --> @next
+      [Yes] Storyteller and correct voters score 3 --> @bonus
+      [No] Everyone else scores 2 and the storyteller scores 0 --> @bonus
     A player's card wins votes? @bonus
       [Yes] That player scores 1 per vote --> @next
       [No] --> @next

@@ -12,23 +12,31 @@ tags: drafting, cards, civilization
 source: https://www.rprod.com/en/games/7-wonders
 ---
 
-Your turn begins @turn
+It is your turn. @turn
   Look at your hand @look
-    Choose one card @choose
+    What do you want to do with your card? @choose
       [build] Build it --> @build
-      [discard] Discard it for coins --> @coins
+      [discard] Discard it for three coins --> @coins
       [wonder] Build a wonder stage --> @wonder
   Build the card @build
-    Pay its cost to your neighbours @pay
+    Pay its cost to the bank, and to neighbours for their resources @pay
       [can pay] Place the card --> @pass
       [cannot pay] Choose another card --> @choose
-  Discard for coins @coins
-    Take three coins --> @pass
+  Discard for three coins @coins
+    Take the coins --> @pass
   Build a wonder stage @wonder
     Pay the stage cost --> @pass
   Pass the hand @pass
-    Which direction? @direction
-      [age 1] Pass left --> @end
-      [age 2] Pass right --> @turn
-  End of the age @end
-    [Next age] --> @turn
+    [Age 1] Pass left --> @end
+    [Age 2] Pass right --> @end
+    [Age 3] Pass left --> @end
+  End of the turn @end
+    Sixth card played in this age? @age
+      [Yes] Resolve military conflict --> @ageend
+      [No] The next player chooses --> @turn
+  Resolve the age @ageend
+    Third age? @last
+      [Yes] Score military, coins, wonders, civilian, science and guilds --> @score
+      [No] Deal the next age --> @turn
+  Final score @score
+    [New game] --> @turn

@@ -18,10 +18,10 @@ Roll the dice @roll
       Which dice score? @pick
         [A one] 100 points --> @bank
         [A five] 50 points --> @bank
-        [Three of a kind] 1000 points, doubled for four or more --> @bank
+        [Three of a kind] 1000 for ones, face value x100 otherwise --> @bank
         [A straight] 1500 points --> @bank
   Bank or roll again? @bank
-    [Roll] Set aside dice and roll the rest --> @set
+    [Roll] Roll the remaining dice @reroll
       No scoring dice? @bust
         [Yes] You lose this turn's points --> @end
         [No] --> @set
