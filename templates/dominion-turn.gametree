@@ -1,0 +1,30 @@
+---
+title: "Dominion: one turn"
+slug: dominion-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 30
+complexity: medium
+tags: deck-building, cards, engine
+source: https://www.riograndegames.com/games/dominion/
+---
+
+Start your turn @turn
+  Action phase @actions {note: "You start with one action. Cards can give you more."}
+    Play an action card @action
+      [more] Play another action --> @action
+      [done] Go to the buy phase --> @buy
+  Treasure phase @treasure
+    Play treasure cards @coins
+      Count your coins --> @buy
+  Buy phase @buy
+    Buy one card @pick
+      [buy] Pay its cost and discard it --> @cleanup
+      [skip] Keep your coins --> @cleanup
+  Clean up @cleanup
+    Discard your hand and draw five --> @end
+  End your turn @end
+    [Next player] --> @turn

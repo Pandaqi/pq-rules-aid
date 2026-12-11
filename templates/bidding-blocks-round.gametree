@@ -1,0 +1,34 @@
+---
+title: "Bidding Blocks: one round"
+slug: bidding-blocks-round
+format: outline
+start: deal
+theme: pandaqi
+direction: right
+players: 3-6
+time: 30
+complexity: medium
+tags: bidding, tricks, building
+source: https://pandaqi.com/bidding-blocks/rules/
+---
+
+Deal eight cards @deal
+  Bid or pass @bid {note: "Write BID / CARDS: your guess and how many cards you held."}
+    [bid] Say how many challenges you will win --> @play
+    [pass] Wait for the next card --> @deal
+  Play a challenge @play
+    [together] Everyone plays facedown at once --> @win
+    [in-turn] Play in order on top of the last card --> @win
+  Who wins the challenge? @win
+    [highest number] The highest matching card wins --> @next
+    [last card] The last card played wins --> @next
+  Next challenge @next
+    Cards left? @left
+      [yes] Winner becomes the dealer --> @play
+      [no] Score the round --> @score
+  Score the round @score
+    Match your bid? @match
+      [exactly] 100 points, divided by your cards --> @end
+      [off by one] 50 points, divided by your cards --> @end
+      [worse] No points --> @end
+  End the round @end

@@ -1,0 +1,34 @@
+---
+title: "Coup: one turn"
+slug: coup-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20
+complexity: light
+tags: bluff, deduction, cards
+source: https://indieboardsandcards.com/our-games/coup/
+---
+
+Take an action @turn
+  Choose one action @choose {note: "You may claim any character action, even without that card."}
+    [income] Take one coin --> @end
+    [foreign aid] Take two coins --> @aid
+    [coup] Pay seven coins and remove a card --> @end
+    [character] Claim a character action --> @claim
+  Take foreign aid @aid
+    Anyone block? @block
+      [yes] No coins this turn --> @end
+      [no] Take two coins --> @end
+  Claim a character @claim
+    Anyone challenge? @challenge
+      [yes] Reveal the card --> @reveal
+      [no] Resolve the action --> @end
+  Reveal the card @reveal
+    Was the claim true? @truth
+      [yes] The challenger loses a card --> @end
+      [no] You lose a card --> @end
+  End your turn @end
+    [Next player] --> @turn

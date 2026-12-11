@@ -11,7 +11,9 @@ export type EdgeStyle = "curve" | "orthogonal" | "straight";
 export type EdgeDash = "solid" | "dashed" | "dotted";
 export type Arrow = "end" | "both" | "none";
 export type Port = "auto" | "top" | "right" | "bottom" | "left";
-export type Shape = "rounded" | "chamfer" | "pill" | "ellipse" | "diamond" | "none";
+/** The six built-in shapes. A host may add a custom name through the render `shapes` map. */
+export type BuiltinShape = "rounded" | "chamfer" | "pill" | "ellipse" | "diamond" | "none";
+export type Shape = BuiltinShape | (string & {});
 export type MediaPosition = "left" | "top" | "background";
 
 export const DIRECTIONS = ["down", "right", "up", "left"] as const;

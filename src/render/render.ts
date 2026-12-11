@@ -36,6 +36,8 @@ export interface RenderOptions {
    * coordinates: (0,0) is the top-left corner of the box.
    */
   shapes?: Record<string, (box: NodeBox) => string>;
+  /** Custom icon tokens, drawn on the 24×24 grid. A token can also be an image URL. */
+  icons?: Record<string, string | string[]>;
   theme?: string;
   messages?: Partial<Messages>;
   /** Test and iframe hook. Defaults to globalThis.document. */
@@ -54,6 +56,7 @@ interface Metrics {
   style: TextStyle;
   mediaGap: number;
   radius: number;
+  icons: Record<string, string[]>;
 }
 
 let clipCounter = 0;
@@ -67,10 +70,15 @@ function activeDocument(options: RenderOptions): Document {
 }
 
 function metricsOf(options: RenderOptions): Metrics {
+  const icons: Record<string, string[]> = {};
+  for (const [token, value] of Object.entries(options.icons ?? {})) {
+    icons[token] = Array.isArray(value) ? value : [value];
+  }
   return {
     style: { ...DEFAULT_TEXT_STYLE, ...options.textStyle },
     mediaGap: options.mediaGap ?? 8,
     radius: options.radius ?? 8,
+    icons,
   };
 }
 
@@ -131,12 +139,13 @@ function appendIcon(
   y: number,
   size: number,
   className: string,
+  icons: Record<string, string[]> = {},
 ): void {
   if (isIconUrl(token)) {
     appendImage(document, parent, token, x, y, size, size, className, undefined, true);
     return;
   }
-  const paths = iconPaths(token);
+  const paths = icons[token] ?? iconPaths(token);
   if (!paths) return;
   const group = svgElement(document, "g");
   group.setAttribute("class", className);
@@ -239,6 +248,7 @@ function drawMedia(
       y + (height - size) / 2,
       size,
       "pq-node-icon",
+      metrics.icons,
     );
   }
 }
@@ -498,7 +508,16 @@ export function render(
       labelGroup.append(pill);
 
       if (icon) {
-        appendIcon(document, labelGroup, icon, -width / 2 + 8, -iconSize / 2, iconSize, "pq-edge-icon");
+        appendIcon(
+          document,
+          labelGroup,
+          icon,
+          -width / 2 + 8,
+          -iconSize / 2,
+          iconSize,
+          "pq-edge-icon",
+          metrics.icons,
+        );
       }
 
       const text = svgElement(document, "text");

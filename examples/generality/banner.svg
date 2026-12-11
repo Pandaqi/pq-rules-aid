@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 32" role="img" aria-label="Release banner">
+  <rect width="96" height="32" fill="#dbe6f2"/>
+  <circle cx="74" cy="10" r="6" fill="#f2c94c"/>
+  <path d="M0 32 L22 12 L40 26 L56 16 L78 32 Z" fill="#7fa3c9"/>
+  <path d="M0 32 L16 22 L34 32 Z" fill="#5a7fa8"/>
+  <path d="M52 32 L70 22 L96 32 Z" fill="#5a7fa8"/>
+</svg>

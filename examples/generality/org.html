@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees — org chart (generality proof)</title>
+    <link rel="stylesheet" href="../../dist/style.css" />
+    <link rel="stylesheet" href="shell.css" />
+    <style>
+      /* The org chart uses the pandaqi theme; only the demo marks a lead and a
+         remote person, and those are plain node classes, not new tokens. */
+      .pq-node.is-lead .pq-node-media {
+        outline: 3px solid var(--pq-tree-accent);
+        outline-offset: 1px;
+      }
+
+      .pq-node.is-remote .pq-node-media-bg {
+        stroke-dasharray: 3 3;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#tree">Skip to the chart</a>
+    <main class="shell">
+      <header class="head">
+        <div>
+          <h1>Org chart</h1>
+          <p class="lede">
+            Twelve people, three levels, and one matrix role with two managers. Built by hand
+            from a <code>GraphDoc</code>, with no parser and no game preset. The pandaqi theme
+            draws it without a custom palette.
+          </p>
+        </div>
+        <div class="actions">
+          <button type="button" id="fit">Fit</button>
+          <button type="button" id="view-tree" aria-pressed="true">Tree</button>
+          <button type="button" id="view-list" aria-pressed="false">List</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div id="tree" class="pq-tree"></div>
+      </div>
+
+      <p class="status" id="status" role="status">Loading the chart…</p>
+      <p class="note">
+        <strong>Departments are visual only.</strong> A group box draws around its members and
+        leaves every rank unchanged. The merge is two incoming edges into one person, not a
+        hidden parent.
+      </p>
+    </main>
+
+    <script type="module">
+      import { Diagram, findOverlaps, incoming } from "../../dist/core.js";
+
+      const status = document.getElementById("status");
+      const response = await fetch("./org-data.json");
+      const doc = await response.json();
+
+      const tree = new Diagram(document.getElementById("tree"), {
+        doc,
+        title: "Product and engineering org chart",
+        direction: "down",
+        theme: "pandaqi",
+        height: "min(72vh, 760px)",
+        persist: false,
+      });
+
+      function report() {
+        const result = tree.layoutResult;
+        const overlaps = result ? findOverlaps(result.boxes) : [];
+        const groups = result?.groups?.length ?? 0;
+        const managers = incoming(doc, "pm").length;
+        const view = tree.view === "list" ? "list view" : "tree view";
+        status.textContent =
+          `${doc.nodes.length} nodes, ${doc.edges.length} edges, ${groups} group boxes, ` +
+          `${overlaps.length} overlaps, ${managers} managers for the matrix role (${view}).`;
+        if (overlaps.length) {
+          status.textContent += ` Overlap: ${overlaps.map((pair) => pair.a + "/" + pair.b).join(", ")}.`;
+        }
+      }
+
+      document.getElementById("fit").addEventListener("click", () => {
+        tree.fit();
+      });
+
+      const treeButton = document.getElementById("view-tree");
+      const listButton = document.getElementById("view-list");
+      function showView(view) {
+        tree.setView(view);
+        treeButton.setAttribute("aria-pressed", String(view === "tree"));
+        listButton.setAttribute("aria-pressed", String(view === "list"));
+        report();
+      }
+      treeButton.addEventListener("click", () => showView("tree"));
+      listButton.addEventListener("click", () => showView("list"));
+
+      report();
+      window.__org = { tree, doc, report };
+    </script>
+  </body>
+</html>

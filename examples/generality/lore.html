@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees — lore graph (generality proof)</title>
+    <link rel="stylesheet" href="../../dist/style.css" />
+    <link rel="stylesheet" href="shell.css" />
+    <style>
+      /* A host dark theme, defined only in this page. */
+      .pq-tree[data-theme="lore"] {
+        --pq-tree-surface: #17131f;
+        --pq-tree-surface-2: #221c2e;
+        --pq-tree-overlay: rgb(6 4 10 / 0.7);
+        --pq-tree-ink: #ece5f6;
+        --pq-tree-muted: #bdb0cf;
+        --pq-tree-inverse: #17131f;
+        --pq-tree-accent: #c9a4f5;
+        --pq-tree-accent-strong: #e0c8ff;
+        --pq-tree-on-accent: #1b1326;
+        --pq-tree-focus: #e0c8ff;
+        --pq-tree-success: #9fe3b6;
+        --pq-tree-warning: #f0cf9a;
+        --pq-tree-danger: #f2a6a6;
+        --pq-tree-node-bg: #241d31;
+        --pq-tree-node-border: #4a3c60;
+        --pq-tree-node-border-strong: #6d5a8c;
+        --pq-tree-node-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.5);
+        --pq-tree-decision-bg: #2c2340;
+        --pq-tree-decision-border: #c9a4f5;
+        --pq-tree-end-bg: #241d31;
+        --pq-tree-media-bg: #2f2740;
+        --pq-tree-edge: #a08cc0;
+        --pq-tree-edge-muted: #6d5a8c;
+        --pq-tree-label-bg: #241d31;
+        --pq-tree-label-border: #4a3c60;
+        --pq-tree-group-bg: #1e1829;
+        --pq-tree-group-border: #4a3c60;
+        --pq-tree-group-ink: #d8cbe8;
+        --pq-tree-toolbar-bg: #1c1626;
+        --pq-tree-toolbar-ink: #ece5f6;
+        --pq-tree-button-bg: #2c2340;
+        --pq-tree-button-hover: #3a2e52;
+        --pq-tree-panel-bg: #1c1626;
+        --pq-tree-panel-border: #4a3c60;
+        --pq-tree-panel-ink: #ece5f6;
+      }
+
+      .pq-tree[data-theme="lore"] .pq-toolbar,
+      .pq-tree[data-theme="lore"] .pq-settings,
+      .pq-tree[data-theme="lore"] .pq-detail {
+        background: var(--pq-tree-panel-bg);
+        color: var(--pq-tree-panel-ink);
+      }
+
+      .lore-stage {
+        background: #120f18;
+        border-color: #3a2e52;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#tree">Naar het diagram</a>
+    <main class="shell">
+      <header class="head">
+        <div>
+          <h1>Het verhaal van de haven</h1>
+          <p class="lede">
+            Een verbonden diagram met de hand geplaatst: twee wortels, kringen, een lus naar
+            zichzelf en een lange rivaal-lijn. De Nederlandse teksten komen uit een
+            berichtenbundel, niet uit de code.
+          </p>
+        </div>
+        <div class="actions">
+          <button type="button" id="reset">Indeling herstellen</button>
+          <button type="button" id="fit">Passend maken</button>
+        </div>
+      </header>
+
+      <div class="stage lore-stage">
+        <div id="tree" class="pq-tree"></div>
+      </div>
+
+      <p class="status" id="status" role="status">Het diagram wordt geladen…</p>
+      <p class="note">
+        <strong>Losse posities.</strong> Elke knoop heeft een <code>x</code>/<code>y</code> en de
+        handmatige engine respecteert die. Een opzettelijke overlapping wordt gemeld, niet
+        verplaatst.
+      </p>
+    </main>
+
+    <script type="module">
+      import { Diagram, findOverlaps, layout } from "../../dist/core.js";
+
+      const response = await fetch("./lore-data.json");
+      const doc = await response.json();
+
+      const nl = {
+        locale: "nl",
+        strings: {
+          "toolbar.label": "Bediening",
+          "toolbar.tree": "Boom",
+          "toolbar.list": "Lijst",
+          "toolbar.fit": "Passend maken",
+          "toolbar.zoomIn": "Inzoomen",
+          "toolbar.zoomOut": "Uitzoomen",
+          "toolbar.rotate": "Draaien",
+          "toolbar.fullscreen": "Volledig scherm",
+          "toolbar.display": "Weergave",
+          "toolbar.print": "Afdrukken",
+          "toolbar.groupView": "Weergave",
+          "toolbar.groupZoom": "Zoomen",
+          "toolbar.groupActions": "Acties",
+          "settings.title": "Weergave-instellingen",
+          "settings.close": "Instellingen sluiten",
+          "settings.theme": "Thema",
+          "settings.direction": "Richting",
+          "settings.fontSize": "Lettergrootte",
+          "settings.maxNodeWidth": "Maximale knoopbreedte",
+          "settings.rankGap": "Rangafstand",
+          "settings.siblingGap": "Afstand tussen buren",
+          "settings.padding": "Rand",
+          "settings.edgeStyle": "Lijnstijl",
+          "settings.motion": "Beweging",
+          "settings.locale": "Taal",
+          "settings.reset": "Herstellen",
+          "panel.title": "Details",
+          "panel.close": "Details sluiten",
+          "panel.outcomes": "Vertakkingen",
+          "panel.trace": "Pad tonen",
+          "panel.noNote": "Geen notitie.",
+          "panel.incoming": "Paden hierheen: {count}",
+          "panel.startHere": "Hier beginnen",
+          "walk.label": "Doorloop dit diagram",
+          "walk.back": "Terug",
+          "walk.exit": "Stop",
+          "empty.title": "Nog geen diagram",
+          "empty.body": "Voeg tekst of een bestand toe.",
+          "a11y.tree": "{title}. {count} knopen.",
+          "a11y.node": "{text}. {kind}. {count} vertakkingen.",
+          "a11y.edge": "Ga naar {text}.",
+          "a11y.outline": "Overzicht van het diagram",
+          "a11y.live": "Aankondiging van het diagram",
+        },
+      };
+
+      const tree = new Diagram(document.getElementById("tree"), {
+        doc,
+        theme: "lore",
+        locale: "nl",
+        messages: nl,
+        layout: { engine: "manual" },
+        title: "Het verhaal van de haven",
+        height: "min(72vh, 720px)",
+        persist: false,
+      });
+
+      const measure = (text, style) => text.length * style.fontSize * 0.55;
+      const fixture = {
+        meta: {},
+        nodes: [
+          { id: "a", text: "A", kind: "event", pos: { x: 200, y: 200 } },
+          { id: "b", text: "B", kind: "event", pos: { x: 200, y: 200 } },
+        ],
+        edges: [],
+      };
+      const fixtureResult = layout(fixture, { engine: "manual", measure });
+
+      const status = document.getElementById("status");
+      function report() {
+        const result = tree.layoutResult;
+        const overlaps = result ? findOverlaps(result.boxes) : [];
+        let drift = 0;
+        for (const node of doc.nodes) {
+          const box = result?.boxes.get(node.id);
+          if (!box) continue;
+          drift = Math.max(
+            drift,
+            Math.abs(box.x + box.w / 2 - node.pos.x),
+            Math.abs(box.y + box.h / 2 - node.pos.y),
+          );
+        }
+        const fixtureOverlaps = findOverlaps(fixtureResult.boxes).length;
+        const groups = result?.groups?.map((group) => group.label).join(" + ") ?? "geen";
+        const toolbar = tree.element.querySelector(".pq-toolbar")?.getAttribute("aria-label") ?? "";
+        status.textContent =
+          `${doc.nodes.length} knopen, ${doc.edges.length} verbindingen, ${overlaps.length} overlapping(en), ` +
+          `facties: ${groups}. Positie-afwijking ${drift.toFixed(2)} px. ` +
+          `Opzettelijke proef: ${fixtureOverlaps} overlapping gemeld. Bediening: “${toolbar}”.`;
+      }
+
+      document.getElementById("fit").addEventListener("click", () => tree.fit());
+      document.getElementById("reset").addEventListener("click", () => {
+        tree.setLayoutOptions({ engine: "manual" });
+        tree.fit();
+        report();
+      });
+
+      report();
+      window.__lore = { tree, doc, fixtureResult, report };
+    </script>
+  </body>
+</html>

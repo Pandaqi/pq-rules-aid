@@ -1,0 +1,108 @@
+{
+  "meta": { "title": "Product and engineering", "start": "ceo" },
+  "nodes": [
+    {
+      "id": "ceo",
+      "text": "Riley Chen — CEO",
+      "kind": "person",
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Riley Chen" }
+    },
+    {
+      "id": "vp-product",
+      "text": "Avery Singh — Head of Product",
+      "kind": "person",
+      "group": "Product",
+      "classes": ["is-lead"],
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Avery Singh" }
+    },
+    {
+      "id": "vp-eng",
+      "text": "Jordan Okafor — Head of Engineering",
+      "kind": "person",
+      "group": "Engineering",
+      "classes": ["is-lead"],
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Jordan Okafor" }
+    },
+    {
+      "id": "pm",
+      "text": "Sam Rivera — Product manager",
+      "kind": "person",
+      "group": "Product",
+      "media": { "icon": "person", "position": "left", "width": 32, "height": 32, "alt": "Matrix role with two managers" }
+    },
+    {
+      "id": "design",
+      "text": "Noor Haddad — Designer",
+      "kind": "person",
+      "group": "Product",
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Noor Haddad" }
+    },
+    {
+      "id": "research",
+      "text": "Imani Brooks — Researcher",
+      "kind": "person",
+      "group": "Product",
+      "classes": ["is-remote"],
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Imani Brooks" }
+    },
+    {
+      "id": "lead-dev",
+      "text": "Kai Tanaka — Lead developer",
+      "kind": "person",
+      "group": "Engineering",
+      "classes": ["is-lead"],
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Kai Tanaka" }
+    },
+    {
+      "id": "dev-luca",
+      "text": "Luca Moretti — Developer",
+      "kind": "person",
+      "group": "Engineering",
+      "classes": ["is-remote"],
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Luca Moretti" }
+    },
+    {
+      "id": "dev-mei",
+      "text": "Mei Lin — Developer",
+      "kind": "person",
+      "group": "Engineering",
+      "classes": ["is-remote"],
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Mei Lin" }
+    },
+    {
+      "id": "dev-omar",
+      "text": "Omar Haddad — Developer",
+      "kind": "person",
+      "group": "Engineering",
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Omar Haddad" }
+    },
+    {
+      "id": "qa",
+      "text": "Priya Nair — QA lead",
+      "kind": "person",
+      "group": "Engineering",
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Priya Nair" }
+    },
+    {
+      "id": "data",
+      "text": "Rae Kim — Data engineer",
+      "kind": "person",
+      "group": "Engineering",
+      "media": { "image": "avatar.svg", "position": "left", "width": 40, "height": 40, "alt": "Portrait of Rae Kim" }
+    }
+  ],
+  "edges": [
+    { "id": "ceo->vp-product:0", "from": "ceo", "to": "vp-product", "style": "straight" },
+    { "id": "ceo->vp-eng:1", "from": "ceo", "to": "vp-eng", "style": "curve" },
+    { "id": "vp-product->pm:2", "from": "vp-product", "to": "pm", "style": "curve" },
+    { "id": "vp-eng->pm:3", "from": "vp-eng", "to": "pm", "style": "curve" },
+    { "id": "vp-product->design:4", "from": "vp-product", "to": "design", "style": "curve" },
+    { "id": "vp-product->research:5", "from": "vp-product", "to": "research", "style": "curve" },
+    { "id": "vp-eng->lead-dev:6", "from": "vp-eng", "to": "lead-dev", "style": "curve" },
+    { "id": "lead-dev->dev-luca:7", "from": "lead-dev", "to": "dev-luca", "style": "curve" },
+    { "id": "lead-dev->dev-mei:8", "from": "lead-dev", "to": "dev-mei", "style": "curve" },
+    { "id": "lead-dev->dev-omar:9", "from": "lead-dev", "to": "dev-omar", "style": "curve" },
+    { "id": "vp-eng->qa:10", "from": "vp-eng", "to": "qa", "style": "curve" },
+    { "id": "vp-eng->data:11", "from": "vp-eng", "to": "data", "style": "curve" }
+  ]
+}

@@ -1,4 +1,5 @@
 import type {
+  Arrow,
   Diagnostic,
   Direction,
   EdgeStyle,
@@ -7,20 +8,44 @@ import type {
   NodeId,
   Shape,
 } from "../model/types";
-import type { LayoutOptions, Measure } from "../layout/contract";
+import type { LayoutOptions, Measure, NodeBox } from "../layout/contract";
 import type { Messages } from "../i18n/types";
 
-/** The part of a preset the interaction layer needs. */
+/**
+ * Presentation defaults a preset may set. It cannot carry a document, a
+ * parser, a measure function or an event handler: a preset is not a second
+ * application.
+ */
+export interface PresetDefaults {
+  theme?: string;
+  direction?: Direction;
+  edgeStyle?: EdgeStyle;
+  arrow?: Arrow;
+  fontSize?: number;
+  maxNodeWidth?: number;
+  rankGap?: number;
+  siblingGap?: number;
+  padding?: number;
+  motion?: MotionPreference;
+  locale?: string;
+}
+
+/** The part of a preset the interaction layer needs. Every field is optional but `id`. */
 export interface DiagramPresetLike {
   id: string;
-  name: string;
-  defaults: { theme: string; direction: Direction; edgeStyle?: EdgeStyle };
-  features: { walk: boolean; editor: boolean };
+  name?: string;
+  defaults?: PresetDefaults;
+  features?: { walk?: boolean; editor?: boolean };
   kinds?: Record<string, { shape: Shape }>;
+  /** Custom shape path data by shape name. */
+  shapes?: Record<string, (box: NodeBox) => string>;
+  /** Custom icon tokens: a path string or a list of path strings. */
+  icons?: Record<string, string | string[]>;
+  messages?: Partial<Messages>;
   shapeFor?(kind: string): Shape;
 }
 
-export type Mode = "read" | "walk";
+export type Mode = "read" | "walk" | "edit";
 export type ViewKind = "tree" | "list";
 export type MotionPreference = "auto" | "full" | "reduced" | "none";
 export type ResolvedMotion = "full" | "reduced" | "none";
@@ -108,6 +133,8 @@ export interface DiagramEventMap {
   walkstep: { node: GraphNode; edge?: import("../model/types").GraphEdge; path: NodeId[] };
   walkend: { node: GraphNode; path: NodeId[] };
   change: DiagramChange;
+  /** After every SVG render; the editor re-adds its handles here. */
+  render: { doc: GraphDoc };
   settings: { settings: ViewSettings };
   ruleclick: { rule: string; node?: GraphNode };
 }

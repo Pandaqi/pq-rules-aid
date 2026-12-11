@@ -78,6 +78,19 @@ describe("island rules", () => {
     expect(offenders).toEqual([]);
   });
 
+  test("the package imports nothing from the gallery or templates", () => {
+    const offenders: string[] = [];
+    for (const file of files) {
+      const source = stripComments(readFileSync(file, "utf8"));
+      for (const spec of specifiers(source)) {
+        if (/(^|\/)(site|templates)\//.test(spec)) {
+          offenders.push(`${relative(SRC, file)} imports ${spec}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
   test("the core has no parser and no preset", () => {
     const core = readFileSync(join(SRC, "core.ts"), "utf8");
     expect(specifiers(core).some((spec) => spec.includes("parser"))).toBe(false);

@@ -1,0 +1,113 @@
+/*
+ * Pandaqi page tokens.
+ *
+ * These values mirror the Pandaqi site theme, so the gallery and the tree look
+ * native next to a rulebook. Source of truth for the palette:
+ * pandaqi-studio/themes/pandaqi-woodland/assets/sass/_tokens.scss
+ * If that file changes, change this one too.
+ *
+ * The tree reads the same tokens through `.pq-tree[data-theme="pandaqi"]`,
+ * so the shell and the graph flip together in dark mode.
+ */
+:root {
+  color-scheme: light;
+
+  --pq-page: #faf5ea;
+  --pq-page-alt: #f3ecdd;
+  --pq-surface: #fffdf7;
+  --pq-surface-2: #f1e8d8;
+  --pq-surface-3: #e7dac2;
+  --pq-overlay: rgb(48 43 53 / 0.55);
+
+  --pq-text: #2f2a33;
+  --pq-text-muted: #5f585e;
+  --pq-text-inverse: #fbf7ee;
+
+  --pq-primary: #7954a3;
+  --pq-primary-strong: #5f3f84;
+  --pq-primary-soft: #ebe1f4;
+  --pq-on-primary: #ffffff;
+
+  --pq-honey: #9a6316;
+  --pq-honey-soft: #f6e6c6;
+  --pq-fern: #3e7a4c;
+  --pq-fern-soft: #dfeee2;
+  --pq-sky: #3b6f9e;
+  --pq-sky-soft: #dceaf5;
+
+  --pq-success: #3e7a4c;
+  --pq-warning: #8a5a0b;
+  --pq-error: #a03a3a;
+  --pq-focus: #6b3fa0;
+
+  --pq-border: #d9d0be;
+  --pq-border-strong: #b9ad99;
+
+  --pq-shadow-1:
+    0 1px 2px rgb(74 58 30 / 0.1),
+    0 2px 6px -3px rgb(74 58 30 / 0.1);
+  --pq-shadow-2:
+    0 2px 6px rgb(74 58 30 / 0.08),
+    0 10px 24px -12px rgb(74 58 30 / 0.25);
+
+  --pq-font-body: Raleway, "Trebuchet MS", Helvetica, sans-serif;
+  --pq-font-heading: Dosis, "Trebuchet MS", Helvetica, sans-serif;
+  --pq-font-display: Elsie, "Iowan Old Style", Georgia, serif;
+  --pq-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --pq-r-sm: 0.4rem;
+  --pq-r-md: 0.75rem;
+  --pq-r-lg: 1.1rem;
+  --pq-r-pill: 999px;
+
+  --pq-t-base: 180ms;
+  --pq-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  --pq-max: 76rem;
+  --pq-gap: clamp(1rem, 3vw, 2rem);
+  --pq-space-1: 0.35rem;
+  --pq-space-2: 0.7rem;
+  --pq-space-3: 1.1rem;
+  --pq-space-4: 1.6rem;
+  --pq-space-5: 2.4rem;
+}
+
+:root[data-display-mode="dark"] {
+  color-scheme: dark;
+
+  --pq-page: #1c1921;
+  --pq-page-alt: #221e28;
+  --pq-surface: #26212c;
+  --pq-surface-2: #302a37;
+  --pq-surface-3: #3b3443;
+  --pq-overlay: rgb(12 10 15 / 0.6);
+
+  --pq-text: #f2ecf5;
+  --pq-text-muted: #bcb3c3;
+  --pq-text-inverse: #1c1921;
+
+  --pq-primary: #b99ade;
+  --pq-primary-strong: #cfb4ec;
+  --pq-primary-soft: #3a2f47;
+  --pq-on-primary: #1c1921;
+
+  --pq-honey: #e0b063;
+  --pq-honey-soft: #3d3220;
+  --pq-fern: #8fc49b;
+  --pq-fern-soft: #26352a;
+  --pq-sky: #93bde0;
+  --pq-sky-soft: #26343f;
+
+  --pq-success: #8fc49b;
+  --pq-warning: #e0b063;
+  --pq-error: #e59a9a;
+  --pq-focus: #cfb4ec;
+
+  --pq-border: #463d50;
+  --pq-border-strong: #635871;
+
+  --pq-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --pq-shadow-2:
+    0 2px 6px rgb(0 0 0 / 0.3),
+    0 12px 26px -14px rgb(0 0 0 / 0.6);
+}

@@ -1,17 +1,31 @@
 /**
- * Editor add-on entry point. It imports the core and is never imported by it.
- *
- * The editor (inline editing, undo, share links, persistence) is milestone M6.
- * This entry exists so the build, the package exports and the island rules are
- * proven before that work starts.
+ * Editor add-on entry point. It imports the core and the parser, and the core
+ * never imports it. Pages that only show a tree do not load this module.
  */
-export const EDITOR_MILESTONE = "M6";
-
-export interface EditorOptions {
-  /** Host element that contains the tree. */
-  element: HTMLElement;
-}
-
-export function createEditor(_options: EditorOptions): never {
-  throw new Error("@pandaqi/pq-gametrees: the editor arrives in milestone M6.");
-}
+export { Editor, enableEditing, EditorPanel, History } from "./editor/editor";
+export type { EditorHandle, EditorOptions, EditorState } from "./editor/editor";
+export {
+  addEdge,
+  addNode,
+  moveNode,
+  readableId,
+  removeEdge,
+  removeNode,
+  resizeNode,
+  setDocFormat,
+  setMeta,
+  setStart,
+  uniqueNodeId,
+  updateEdge,
+  updateNode,
+} from "./model/ops";
+export type { AddNodeInput, EdgePatch, NodePatch } from "./model/ops";
+export {
+  SHARE_HASH_KEY,
+  SHARE_MAX_LENGTH,
+  decodeShare,
+  encodeShare,
+  hashHasShare,
+  hashText,
+  readShare,
+} from "./share";

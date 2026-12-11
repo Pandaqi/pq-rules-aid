@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Pandaqi Game Trees">
+  <rect width="1200" height="630" fill="#faf5ea"/>
+  <rect x="72" y="72" width="1056" height="486" rx="24" fill="#fffdf7" stroke="#d9d0be" stroke-width="2"/>
+  <rect x="112" y="112" width="64" height="64" rx="12" fill="#7954a3"/>
+  <text x="144" y="156" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#fffdf7">PQ</text>
+  <text x="196" y="158" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="3" fill="#5f585e">PANDAQI GAME TREES</text>
+  <text x="112" y="272" font-family="Georgia, serif" font-size="66" fill="#2f2a33">One turn, one tree.</text>
+  <text x="112" y="336" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#5f585e">Beautiful, printable decision trees for board games.</text>
+  <g fill="none" stroke="#7954a3" stroke-width="2">
+    <path d="M112 430 H 300"/><path d="M300 430 V 470 H 470"/><path d="M300 430 V 390 H 470"/>
+  </g>
+  <g fill="#fffdf7" stroke="#b9ad99" stroke-width="2">
+    <rect x="112" y="410" width="150" height="40" rx="10"/>
+    <rect x="470" y="370" width="160" height="40" rx="10"/>
+    <rect x="470" y="450" width="160" height="40" rx="10"/>
+  </g>
+  <g fill="#2f2a33" font-family="Helvetica, Arial, sans-serif" font-size="16">
+    <text x="128" y="436">Your turn</text>
+    <text x="486" y="396">Roll a 7?</text>
+    <text x="486" y="476">Take an action</text>
+  </g>
+  <text x="112" y="556" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#9a6316">gametrees.pandaqi.com</text>
+</svg>

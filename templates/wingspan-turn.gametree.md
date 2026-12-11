@@ -1,13 +1,15 @@
 ---
-title: "Wingspan: one turn"
+title: "Wingspan: one turn in Markdown"
+slug: wingspan-turn-markdown
 format: headings
 start: turn
 theme: pandaqi
 direction: down
-players: "1-5"
-time: 40-70 min
+players: 1-5
+time: 40-70
 complexity: medium
-source: Wingspan
+tags: birds, engine, dice
+source: https://stonemaiergames.com/games/wingspan/
 ---
 
 # turn: Your turn begins

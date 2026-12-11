@@ -82,15 +82,18 @@ export function setControlLabel(button: HTMLButtonElement, label: string): void 
 }
 
 export function isTextField(target: EventTarget | null): boolean {
-  if (!(target instanceof Element)) return false;
-  const tag = target.tagName.toLowerCase();
-  return (
-    tag === "input" ||
-    tag === "textarea" ||
-    tag === "select" ||
-    target.getAttribute("contenteditable") === "true" ||
-    !!target.closest("[contenteditable='true']")
-  );
+  // Duck-typed so the same check works in a browser, happy-dom and SSR: a
+  // bare `instanceof Element` breaks where the DOM global is absent.
+  if (!target || typeof target !== "object") return false;
+  const element = target as {
+    tagName?: unknown;
+    getAttribute?: (name: string) => string | null;
+    closest?: (selector: string) => unknown;
+  };
+  const tag = typeof element.tagName === "string" ? element.tagName.toLowerCase() : "";
+  if (tag === "input" || tag === "textarea" || tag === "select") return true;
+  if (element.getAttribute?.("contenteditable") === "true") return true;
+  return !!element.closest?.("[contenteditable='true']");
 }
 
 export function escapeSelector(value: string): string {

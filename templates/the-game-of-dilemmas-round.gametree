@@ -1,0 +1,33 @@
+---
+title: "The Game of Dilemmas: one round"
+slug: the-game-of-dilemmas-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: party, voting, dilemmas
+source: https://pandaqi.com/the-game-of-dilemmas/rules/
+---
+
+Start a round @turn
+  Draw cards @draw
+    Take a positive and a negative card @hand
+      Build one dilemma from your hand --> @reveal
+  Reveal the dilemmas @reveal
+    Vote with yes and no tokens @vote
+      Did your dilemma get the most votes? @most
+        [yes] You score the round --> @score
+        [no] You score nothing this round --> @score
+  Add up the votes @count
+    Any tie for first place? @tie
+      [yes] Tied players share the points --> @next
+      [no] The top player takes the points --> @next
+  Score the round @score
+    Start the next round @next
+      Five rounds played? @rounds
+        [yes] Highest score wins --> @end
+        [no] --> @turn
+  End the game @end

@@ -4,6 +4,8 @@ import type { ParseOptions, ParseResult, StringifyOptions } from "../parser";
 import { parse, stringify } from "../parser";
 import type { Format, GraphDoc, Shape } from "../model/types";
 import { translate } from "../i18n/translate";
+import { downloadBlob, nameFor } from "../render";
+import { readShare } from "../share";
 
 export const gameTreePreset: Preset = {
   id: "game-tree",
@@ -16,7 +18,7 @@ export const gameTreePreset: Preset = {
   },
   features: { walk: true, editor: true },
   shapeFor(kind: string): Shape {
-    return this.kinds[kind]?.shape ?? "rounded";
+    return this.kinds?.[kind]?.shape ?? "rounded";
   },
 };
 
@@ -57,7 +59,22 @@ export class GameTree extends Diagram {
       settingsKey: options.settingsKey ?? options.src,
     });
     if (options.rulebook) element.setAttribute("data-gametree-rulebook", "");
-    if (options.text !== undefined) {
+    const view = element.ownerDocument.defaultView;
+    const shared = view ? readShare(view.location.hash) : undefined;
+    if (shared !== undefined) {
+      element.setAttribute("data-shared", "");
+      this.setText(shared, { filename: options.filename, format: options.format });
+      this.showNotice(translate(this.messages, "share.loaded"), {
+        label: translate(this.messages, "share.download"),
+        onClick: () => {
+          const extension = this.doc.format === "headings" ? ".gametree.md" : ".gametree";
+          downloadBlob(
+            new Blob([shared], { type: "text/plain;charset=utf-8" }),
+            `${nameFor(this.doc.meta.title ?? "tree")}${extension}`,
+          );
+        },
+      });
+    } else if (options.text !== undefined) {
       this.setText(options.text, {
         filename: options.filename,
         format: options.format,

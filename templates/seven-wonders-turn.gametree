@@ -1,0 +1,34 @@
+---
+title: "7 Wonders: one turn"
+slug: seven-wonders-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 3-7
+time: 45
+complexity: medium
+tags: drafting, cards, civilization
+source: https://www.rprod.com/en/games/7-wonders
+---
+
+Your turn begins @turn
+  Look at your hand @look
+    Choose one card @choose
+      [build] Build it --> @build
+      [discard] Discard it for coins --> @coins
+      [wonder] Build a wonder stage --> @wonder
+  Build the card @build
+    Pay its cost to your neighbours @pay
+      [can pay] Place the card --> @pass
+      [cannot pay] Choose another card --> @choose
+  Discard for coins @coins
+    Take three coins --> @pass
+  Build a wonder stage @wonder
+    Pay the stage cost --> @pass
+  Pass the hand @pass
+    Which direction? @direction
+      [age 1] Pass left --> @end
+      [age 2] Pass right --> @turn
+  End of the age @end
+    [Next age] --> @turn

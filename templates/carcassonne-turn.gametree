@@ -1,0 +1,29 @@
+---
+title: "Carcassonne: one turn"
+slug: carcassonne-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-5
+time: 45
+complexity: light
+tags: tiles, placement, roads
+source: https://www.zmangames.com/en/games/carcassonne/
+---
+
+Place one tile @turn {note: "Every edge of the new tile must match the edge it touches."}
+  Draw a tile @draw
+    Does it fit? @fit
+      [no] Return it and draw another --> @draw
+      [yes] Choose the rotation --> @place
+  Place the tile @place
+    Place a meeple? @meeple
+      [yes] Claim a road, city, cloister or farm --> @score
+      [no] Leave the meeple in the supply --> @score
+  Score completed features @score
+    Did you complete a feature? @complete
+      [yes] Score it and take the meeple back --> @end
+      [no] Keep the meeple in place --> @end
+  End your turn @end
+    [Next player] --> @turn

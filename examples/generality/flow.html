@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees — process flow (generality proof)</title>
+    <link rel="stylesheet" href="../../dist/style.css" />
+    <link rel="stylesheet" href="shell.css" />
+    <style>
+      /* A host theme in plain CSS. It is not shipped as a built-in theme. */
+      .pq-tree[data-theme="blueprint"] {
+        --pq-tree-surface: #0d1b2a;
+        --pq-tree-surface-2: #132a3f;
+        --pq-tree-overlay: rgb(4 12 22 / 0.7);
+        --pq-tree-ink: #e3f0fb;
+        --pq-tree-muted: #a8c4dc;
+        --pq-tree-inverse: #0d1b2a;
+        --pq-tree-accent: #4ea3ff;
+        --pq-tree-accent-strong: #7cbcf7;
+        --pq-tree-on-accent: #07121e;
+        --pq-tree-focus: #8cc7ff;
+        --pq-tree-success: #7fe0b0;
+        --pq-tree-warning: #f3c77a;
+        --pq-tree-danger: #ff9a9a;
+        --pq-tree-node-bg: #16324a;
+        --pq-tree-node-border: #3f6f9f;
+        --pq-tree-node-border-strong: #6fa3d0;
+        --pq-tree-node-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+        --pq-tree-decision-bg: #1d3f5e;
+        --pq-tree-decision-border: #4ea3ff;
+        --pq-tree-end-bg: #123a52;
+        --pq-tree-media-bg: #0f2438;
+        --pq-tree-edge: #79a8d4;
+        --pq-tree-edge-muted: #3f6f9f;
+        --pq-tree-label-bg: #0f2438;
+        --pq-tree-label-border: #3f6f9f;
+        --pq-tree-group-bg: #10263a;
+        --pq-tree-group-border: #2f5d8a;
+        --pq-tree-toolbar-bg: #0b1f31;
+        --pq-tree-button-bg: #16324a;
+        --pq-tree-button-hover: #1d3f5e;
+        --pq-tree-panel-bg: #0f2438;
+        --pq-tree-panel-border: #2f5d8a;
+        --pq-tree-panel-ink: #e3f0fb;
+      }
+
+      /* The chrome follows the same block: the toolbar and the panel are dark. */
+      .pq-tree[data-theme="blueprint"] .pq-toolbar {
+        background: var(--pq-tree-toolbar-bg);
+        border-color: var(--pq-tree-panel-border);
+      }
+
+      .pq-tree[data-theme="blueprint"] .pq-button,
+      .pq-tree[data-theme="blueprint"] .pq-icon-button {
+        background: var(--pq-tree-button-bg);
+        color: var(--pq-tree-ink);
+        border-color: var(--pq-tree-panel-border);
+      }
+
+      .pq-tree[data-theme="blueprint"] .pq-button:hover {
+        background: var(--pq-tree-button-hover);
+      }
+
+      .pq-tree[data-theme="blueprint"] .pq-settings,
+      .pq-tree[data-theme="blueprint"] .pq-detail {
+        background: var(--pq-tree-panel-bg);
+        color: var(--pq-tree-panel-ink);
+      }
+
+      /* Custom kinds: the core only gives action and decision a default shape. */
+      .pq-tree[data-theme="blueprint"] .pq-node[data-kind="step"] .pq-node-shape {
+        fill: #16324a;
+        stroke: #3f6f9f;
+      }
+
+      .pq-tree[data-theme="blueprint"] .pq-node[data-kind="decision"] .pq-node-shape {
+        fill: #1d3f5e;
+        stroke: #4ea3ff;
+      }
+
+      .pq-tree[data-theme="blueprint"] .pq-node[data-kind="document"] .pq-node-shape {
+        fill: #113a4a;
+        stroke: #46b3b3;
+      }
+
+      .pq-tree[data-theme="blueprint"] .pq-node[data-kind="system"] .pq-node-shape {
+        fill: #0e2a40;
+        stroke: #8cc7ff;
+        stroke-dasharray: 7 4;
+      }
+
+      .flow-stage {
+        background: #0d1b2a;
+        border-color: #2f5d8a;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#tree">Skip to the flow</a>
+    <main class="shell">
+      <header class="head">
+        <div>
+          <h1>Process flow</h1>
+          <p class="lede">
+            A release process, left to right, parsed from <code>.gametree</code> text and mounted
+            with the generic <code>Diagram</code>. The blueprint theme is a page-local CSS block.
+            Custom kinds (<code>step</code>, <code>decision</code>, <code>document</code>,
+            <code>system</code>) and a custom <code>tag</code> shape come from a preset.
+          </p>
+        </div>
+        <div class="actions">
+          <button type="button" id="fit">Fit</button>
+          <button type="button" id="rotate">Rotate</button>
+        </div>
+      </header>
+
+      <div class="stage flow-stage">
+        <div id="tree" class="pq-tree"></div>
+      </div>
+
+      <p class="status" id="status" role="status">Loading the flow…</p>
+      <p class="note">
+        <strong>No walk mode.</strong> The flow preset sets <code>features: { walk: false }</code>,
+        so the Play button is not created. The dashed edge is the hotfix exception; it carries a
+        warning icon on its label.
+      </p>
+    </main>
+
+    <script type="module">
+      import { Diagram } from "../../dist/core.js";
+      import { parse } from "../../dist/parser/index.js";
+
+      const flowPreset = {
+        id: "flow",
+        name: "Process flow",
+        defaults: { direction: "right", edgeStyle: "orthogonal", theme: "blueprint" },
+        features: { walk: false },
+        shapeFor(kind) {
+          if (kind === "document") return "tag";
+          if (kind === "decision") return "chamfer";
+          return "rounded";
+        },
+        shapes: {
+          // A tag: a pointed left edge and a square right edge.
+          tag(box) {
+            const notch = Math.min(18, box.h / 3, box.w / 4);
+            const w = box.w;
+            const h = box.h;
+            return `M ${notch} 0 H ${w} V ${h} H ${notch} L 0 ${h / 2} Z`;
+          },
+        },
+      };
+
+      const response = await fetch("./flow.gametree");
+      const source = await response.text();
+      const result = parse(source, { filename: "flow.gametree" });
+
+      const tree = new Diagram(document.getElementById("tree"), {
+        doc: result.doc,
+        preset: flowPreset,
+        theme: "blueprint",
+        title: "Release a change",
+        height: "min(70vh, 720px)",
+        persist: false,
+      });
+
+      const status = document.getElementById("status");
+      const errors = result.diagnostics.filter((entry) => entry.severity === "error");
+      const warnings = result.diagnostics.filter((entry) => entry.severity === "warning");
+      const kinds = [...new Set(result.doc.nodes.map((node) => node.kind))];
+
+      function report() {
+        const svg = tree.svg;
+        const tagShapes = svg?.querySelectorAll('.pq-node[data-shape="tag"] .pq-node-shape').length ?? 0;
+        const dashed = result.doc.edges.filter((edge) => edge.dash === "dashed").length;
+        const icons = svg?.querySelectorAll(".pq-edge-icon").length ?? 0;
+        const play = tree.element.querySelector('[data-action="play"]') ? "play button" : "no play button";
+        status.textContent =
+          `${result.doc.nodes.length} nodes, ${result.doc.edges.length} edges, ` +
+          `kinds: ${kinds.join(", ")}. ${tagShapes} tag shape(s), ${dashed} dashed edge(s), ` +
+          `${icons} edge icon(s), ${play}. ${errors.length} error(s), ${warnings.length} warning(s).`;
+        if (result.diagnostics.length) {
+          status.textContent += " " + result.diagnostics.map((entry) => entry.code).join(", ");
+        }
+      }
+
+      document.getElementById("fit").addEventListener("click", () => tree.fit());
+      const directions = ["right", "down", "left", "up"];
+      let index = 0;
+      document.getElementById("rotate").addEventListener("click", () => {
+        index = (index + 1) % directions.length;
+        tree.setDirection(directions[index]);
+        report();
+      });
+
+      report();
+      window.__flow = { tree, result, flowPreset, report };
+    </script>
+  </body>
+</html>

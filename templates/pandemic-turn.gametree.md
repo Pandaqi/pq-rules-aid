@@ -1,0 +1,34 @@
+---
+title: "Pandemic: one turn"
+slug: pandemic-turn
+format: headings
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: co-op, disease, actions
+source: https://www.zmangames.com/en/games/pandemic/
+---
+
+# turn: Take your turn
+## actions: Do four actions
+### [move] move: Move
+#### Move to an adjacent city or play a card --> @actions
+### [treat] treat: Treat disease
+#### Remove one cube from the city --> @actions
+### [share] share: Share knowledge
+#### Give or take a matching card --> @actions
+### [build] build: Build a research station
+#### Spend the matching card --> @actions
+## draw: Draw two player cards
+### epidemic: Draw an epidemic?
+#### [yes] Resolve the epidemic --> @infect
+#### [no] Continue --> @infect
+## infect: Infect cities
+note => Flip the bottom card of the infection deck and add cubes.
+### ending: Outbreak or no cards left?
+#### [yes] The game ends --> @end
+#### [no] Next player --> @turn
+## end: Game over

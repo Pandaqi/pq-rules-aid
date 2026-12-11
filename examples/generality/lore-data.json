@@ -1,0 +1,73 @@
+{
+  "meta": { "title": "Het verhaal van de haven", "start": "captain", "locale": "nl" },
+  "nodes": [
+    {
+      "id": "captain",
+      "text": "De kapitein",
+      "kind": "character",
+      "group": "Noord",
+      "pos": { "x": 160, "y": 150 },
+      "media": { "image": "portrait-1.svg", "position": "left", "width": 120, "height": 120, "alt": "Portret van de kapitein" }
+    },
+    {
+      "id": "village",
+      "text": "Het dorp",
+      "kind": "place",
+      "group": "Noord",
+      "pos": { "x": 160, "y": 430 }
+    },
+    {
+      "id": "forest",
+      "text": "Het fluisterbos",
+      "kind": "place",
+      "group": "Noord",
+      "pos": { "x": 160, "y": 700 }
+    },
+    {
+      "id": "rival",
+      "text": "De rivale",
+      "kind": "character",
+      "group": "Zuid",
+      "pos": { "x": 640, "y": 150 },
+      "media": { "image": "portrait-2.svg", "position": "left", "width": 120, "height": 120, "alt": "Portret van de rivale" }
+    },
+    {
+      "id": "harbor",
+      "text": "De haven",
+      "kind": "place",
+      "group": "Zuid",
+      "pos": { "x": 640, "y": 700 },
+      "media": { "image": "texture.svg", "position": "background", "alt": "Textuur van de haven" }
+    },
+    {
+      "id": "tower",
+      "text": "De vuurtoren",
+      "kind": "place",
+      "group": "Zuid",
+      "pos": { "x": 640, "y": 430 }
+    },
+    {
+      "id": "letter",
+      "text": "De brief",
+      "kind": "event",
+      "pos": { "x": 400, "y": 430 }
+    },
+    {
+      "id": "oath",
+      "text": "De eed",
+      "kind": "event",
+      "pos": { "x": 400, "y": 700 }
+    }
+  ],
+  "edges": [
+    { "id": "captain->village:0", "from": "captain", "to": "village", "label": "beschermt", "icon": "check" },
+    { "id": "village->captain:1", "from": "village", "to": "captain", "label": "vertrouwt", "labelPos": 0.3 },
+    { "id": "captain->captain:2", "from": "captain", "to": "captain", "label": "twijfelt" },
+    { "id": "captain->rival:3", "from": "captain", "to": "rival", "label": "vroegere vriend" },
+    { "id": "rival->village:4", "from": "rival", "to": "village", "label": "rivaliteit", "icon": "cross", "dash": "dashed" },
+    { "id": "forest->oath:5", "from": "forest", "to": "oath", "label": "waarschuwt" },
+    { "id": "tower->harbor:6", "from": "tower", "to": "harbor", "label": "bewaakt" },
+    { "id": "harbor->letter:7", "from": "harbor", "to": "letter", "label": "verbergt" },
+    { "id": "letter->oath:8", "from": "letter", "to": "oath", "label": "bevestigt" }
+  ]
+}

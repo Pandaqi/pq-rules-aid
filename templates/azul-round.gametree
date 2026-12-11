@@ -1,0 +1,31 @@
+---
+title: "Azul: one round"
+slug: azul-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: drafting, tiles, pattern
+source: https://www.planbgames.com/en/azul
+---
+
+Pick tiles @turn
+  Choose a factory or the centre @pick
+    Take all tiles of one colour @take
+      Place them on a pattern line @place
+        Is the line complete? @line
+          [yes] It scores at the end of the round --> @next
+          [no] Wait for more tiles --> @next
+  The first player from the centre takes the marker @marker
+    End of round? @round
+      [yes] Score the wall and clear the boards --> @score
+      [no] Next player --> @turn
+  Score the round @score
+    Any pattern line complete? @complete
+      [yes] Move tiles to the wall and score --> @next
+      [no] Discard the surplus --> @next
+  Start the next round @next
+    [New round] --> @turn

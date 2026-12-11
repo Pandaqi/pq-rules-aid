@@ -1,12 +1,15 @@
 ---
 title: "Catan: one turn"
+slug: catan-turn
+format: outline
 start: turn
 theme: pandaqi
 direction: down
-players: "3-4"
-time: 60-90 min
+players: 3-4
+time: 60-90
 complexity: medium
-source: Catan
+tags: trade, dice, build
+source: https://www.catan.com/board-games
 ---
 
 Your turn begins @turn

@@ -1,0 +1,19 @@
+---
+title: Release a change
+start: request
+theme: blueprint
+direction: right
+---
+
+Send a change request @request {kind: system; note: "Every change starts here, even a one-line fix."}
+  Triage the request against the release checklist @triage {kind: step}
+    Ready for review? @decide {kind: decision}
+      [yes] Attach the release note and the updated help page, then ask a second editor to read the wording aloud @docs {kind: document; image: "banner.svg"; media: top; imageWidth: 96; imageHeight: 32}
+        Review the change @review {kind: step; fromPort: right; toPort: left; note: "One reviewer reads the change aloud before approving."}
+          [hotfix] --> @ship {edgeDash: dashed; edgeIcon: warning}
+          Approve the release @approve {kind: decision}
+            [yes] --> @ship
+            [again] --> @review {fromPort: bottom; toPort: top}
+      [no] --> @request
+Ship the change @ship {kind: system; note: "Only after approval, or with the hotfix exception."}
+  Tell the players @notify {kind: step}

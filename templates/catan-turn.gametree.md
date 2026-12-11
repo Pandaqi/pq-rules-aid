@@ -1,13 +1,15 @@
 ---
-title: "Catan: one turn"
+title: "Catan: one turn in Markdown"
+slug: catan-turn-markdown
 format: headings
 start: turn
 theme: pandaqi
 direction: down
-players: "3-4"
-time: 60-90 min
+players: 3-4
+time: 60-90
 complexity: medium
-source: Catan
+tags: trade, dice, build
+source: https://www.catan.com/board-games
 ---
 
 # turn: Your turn begins

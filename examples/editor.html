@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees editor demo</title>
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      :root {
+        --pq-page: #faf5ea;
+        --pq-surface: #fffdf7;
+        --pq-text: #2f2a33;
+        --pq-text-muted: #5f585e;
+        --pq-primary: #7954a3;
+        --pq-primary-strong: #5f3f84;
+        --pq-border: #d9d0be;
+      }
+      body {
+        margin: 0;
+        background: var(--pq-page);
+        color: var(--pq-text);
+        font-family: "Raleway", system-ui, sans-serif;
+      }
+      header,
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      header {
+        padding-top: 2rem;
+        padding-bottom: 1rem;
+      }
+      h1 {
+        margin: 0 0 0.35rem;
+        font-size: 1.6rem;
+      }
+      header p {
+        margin: 0;
+        color: var(--pq-text-muted);
+        max-width: 55ch;
+      }
+      main {
+        padding-bottom: 3rem;
+      }
+      #tree {
+        height: 640px;
+        border: 1px solid var(--pq-border);
+        border-radius: 0.75rem;
+        background: var(--pq-surface);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Edit a game tree in the page</h1>
+      <p>
+              Drag a node to move it, double-click to change its text, and use
+      the panel on the left for kinds, notes, media and edge styles.
+      Everything is local.
+      </p>
+    </header>
+    <main>
+      <div id="tree"></div>
+    </main>
+    <script type="module">
+      import { GameTree } from "../dist/index.js";
+      import { enableEditing } from "../dist/editor.js";
+
+      const text = `---
+title: Catan — one turn
+start: turn
+theme: pandaqi
+direction: down
+---
+
+Your turn begins @turn
+  Roll the dice @roll
+    Rolled a 7? @seven
+      [yes] Discard, move the robber, steal --> @actions
+      [no] Produce resources --> @actions
+  What do you do? @actions {note: "Any number of actions, in any order."}
+    Build @build
+      Pay the cost and place --> @actions
+    Trade @trade
+      Swap cards with players or the bank --> @actions
+    Play a development card @card
+      Resolve the card --> @actions
+    Stop acting @stop
+      [Done] --> @end
+  End the turn @end
+    [Next player] --> @turn
+`;
+
+      const host = document.getElementById("tree");
+      const tree = new GameTree(host, { text, theme: "pandaqi", height: "640px" });
+      const editor = enableEditing(tree, { text, storage: true });
+
+      window.demo = { tree, editor };
+      window.dispatchEvent(new CustomEvent("pq-demo-ready"));
+    </script>
+  </body>
+</html>

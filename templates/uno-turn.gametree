@@ -1,0 +1,32 @@
+---
+title: "UNO: one turn"
+slug: uno-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-10
+time: 30
+complexity: light
+tags: family, cards, matching
+source: https://www.mattelgames.com/en-us/cards/uno
+---
+
+Your turn begins @turn
+  Match the top card @match
+    [number] Play the same number --> @action
+    [colour] Play the same colour --> @action
+    [wild] Play a wild card --> @wild
+    [none] Draw instead --> @draw
+  Play a wild card @wild
+    Name a colour --> @action
+  Play the card @action
+    Does it have a power? @power
+      [yes] Apply the effect --> @end
+      [no] Next player --> @end
+  Draw one card @draw
+    Is it playable? @playable
+      [yes] Play it now --> @action
+      [no] Keep it and end your turn --> @end
+  End your turn @end
+    [Next player] --> @turn

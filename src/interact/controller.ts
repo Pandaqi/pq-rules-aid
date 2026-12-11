@@ -36,6 +36,7 @@ import type {
   DiagramOptions,
   DiagramPresetLike,
   InteractionState,
+  Mode,
   MotionPreference,
   ResolvedMotion,
   ViewKind,
@@ -58,12 +59,26 @@ export type {
   DiagramOptions,
   DiagramPresetLike,
   InteractionState,
+  Mode,
   MotionPreference,
+  PresetDefaults,
   ResolvedMotion,
   ViewKind,
   ViewOptions,
   ViewSettings,
 } from "./types";
+
+/** A small extra button for the toolbar; the editor uses it for its Edit button. */
+export interface ToolbarButtonSpec {
+  id: string;
+  label: string;
+  onClick: () => void;
+}
+
+export interface ToolbarButtonHandle {
+  remove(): void;
+  setLabel(label: string): void;
+}
 
 const ZOOM_MIN = 0.2;
 const ZOOM_MAX = 3;
@@ -80,6 +95,21 @@ type NodeElement = SVGGElement;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+function mergeMessagePatches(
+  base?: Partial<Messages>,
+  override?: Partial<Messages>,
+): Partial<Messages> | undefined {
+  if (!base) return override;
+  if (!override) return base;
+  return {
+    ...base,
+    ...override,
+    codes: { ...base.codes, ...override.codes },
+    strings: { ...base.strings, ...override.strings },
+    ui: { ...base.ui, ...override.ui },
+  } as Partial<Messages>;
 }
 
 function definedValues<T extends object>(source: T): Partial<T> {
@@ -172,7 +202,7 @@ export class Diagram {
   private _settings: ViewSettings;
   private _defaults: ViewSettings;
   private _state: InteractionState;
-  private _modeRequest: "read" | "walk";
+  private _modeRequest: Mode;
   private _inlineSettings = new Set<NumberSetting>();
   private _settingsKey = "";
   private _loadedSettingsKey = "";
@@ -233,12 +263,16 @@ export class Diagram {
     this._hostLang = element.getAttribute("lang") ?? undefined;
     this._hostDir = element.getAttribute("dir") ?? undefined;
     this._customMessages = options.messages;
-    const locale = options.locale ?? this._doc.meta.locale ?? "en";
-    this.messages = mergeMessages(getMessages(locale), options.messages);
+    const locale =
+      options.locale ?? this._doc.meta.locale ?? this.preset?.defaults?.locale ?? "en";
+    const presetMessages = this.preset?.messages;
+    this._customMessages = mergeMessagePatches(presetMessages, options.messages);
+    this.messages = mergeMessages(getMessages(locale), this._customMessages);
     element.classList.add("pq-tree", "pq-tree--host");
     this._settings = this.initialSettings();
     this._defaults = { ...this._settings };
-    this._modeRequest = options.mode === "walk" ? "walk" : "read";
+    this._modeRequest =
+      options.mode === "walk" ? "walk" : options.mode === "edit" ? "edit" : "read";
     this._state = {
       mode: this._modeRequest,
       view: options.view === "list" ? "list" : "tree",
@@ -306,12 +340,17 @@ export class Diagram {
     return this._state.view;
   }
 
-  get mode(): "read" | "walk" {
+  get mode(): Mode {
     return this._state.mode;
   }
 
   get hasWalk(): boolean {
-    return !!this.preset?.features.walk;
+    return this.preset?.features?.walk === true;
+  }
+
+  /** The current viewport scale. The editor maps pointer deltas with it. */
+  get zoom(): number {
+    return this._state.zoom;
   }
 
   get settings(): ViewSettings {
@@ -365,10 +404,56 @@ export class Diagram {
     this.setSettings({ edgeStyle: style });
   }
 
-  setMode(mode: "read" | "walk"): void {
+  setMode(mode: Mode): void {
+    if (mode === "walk") {
+      this._modeRequest = "walk";
+      this.play();
+      return;
+    }
     this._modeRequest = mode;
-    if (mode === "walk") this.play();
-    else this.stop();
+    if (this._state.mode === "walk") {
+      this._state.mode = "read";
+      this._state.walk = null;
+      this._walkBar.hide();
+      this._toolbar?.setPlaying(false);
+    }
+    this._state.mode = mode;
+    this._detailPinned = false;
+    this._detail.close();
+    this._stage?.classList.remove("has-detail");
+    this._walkBar.hide();
+    this._renderState();
+  }
+
+  /**
+   * Add one extra toolbar button. Used by the editor entry so the core never
+   * imports the editor. Returns a handle, or undefined when there is no toolbar.
+   */
+  addToolbarButton(spec: ToolbarButtonSpec): ToolbarButtonHandle | undefined {
+    if (!this._toolbar || this._destroyed) return undefined;
+    const button = h(this._document, "button", "pq-button pq-button--extra", spec.label);
+    button.type = "button";
+    button.dataset.action = spec.id;
+    button.setAttribute("aria-label", spec.label);
+    button.title = spec.label;
+    button.addEventListener("click", () => spec.onClick(), { signal: this._abort.signal });
+    const group =
+      this._toolbar.element.querySelector(".pq-toolbar-group:last-of-type") ??
+      this._toolbar.element;
+    group.append(button);
+    return {
+      remove: () => button.remove(),
+      setLabel: (label: string) => {
+        button.textContent = label;
+        button.setAttribute("aria-label", label);
+        button.title = label;
+      },
+    };
+  }
+
+  /** The rendered SVG group for one node, or null. The editor draws over it. */
+  getNodeElement(id: NodeId): SVGGElement | null {
+    return this.nodeElement(id);
   }
 
   setView(view: ViewKind): void {
@@ -450,8 +535,8 @@ export class Diagram {
     if (!node) return;
     this._state.selected = id;
     this._state.path = shortestPath(this._doc, this.startId, id);
-    this._detailPinned = true;
-    this.openDetail(node, true);
+    this._detailPinned = this._state.mode !== "edit";
+    if (this._state.mode !== "edit") this.openDetail(node, true);
     this._renderState();
     if (this._state.view === "tree") {
       const target = this.nodeElement(id);
@@ -657,7 +742,21 @@ export class Diagram {
   }
 
   showError(message: string): void {
+    this._status.className = "pq-status pq-error";
     this._status.textContent = message;
+    this._status.hidden = false;
+  }
+
+  /** A non-error note, with an optional action button (the share link uses it). */
+  showNotice(message: string, action?: { label: string; onClick: () => void }): void {
+    this._status.className = "pq-status pq-notice";
+    this._status.replaceChildren(this._document.createTextNode(message));
+    if (action) {
+      const button = h(this._document, "button", "pq-button pq-button--small", action.label);
+      button.type = "button";
+      button.addEventListener("click", action.onClick, { signal: this._abort.signal });
+      this._status.append(button);
+    }
     this._status.hidden = false;
   }
 
@@ -708,13 +807,17 @@ export class Diagram {
 
   private initialSettings(): ViewSettings {
     const meta = this._doc.meta;
-    const theme =
-      this._options.theme ?? meta.theme ?? this.preset?.defaults.theme ?? "pandaqi";
+    const defaults = this.preset?.defaults;
+    const theme = this._options.theme ?? meta.theme ?? defaults?.theme ?? "pandaqi";
     const directionValue =
-      this._options.direction ?? meta.direction ?? this.preset?.defaults.direction ?? "down";
+      this._options.direction ?? meta.direction ?? defaults?.direction ?? "down";
     const edgeValue =
-      this._options.edgeStyle ?? this.preset?.defaults.edgeStyle ?? LAYOUT_DEFAULTS.edgeStyle;
-    const motion = this._options.motion ?? (meta.motion as MotionPreference | undefined) ?? "auto";
+      this._options.edgeStyle ?? defaults?.edgeStyle ?? LAYOUT_DEFAULTS.edgeStyle;
+    const motion =
+      this._options.motion ??
+      (meta.motion as MotionPreference | undefined) ??
+      defaults?.motion ??
+      "auto";
     const numeric = (name: string, fallback: number): number => {
       const raw = this.token(name);
       const value = parseFloat(raw);
@@ -724,17 +827,25 @@ export class Diagram {
       theme: this.resolveTheme(theme),
       direction: isDirection(directionValue) ? directionValue : "down",
       fontSize:
-        this._options.layout?.fontSize ?? numeric("--pq-tree-font-size", LAYOUT_DEFAULTS.fontSize),
+        this._options.layout?.fontSize ??
+        defaults?.fontSize ??
+        numeric("--pq-tree-font-size", LAYOUT_DEFAULTS.fontSize),
       maxNodeWidth:
         this._options.layout?.maxNodeWidth ??
+        defaults?.maxNodeWidth ??
         numeric("--pq-tree-max-node-width", LAYOUT_DEFAULTS.maxNodeWidth),
       rankGap:
-        this._options.layout?.rankGap ?? numeric("--pq-tree-rank-gap", LAYOUT_DEFAULTS.rankGap),
+        this._options.layout?.rankGap ??
+        defaults?.rankGap ??
+        numeric("--pq-tree-rank-gap", LAYOUT_DEFAULTS.rankGap),
       siblingGap:
         this._options.layout?.siblingGap ??
+        defaults?.siblingGap ??
         numeric("--pq-tree-sibling-gap", LAYOUT_DEFAULTS.siblingGap),
       padding:
-        this._options.layout?.padding ?? numeric("--pq-tree-padding", LAYOUT_DEFAULTS.padding),
+        this._options.layout?.padding ??
+        defaults?.padding ??
+        numeric("--pq-tree-padding", LAYOUT_DEFAULTS.padding),
       edgeStyle: isEdgeStyle(edgeValue) ? edgeValue : "curve",
       motion: motion === "full" || motion === "reduced" || motion === "none" ? motion : "auto",
       locale: this.messages.locale,
@@ -876,10 +987,13 @@ export class Diagram {
     }
   }
 
+  /**
+   * The theme name goes to `data-theme` as written. `pandaqi` and `neutral`
+   * ship in the stylesheet; a host can add its own block for any other name,
+   * and an unthemed name still gets the neutral tokens from `.pq-tree`.
+   */
   private resolveTheme(theme: string): string {
-    if (theme === "pandaqi" || theme === "neutral") return theme;
-    console.warn(`[pq-gametrees] Unknown theme "${theme}". Using neutral.`);
-    return "neutral";
+    return theme.trim() || "neutral";
   }
 
   private resolveMotion(motion: MotionPreference): ResolvedMotion {
@@ -1004,7 +1118,7 @@ export class Diagram {
 
   // ---- document and layout ---------------------------------------------
 
-  private applyDoc(withEvent: boolean, mode: "read" | "walk" = "read"): void {
+  private applyDoc(withEvent: boolean, mode: Mode = "read"): void {
     this._settingsKey = this.settingsKey();
     this._state.selected = null;
     this._state.path = [];
@@ -1146,6 +1260,8 @@ export class Diagram {
       mediaGap: options.mediaGap,
       radius,
       kinds,
+      shapes: this.preset?.shapes,
+      icons: this.preset?.icons,
       direction: options.direction,
     });
     const viewport = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -1178,6 +1294,7 @@ export class Diagram {
         this._svg?.classList.remove("pq-draw-in");
       }, 700);
     }
+    this.emit("render", { doc: this._doc });
   }
 
   private showEmpty(): void {
@@ -1598,7 +1715,7 @@ export class Diagram {
   }
 
   private onPointerOver(event: PointerEvent): void {
-    if (this._state.mode === "walk") return;
+    if (this._state.mode !== "read") return;
     const target = (event.target as Element | null)?.closest<NodeElement>(".pq-node");
     const id = target?.dataset.nodeId;
     if (!id || id === this._hoverId) return;
@@ -1614,7 +1731,7 @@ export class Diagram {
   }
 
   private onFocusIn(event: FocusEvent): void {
-    if (this._state.mode === "walk") return;
+    if (this._state.mode !== "read") return;
     const target = (event.target as Element | null)?.closest<NodeElement>(".pq-node");
     const id = target?.dataset.nodeId;
     if (id) this.setHover(id);

@@ -1,12 +1,15 @@
 ---
 title: "Wingspan: one turn"
+slug: wingspan-turn
+format: outline
 start: turn
 theme: pandaqi
 direction: down
-players: "1-5"
-time: 40-70 min
+players: 1-5
+time: 40-70
 complexity: medium
-source: Wingspan
+tags: birds, engine, dice
+source: https://stonemaiergames.com/games/wingspan/
 ---
 
 Your turn begins @turn
