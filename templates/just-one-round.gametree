@@ -1,0 +1,31 @@
+---
+title: "Just One: one word"
+slug: just-one-round
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 3-7
+time: 20
+complexity: light
+tags: party, words
+source: https://boardgamegeek.com/boardgame/254640/just-one
+---
+
+The guesser closes their eyes @word
+  Show a mystery word to the others @show
+    Everyone writes one clue word @write
+      Compare the clues out loud @compare
+        Two clues are identical? @same
+          [Yes] Cancel them both --> @guess
+          [No] Keep the clue --> @guess
+  The guesser opens their eyes @guess
+    Guess the mystery word once @answer
+      Correct? @correct
+        [Yes] Score one point --> @end
+        [No] No point this round --> @end
+  End the round @end
+    Pass the guesser clockwise @rotate
+      [New word] --> @word
+  Thirteen points wins @win
+    [New game] --> @word

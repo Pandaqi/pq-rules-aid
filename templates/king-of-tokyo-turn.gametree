@@ -1,0 +1,32 @@
+---
+title: "King of Tokyo: one turn"
+slug: king-of-tokyo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dice, party
+source: https://www.ienjoygames.com/
+---
+
+Roll six dice @roll
+  Keep any dice and reroll the rest @reroll
+    Roll again? @again
+      [Yes] Reroll up to two more times --> @reroll
+      [No] Resolve the dice --> @resolve
+  Resolve the dice @resolve
+    Claws deal damage, hearts heal @claw
+    Numbers score victory points @points
+    Energy buys cards @energy
+  In Tokyo? @tokyo
+    [Yes] Claws hit every other player; you cannot heal --> @end
+    [No] Claws hit Tokyo only; entering Tokyo ends your turn --> @end
+  End your turn @end
+    Twenty points or last monster standing? @win
+      [Yes] You win --> @stop
+      [No] The next player rolls --> @roll
+  Game over @stop
+    [New game] --> @roll

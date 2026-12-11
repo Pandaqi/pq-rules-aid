@@ -50,6 +50,10 @@ interface Pair {
 }
 
 const DUMMY_GAP = 24;
+// One lane per route in a gap, 2 px apart. Twelve lanes fit inside the
+// default 56 px rank gap; the gallery test guards this limit.
+const LANE_SLOTS = 12;
+const LANE_STEP = 2;
 
 function keyOf(from: string, to: string): string {
   return `${from}\u0000${to}`;
@@ -781,8 +785,15 @@ class LayeredEngine implements LayoutEngine {
     // Back and long routes share one counter: a single component never puts
     // two outer lanes on the same axis offset, so no two lanes overlap.
     let outerLane = 0;
-    let returnLane = 0;
     let laneStep = 12;
+    // Every route that uses a gap takes a separate lane in that gap. Forward,
+    // long and return edges share this allocator, so they never share a line.
+    const gapSlots = new Map<string, number>();
+    const slotFor = (gap: string): number => {
+      const value = gapSlots.get(gap) ?? 0;
+      gapSlots.set(gap, value + 1);
+      return (value % LANE_SLOTS) * LANE_STEP;
+    };
     doc.edges.forEach((edge, index) => {
       const from = boxes.get(edge.from);
       const to = boxes.get(edge.to);
@@ -806,7 +817,6 @@ class LayeredEngine implements LayoutEngine {
       const laneGap = Math.max(16, options.rankGap);
       const corridor = Math.max(2, Math.min(options.edgeGap, options.siblingGap / 4));
       laneStep = Math.max(14, Math.min(26, corridor + 10));
-      if (options.strictSeparation) laneStep += 8;
       const loopOut = Math.max(6, Math.min(18, options.siblingGap / 2));
       const fallbackSpan = bounds
         ? { minX: bounds.x, minY: bounds.y, maxX: bounds.x + bounds.w, maxY: bounds.y + bounds.h }
@@ -846,8 +856,14 @@ class LayeredEngine implements LayoutEngine {
           ];
         }
       } else if (long && bounds && sourceBand && targetBand) {
-        const sourceLane = laneAfter(sourceBand, direction, laneGap);
-        const targetLane = laneBefore(targetBand, direction, laneGap);
+        // A long edge gets its own side lane inside each gap. Without this,
+        // every long edge from one rank runs along the same line.
+        // A gap is named by the lower rank on each side, so `after k` and
+        // `before k+1` use one allocator and cannot hand out the same lane.
+        const sourceLane =
+          laneAfter(sourceBand, direction, laneGap) + slotFor(`gap:${fromRank ?? 0}`);
+        const targetLane =
+          laneBefore(targetBand, direction, laneGap) - slotFor(`gap:${(toRank ?? 1) - 1}`);
         const span = spanOf(fromRank ?? 0, toRank ?? 0) ?? fallbackSpan;
         const outer =
           (axis ? (span?.minX ?? bounds.x) : (span?.minY ?? bounds.y)) -
@@ -877,14 +893,19 @@ class LayeredEngine implements LayoutEngine {
           ];
         }
       } else if (back && bounds && sourceBand && targetBand) {
-        // In strict mode every return gets its own lane outside the band, so
-        // returns from one rank do not share a long horizontal trunk.
+        // Every return gets its own lane outside the band, so returns from one
+        // rank never share a trunk with an unrelated line.
         const outward = direction === "down" || direction === "right" ? -1 : 1;
-        const returnShift = options.strictSeparation ? (returnLane++ + 1) * 8 : 0;
-        const sourceLane = laneBefore(sourceBand, direction, laneGap) + outward * returnShift;
+        // Leave the source on its outer side, not above it: the run to the
+        // outer lane then stays outside the graph instead of crossing it.
+        const sourceLane =
+          laneAfter(sourceBand, direction, laneGap) -
+          outward * slotFor(`gap:${fromRank ?? 0}`);
         // Approach the target from its far side, so the route goes around
         // the rank instead of running through another box in that rank.
-        const targetLane = laneBefore(targetBand, direction, laneGap) + outward * returnShift;
+        const targetLane =
+          laneBefore(targetBand, direction, laneGap) +
+          outward * slotFor(`gap:${(toRank ?? 1) - 1}`);
         const span = spanOf(fromRank ?? 0, toRank ?? 0) ?? fallbackSpan;
         const outer =
           (axis
@@ -920,16 +941,13 @@ class LayeredEngine implements LayoutEngine {
           ];
         }
       } else if (sourceBand && targetBand) {
+        // Unrelated forward edges get separate lanes in the gap. One turn per
+        // edge is enough: the lane stays above the target rank.
+        const shift = slotFor(`gap:${fromRank ?? 0}`);
         points = [fromPoint];
-        const firstLane = laneAfter(sourceBand, direction, laneGap);
-        points.push(axis ? { x: fromPoint.x, y: firstLane } : { x: firstLane, y: fromPoint.y });
-        let run = firstLane;
-        const targetLane = laneBefore(targetBand, direction, laneGap);
-        if (Math.abs(run - targetLane) > 0.01) {
-          points.push(axis ? { x: toPoint.x, y: run } : { x: run, y: toPoint.y });
-          run = targetLane;
-        }
-        points.push(axis ? { x: toPoint.x, y: run } : { x: run, y: toPoint.y });
+        const lane = laneAfter(sourceBand, direction, laneGap) + shift;
+        points.push(axis ? { x: fromPoint.x, y: lane } : { x: lane, y: fromPoint.y });
+        points.push(axis ? { x: toPoint.x, y: lane } : { x: lane, y: toPoint.y });
         points.push(toPoint);
       } else {
         points = [fromPoint, toPoint];
@@ -952,24 +970,6 @@ class LayeredEngine implements LayoutEngine {
       }
       routes.push(route);
     });
-
-    if (options.strictSeparation) {
-      separateRoutes(routes, boxes);
-      // Labels follow the moved lines.
-      routeLabels.length = 0;
-      for (const route of routes) {
-        const edge = doc.edges.find((candidate) => candidate.id === route.id);
-        if (!route.label || !edge?.label) continue;
-        const position = labelPoint(route.points, edge.labelPos ?? 0.5, options.labelGap);
-        route.label = position;
-        routeLabels.push({
-          text: edge.label,
-          x: position.x,
-          y: position.y,
-          icon: !!edge.icon,
-        });
-      }
-    }
 
     const groups: GroupBox[] = groupBoxes(doc, boxes, options.groupPadding, options.fontSize);
 
@@ -1020,157 +1020,6 @@ class LayeredEngine implements LayoutEngine {
         h: round(bounds.h),
       },
     };
-  }
-}
-
-interface RouteSegment {
-  index: number;
-  axis: "h" | "v";
-  /** The fixed coordinate: y for a horizontal segment, x for a vertical one. */
-  k: number;
-  lo: number;
-  hi: number;
-}
-
-function routeSegments(points: Point[]): RouteSegment[] {
-  const segments: RouteSegment[] = [];
-  for (let index = 0; index + 1 < points.length; index++) {
-    const a = points[index];
-    const b = points[index + 1];
-    if (Math.abs(a.y - b.y) < 0.01 && Math.abs(a.x - b.x) > 0.01) {
-      segments.push({ index, axis: "h", k: a.y, lo: Math.min(a.x, b.x), hi: Math.max(a.x, b.x) });
-    } else if (Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) > 0.01) {
-      segments.push({ index, axis: "v", k: a.x, lo: Math.min(a.y, b.y), hi: Math.max(a.y, b.y) });
-    }
-  }
-  return segments;
-}
-
-function overlapLength(a: RouteSegment, b: RouteSegment): number {
-  if (a.axis !== b.axis || Math.abs(a.k - b.k) > 0.5) return 0;
-  return Math.min(a.hi, b.hi) - Math.max(a.lo, b.lo);
-}
-
-function segmentHitsBox(a: Point, b: Point, boxes: Map<NodeId, NodeBox>): boolean {
-  const horizontal = Math.abs(a.y - b.y) < 0.01;
-  const left = Math.min(a.x, b.x);
-  const right = Math.max(a.x, b.x);
-  const top = Math.min(a.y, b.y);
-  const bottom = Math.max(a.y, b.y);
-  for (const box of boxes.values()) {
-    if (horizontal) {
-      if (a.y <= box.y + 1 || a.y >= box.y + box.h - 1) continue;
-      if (right <= box.x + 1 || left >= box.x + box.w - 1) continue;
-      return true;
-    }
-    if (a.x <= box.x + 1 || a.x >= box.x + box.w - 1) continue;
-    if (bottom <= box.y + 1 || top >= box.y + box.h - 1) continue;
-    return true;
-  }
-  return false;
-}
-
-function nudgeSegment(
-  points: Point[],
-  index: number,
-  axis: "h" | "v",
-  delta: number,
-): { points: Point[]; segment: [Point, Point] } {
-  const next = points.map((point) => ({ ...point }));
-  if (axis === "h") {
-    next[index].y += delta;
-    next[index + 1].y += delta;
-  } else {
-    next[index].x += delta;
-    next[index + 1].x += delta;
-  }
-  return {
-    points: simplifyPoints(next),
-    segment: [{ ...next[index] }, { ...next[index + 1] }],
-  };
-}
-
-function wouldCollide(segment: [Point, Point], boxes: Map<NodeId, NodeBox>): boolean {
-  return segmentHitsBox(segment[0], segment[1], boxes);
-}
-
-/** Crossings between one route and every unrelated route. */
-function routeCrossings(route: EdgeRoute, routes: EdgeRoute[]): number {
-  const own = routeSegments(route.points);
-  let score = 0;
-  for (const other of routes) {
-    if (other === route) continue;
-    if (other.from === route.from || other.to === route.to) continue;
-    if (other.from === route.to || other.to === route.from) continue;
-    for (const a of own) {
-      for (const b of routeSegments(other.points)) {
-        if (a.axis === b.axis) continue;
-        const h = a.axis === "h" ? a : b;
-        const v = a.axis === "v" ? a : b;
-        if (v.k > h.lo + 0.5 && v.k < h.hi - 0.5 && h.k > v.lo + 0.5 && h.k < v.hi - 0.5) {
-          score++;
-        }
-      }
-    }
-  }
-  return score;
-}
-
-/**
- * Strict line separation: move an interior segment that shares a corridor with
- * an unrelated line by 10 px. One shared segment per pair and pass; the next
- * pass catches new collisions. Shared endpoints (a fan into one step, a loop
- * out of one step) are left alone: those lines are meant to meet.
- */
-function separateRoutes(routes: EdgeRoute[], boxes: Map<NodeId, NodeBox>): void {
-  for (let pass = 0; pass < 4; pass++) {
-    let changed = false;
-    for (let j = 0; j < routes.length; j++) {
-      const route = routes[j];
-      if (route.points.length < 4) continue;
-      for (let i = 0; i < routes.length; i++) {
-        if (i === j) continue;
-        const other = routes[i];
-        if (
-          other.from === route.from ||
-          other.to === route.to ||
-          other.from === route.to ||
-          other.to === route.from
-        ) {
-          continue;
-        }
-        let moved = false;
-        for (const own of routeSegments(route.points)) {
-          // Keep the first and last segment attached to their ports.
-          if (own.index < 1 || own.index + 2 >= route.points.length) continue;
-          for (const theirs of routeSegments(other.points)) {
-            if (overlapLength(own, theirs) <= 6) continue;
-            const base = routeCrossings(route, routes);
-            let best: { points: Point[]; score: number } | undefined;
-            for (const delta of [10, -10]) {
-              const next = nudgeSegment(route.points, own.index, own.axis, delta);
-              if (wouldCollide(next.segment, boxes)) continue;
-              const candidate = route.points;
-              route.points = next.points;
-              const score = routeCrossings(route, routes);
-              route.points = candidate;
-              if (score > base) continue;
-              if (!best || score < best.score) best = { points: next.points, score };
-            }
-            if (best) {
-              route.points = best.points;
-              changed = true;
-              moved = true;
-              break;
-            }
-            if (moved) break;
-          }
-          if (moved) break;
-        }
-        if (moved) break;
-      }
-    }
-    if (!changed) break;
   }
 }
 

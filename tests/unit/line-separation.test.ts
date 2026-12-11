@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "../../src/parser";
 import { layout } from "../../src/layout";
@@ -7,7 +7,7 @@ import type { LayoutResult, Measure } from "../../src/layout/contract";
 import type { Point } from "../../src/layout/geometry";
 
 /**
- * Line-quality guard: count exact overlaps (a shared segment longer than 6 px)
+ * Line-quality guard: count shared segments (a shared segment longer than 6 px)
  * and crossings between two edges that do not share a node. A fan into one
  * step or a loop out of one step is meant to meet, so it does not count.
  */
@@ -68,38 +68,51 @@ function stats(result: LayoutResult) {
   return { overlaps, crossings };
 }
 
-function run(file: string, strictSeparation: boolean) {
+function run(file: string) {
   const text = readFileSync(join(import.meta.dir, "../../templates", file), "utf8");
   const doc = parse(text, { filename: file }).doc;
-  return stats(layout(doc, { measure, strictSeparation }));
+  return stats(layout(doc, { measure }));
 }
 
 describe("line quality on the gallery trees", () => {
-  test("Catan keeps its crossings and shared segments in check", () => {
-    const normal = run("catan-turn.gametree", false);
-    const strict = run("catan-turn.gametree", true);
-    expect(normal.crossings).toBeLessThanOrEqual(5);
-    expect(normal.overlaps).toBeLessThanOrEqual(4);
-    // Strict mode removes every shared segment between unrelated lines. It can
-    // add one extra turn, so its crossing limit is one above the default.
-    expect(strict.overlaps).toBe(0);
-    expect(strict.crossings).toBeLessThanOrEqual(6);
+  test("Catan has no shared segments or crossings", () => {
+    expect(run("catan-turn.gametree")).toEqual({ overlaps: 0, crossings: 0 });
   });
 
-  test("Pandemic keeps its crossings and shared segments in check", () => {
-    const normal = run("pandemic-turn.gametree.md", false);
-    const strict = run("pandemic-turn.gametree.md", true);
-    expect(normal.crossings).toBeLessThanOrEqual(6);
-    expect(normal.overlaps).toBe(0);
-    expect(strict.crossings).toBeLessThanOrEqual(6);
-    expect(strict.overlaps).toBe(0);
+  test("Pandemic has no shared segments or crossings", () => {
+    expect(run("pandemic-turn.gametree.md")).toEqual({ overlaps: 0, crossings: 0 });
   });
 
-  test("strict mode is off by default", () => {
-    const text = readFileSync(join(import.meta.dir, "../../templates/catan-turn.gametree"), "utf8");
-    const doc = parse(text, { filename: "catan-turn.gametree" }).doc;
-    const result = layout(doc, { measure });
-    const normal = run("catan-turn.gametree", false);
-    expect(stats(result)).toEqual(normal);
+  test("no gallery tree has a shared segment between unrelated lines", () => {
+    const dir = join(import.meta.dir, "../../templates");
+    const files = readdirSync(dir).filter((file) => file.includes(".gametree"));
+    const bad: string[] = [];
+    for (const file of files) {
+      const doc = parse(readFileSync(join(dir, file), "utf8"), { filename: file }).doc;
+      const result = stats(layout(doc, { measure }));
+      if (result.overlaps > 0) bad.push(`${file}: ${result.overlaps}`);
+    }
+    expect({ trees: files.length, bad }).toEqual({ trees: files.length, bad: [] });
+  });
+
+  test("a small tree has no shared segments or crossings", () => {
+    const doc = parse(
+      [
+        "---",
+        "start: a",
+        "---",
+        "a: Start",
+        "b: Left choice",
+        "c: Right choice",
+        "d: End",
+        "",
+        "a -> b: left",
+        "a -> c: right",
+        "b -> d",
+        "c -> d",
+      ].join("\n"),
+      { filename: "small.gametree" },
+    ).doc;
+    expect(stats(layout(doc, { measure }))).toEqual({ overlaps: 0, crossings: 0 });
   });
 });

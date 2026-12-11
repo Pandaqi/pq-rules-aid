@@ -1,0 +1,34 @@
+---
+title: "Skull: one round"
+slug: skull-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 3-6
+time: 20
+complexity: light
+tags: bluffing, party
+source: https://boardgamegeek.com/boardgame/92415/skull
+---
+
+Place a disc face down @place
+  Or start the bid @bid
+    Every player bids or passes @bidding
+      Highest bid wins the right to flip @flip
+        Flip that many discs, starting with your own
+  Flip the discs @attempt
+    A skull? @skull
+      [Yes] The attempt fails and costs a disc --> @end
+      [No] Keep flipping --> @attempt
+  Complete the bid @success
+    Two successful bids win the game @win
+      [Yes] You win --> @stop
+      [No] The next round starts --> @place
+  End the round @end
+    Choose a disc to lose @lose
+      No discs left? @out
+        [Yes] You are out --> @stop
+        [No] The next round starts --> @place
+  Game over @stop
+    [New game] --> @place

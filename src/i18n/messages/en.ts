@@ -54,8 +54,6 @@ export const en: Messages = {
     "settings.siblingGap": "Sibling gap",
     "settings.padding": "Padding",
     "settings.edgeStyle": "Edge style",
-    "settings.strictSeparation": "Strict line separation",
-    "settings.strictSeparationHint": "Wider lanes, fewer shared segments. Can make the tree wider.",
     "settings.motion": "Motion",
     "settings.locale": "Language",
     "settings.reset": "Reset",

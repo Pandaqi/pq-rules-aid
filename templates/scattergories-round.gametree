@@ -1,0 +1,29 @@
+---
+title: "Scattergories: one round"
+slug: scattergories-round
+format: outline
+start: letter
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: words, timer, party
+source: https://www.hasbro.com/en-us/product/scattergories
+---
+
+Roll the letter die @letter
+  Start the timer @timer
+    Write one answer per category @write
+      Every answer must start with the letter @rule
+        Stop when the timer ends --> @compare
+  Compare the lists @compare
+    Cross off answers that match another player @duplicate
+      [Duplicate] No point for that answer --> @score
+      [Unique] One point if the answer is accepted --> @score
+  Score the round @score
+    One point per unique answer @points
+      Play three rounds, each with a new list --> @end
+  Game over @end
+    Highest total wins @win
+      [New game] --> @letter

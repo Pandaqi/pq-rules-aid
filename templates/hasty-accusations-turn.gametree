@@ -1,0 +1,37 @@
+---
+title: "Hasty Accusations: one turn"
+slug: hasty-accusations-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-7
+time: 30
+complexity: medium
+tags: bluffing, card, deduction, pandaqi
+source: https://pandaqi.com/hasty-accusations/
+---
+
+Play cards under living suspects @play
+  Faceup or facedown? @side
+    [Faceup] Run the action and move the loupe forward --> @end
+    [Facedown] Move the loupe back --> @end
+  Play nothing @nothing
+    Discard your hand and move the loupe forward --> @end
+  End your turn @end
+    Every player has had a turn?
+      [Yes] The loupe wrap reviews the largest evidence pile --> @wrap
+      [No] The next player acts --> @play
+  Review the largest pile @wrap
+    Reveal it top to bottom @reveal
+      A murdered suspect is turned facedown --> @eliminate
+  Resolve the murder @eliminate
+    Your secret suspect died? @out
+      [Yes] You are out --> @end
+      [No] Refill your hand to 4 --> @end
+  Check the players @check
+    One player left? @win
+      [Yes] That player wins --> @stop
+      [No] The next player acts --> @play
+  Game over @stop
+    [New game] --> @play

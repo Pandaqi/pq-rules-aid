@@ -1,0 +1,31 @@
+---
+title: "Spirit Island: one turn"
+slug: spirit-island-turn
+format: outline
+start: growth
+theme: pandaqi
+direction: down
+players: 1-4
+time: 120
+complexity: heavy
+tags: cooperative, strategy
+source: https://greaterthangames.com/product/spirit-island/
+---
+
+Spirit phase: choose a growth option @growth
+  Gain energy, cards or presence @gain
+    Place presence on the island @presence
+      It unlocks more energy and card plays --> @powers
+  Choose and pay for power cards @powers
+    Fast powers resolve now @fast
+      Slow powers wait for the invader phase --> @invaders
+  Invader phase @invaders
+    Ravage, build, then explore @invade
+      Defend, destroy or push invaders @defend
+        Blight spreads if the land is not defended --> @fear
+  Check fear and the win condition @fear
+    All cities destroyed, or fear deck empty? @win
+      [Yes] The spirits win --> @stop
+      [No] The next spirit phase starts --> @growth
+  Game over @stop
+    [New game] --> @growth

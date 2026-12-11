@@ -1,0 +1,30 @@
+---
+title: "Cascadia: one turn"
+slug: cascadia-turn
+format: outline
+start: pair
+theme: pandaqi
+direction: down
+players: 1-4
+time: 45
+complexity: medium
+tags: board, puzzle, strategy
+source: https://www.alderac.com/cascadia/
+---
+
+Take a habitat tile and a wildlife token @pair
+  Place the habitat tile @tile
+    It must touch another tile @rule
+      Match or ignore the terrain? @terrain
+        [Match] Keep the habitat connected --> @wildlife
+        [Ignore] Start a new habitat --> @wildlife
+  Place the wildlife token @wildlife
+    Legal habitat for that animal? @legal
+      [Yes] Add it to the tile --> @end
+      [No] Swap the token for another --> @wildlife
+  End your turn @end
+    Bag empty? @empty
+      [Yes] Score habitats, wildlife and bonuses --> @score
+      [No] The next player chooses --> @pair
+  Highest score wins @score
+    [New game] --> @pair

@@ -1,0 +1,31 @@
+---
+title: "Codenames: one turn"
+slug: codenames-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-8
+time: 20
+complexity: light
+tags: party, words
+source: https://boardgamegeek.com/boardgame/178900/codenames
+---
+
+The spymaster gives a clue @clue
+  Say one word and one number @say
+    The team guesses up to that many words @guess
+      Which word? @word
+        [Our agent] Cover it, guess again if you like --> @again
+        [Bystander] End the turn --> @end
+        [Their agent] End the turn, they are closer --> @end
+        [Assassin] The other team wins --> @end
+  Guess again? @again
+    [Yes] --> @word
+    [No] End the turn --> @end
+  End the turn @end
+    All our agents covered? @win
+      [Yes] We win --> @stop
+      [No] The other spymaster gives a clue --> @clue
+  Game over @stop
+    [New game] --> @clue

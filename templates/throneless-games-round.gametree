@@ -1,0 +1,39 @@
+---
+title: "Throneless Games: one round"
+slug: throneless-games-round
+format: outline
+start: game
+theme: pandaqi
+direction: down
+players: 4-10
+time: 20-30
+complexity: medium
+tags: card, deduction, pandaqi, party
+source: https://pandaqi.com/throneless-games/
+---
+
+Choose a game @game
+  [Kingseat] Give a card to your neighbour, then vote --> @kingseat
+  [Smallseat] The Teller calls one Animal --> @smallseat
+  [Queenseat] Hold the Queenseat when voting ends --> @queenseat
+  [Kaizerseat] The Seeker with the most votes wins --> @kaizerseat
+  Kingseat: give one card @kingseat
+    Direction alternates each round @give
+      Everyone secretly votes @vote
+        The Prince with the most votes wins --> @actions
+  Kingseat: actions @actions
+    Winning cards go to the Tell @tell
+      Other players use their action or swap seats and a hand card --> @end
+  Smallseat @smallseat
+    The Teller starts without cards and calls one Animal @call
+      The most common Animal in the Teller's cards wins --> @end
+  Queenseat @queenseat
+    Whoever sits on the Queenseat when nobody can vote wins --> @end
+  Kaizerseat @kaizerseat
+    The Seeker with the most votes wins, matching Loyalties also win --> @end
+  Round over @end
+    Hands empty? @over
+      [Yes] Check the win condition for that game --> @stop
+      [No] The next player votes or acts --> @vote
+  Game over @stop
+    [New game] --> @game

@@ -1,0 +1,35 @@
+---
+title: "Viticulture: one turn"
+slug: viticulture-turn
+format: outline
+start: season
+theme: pandaqi
+direction: down
+players: 1-6
+time: 90
+complexity: medium
+tags: board, farming, worker-placement
+source: https://boardgamegeek.com/boardgame/128621/viticulture
+---
+
+Take one season action or pass @season
+  [Summer] Plant vines or use a summer visitor --> @summer
+  [Winter] Harvest, make wine or fill an order --> @winter
+  Summer @summer
+    Place a worker on an open space @worker
+      Gain cards, money or plant a vine @effect
+        End your turn --> @end
+  Winter @winter
+    Harvest a field @harvest
+      Crush grapes into wine or fill a wine order @wine
+        Add victory points --> @end
+  End your turn @end
+    Everyone passed? @round
+      [Yes] Advance the wake-up track and start the next year --> @next
+      [No] The next player acts --> @season
+  New year @next
+    Twenty-five points or more? @over
+      [Yes] The highest score wins --> @stop
+      [No] --> @season
+  Game over @stop
+    [New game] --> @season

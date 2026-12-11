@@ -1,0 +1,32 @@
+---
+title: "Risk: one turn"
+slug: risk-turn
+format: outline
+start: reinforce
+theme: pandaqi
+direction: down
+players: 2-6
+time: 120
+complexity: medium
+tags: board, dice, strategy
+source: https://www.hasbro.com/en-us/product/risk
+---
+
+Reinforce your territories @reinforce
+  Trade cards for extra armies @trade
+    Place your armies @place
+      Attack a neighbouring territory @attack
+        Roll attacker and defender dice @roll
+          Defender loses? @defender
+            [Yes] Remove one defender --> @attack
+            [No] Remove one attacker --> @attack
+  Move troops in @move
+    Claim the territory if it is empty @claim
+      Fortify one border at the end of the turn --> @end
+  End your turn @end
+    Draw a territory card if you took one @card
+      Control every territory? @win
+        [Yes] You win --> @stop
+        [No] The next player reinforces --> @reinforce
+  Game over @stop
+    [New game] --> @reinforce

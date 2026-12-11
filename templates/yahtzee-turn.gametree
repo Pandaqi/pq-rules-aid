@@ -1,0 +1,33 @@
+---
+title: "Yahtzee: one turn"
+slug: yahtzee-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dice, family
+source: https://www.hasbro.com/en-us/product/yahtzee
+---
+
+Roll all five dice @roll
+  Keep any dice and reroll @reroll
+    Roll again? @again
+      [Yes] Up to two more rolls --> @reroll
+      [No] Choose a category --> @score
+  Choose a category @score
+    Score now or cross out @pick
+      [Score] Write the value in an open box --> @end
+      [Cross out] Write zero and block the box --> @end
+  End your turn @end
+    Did you score 63 or more in the upper section? @bonus
+      [Yes] Bonus 35 points --> @next
+      [No] --> @next
+  Next turn @next
+    Every box filled? @over
+      [Yes] Add the totals --> @winner
+      [No] The next player rolls --> @roll
+  Highest score wins @winner
+    [New game] --> @roll

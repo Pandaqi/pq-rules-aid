@@ -1,0 +1,32 @@
+---
+title: "Mapped Out: one turn"
+slug: mapped-out-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-5
+time: 30
+complexity: medium
+tags: board, pandaqi, tile
+source: https://pandaqi.com/mapped-out/
+---
+
+Play one map tile @play
+  Place it on the shared map @place
+    Resolve the tile's place action @action
+      [Reveal] Reveal a movement card --> @draw
+      [Swap] Swap one movement card with another --> @draw
+      [Study] Look at several movement cards --> @draw
+  Draw a new tile @draw
+    All eight movement cards revealed, or tiles run out? @over
+      [Yes] The map phase ends --> @walk
+      [No] The next player places a tile --> @play
+  Walk your movement row left to right @walk
+    Find the fish type you visited most @fish
+      Repeat visits do not count --> @score
+  Score that fish type @score
+    One point per fish of that type --> @winner
+      Highest score wins --> @winner
+  Game over @winner
+    [New game] --> @play

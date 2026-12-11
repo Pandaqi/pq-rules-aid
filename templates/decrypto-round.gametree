@@ -1,0 +1,34 @@
+---
+title: "Decrypto: one round"
+slug: decrypto-round
+format: outline
+start: code
+theme: pandaqi
+direction: down
+players: 3-8
+time: 30
+complexity: medium
+tags: deduction, party
+source: https://www.scorpionmasque.com/
+---
+
+The clue giver writes a three-number code @code
+  Say three clues for those keywords @clues
+    Your team guesses the code @teamguess
+      Right order? @right
+        [Yes] No token --> @intercept
+        [No] Take a miscommunication token --> @intercept
+  The other team may intercept from round two @intercept
+    They name their guess @theirs
+      Correct? @caught
+        [Yes] They take an interception token --> @check
+        [No] Nothing happens --> @check
+  Check the tokens @check
+    Two interception tokens? @end
+      [Yes] That team wins --> @stop
+    Two miscommunication tokens?
+      [Yes] That team loses --> @stop
+    No end yet? @next
+      [Yes] Pass the clue giver --> @code
+  Game over @stop
+    [New game] --> @code

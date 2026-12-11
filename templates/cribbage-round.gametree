@@ -1,0 +1,33 @@
+---
+title: "Cribbage: one deal"
+slug: cribbage-round
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: card, family
+source: https://buddy.pandaqi.com/template/cribbage/
+---
+
+Deal six cards each @deal
+  Each player discards two to the crib @crib
+    Cut the deck for the starter card @cut
+      His heels? @heels
+        [Jack] The dealer scores 2 --> @play
+        [Other] --> @play
+  Play the pegging round @play
+    Lay a card that keeps the count at 31 or less @card
+      Count is 15 or 31? @count
+        [15] Score 2 --> @card
+        [31] Score 2 and reset --> @card
+        [Pair] Score 2 for a pair, 6 for three --> @card
+        [Run] Score the run at once --> @card
+  Count the hands @hands
+    Non-dealer hand, then dealer hand, then crib @score
+      Fifteens, pairs, runs and the flush score @points
+        First to 121 wins --> @end
+  Game over @end
+    [Next deal] --> @deal

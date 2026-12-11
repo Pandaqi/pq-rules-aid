@@ -1,0 +1,32 @@
+---
+title: "Lost Cities: one turn"
+slug: lost-cities-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: card, duel
+source: https://boardgamegeek.com/boardgame/50/lost-cities
+---
+
+Play or discard one card @play
+  [Play] Add a card to one expedition
+  [Discard] Put a card on its discard pile --> @draw
+  Add to an expedition @expedition
+    Cards must ascend in that colour @ascend
+      A wager card must come first --> @draw
+  Draw a card @draw
+    [Deck] Draw from the face-down deck --> @end
+    [Discard] Take the top card of any discard pile --> @end
+  End your turn @end
+    Deck empty? @over
+      [Yes] Score each expedition --> @score
+      [No] The other player plays --> @play
+  Score the expeditions @score
+    Add the cards, subtract 20, add 20 for eight cards, multiply by wagers @points
+      Highest total wins --> @winner
+  Game over @winner
+    [New round] --> @play

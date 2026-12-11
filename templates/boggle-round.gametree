@@ -1,0 +1,30 @@
+---
+title: "Boggle: one round"
+slug: boggle-round
+format: outline
+start: shake
+theme: pandaqi
+direction: down
+players: 2-8
+time: 15
+complexity: light
+tags: party, words
+source: https://en.wikipedia.org/wiki/Boggle
+---
+
+Shake the cube tray @shake
+  Start the three-minute timer @timer
+    Write words from adjacent letters @find
+      Letters must touch in order @rule
+        No letter cube twice in one word @once
+  Time is up @stop
+    Compare the lists @compare
+      A word on two lists? @duplicate
+        [Yes] Cross it off both --> @score
+        [No] Keep the word --> @score
+  Score the words @score
+    Three or four letters score 1
+    Five letters score 2, six score 3
+    Seven letters score 5, eight or more score 11
+  Round over @next
+    [Next round] --> @shake

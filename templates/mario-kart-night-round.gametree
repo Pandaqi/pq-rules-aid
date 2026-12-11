@@ -1,0 +1,31 @@
+---
+title: "Mario Kart Night: one race"
+slug: mario-kart-night-round
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-8
+time: 60
+complexity: light
+tags: party, video-game
+source: https://buddy.pandaqi.com/template/mario-kart-night/
+---
+
+Pick the engine and track @pick
+  Set the CC class and items @setup
+    Everyone picks a character and kart @choose
+      Start the race
+  Race @race
+    Complete each lap @lap
+      Use items and take shortcuts @item
+        Cross the finish line --> @tally
+  Tally the results @tally
+    Points go to the top finishers @points
+      Write the points on the scorepad --> @next
+  Next race @next
+    Four races done? @cup
+      [Yes] Add all race points --> @winner
+      [No] Pick the next track --> @pick
+  Cup winner @winner
+    [New cup] --> @pick

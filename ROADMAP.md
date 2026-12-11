@@ -11,10 +11,18 @@
 9. [Generality proof](docs/milestones/08-generality.md)
 10. [Docs, release and launch](docs/milestones/09-release.md)
 
-## After launch: the tree backlog
+## The tree backlog: 100 trees
 
-M7 ships 18 trees. The agreed content target after launch is 100+ trees, covering the
-80+ games in the Game Buddy catalogue (<https://buddy.pandaqi.com/templates.json>; 86
-templates in December 2026, including 20 Pandaqi games). This is a separate content
-milestone, not part of M9, and it is not done. Add trees from the catalogue one at a
-time and check each step against the official rules; no code change is needed.
+The backlog is done. The gallery has 102 trees for 100 distinct games:
+
+- every game in the Game Buddy catalogue (<https://buddy.pandaqi.com/templates.json>;
+  86 templates in December 2026, including 20 Pandaqi games);
+- extra Pandaqi games, such as The Game of Happiness;
+- classic games outside the catalogue, such as Agricola, Puerto Rico, Jaipur and Root.
+
+Each tree is a one-turn or one-round summary. The game page links its rules source. The
+trees are written from those sources, not copied; corrections are welcome. These trees
+are summaries, not official rules.
+
+The old strict-separation toggle is gone. Clean line separation is now the default; it
+needs no setting.

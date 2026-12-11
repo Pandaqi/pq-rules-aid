@@ -1,0 +1,33 @@
+---
+title: "Bananagrams: one round"
+slug: bananagrams-round
+format: outline
+start: split
+theme: pandaqi
+direction: down
+players: 2-8
+time: 15
+complexity: light
+tags: realtime, words
+source: https://en.wikipedia.org/wiki/Bananagrams
+---
+
+Turn all letters face down @split
+  Each player takes 21 tiles @take
+  Say "Split" and start @race
+    Build your own word grid @build
+      Can you use every tile? @stuck
+        [Yes] Say "Peel" --> @peel
+        [No] Swap one tile for three --> @dump
+  Peel a tile from the bunch @peel
+    Did the bunch run out? @empty
+      [Yes] Everyone checks the grids --> @check
+      [No] Add the tile to your grid --> @build
+  Swap one tile for three @dump
+    Return the tile face down --> @race
+  Check every grid @check
+    Any misspelled or invalid word? @invalid
+      [Yes] That player is out --> @winner
+      [No] The first valid grid wins --> @winner
+  Winner takes the bunch @winner
+    [New round] --> @split

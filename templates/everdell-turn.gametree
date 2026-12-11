@@ -1,0 +1,35 @@
+---
+title: "Everdell: one turn"
+slug: everdell-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 1-4
+time: 60
+complexity: medium
+tags: board, engine, strategy
+source: https://boardgamegeek.com/boardgame/199792/everdell
+---
+
+Take one action @action
+  [Place a worker] Send a critter to a location --> @worker
+  [Play a card] Pay its cost and add it to your city --> @card
+  [Prepare for season] Advance to the next season --> @season
+  Place a worker @worker
+    Gain resources or draw cards @gain
+      Locations may be occupied --> @end
+  Play a card @card
+    It may trigger a production or destination @trigger
+      Your city has room? @room
+        [Yes] Keep it --> @end
+        [No] You must prepare for season --> @season
+  Prepare for season @season
+    Recover your workers and gain a bonus @bonus
+      Keep your city and cards --> @end
+  End your turn @end
+    All players prepared for winter? @over
+      [Yes] Score your city, events and journey --> @score
+      [No] The next player acts --> @action
+  Highest score wins @score
+    [New game] --> @action

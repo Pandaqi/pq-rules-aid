@@ -1,0 +1,28 @@
+---
+title: "Wavelength: one round"
+slug: wavelength-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 3-12
+time: 30
+complexity: light
+tags: bluffing, guessing, party
+source: https://www.wavelength.zone/
+---
+
+The psychic draws a target and spectrum @clue
+  Give one clue @say
+    Your team turns the dial to the target @dial
+      Closer scores more: four at the centre, two at the edge @score
+  The other team may guess left or right @guess
+    Correct side? @side
+      [Yes] They score one bonus point --> @check
+      [No] No bonus --> @check
+  Check the score @check
+    First team to ten? @over
+      [Yes] They win --> @stop
+      [No] The other team takes a turn --> @clue
+  Game over @stop
+    [New game] --> @clue

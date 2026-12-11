@@ -1,0 +1,35 @@
+---
+title: "Quacks of Quedlinburg: one turn"
+slug: quacks-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: bag-building, push-your-luck
+source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
+---
+
+Draw one ingredient from your bag @draw
+  Add its value to your cauldron @cauldron
+    More than seven in the explosion colour? @boom
+      [Yes] Your pot explodes; stop drawing --> @buy
+      [No] Keep the ingredient and choose again --> @choice
+  Draw again? @choice
+    [Yes] --> @draw
+    [No] Stop and score --> @buy
+  Buy ingredients @buy
+    Spend coins on new tiles @shop
+      Place them in your bag for the next round --> @end
+  End your turn @end
+    Every player has brewed? @round
+      [Yes] Score the round and reveal the fortune teller card --> @next
+      [No] The next player draws --> @draw
+  Round over @next
+    Ninth round done? @over
+      [Yes] Highest score wins --> @stop
+      [No] --> @draw
+  Game over @stop
+    [New game] --> @draw

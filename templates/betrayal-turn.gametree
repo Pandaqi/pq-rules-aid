@@ -1,0 +1,33 @@
+---
+title: "Betrayal: one turn"
+slug: betrayal-turn
+format: outline
+start: explore
+theme: pandaqi
+direction: down
+players: 3-6
+time: 60
+complexity: medium
+tags: board, rpg
+source: https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill
+---
+
+Move up to your speed @explore
+  Enter a new room @room
+    Draw the room tile and place it @place
+      Does the room have an event symbol? @event
+        [Yes] Draw and resolve an event --> @haunt
+        [No] Follow the room text --> @haunt
+  Make a haunt roll @haunt
+    Six dice below the haunt number? @trigger
+      [Yes] The haunt starts --> @hauntstart
+      [No] The next player explores --> @explore
+  The haunt starts @hauntstart
+    The traitor reads the scenario @scenario
+      Everyone takes their new role --> @play
+  Play the scenario @play
+    Heroes complete their goal? @heroes
+      [Yes] Heroes win --> @end
+      [No] The traitor wins --> @end
+  Game over @end
+    [New game] --> @explore

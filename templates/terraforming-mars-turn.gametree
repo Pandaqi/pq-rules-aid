@@ -1,0 +1,33 @@
+---
+title: "Terraforming Mars: one turn"
+slug: terraforming-mars-turn
+format: outline
+start: produce
+theme: pandaqi
+direction: down
+players: 1-5
+time: 120
+complexity: heavy
+tags: board, engine, strategy
+source: https://fryxgames.se/product/terraforming-mars/
+---
+
+Production phase: collect resources @produce
+  Gain energy, plants, steel, titanium and heat @gain
+    Convert heat and plants if you can @convert
+      Heat raises the temperature, plants make greenery --> @actions
+  Take one or two actions @actions
+    [Play a card] Pay and resolve a project --> @card
+    [Use a blue card] Run its action --> @effect
+    [Claim a milestone or award] Spend resources --> @end
+  Resolve the project @card
+    Raise a global parameter or build on Mars @raise
+      Temperature, oxygen or oceans advance --> @end
+  Use a blue card @effect
+    Resolve its action, then act again or end --> @end
+  End your turn @end
+    Global parameters all at maximum? @over
+      [Yes] Add your terraform rating and score --> @score
+      [No] The next player produces --> @produce
+  Highest score wins @score
+    [New game] --> @produce

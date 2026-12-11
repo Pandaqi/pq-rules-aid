@@ -1,0 +1,30 @@
+---
+title: "Backgammon: one turn"
+slug: backgammon-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: board, dice, duel
+source: https://buddy.pandaqi.com/template/backgammon/
+---
+
+Roll two dice @roll
+  Doubles? @doubles
+    [Yes] Play each die twice --> @move
+    [No] Play each die once --> @move
+  Move a checker @move
+    Is the point open? @open
+      [Yes] Place the checker there --> @again
+      [No] You may hit a lone checker --> @hit
+  Hit the blot @hit
+    Send it to the bar @bar
+      The owner must re-enter first --> @again
+  More moves? @again
+    [Yes] --> @move
+    [No] --> @end
+  End the turn @end
+    [Next player] --> @roll

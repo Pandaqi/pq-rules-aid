@@ -1,0 +1,35 @@
+---
+title: "Hearts: one trick"
+slug: hearts-turn
+format: outline
+start: pass
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: light
+tags: card, trick-taking
+source: https://buddy.pandaqi.com/template/hearts/
+---
+
+The first trick: pass three cards @pass
+  Play the two of clubs @lead
+    Follow suit if you can @follow
+      [Yes] Play a club --> @trick
+      [No] Play any card --> @trick
+  Trick ends @trick
+    Highest card of the led suit wins @win
+      Hearts have been broken? @broken
+        [Yes] Hearts and the queen of spades may be led --> @lead
+        [No] Lead a card that is not a heart --> @lead
+  Count the round @points
+    Each heart scores 1, the queen of spades 13 @score
+      Shot the moon? @moon
+        [Yes] You score 0, everyone else 26 --> @next
+        [No] Add your cards' points --> @next
+  Round over @next
+    Someone reached 100? @end
+      [Yes] Lowest score wins --> @stop
+      [No] Deal a new round --> @pass
+  Game over @stop
+    [New game] --> @pass

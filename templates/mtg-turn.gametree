@@ -1,0 +1,27 @@
+---
+title: "Magic: one turn"
+slug: mtg-turn
+format: outline
+start: untap
+theme: pandaqi
+direction: down
+players: 2-4
+time: 30
+complexity: heavy
+tags: card, duel
+source: https://magic.wizards.com/
+---
+
+Untap your permanents @untap
+  Draw a card @draw
+    Play a land if you have one @land
+      Tap it for mana --> @cast
+  Cast spells @cast
+    Pay their mana cost @pay
+      Creature, instant or sorcery resolves --> @combat
+  Move to combat @combat
+    Declare attackers @attack
+      Defenders block, then damage is dealt @damage
+        A player at 0 life loses --> @end
+  End your turn @end
+    [Next player] --> @untap

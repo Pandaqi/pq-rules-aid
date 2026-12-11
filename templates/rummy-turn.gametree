@@ -1,0 +1,30 @@
+---
+title: "Rummy: one turn"
+slug: rummy-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 40
+complexity: light
+tags: card, family
+source: https://buddy.pandaqi.com/template/rummy/
+---
+
+Draw a card @draw
+  [Deck] Draw from the stock --> @meld
+  [Discard] Take the top discard --> @meld
+  Meld or lay off cards @meld
+    A set is three or four of one rank @set
+    A run is three or more in one suit @run
+      Lay off on an existing meld if it fits --> @discard
+  Discard one card @discard
+    Hand empty? @empty
+      [Yes] You win the round --> @score
+      [No] The next player draws --> @draw
+  Score the round @score
+    Everyone adds the value of their deadwood @points
+      Adding up to 100 loses --> @over
+  Game over @over
+    [New game] --> @draw

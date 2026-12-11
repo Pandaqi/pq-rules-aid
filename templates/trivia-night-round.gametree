@@ -1,0 +1,34 @@
+---
+title: "Trivia Night: one round"
+slug: trivia-night-round
+format: outline
+start: ask
+theme: pandaqi
+direction: down
+players: 2-20
+time: 60
+complexity: light
+tags: party
+source: https://buddy.pandaqi.com/template/trivia-night/
+---
+
+Ask a question @ask
+  Teams discuss, then buzz or answer @buzz
+    Correct? @correct
+      [Yes] Score the question's points --> @next
+      [No] The other teams may steal --> @steal
+  Steal @steal
+    One other team answers @answer
+      Correct? @right
+        [Yes] They score half --> @next
+        [No] Nobody scores --> @next
+  Next question @next
+    A round of questions done? @round
+      [Yes] Score the round and change the category --> @score
+      [No] --> @ask
+  Score the round @score
+    Final round finished? @over
+      [Yes] Highest score wins --> @stop
+      [No] --> @ask
+  Game over @stop
+    [New game] --> @ask

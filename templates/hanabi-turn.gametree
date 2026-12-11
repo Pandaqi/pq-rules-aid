@@ -1,0 +1,41 @@
+---
+title: "Hanabi: one turn"
+slug: hanabi-turn
+format: outline
+start: choice
+theme: pandaqi
+direction: down
+players: 2-5
+time: 25
+complexity: medium
+tags: card, cooperative
+source: https://boardgamegeek.com/boardgame/98778/hanabi
+---
+
+Choose one action @choice
+  [Give a clue] Spend one clue token --> @clue
+  [Discard] Discard a card and gain a clue token --> @discard
+  [Play] Play a card --> @play
+  Give a clue @clue
+    Point at one player's cards @point
+      Name a colour or a number, and every matching card @name
+        A clue token is spent --> @end
+  Discard a card @discard
+    It must not be the last copy @safe
+      [Safe] Discard it and gain a clue --> @end
+      [Last copy] You may not discard it --> @choice
+  Play a card @play
+    Is it the next card in its colour? @next
+      [Yes] Add it to the fireworks --> @end
+      [No] A fuse token is lost --> @fuse
+  Check the fuse tokens @fuse
+    Three lost? @over
+      [Yes] The game ends with 0 points --> @stop
+      [No] --> @end
+  End your turn @end
+    Deck empty? @empty
+      [Yes] One final round, then score --> @score
+      [No] The next player acts --> @choice
+  Final score @score
+    Five complete fireworks score 25 --> @stop
+  Game over @stop

@@ -1,0 +1,32 @@
+---
+title: "Werewolf: one round"
+slug: werewolf-round
+format: outline
+start: night
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: light
+tags: deduction, party
+source: https://en.wikipedia.org/wiki/Mafia_(party_game)
+---
+
+Night falls @night
+  Follow the night script @script
+    Werewolves wake and choose a victim @wolves
+    The seer inspects one player @seer
+      Everyone wakes
+  Day discussion @day
+    Talk for the agreed time @talk
+      Then vote for one player @vote
+        The most votes is out, with ties decided by the host --> @check
+  Check the village @check
+    Every werewolf out? @good
+      [Yes] The village wins --> @stop
+    Werewolves equal the villagers? @evil
+      [Yes] The werewolves win --> @stop
+    No winner yet? @next
+      [Yes] Night falls again --> @night
+  Game over @stop
+    [New game] --> @night

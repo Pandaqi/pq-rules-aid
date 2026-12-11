@@ -1,0 +1,33 @@
+---
+title: "Monopoly: one turn"
+slug: monopoly-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 120
+complexity: medium
+tags: board, dice, family
+source: https://www.hasbro.com/en-us/product/monopoly
+---
+
+Roll the dice @roll
+  Move that many spaces @move
+    Which space? @space
+      [Property] Buy it or leave it for auction --> @end
+      [Rent] Pay the owner --> @end
+      [Tax] Pay the bank --> @end
+      [Card] Draw Chance or Community Chest --> @card
+      [Go to Jail] Move there and end the turn --> @end
+  Resolve the card @card
+    Follow the card text @follow
+      End the turn --> @end
+  End your turn @end
+    Doubles? @doubles
+      [Yes] Roll and move again --> @roll
+      [No] The next player rolls --> @roll
+  Bankrupt? @bankrupt
+    [Yes] You are out; your property goes to the bank or a creditor --> @stop
+  Last player standing @stop
+    [New game] --> @roll

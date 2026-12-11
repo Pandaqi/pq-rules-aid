@@ -1,0 +1,29 @@
+---
+title: "Spyfall: one round"
+slug: spyfall-round
+format: outline
+start: question
+theme: pandaqi
+direction: down
+players: 3-8
+time: 20
+complexity: light
+tags: party, deduction, bluffing
+source: https://boardgamegeek.com/boardgame/166384/spyfall
+---
+
+Ask one player a question about the place @question
+  They answer as if they know it @answer
+    Do not name the location @rule
+      The next player asks a question --> @question
+  Anyone may call a vote at any time @vote
+    The table points at one player @point
+      Is that player the spy? @caught
+        [Yes] The spy gets one guess at the location --> @guess
+        [No] The spy wins --> @stop
+  The spy guesses the location @guess
+    Correct? @correct
+      [Yes] The spy wins --> @stop
+      [No] The others win --> @stop
+  Round over @stop
+    [New round] --> @question

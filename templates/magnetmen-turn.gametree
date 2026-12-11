@@ -1,0 +1,29 @@
+---
+title: "Magnetmen: one turn"
+slug: magnetmen-turn
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, paper, puzzle
+source: https://pandaqi.com/magnetmen/
+---
+
+Pick an unused square @pick
+  Cross it out and draw its icon @collect
+    Check the icons you already hold @block
+      One copy blocks horizontal neighbours
+      Two copies block horizontal and vertical neighbours
+      Three or more block all eight neighbours
+  Your inventory is full? @full
+    [Yes] No more turns for you --> @end
+    [No] The next player picks --> @pick
+  End your turn @end
+    Nobody can move? @over
+      [Yes] Add the values of your collected Magnetmen --> @score
+      [No] The next player picks --> @pick
+  Highest score wins @score
+    [New game] --> @pick

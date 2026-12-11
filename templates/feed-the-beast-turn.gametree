@@ -1,0 +1,29 @@
+---
+title: "Feed the Beast: one turn"
+slug: feed-the-beast-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: board, family, pandaqi
+source: https://pandaqi.com/feed-the-beast/
+---
+
+Place one food token on the beast @place
+  Is it on the menu? @menu
+    [Yes] Take the reward or upgrade a food token --> @reset
+    [No] Downgrade one food and draw a Tier 1 food --> @reset
+  A higher tier can stand in for a lower one @tier
+    Check the menu before you place @check
+      Beast reaches 10 food? @reset
+        [Yes] Swap in a new menu, clear the food and refill the market --> @end
+        [No] --> @end
+  End your turn @end
+    Your food storage empty? @win
+      [Yes] You win at once --> @stop
+      [No] The next player places --> @place
+  Game over @stop
+    [New game] --> @place

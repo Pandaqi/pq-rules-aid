@@ -1,0 +1,32 @@
+---
+title: "Keebble: one turn"
+slug: keebble-turn
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, paper, words
+source: https://pandaqi.com/keebble-games/
+---
+
+Play a word from your hand @word
+  Follow Scrabble placement on the grid @place
+    Vowels score 1, consonants 3 @score
+      A letter nobody else holds scores 5 --> @call
+  Call two letters @call
+    Add both to your hand @hand
+      Every other player takes one or draws a wall --> @others
+  The others respond @others
+    Draw a wall on an empty edge @wall
+      Ten edge cells hold letters? @late
+        [Yes] Only play words from now on --> @end
+        [No] --> @end
+  End your turn @end
+    Your hand empty? @empty
+      [Yes] The game ends --> @winner
+      [No] The next player plays a word --> @word
+  Highest score wins @winner
+    [New game] --> @word

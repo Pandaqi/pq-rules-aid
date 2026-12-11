@@ -1,0 +1,33 @@
+---
+title: "Waterfall: one turn"
+slug: waterfall-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, push-your-luck, tile
+source: https://pandaqi.com/waterfall/
+---
+
+Play any number of hand cards @play
+  Their numbers sum to your fall distance @sum
+    For each space, choose down-left or down-right @fall
+      Execute the tile you land on @tile
+  Execute the tile
+    Empty space? @empty
+      [Yes] You exit the waterfall and reset to the top --> @end
+      [No] Score or bank a gemstone tile --> @end
+  Score action @banking
+    Bank up to 2 hand tiles whose gemstone matches your path @bank
+      Occupied tile? @blocked
+        [Blocked] You may not enter unless both choices are blocked --> @fall
+        [Open] Keep falling --> @fall
+  End your turn @end
+    Deck empty or 20 tiles? @over
+      [Yes] Add your scored tile values --> @score
+      [No] The next player plays cards --> @play
+  Highest score wins @score
+    [New game] --> @play

@@ -1,0 +1,34 @@
+---
+title: "7 Wonders Duel: one turn"
+slug: 7-wonders-duel-turn
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: card, duel, strategy
+source: https://boardgamegeek.com/boardgame/173346/7-wonders-duel
+---
+
+Choose an available card @choose
+  [Take it] Add it to your city or build a wonder --> @take
+  [Discard it] Take coins instead --> @coins
+  Take the card @take
+    [Building] Place it in your city --> @effect
+    [Wonder] Tuck it under a wonder --> @effect
+  Resolve the effect @effect
+    Resources, points, military or science @resolve
+      Military moves the conflict pawn --> @end
+  Take coins @coins
+    Gain two coins plus your yellow cards
+  End your turn @end
+    Military reaches the capital? @military
+      [Yes] You win at once --> @stop
+    Six different science symbols? @science
+      [Yes] You win at once --> @stop
+    No instant win? @next
+      [Yes] The other player chooses --> @choose
+  Game over @stop
+    [New game] --> @choose

@@ -1,0 +1,32 @@
+---
+title: "Perudo: one bid"
+slug: perudo-round
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dice, bluffing
+source: https://boardgamegeek.com/boardgame/45/perudo
+---
+
+Make a bid or call @bid
+  [Bid] Name a quantity and a face value --> @raise
+  [Doubt] Challenge the last bid --> @reveal
+  Raise the bid @raise
+    Higher quantity, or same quantity and higher value @rule
+      Aces are wild unless already bid @aces
+        The next player bids or doubts --> @bid
+  Reveal all dice @reveal
+    Count the face value, plus aces if wild @count
+      Bid true? @true
+        [Yes] The doubter loses a die --> @end
+        [No] The bidder loses a die --> @end
+  End the round @end
+    One die left? @over
+      [Yes] That player wins --> @stop
+      [No] A new round starts --> @bid
+  Game over @stop
+    [New game] --> @bid

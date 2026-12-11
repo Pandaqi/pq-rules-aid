@@ -1,0 +1,36 @@
+---
+title: "Gloomhaven: one turn"
+slug: gloomhaven-turn
+format: outline
+start: cards
+theme: pandaqi
+direction: down
+players: 1-4
+time: 90
+complexity: heavy
+tags: campaign, rpg
+source: https://cephalofair.com/
+---
+
+Choose two cards and set initiative @cards
+  The lowest initiative acts first @order
+    On your turn, play the top action of one card @top
+      Move, attack, or use the action @act
+        Attack: draw a modifier and compare @attack
+          Damage the target, or miss on a null --> @bottom
+  Play the bottom action of the other card @bottom
+    Or use the top action's alternative
+      End your turn --> @end
+  Monsters act on their initiative @monsters
+    Move toward focus and attack @monster
+      Take damage or lose a card to negate it --> @end
+  End your turn @end
+    Rest to recover cards? @rest
+      [Yes] Short rest: lose one card, or long rest for two --> @next
+      [No] --> @next
+  Round over @next
+    Scenario goal met? @goal
+      [Yes] Win the scenario --> @stop
+      [No] Choose two cards again --> @cards
+  Scenario over @stop
+    [Next scenario] --> @cards

@@ -1,0 +1,32 @@
+---
+title: "Fiddlefoo: one card"
+slug: fiddlefoo-turn
+format: outline
+start: card
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: card, family, pandaqi
+source: https://pandaqi.com/fiddlefoo/
+---
+
+Add one card to the map @card
+  It must connect to another card @connect
+    Share a row with a card of its colour? @row
+      [Yes] It must not sit next to that colour --> @pair
+      [No] Try another card or place --> @card
+  The new pair sets a range and a note difference @pair
+    Everyone may give you cards @give
+      A card of that colour inside the range
+      Or a card with that note difference
+        The cards go into your hand --> @end
+  End your turn @end
+    Your hand empty? @win
+      [Yes] The game ends and you win --> @stop
+      [No] The next player adds a card --> @card
+  Count the music notes left @score
+    Fewest notes wins over several games --> @stop
+  Game over @stop
+    [New game] --> @card

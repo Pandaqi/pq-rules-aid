@@ -1,0 +1,33 @@
+---
+title: "Firecrackers: one turn"
+slug: firecrackers-turn
+format: outline
+start: reveal
+theme: pandaqi
+direction: down
+players: 2-10
+time: 60
+complexity: medium
+tags: card, deck-building, pandaqi, push-your-luck
+source: https://pandaqi.com/firecrackers/
+---
+
+Reveal the top card or stop @reveal
+  Reveal a card @card
+    Resolve its action, then add the same-colour numbers @sum
+      A colour total reaches 10? @boom
+        [Yes] You explode and leave the round --> @end
+        [No] Reveal again or stop --> @reveal
+  Stop and take coins @stop
+    Every revealed card is worth 1 coin @coins
+      Buy cards from the shop into your discard --> @end
+  End your turn @end
+    Everyone stopped or exploded? @round
+      [Yes] The last player left becomes Firemaster --> @next
+      [No] The next player reveals --> @reveal
+  Round over @next
+    The shop empty? @shop
+      [Yes] Add the numbers of all cards in your deck --> @score
+      [No] A new round starts --> @reveal
+  Highest score wins @score
+    [New game] --> @reveal

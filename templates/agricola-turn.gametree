@@ -1,0 +1,34 @@
+---
+title: "Agricola: one round"
+slug: agricola-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 1-4
+time: 90
+complexity: heavy
+tags: board, farming, strategy
+source: https://boardgamegeek.com/boardgame/31260/agricola
+---
+
+Place your family member on an action space @place
+  Take the action @action
+    [Gather] Wood, clay, reed, stone or food --> @feed
+    [Plough or sow] Prepare fields and grain --> @feed
+    [Build] Rooms, fences or a major improvement --> @feed
+    [Breed animals] New animals arrive --> @feed
+  Feed your family @feed
+    Pay two food per adult and one per newborn @food
+      Enough food? @enough
+        [Yes] The round ends --> @next
+        [No] Take a begging card, minus three points --> @next
+  Every player has taken a turn? @next
+    [Yes] The round ends and the next action cards are dealt --> @deal
+    [No] The next player places a family member --> @place
+  Next round @deal
+    Fourteen rounds played? @over
+      [Yes] Score fields, pastures, animals, family and improvements --> @score
+      [No] --> @place
+  Highest score wins @score
+    [New game] --> @place

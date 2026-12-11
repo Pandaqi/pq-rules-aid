@@ -1,0 +1,39 @@
+---
+title: "Spades: one trick"
+slug: spades-turn
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 4
+time: 45
+complexity: medium
+tags: card, trick-taking
+source: https://buddy.pandaqi.com/template/spades/
+---
+
+Look at your hand and bid @bid
+  Bid at least one trick @number
+    Your partner also bids @partner
+      The combined bid is the team target --> @lead
+  Lead the first trick @lead
+    Follow suit if you can @follow
+      [Yes] Play that suit --> @play
+      [No] Play any card, including a spade --> @play
+  Trick ends @play
+    Highest spade wins, or highest of the led suit @trick
+      The winner leads the next trick --> @lead
+  Count the tricks @score
+    Team made its bid? @made
+      [Yes] Score 10 per bid, plus bags --> @nil
+      [No] Lose 10 per bid --> @nil
+  Check the nil bid @nil
+    Nil bidder took no tricks? @nils
+      [Yes] Bonus 100, or minus 100 --> @end
+      [No] --> @end
+  Round over @end
+    Someone reached 500? @over
+      [Yes] That team wins --> @stop
+      [No] Deal a new round --> @bid
+  Game over @stop
+    [New game] --> @bid

@@ -45,11 +45,6 @@ export interface LayoutOptions {
   padY?: number;
   /** Shape per node. Defaults to `node.shape ?? "rounded"`. */
   shapeFor?: (node: GraphNode) => Shape;
-  /**
-   * Try to keep unrelated lines apart: wider lanes and a final pass that moves
-   * a shared segment sideways. Off by default; it can make some trees wider.
-   */
-  strictSeparation?: boolean;
 }
 
 export interface LayoutContext {

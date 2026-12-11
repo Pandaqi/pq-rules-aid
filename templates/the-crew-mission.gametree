@@ -1,0 +1,31 @@
+---
+title: "The Crew: one trick"
+slug: the-crew-mission
+format: outline
+start: lead
+theme: pandaqi
+direction: down
+players: 3-5
+time: 20
+complexity: medium
+tags: card, cooperative, trick-taking
+source: https://www.kosmos.de/
+---
+
+The commander leads the first trick @lead
+  Follow suit if you can @follow
+    [Yes] Play the led suit, or trump --> @trick
+    [No] Play any card --> @trick
+  One communication per player @talk
+    Put one card and one token on the table @signal
+      The card says which one of yours it is --> @trick
+  The trick ends @trick
+    Highest trump, or highest led suit, wins @winner
+      The winner leads the next trick --> @lead
+  Check the tasks @task
+    Every task won by the right player, in order? @complete
+      [Yes] The mission is complete --> @stop
+      [No] The mission fails and is retried --> @start
+  Retry or change mission @start
+    [New mission] --> @lead
+  Mission won @stop

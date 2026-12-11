@@ -1,0 +1,34 @@
+---
+title: "Scrabble: one turn"
+slug: scrabble-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: medium
+tags: words, family
+source: https://en.wikipedia.org/wiki/Scrabble
+---
+
+Play a word from your rack @play
+  It must connect to a word on the board @connect
+    Does another player challenge it? @challenge
+      [Yes] Check the dictionary --> @check
+      [No] Score the word --> @score
+  Check the dictionary @check
+    Is it valid? @valid
+      [Yes] The challenger loses a turn --> @score
+      [No] You lose a turn and take back the tiles --> @end
+  Score the word @score
+    Add the letter values and premium squares @points
+      Use all seven tiles? Add 50 --> @end
+  End your turn @end
+    Draw back to seven tiles @draw
+      Bag empty? @bag
+        [Yes] The game ends after the last play --> @final
+        [No] The next player plays --> @play
+  Final scores @final
+    Subtract the tiles left in hand @win
+      Highest score wins --> @win

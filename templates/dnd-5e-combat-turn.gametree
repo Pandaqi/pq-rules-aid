@@ -1,0 +1,36 @@
+---
+title: "D&D 5e: one turn"
+slug: dnd-5e-combat-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-7
+time: 60
+complexity: heavy
+tags: combat, rpg
+source: https://dnd.wizards.com/
+---
+
+Your turn starts @turn
+  Move up to your speed @move
+    Take one action @action
+      [Attack] Roll to hit --> @attack
+      [Cast a spell] Resolve the spell --> @spell
+      [Dash, Disengage or Hide] Use the action --> @bonus
+      [Help or Ready] Use the action --> @bonus
+  Attack @attack
+    Beat the target's armour class? @hit
+      [Yes] Roll damage --> @bonus
+      [No] The attack misses --> @bonus
+  Cast a spell @spell
+    Did the target save? @save
+      [Yes] Half or no effect, as the spell says --> @bonus
+      [No] Full effect --> @bonus
+  Take a bonus action, if you have one @bonus
+    End your turn @end
+      [Next in initiative] --> @turn
+  A creature drops to 0 hit points @down
+    Death saving throws: three successes or failures @death
+      [Three successes] Stable --> @end
+      [Three failures] Dead --> @end

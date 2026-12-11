@@ -1,0 +1,38 @@
+---
+title: "Avalon: one mission"
+slug: avalon-turn
+format: outline
+start: leader
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: medium
+tags: deduction, party, voting
+source: https://www.indieboardsandcards.com/
+---
+
+The leader proposes a team @leader
+  Discuss the team @discuss
+    Vote approve or reject @vote
+      [Approved] The team goes on the mission --> @mission
+      [Rejected] The next leader proposes --> @leader
+  The mission runs in secret @mission
+    How many fail cards? @fails
+      [None] Good wins the mission --> @good
+      [One] Evil wins, unless this is mission four --> @evil
+      [Two or more] Evil wins, including mission four --> @evil
+  Count the missions @good
+    Three good missions? @goodwin
+      [Yes] Evil may assassinate Merlin --> @assassin
+      [No] The next leader proposes --> @leader
+  Count the missions @evil
+    Three evil missions? @evilwin
+      [Yes] Evil wins at once --> @end
+      [No] The next leader proposes --> @leader
+  The assassin names a player @assassin
+    Was it Merlin? @merlin
+      [Yes] Evil wins --> @end
+      [No] Good wins --> @end
+  Game over @end
+    [New game] --> @leader

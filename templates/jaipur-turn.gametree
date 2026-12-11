@@ -1,0 +1,33 @@
+---
+title: "Jaipur: one turn"
+slug: jaipur-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: card, trading
+source: https://boardgamegeek.com/boardgame/54043/jaipur
+---
+
+Take one action @action
+  [Take] Take one card from the market or the deck --> @market
+  [Sell] Sell one or more cards of one good --> @sell
+  [Exchange] Swap cards with the market --> @market
+  Take a card @market
+    Add it to your hand @hand
+      The market refills from the deck --> @end
+  Sell goods @sell
+    The sale value depends on how many were sold before @value
+      Diamonds, gold and silver need two cards to sell --> @bonus
+  Take the bonus token @bonus
+    Add the coins to your total @coins
+      End your turn --> @end
+  End your turn @end
+    Three goods types empty, or deck empty? @over
+      [Yes] Count the camels and bonus tokens --> @score
+      [No] The other player takes an action --> @action
+  Highest score wins @score
+    [New round] --> @action

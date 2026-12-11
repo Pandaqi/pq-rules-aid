@@ -1,0 +1,30 @@
+---
+title: "Naivigation: one round"
+slug: naivigation-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 2-10
+time: 60
+complexity: medium
+tags: cooperative, pandaqi, party
+source: https://pandaqi.com/naivigation/
+---
+
+Take a clockwise turn @place
+  Put a vehicle card facedown under an empty instruction token @put
+    Everyone fills one slot @fill
+      Reveal the instructions left to right @reveal
+        Move the vehicle as shown --> @visit
+  Visit all five collectibles? @visit
+    [Yes] The team wins --> @stop
+    [No] Take damage or a handicap? @damage
+      [Yes] Reveal the next health card; its handicap stays --> @next
+      [No] --> @next
+  The player who filled the first slot starts the next round @next
+    Health deck empty? @lost
+      [Yes] The vehicle is lost --> @stop
+      [No] --> @place
+  Game over @stop
+    [New game] --> @place

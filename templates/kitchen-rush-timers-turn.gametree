@@ -1,0 +1,34 @@
+---
+title: "Kitchen Rush: one action"
+slug: kitchen-rush-timers-turn
+format: outline
+start: shift
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: timer, counters
+source: https://buddy.pandaqi.com/template/kitchen-rush-timers/
+---
+
+Start a shift @shift
+  Turn your sand timers @timers
+    Place a worker and take an action @worker
+      Cook, wash or stock @action
+        Pay the action's timer and ingredients --> @order
+  Complete an order @order
+    Deliver the dish and take the coins @deliver
+      An order is too slow? @late
+        [Yes] Lose the order and its coins --> @end
+        [No] --> @end
+  End the shift @end
+    Timers run out before the orders are done? @fail
+      [Yes] The shift fails --> @next
+      [No] Pay wages and score --> @next
+  Next shift @next
+    Final shift finished? @final
+      [Yes] The highest score wins --> @stop
+      [No] --> @shift
+  Game over @stop
+    [New game] --> @shift

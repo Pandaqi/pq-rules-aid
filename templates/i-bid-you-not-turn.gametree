@@ -1,0 +1,34 @@
+---
+title: "I Bid You Not: one offer"
+slug: i-bid-you-not-turn
+format: outline
+start: add
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: medium
+tags: bidding, card, pandaqi, puzzle
+source: https://pandaqi.com/i-bid-you-not/
+---
+
+Add a higher card or auction the offer @add
+  [Add a card] Place a higher number on the offer --> @add
+  [Auction] Everyone secretly picks one card --> @bids
+  Reveal the bids @bids
+    Sort highest to lowest @order
+      Every bid inside the offer's range? @invert
+        [Yes] Invert the order --> @ask
+        [No] Ask in bid order --> @ask
+  Ask: who wants the offer? @ask
+    [Take it] Add every offer card to your score pile --> @next
+    [Pass] Discard a random scored card, add a hand card to the offer --> @ask
+  The last player must take the offer @must
+    Lowest bidder starts the next offer --> @next
+  Next offer @next
+    Every other bid is discarded @discard
+      All players out of cards? @end
+        [Yes] Highest score pile value wins --> @stop
+        [No] --> @add
+  Game over @stop
+    [New game] --> @add

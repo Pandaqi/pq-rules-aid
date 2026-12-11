@@ -1,0 +1,35 @@
+---
+title: "Splendor Duel: one turn"
+slug: splendor-duel-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: card, duel, engine
+source: https://boardgamegeek.com/boardgame/363641/splendor-duel
+---
+
+Take one action @action
+  [Take tokens] Take up to three different tokens --> @tokens
+  [Buy a card] Pay its cost and take it --> @card
+  [Reserve] Hold a card and take a gold --> @reserve
+  Take tokens @tokens
+    The board refills from the bag @refill
+      End your turn --> @end
+  Buy a card @card
+    It gives bonuses and points @bonus
+      A crown or bonus power triggers --> @end
+  Reserve a card @reserve
+    The other player may buy it later --> @end
+  End your turn @end
+    Twenty points? @points
+      [Yes] You win --> @stop
+    Ten crowns? @crowns
+      [Yes] You win --> @stop
+    No win yet? @next
+      [Yes] The other player acts --> @action
+  Game over @stop
+    [New game] --> @action

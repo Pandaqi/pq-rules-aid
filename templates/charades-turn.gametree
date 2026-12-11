@@ -1,0 +1,26 @@
+---
+title: "Charades: one turn"
+slug: charades-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-16
+time: 30
+complexity: light
+tags: drawing, guessing, party, realtime
+source: https://buddy.pandaqi.com/template/charades/
+---
+
+Take a card and start the timer @clue
+  Act it out without words @act
+    Your team guesses @guess
+      Correct before time? @correct
+        [Yes] Score one point --> @end
+        [No] No point this turn --> @end
+  End the turn @end
+    Same team again or rotate? @rotate
+      [Rotate] The other team acts --> @clue
+      [Same team] A new actor acts --> @clue
+  First team to the target wins @win
+    [New game] --> @clue

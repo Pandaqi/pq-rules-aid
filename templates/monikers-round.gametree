@@ -1,0 +1,32 @@
+---
+title: "Monikers: one round"
+slug: monikers-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 45
+complexity: light
+tags: party, words
+source: https://www.monikersgame.com/
+---
+
+Your team guesses the name @clue
+  Give clues without saying the name @give
+    Your team guesses right? @right
+      [Yes] Keep the card and guess another --> @next
+      [No] Pass; the card goes to the discard --> @next
+  Next card @next
+    Start the 60-second timer again? @repeat
+      [Yes] --> @clue
+      [No] Count your cards --> @tally
+  Tally the round @tally
+    One point per card kept @score
+      Play three rounds: free clues, one word, charades --> @end
+  End the round @end
+    All three rounds done? @over
+      [Yes] Highest total wins --> @stop
+      [No] The next team starts --> @clue
+  Game over @stop
+    [New game] --> @clue

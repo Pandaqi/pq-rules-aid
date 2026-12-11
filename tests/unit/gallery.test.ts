@@ -42,7 +42,13 @@ afterAll(() => {
 describe("gallery templates", () => {
   test("every template has valid metadata and a valid graph", () => {
     expect(manifest.problems).toEqual([]);
-    expect(manifest.entries.length).toBeGreaterThanOrEqual(13);
+    expect(manifest.entries.length).toBeGreaterThanOrEqual(100);
+  });
+
+  test("the gallery covers 100 distinct games", () => {
+    const games = new Set(manifest.entries.map((entry) => entry.title.split(":")[0].trim()));
+    expect(manifest.entries.length).toBeGreaterThanOrEqual(102);
+    expect(games.size).toBeGreaterThanOrEqual(100);
   });
 
   test("both formats are in the manifest", () => {
@@ -69,7 +75,7 @@ describe("gallery templates", () => {
     expect(files.length).toBe(manifest.entries.length);
   });
 
-  test("every game is printable and has an official rules link", () => {
+  test("every game is printable and has a rules source link", () => {
     for (const entry of manifest.entries) {
       expect(entry.source.startsWith("https://")).toBe(true);
       expect(entry.nodeCount).toBeGreaterThanOrEqual(4);

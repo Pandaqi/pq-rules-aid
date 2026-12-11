@@ -1,0 +1,30 @@
+---
+title: "The Luck Legends: one turn"
+slug: luck-legends-round
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: dice, pandaqi, strategy
+source: https://pandaqi.com/the-luck-legends/
+---
+
+Shuffle the deck and reveal the top card @roll
+  The card is your die result @result
+    Resolve it for your game @resolve
+      [Champions of Chance] Empty your hand first --> @check
+      [A Little White Die] Hold the most cards when someone runs out --> @check
+      [Lucky Lions] Reach 10 points --> @check
+      [Tossing Tiger] Most cards when someone drops below 2 --> @check
+      [Folly & Fortune] Most health when every hand is empty --> @check
+      [Chaos Contract] Reach 6 contracts --> @check
+      [Deceptidice] Most cards when someone is down to 3 --> @check
+  Check the ending @check
+    Game over? @over
+      [Yes] That game's winner is decided --> @stop
+      [No] The next player reveals a card --> @roll
+  Game over @stop
+    [New game] --> @roll

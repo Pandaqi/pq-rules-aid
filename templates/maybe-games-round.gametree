@@ -1,0 +1,39 @@
+---
+title: "Maybe Games: one proposal"
+slug: maybe-games-round
+format: outline
+start: propose
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30-60
+complexity: light
+tags: pandaqi, party, voting
+source: https://pandaqi.com/maybe-games/
+---
+
+One player proposes @propose
+  [Maybe Movies] Pitch a film from the market --> @movies
+  [Maybe Missions] Prepare a mission --> @missions
+  [Maybe Minister] Propose 2 to 5 law cards --> @minister
+  Everyone votes at the same time @vote
+    Yes adds, no subtracts @tally
+      Maybe Movies: reaching the budget succeeds --> @movies
+      Maybe Missions: the majority decides --> @missions
+  Resolve Maybe Movies @movies
+    Success? @film
+      [Yes] Yes voters collect vote cards --> @end
+      [No] No payout --> @end
+  Resolve Maybe Missions @missions
+    Success? @mission
+      [Yes] Yes voters take green cards --> @end
+      [No] Yes voters take red cards --> @end
+  Resolve Maybe Minister @minister
+    Accepted laws become permanent rules @law
+      First to 25 points wins --> @end
+  End the round @end
+    Votes run out? @over
+      [Yes] Highest total wins --> @stop
+      [No] The next player proposes --> @propose
+  Game over @stop
+    [New game] --> @propose

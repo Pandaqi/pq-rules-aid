@@ -1,0 +1,34 @@
+---
+title: "Root: one turn"
+slug: root-turn
+format: outline
+start: phase
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: heavy
+tags: asymmetric, board, strategy
+source: https://boardgamegeek.com/boardgame/237182/root
+---
+
+Follow your faction's turn order @phase
+  [Birdsong] Gain resources or place pieces --> @birdsong
+  [Daylight] Take actions and craft --> @daylight
+  [Evening] Draw and discard, then end --> @evening
+  Birdsong @birdsong
+    Resolve the listed steps in order @steps
+      Move to Daylight --> @daylight
+  Daylight @daylight
+    Take up to three actions @act
+      Each action has its own rule @rule
+        Craft cards if you have the workshops --> @evening
+  Evening @evening
+    Draw a card and discard down to five @draw
+      Score points for your faction's goal --> @end
+  End your turn @end
+    Another faction reached 30 points? @over
+      [Yes] That faction wins --> @stop
+      [No] The next faction takes its turn --> @phase
+  Game over @stop
+    [New game] --> @phase

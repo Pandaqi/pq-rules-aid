@@ -1,0 +1,29 @@
+---
+title: "Taboo: one turn"
+slug: taboo-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 30
+complexity: light
+tags: timer, turns, party
+source: https://www.hasbro.com/en-us/product/taboo
+---
+
+Take a card and start the timer @clue
+  Describe the word without using the forbidden words @describe
+    Your team guesses @guess
+      [Correct] Score one point --> @next
+      [Pass] Skip the card for a penalty --> @next
+      [Buzzed] Lose the card and a point --> @next
+  Next card @next
+    Time left? @time
+      [Yes] --> @clue
+      [No] The other team takes its turn --> @other
+  End the turn @other
+    Score the cards @score
+      First to the target score wins --> @stop
+  Game over @stop
+    [New game] --> @clue

@@ -52,21 +52,13 @@ Edge styles are `curve`, `orthogonal` and `straight`. All three share the same w
 so switching style never moves a node. `curve` is a polyline with small rounded corners:
 no overshoot, no loops.
 
-## Strict line separation
+## Line separation
 
-Display settings has **Strict line separation**. It is off by default. When it is on, the
-layout widens the return lanes and moves a shared segment sideways when two unrelated
-lines use the same corridor.
-
-```ts
-new GameTree(host, { text, layout: { strictSeparation: true } });
-```
-
-On the Catan tree it removes the shared segments between unrelated lines. It can add a
-few extra turns and make the tree a little wider, so the default stays as it is. The
-layout test checks both trees: Catan and Pandemic may not gain crossings or shared
-segments above their recorded limits, and strict mode must have zero shared segments
-between unrelated lines.
+The router gives every line its own lane in each gap between ranks, including return
+lines. Return lines leave their source on the outer side, so they go around the graph
+instead of through it. Across all 102 gallery trees, no two unrelated lines share a
+segment. The Catan and Pandemic trees also have no crossings. The layout test enforces
+this on every gallery tree, so a change that makes two lines share a path fails.
 
 ## Manual layout
 

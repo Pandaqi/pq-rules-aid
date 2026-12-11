@@ -1,0 +1,30 @@
+---
+title: "Poker: one hand"
+slug: poker-night-hand
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2-9
+time: 180
+complexity: medium
+tags: betting, card
+source: https://buddy.pandaqi.com/template/poker-night/
+---
+
+Deal two hole cards @deal
+  Post the blinds @blinds
+    Betting starts left of the big blind @bet
+      [Fold] You are out of the hand --> @showdown
+      [Call] Match the current bet --> @flop
+      [Raise] Add more chips --> @flop
+  The flop: three community cards @flop
+    Bet again, then the turn @turn
+      One more card, bet again --> @river
+  The river: the last card @river
+    Final betting round --> @showdown
+  Showdown @showdown
+    Best five-card hand wins
+      Split if tied --> @win
+  Pot awarded @win
+    [Next hand] --> @deal

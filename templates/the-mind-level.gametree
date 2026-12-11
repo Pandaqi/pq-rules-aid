@@ -1,0 +1,34 @@
+---
+title: "The Mind: one level"
+slug: the-mind-level
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: card, cooperative
+source: https://www.pandasaurusgames.com/
+---
+
+Play a card or wait @play
+  You may not talk about your cards @rule
+    The lowest card must be played first @order
+      Is the played card the lowest in every hand? @lowest
+        [Yes] It stays on the table --> @next
+        [No] A life is lost --> @life
+  Next card @next
+    Level over? @level
+      [Yes] Advance to the next level --> @advance
+      [No] The next player plays a card --> @play
+  Life or shuriken @life
+    No lives left? @lost
+      [Yes] The team loses --> @stop
+      [No] Recover and keep playing --> @next
+  Next level @advance
+    All levels complete? @win
+      [Yes] The team wins --> @stop
+      [No] Deal the new level and play --> @play
+  Game over @stop
+    [New game] --> @play

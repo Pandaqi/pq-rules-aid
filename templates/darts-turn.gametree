@@ -1,0 +1,31 @@
+---
+title: "Darts: one visit"
+slug: darts-turn
+format: outline
+start: throw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: betting, party
+source: https://buddy.pandaqi.com/template/darts/
+---
+
+Throw three darts @throw
+  Score each dart @score
+    Where did it land? @land
+      [Triple] Three times the segment --> @total
+      [Double] Twice the segment --> @total
+      [Single] Face value --> @total
+      [Bull] 25, or 50 for the inner bull --> @total
+  Add the visit total @total
+    Playing 501? @count
+      [Yes] Subtract from your score --> @end
+      [No] Add to your score --> @end
+  End the visit @end
+    Checkout at zero with a double? @win
+      [Yes] You win the leg --> @stop
+      [No] The next player throws --> @throw
+  Game over @stop
+    [New leg] --> @throw

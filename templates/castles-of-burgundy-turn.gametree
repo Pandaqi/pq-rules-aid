@@ -1,0 +1,41 @@
+---
+title: "Castles of Burgundy: one turn"
+slug: castles-of-burgundy-turn
+format: outline
+start: die
+theme: pandaqi
+direction: down
+players: 2-4
+time: 90
+complexity: heavy
+tags: board, dice, strategy
+source: https://boardgamegeek.com/boardgame/84876/castles-of-burgundy
+---
+
+Use one die @die
+  [Take a tile] Take a tile matching the die number --> @tile
+  [Place a tile] Place a held tile on a matching hex --> @place
+  [Ship goods] Sell goods and score --> @ship
+  Take a tile @tile
+    Pay its cost and add it to your estate @estate
+      Place it later, or immediately if it fits --> @end
+  Place a tile @place
+    The hex must match the tile @match
+      Resolve its effect, such as points, money or animals --> @end
+  Ship goods @ship
+    Gain points and a bonus token @bonus
+      Add the goods value --> @end
+  End your turn @end
+    Use your second die or pass? @second
+      [Yes] --> @die
+      [No] The next player roll --> @roll
+  New round @roll
+    All players used their dice? @round
+      [Yes] Clear the goods and refill the board --> @next
+      [No] --> @die
+  Next round @next
+    Last round finished? @over
+      [Yes] Highest score wins --> @stop
+      [No] --> @die
+  Game over @stop
+    [New game] --> @roll

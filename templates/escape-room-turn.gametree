@@ -1,0 +1,31 @@
+---
+title: "Escape Room: one room"
+slug: escape-room-turn
+format: outline
+start: read
+theme: pandaqi
+direction: down
+players: 2-6
+time: 60
+complexity: medium
+tags: party, realtime
+source: https://buddy.pandaqi.com/template/escape-room/
+---
+
+Read the intro and rules @read
+  Start the timer @timer
+    Search the room @search
+      Open a lock or container @lock
+        Found a code or key? @found
+          [Yes] Open it and take what is inside --> @puzzle
+          [No] Look somewhere else --> @search
+  Solve the main puzzle @puzzle
+    Need a hint? @hint
+      [Yes] Take a clue and add a time penalty --> @solve
+      [No] --> @solve
+  Enter the final answer @solve
+    Correct? @correct
+      [Yes] Escape before the timer ends --> @stop
+      [No] Keep working --> @search
+  Time is up @stop
+    [New room] --> @read

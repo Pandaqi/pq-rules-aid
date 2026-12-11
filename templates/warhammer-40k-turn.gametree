@@ -1,0 +1,33 @@
+---
+title: "Warhammer 40,000: one turn"
+slug: warhammer-40k-turn
+format: outline
+start: command
+theme: pandaqi
+direction: down
+players: 2
+time: 180
+complexity: heavy
+tags: combat, strategy
+source: https://www.warhammer.com/
+---
+
+Command phase @command
+  Gain command points and test battle-shock @gain
+    Use a stratagem if you like --> @move
+  Movement phase @move
+    Move, advance or fall back @maneuver
+      Set up reserves or reposition --> @shoot
+  Shooting phase @shoot
+    Choose a unit, then a target @target
+      Roll to hit, wound and save @roll
+        Remove models for each failed save --> @charge
+  Charge phase @charge
+    Move into engagement range @dice
+      Roll two dice and reach the target --> @fight
+  Fight phase @fight
+    Models in range strike, then consolidate @strike
+      Resolve melee attacks both ways --> @end
+  End your turn @end
+    Check mission points and objectives @score
+      [Next player] --> @command

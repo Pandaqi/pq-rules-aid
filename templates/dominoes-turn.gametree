@@ -1,0 +1,30 @@
+---
+title: "Dominoes: one turn"
+slug: dominoes-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: family, tile
+source: https://buddy.pandaqi.com/template/dominoes/
+---
+
+Play a matching tile @play
+  Does a tile match an open end? @match
+    [Yes] Place it on that end --> @end
+    [No] Draw from the boneyard --> @draw
+  Draw a tile @draw
+    Does it match? @drawn
+      [Yes] You may play it --> @end
+      [No] The turn passes --> @end
+  End your turn @end
+    Hand empty? @empty
+      [Yes] You win the round --> @stop
+      [No] The next player plays --> @play
+  Blocked game? @blocked
+    [Yes] Lowest pip count wins --> @stop
+  Game over @stop
+    [New round] --> @play

@@ -1,0 +1,30 @@
+---
+title: "Cluedo: one turn"
+slug: cluedo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: board, deduction, family
+source: https://www.hasbro.com/en-us/product/clue
+---
+
+Roll and move @roll
+  Enter a room? @room
+    [Yes] Make a suggestion --> @suggest
+    [No] End your turn --> @end
+  Make a suggestion @suggest
+    Name a suspect, weapon and room @name
+      Ask each player in turn @ask
+        A player shows one matching card @show
+          Mark the card on your sheet --> @end
+  Make an accusation @accuse
+    Name the true suspect, weapon and room @truth
+      Correct? @correct
+        [Yes] You win --> @end
+        [No] You are out of the game --> @end
+  End your turn @end
+    [Next player] --> @roll

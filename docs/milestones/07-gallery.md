@@ -66,7 +66,7 @@ Sync the filter state to the URL (`?q=`, `?players=`, `?time=`, `?complexity=`) 
 - `<details>` "View the tree source" with a `<pre>`, Copy and a download link. This is how people
   learn the syntax and fix mistakes. Show the format badge and, for a heading tree, a one-line note
   that it uses Markdown headings.
-- "Official rules" link (`source` metadata) and "Not official rules" note.
+- "Rules source" link (`source` metadata) and "Not official rules" note.
 - Previous / next game from the manifest.
 - Print: only the title, players, the tree, the page URL and the note. One page. Landscape for
   `direction: right` or `left`.
@@ -127,7 +127,7 @@ both `.gametree` and `.gametree.md` under `templates/`.
 | `time` | `30`, `30-60` (minutes) | number or number–number |
 | `complexity` | `light`, `medium`, `heavy` | one of the three |
 | `tags` | comma-separated | at least one |
-| `source` | official rules URL | starts with `https://` |
+| `source` | rules source URL | starts with `https://` |
 
 The gallery parses these as strings; the build validates and fails with the file name and field.
 A unit test runs the same validation, so CI catches a broken template before the site build.

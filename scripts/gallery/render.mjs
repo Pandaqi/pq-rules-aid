@@ -287,7 +287,7 @@ export function renderGamePage({ entry, source, prev, next }) {
   </details>
   ${pager}
   <aside class="rules-note">
-    <p><strong>Not official rules.</strong> This tree is an original summary to help you play. <a href="${escapeHTML(entry.source)}" rel="noopener">Read the official rules</a>.</p>
+    <p><strong>Not official rules.</strong> This tree is an original summary to help you play. <a href="${escapeHTML(entry.source)}" rel="noopener">Read the rules source</a>.</p>
   </aside>
   <script type="text/plain" id="pq-tree-source">${embedSource(source)}</script>
   <script type="application/json" id="pq-game-meta">${embedJSON({ slug: entry.slug, file: entry.file, direction: entry.direction })}</script>
