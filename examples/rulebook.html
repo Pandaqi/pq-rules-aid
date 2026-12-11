@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees — rulebook demo</title>
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --pq-page: #faf5ea;
+        --pq-surface: #fffdf7;
+        --pq-surface-2: #f1e8d8;
+        --pq-surface-3: #e7dac2;
+        --pq-border: #d9d0be;
+        --pq-border-strong: #b9ad99;
+        --pq-text: #2f2a33;
+        --pq-text-muted: #5f585e;
+        --pq-primary: #7954a3;
+        --pq-primary-strong: #5f3f84;
+        --pq-on-primary: #ffffff;
+        --pq-focus: #6b3fa0;
+        --pq-font-body: Raleway, "Trebuchet MS", Helvetica, sans-serif;
+        --pq-font-heading: Dosis, "Trebuchet MS", Helvetica, sans-serif;
+        --pq-r-md: 0.75rem;
+        --pq-r-sm: 0.4rem;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: clamp(0.75rem, 3vw, 2rem);
+        background: var(--pq-page);
+        color: var(--pq-text);
+        font-family: var(--pq-font-body);
+        line-height: 1.55;
+      }
+      .rulebook-shell {
+        max-width: 78rem;
+        margin: 0 auto;
+      }
+      #rulebook-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+        gap: 0.75rem 1.25rem;
+        align-items: start;
+      }
+      #rulebook-content > .rulebook-main {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+      }
+      #rulebook-content > .rulebook-aside {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+      }
+      .rulebook-aside {
+        display: grid;
+        gap: 0.75rem;
+        position: sticky;
+        top: 1rem;
+      }
+      .rulebook-section {
+        margin: 0 0 0.75rem;
+        border: 1px solid var(--pq-border);
+        border-radius: var(--pq-r-md);
+        background: var(--pq-surface);
+        overflow: hidden;
+      }
+      .rulebook-section-header {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.7rem 0.85rem;
+        border: 0;
+        background: var(--pq-surface-2);
+        color: inherit;
+        font: inherit;
+        font-family: var(--pq-font-heading);
+        font-size: 1.1rem;
+        text-align: start;
+        cursor: pointer;
+      }
+      .rulebook-section-header::after {
+        content: "−";
+        font-size: 1.2rem;
+      }
+      .rulebook-section-header[aria-expanded="false"]::after {
+        content: "+";
+      }
+
+      .rulebook-section:has(.is-rulebook-flash) {
+        outline: 2px solid var(--pq-primary);
+      }
+      .rulebook-section-body {
+        padding: 0.75rem 0.85rem;
+      }
+      .rulebook-section-body[hidden] {
+        display: none;
+      }
+      .is-rulebook-flash {
+        animation: rulebook-flash 0.45s ease 4;
+      }
+      @keyframes rulebook-flash {
+        50% {
+          background: color-mix(in srgb, var(--pq-primary) 20%, var(--pq-surface-2));
+        }
+      }
+      .note {
+        margin: 0 0 0.75rem;
+        color: var(--pq-text-muted);
+        font-size: 0.9rem;
+      }
+      @media (max-width: 900px) {
+        #rulebook-content {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #rulebook-content > .rulebook-main,
+        #rulebook-content > .rulebook-aside {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        #rulebook-content > .rulebook-aside {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rulebook-shell">
+      <article id="rulebook-content">
+        <div class="rulebook-main">
+        <h1>Three-minute rulebook</h1>
+        <p class="note">
+          This page uses the same DOM contract as pq-rulebook. Click a tree node to open its rule,
+          or a heading to flash the matching node. The sidebar tree follows the headings.
+        </p>
+
+        <section class="rulebook-section" data-section-id="setup">
+          <button class="rulebook-section-header" type="button" data-section-id="setup" aria-expanded="true">
+            Setup
+          </button>
+          <div class="rulebook-section-body">
+            <p>Place the board, shuffle the deck, and give every player three cards.</p>
+          </div>
+        </section>
+
+        <section class="rulebook-section" data-section-id="gameplay">
+          <button class="rulebook-section-header" type="button" data-section-id="gameplay" aria-expanded="false">
+            Gameplay
+          </button>
+          <div class="rulebook-section-body" hidden>
+            <p>On your turn, roll the dice and take exactly one action.</p>
+          </div>
+        </section>
+
+        <section class="rulebook-section" data-section-id="scoring">
+          <button class="rulebook-section-header" type="button" data-section-id="scoring" aria-expanded="true">
+            Scoring
+          </button>
+          <div class="rulebook-section-body">
+            <p>The first player to reach ten points wins.</p>
+          </div>
+        </section>
+
+        <pq-gametree theme="pandaqi" height="540px">
+          <script type="text/plain">
+---
+title: Turn reference
+start: turn
+theme: pandaqi
+---
+
+Take a turn @turn
+  Set up the board @setup {rule: setup}
+  Roll the dice @roll
+    Rolled a 7? @seven {rule: gameplay}
+      [yes] Move the robber --> @robber
+      [no] Gain resources --> @gain
+  Score points @scoring
+
+Move the robber @robber
+  Steal one card @steal
+    Back to the turn --> @turn
+
+Gain resources @gain
+  Take one per tile @tiles
+    Back to the turn --> @turn
+          </script>
+        </pq-gametree>
+        </div>
+
+        <aside class="rulebook-aside" aria-label="Quick tree">
+        <div data-gametree data-theme="neutral" data-title="Quick turn reference" data-height="430px" data-settings="false">
+Start here @turn
+  Roll the dice @roll
+    Rolled a 7? @seven
+      [yes] Move the robber --> @robber
+      [no] Score points @scoring
+
+Move the robber @robber
+  Steal one card @steal
+        </div>
+        <div data-gametree data-theme="neutral" data-height="260px" data-settings="false">
+Score points @scoring
+  Check the track @track
+        </div>
+        </aside>
+      </article>
+    </div>
+
+    <script>
+      /*
+       * A tiny local fixture with pq-rulebook's documented DOM and API. A real
+       * page replaces this with loadRulebook({ onReady: (api) => ... }).
+       */
+      (function () {
+        const node = document.getElementById("rulebook-content");
+        const sections = [...node.querySelectorAll(".rulebook-section")].map((section) => {
+          const header = section.querySelector(".rulebook-section-header");
+          return {
+            id: section.dataset.sectionId,
+            headingNode: header,
+            node: section,
+            header,
+          };
+        });
+
+        for (const section of sections) {
+          section.header.addEventListener("click", () => {
+            const open = section.header.getAttribute("aria-expanded") !== "false";
+            section.header.setAttribute("aria-expanded", String(!open));
+            const body = section.node.querySelector(".rulebook-section-body");
+            if (body) body.hidden = open;
+          });
+        }
+
+        window.PQRulebook = {
+          active: {
+            node,
+            shell: document.querySelector(".rulebook-shell"),
+            getSections: () => sections,
+            getSection: (id) => sections.find((section) => section.id === id) || null,
+          },
+        };
+      })();
+    </script>
+    <script src="../dist/pq-gametrees.global.js"></script>
+    <script type="module">
+      import { mountRulebookTrees } from "../dist/rulebook.js";
+      const api = window.PQRulebook.active;
+      mountRulebookTrees({ api, autoBind: true, follow: true });
+    </script>
+  </body>
+</html>

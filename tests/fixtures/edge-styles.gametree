@@ -5,9 +5,9 @@ start: start
 
 Start @start
   One
-    [solid] => @end
+    [solid] --> @end
   Two
-    [dashed] => @end {edgeStyle: orthogonal; edgeDash: dashed}
+    [dashed] --> @end {edgeStyle: orthogonal; edgeDash: dashed}
   Three
-    [dotted] => @end {edgeStyle: curve; edgeDash: dotted; arrow: none; width: 3}
+    [dotted] --> @end {edgeStyle: curve; edgeDash: dotted; arrow: none; width: 3}
   End @end

@@ -21,7 +21,14 @@ import { readFrontMatter } from "./frontmatter";
 import type { ParsedEdgeAttrs, ParsedNodeAttrs } from "./attributes";
 import { edgeAttrsRecord, emptyEdgeAttrs, parseEdgeAttrs, parseNodeAttrs } from "./attributes";
 import type { LineTokens } from "./syntax";
-import { isJumpLine, parseHeadingLine, parseJumpTokens, parseOutlineTokens } from "./syntax";
+import {
+  isJumpLine,
+  parseAttrLine,
+  parseHeadingLine,
+  parseJumpTokens,
+  parseOutlineTokens,
+} from "./syntax";
+import type { AttrPair } from "./attrs";
 import { pushDiagnostic } from "./diagnostics";
 import { slug, uniqueId } from "./ids";
 
@@ -49,6 +56,7 @@ interface RawNode {
   kind: string;
   label?: string;
   attrs: ParsedNodeAttrs;
+  attrPairs: AttrPair[];
   links: RawLink[];
   parent: RawNode | null;
   line: number;
@@ -60,19 +68,16 @@ function makeRaw(
   parent: RawNode | null,
   line: number,
   column: number,
-  diagnostics: Diagnostic[],
 ): RawNode {
-  const sink = { line, column, diagnostics };
-  const attrs = parseNodeAttrs(tokens.attrs, sink);
   let text = tokens.text;
   if (!text) text = tokens.id ?? "untitled";
-  const kind = attrs.kind ?? (text.endsWith("?") ? "decision" : "action");
   const raw: RawNode = {
     id: "",
     explicit: !!tokens.id,
     text,
-    kind,
-    attrs,
+    kind: text.endsWith("?") ? "decision" : "action",
+    attrs: { extra: {}, edge: emptyEdgeAttrs() },
+    attrPairs: [...tokens.attrs],
     links: [],
     parent,
     line,
@@ -127,7 +132,7 @@ function buildOutline(
       continue;
     }
 
-    const raw = makeRaw(tokens, parent, line.number, column, diagnostics);
+    const raw = makeRaw(tokens, parent, line.number, column);
     raws.push(raw);
     stack.push({ indent, node: raw });
   }
@@ -161,7 +166,7 @@ function buildHeadings(
       }
       while (stack.length && stack[stack.length - 1].level >= heading.level) stack.pop();
       const parent = stack.length ? stack[stack.length - 1].node : null;
-      const raw = makeRaw(heading.tokens, parent, line.number, column, diagnostics);
+      const raw = makeRaw(heading.tokens, parent, line.number, column);
       raws.push(raw);
       stack.push({ level: heading.level, node: raw });
       lastNode = raw;
@@ -183,12 +188,27 @@ function buildHeadings(
         line: line.number,
         column,
       });
+      continue;
     }
+
+    const attr = parseAttrLine(line.content, line.number, column, diagnostics);
+    if (attr && lastNode) lastNode.attrPairs.push(attr);
   }
   return raws;
 }
 
 /** Explicit IDs first, then automatic IDs. A later explicit ID never loses to an auto ID. */
+function finalizeAttrs(raws: RawNode[], diagnostics: Diagnostic[]): void {
+  for (const raw of raws) {
+    raw.attrs = parseNodeAttrs(raw.attrPairs, {
+      line: raw.line,
+      column: raw.column,
+      diagnostics,
+    });
+    raw.kind = raw.attrs.kind ?? (raw.text.endsWith("?") ? "decision" : "action");
+  }
+}
+
 function assignIds(raws: RawNode[], diagnostics: Diagnostic[]): void {
   const used = new Set<string>();
   for (const raw of raws) {
@@ -352,6 +372,7 @@ function validateDoc(doc: GraphDoc, diagnostics: Diagnostic[]): void {
 
 /** Fill the document in place, so a later failure still returns the parsed nodes. */
 function fillDoc(doc: GraphDoc, raws: RawNode[], diagnostics: Diagnostic[]): void {
+  finalizeAttrs(raws, diagnostics);
   assignIds(raws, diagnostics);
   const { nodes, byId } = buildNodes(raws);
   doc.nodes = nodes;

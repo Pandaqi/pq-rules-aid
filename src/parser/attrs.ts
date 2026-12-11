@@ -179,8 +179,8 @@ export function textNeedsQuotes(text: string): boolean {
     text === "" ||
     /^\s|\s$/.test(text) ||
     /^["[#{}]/.test(text) ||
-    text.startsWith("=>") ||
-    /\s=>|\s@|\s\{/.test(text) ||
+    text.startsWith("-->") ||
+    /\s-->|\s@|\s\{/.test(text) ||
     /\r|\n/.test(text)
   );
 }

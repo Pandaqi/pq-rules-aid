@@ -1,0 +1,12 @@
+---
+title: Grouped turn
+start: start
+---
+
+Start @start {group: Setup}
+  Pick a card {group: Setup}
+    [red] Resolve red --> @resolve
+    [blue] Resolve blue --> @resolve
+  Resolve @resolve {group: Play}
+    [done] Score {group: Play}
+    [again] Start over --> @start {group: Play}

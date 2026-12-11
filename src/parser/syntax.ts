@@ -7,6 +7,7 @@ import {
   stripOuterQuotes,
 } from "./attrs";
 import { pushDiagnostic } from "./diagnostics";
+import { canonicalAttrKey } from "./attributes";
 
 const ID_PATTERN = /^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
 
@@ -68,6 +69,28 @@ function takeText(raw: string, line: number, column: number, diagnostics: Diagno
   return raw.trim();
 }
 
+/**
+ * A heading attribute line: `key => value`. Only known keys become attributes,
+ * so prose that happens to contain `=>` stays prose. The key is case-insensitive.
+ */
+export function parseAttrLine(
+  content: string,
+  line: number,
+  column: number,
+  diagnostics: Diagnostic[],
+): AttrPair | undefined {
+  const trimmed = content.trim();
+  const at = findUnquoted(trimmed, "=>");
+  if (at < 1) return undefined;
+  const rawKey = trimmed.slice(0, at).trim();
+  if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(rawKey)) return undefined;
+  const key = canonicalAttrKey(rawKey);
+  if (!key) return undefined;
+  const unquoted = stripOuterQuotes(trimmed.slice(at + 2).trim());
+  if (!unquoted.closed) pushDiagnostic(diagnostics, "E_ATTR", line, column);
+  return { key, value: unquoted.value };
+}
+
 function parseTargets(
   part: string,
   line: number,
@@ -101,7 +124,7 @@ interface NodeBody {
 
 /**
  * Parse the part after an optional label and tag:
- * `text [@id] [{attrs}] [=> targets]`.
+ * `text [@id] [{attrs}] [--> targets]`.
  * Attributes may sit before the id, before the jump or after the jump; all of
  * them describe the node and its incoming edge, so they are merged.
  */
@@ -113,10 +136,10 @@ function parseNodeBody(
 ): NodeBody {
   let head = body;
   let tail = "";
-  const jumpAt = findUnquoted(body, " =>");
+  const jumpAt = findUnquoted(body, " -->");
   if (jumpAt >= 0) {
     head = body.slice(0, jumpAt);
-    tail = body.slice(jumpAt + 3);
+    tail = body.slice(jumpAt + 4);
   }
 
   const headPart = takeAttrs(head, line, column, diagnostics);
@@ -161,15 +184,15 @@ function parseNodeBody(
   };
 }
 
-/** One outline line: a node, or a jump line when only a label comes before `=>`. */
+/** One outline line: a node, or a jump line when only a label comes before `-->`. */
 export function parseOutlineTokens(content: string, line: number, column: number): LineTokens {
   const diagnostics: Diagnostic[] = [];
   const withAttrs = takeAttrs(content, line, column, diagnostics);
   const labelled = takeLabel(withAttrs.body, line, column, diagnostics);
   const rest = labelled.rest;
 
-  if (rest.startsWith("=>")) {
-    const targets = parseTargets(rest.slice(2), line, column, diagnostics);
+  if (rest.startsWith("-->")) {
+    const targets = parseTargets(rest.slice(3), line, column, diagnostics);
     if (!targets.length) pushDiagnostic(diagnostics, "E_ATTR", line, column);
     return {
       mode: "jump",
@@ -242,12 +265,12 @@ export function parseHeadingLine(content: string, line: number): HeadingLine | n
   };
 }
 
-/** A `=>` line, with an optional label, in heading mode. */
+/** A `-->` line, with an optional label, in heading mode. */
 export function isJumpLine(content: string): boolean {
   const trimmed = content.trimStart();
-  if (trimmed.startsWith("=>")) return true;
+  if (trimmed.startsWith("-->")) return true;
   const label = /^\[[^\]]*\]\s*/.exec(trimmed);
-  return !!label && trimmed.slice(label[0].length).startsWith("=>");
+  return !!label && trimmed.slice(label[0].length).startsWith("-->");
 }
 
 export function parseJumpTokens(content: string, line: number, column: number): LineTokens {
@@ -256,8 +279,8 @@ export function parseJumpTokens(content: string, line: number, column: number): 
   const labelled = takeLabel(withAttrs.body, line, column, diagnostics);
   const rest = labelled.rest;
   let targets: string[] = [];
-  if (rest.startsWith("=>")) {
-    targets = parseTargets(rest.slice(2), line, column, diagnostics);
+  if (rest.startsWith("-->")) {
+    targets = parseTargets(rest.slice(3), line, column, diagnostics);
   }
   if (!targets.length) pushDiagnostic(diagnostics, "E_ATTR", line, column);
   return {

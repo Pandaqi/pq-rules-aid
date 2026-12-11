@@ -72,12 +72,15 @@ describe("outline parser", () => {
     expect(badParent).toBeDefined();
   });
 
-  test("-> is ordinary text, => must be quoted", () => {
+  test("--> is a jump, while -> and => are ordinary text", () => {
     const arrow = parse("Trade 2 -> 1 for a city").doc.nodes[0];
     expect(arrow.text).toBe("Trade 2 -> 1 for a city");
 
-    const quoted = parse('"Roll a 6 => draw a card"').doc.nodes[0];
-    expect(quoted.text).toBe("Roll a 6 => draw a card");
+    const pair = parse("Trade 2 => 1 for a city").doc.nodes[0];
+    expect(pair.text).toBe("Trade 2 => 1 for a city");
+
+    const quoted = parse('"Roll a 6 --> draw a card"').doc.nodes[0];
+    expect(quoted.text).toBe("Roll a 6 --> draw a card");
     expect(quoted.id).toBe("roll-a-6-draw-a-card");
   });
 
@@ -101,7 +104,7 @@ describe("outline parser", () => {
   });
 
   test("an explicit link to one's own child keeps the child edge", () => {
-    const { doc, diagnostics } = parse("Parent @p\n  [more] => @child\n  Child @child\n");
+    const { doc, diagnostics } = parse("Parent @p\n  [more] --> @child\n  Child @child\n");
     expect(codes(diagnostics)).toContain("W_DUP_EDGE");
     const edge = doc.edges.find((candidate) => candidate.from === "p" && candidate.to === "child");
     expect(edge?.role).toBe("child");
@@ -111,7 +114,7 @@ describe("outline parser", () => {
 
   test("forward references, merges, self-loops and cycles", () => {
     const { doc, diagnostics } = parse(
-      "A @a\n  [loop] => @a\n  [next] => @b\n  B\nB @b\n  [back] => @a\n",
+      "A @a\n  [loop] --> @a\n  [next] --> @b\n  B\nB @b\n  [back] --> @a\n",
     );
     expect(errors(diagnostics)).toEqual([]);
     expect(doc.edges.some((edge) => edge.from === "a" && edge.to === "a" && edge.label === "loop")).toBe(true);
@@ -127,16 +130,16 @@ describe("outline parser", () => {
   });
 
   test("a jump line needs a parent", () => {
-    const { diagnostics } = parse("=> @a\nOne @a\n");
+    const { diagnostics } = parse("--> @a\nOne @a\n");
     expect(codes(diagnostics)).toContain("E_JUMP_NO_PARENT");
   });
 
   test("attributes before or after an inline jump stay with the node", () => {
-    const before = parse('Start {note: "before"} => @next\nNext @next').doc;
+    const before = parse('Start {note: "before"} --> @next\nNext @next').doc;
     expect(before.nodes[0].note).toBe("before");
     expect(before.edges[0].to).toBe("next");
 
-    const after = parse('Start => @next {note: "after"}\nNext @next').doc;
+    const after = parse('Start --> @next {note: "after"}\nNext @next').doc;
     expect(after.nodes[0].note).toBe("after");
     expect(after.edges[0].to).toBe("next");
   });

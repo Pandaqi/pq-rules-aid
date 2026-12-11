@@ -1,5 +1,6 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const root = process.cwd();
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -84,3 +85,7 @@ if (missing.length) {
 
 console.log(`Built @pandaqi/pq-gametrees v${pkg.version}`);
 console.log(required.map((file) => `  ${file}`).join("\n"));
+for (const file of ["dist/core.js", "dist/index.js", "dist/pq-gametrees.global.js"]) {
+  const gzipped = gzipSync(readFileSync(join(root, file))).byteLength / 1024;
+  console.log(`  ${file}: ${gzipped.toFixed(1)} KB gzipped`);
+}

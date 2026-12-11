@@ -50,6 +50,15 @@ const EDGE_KEYS = new Set([
   "labelPos",
 ]);
 
+const KNOWN_ATTRS = new Map<string, string>(
+  [...NODE_KEYS, ...EDGE_KEYS].map((key) => [key.toLowerCase(), key]),
+);
+
+/** Heading attribute lines are case-insensitive; unknown keys stay prose. */
+export function canonicalAttrKey(key: string): string | undefined {
+  return KNOWN_ATTRS.get(key.toLowerCase());
+}
+
 const KIND_PATTERN = /^[a-z][a-z0-9-]{0,23}$/;
 const TOKEN_PATTERN = /^[a-z][a-z0-9-]*$/;
 const URL_SCHEME = /^([a-zA-Z][a-zA-Z0-9+.-]*):/;

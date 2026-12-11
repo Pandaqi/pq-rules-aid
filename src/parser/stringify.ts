@@ -9,7 +9,7 @@ import type {
 } from "../model/types";
 import { getStart, maxDepth, parentOf, roots } from "../model/doc";
 import type { AttrPair } from "./attrs";
-import { formatAttrBlock, quoteText } from "./attrs";
+import { attrValueNeedsQuotes, formatAttrBlock, quoteText, quoteValue } from "./attrs";
 import { pushDiagnostic } from "./diagnostics";
 import { slug } from "./ids";
 
@@ -65,6 +65,8 @@ const EDGE_KEY_ORDER = [
   "toPort",
   "labelPos",
 ];
+
+const NODE_KEY_SET = new Set(NODE_KEY_ORDER);
 
 function frontMatterValue(value: string): string {
   if (value === "" || /^\s|\s$/.test(value) || value.startsWith('"') || value.includes(":")) {
@@ -235,7 +237,12 @@ function jumpLine(group: JumpGroup): string {
   const label = group.label ? `[${group.label}] ` : "";
   const targets = group.targets.map((target) => `@${target}`).join(", ");
   const attrs = group.attrs ? ` ${group.attrs}` : "";
-  return `${label}=> ${targets}${attrs}`;
+  return `${label}--> ${targets}${attrs}`;
+}
+
+function attributeLine(pair: AttrPair): string {
+  const value = attrValueNeedsQuotes(pair.value) ? quoteValue(pair.value) : pair.value;
+  return `${pair.key} => ${value}`;
 }
 
 function labelPrefix(label: string | undefined, attrs: AttrPair[]): string {
@@ -318,7 +325,7 @@ function writeOutline(doc: GraphDoc, options: StringifyOptions): string {
     const childEdges = children.get(node.id) ?? [];
     const inline =
       childEdges.length === 0 && attrs.length === 0 && jumps.length > 0 && jumps.every(isSimpleJump);
-    if (inline) line += ` => ${jumps.map((edge) => `@${edge.to}`).join(", ")}`;
+    if (inline) line += ` --> ${jumps.map((edge) => `@${edge.to}`).join(", ")}`;
     if (attrs.length) line += ` ${formatAttrBlock(attrs)}`;
     body.push(line);
 
@@ -366,13 +373,16 @@ function writeHeadings(doc: GraphDoc, options: StringifyOptions): string {
     const idPart = needsId(node, referenced) || tagLike ? `${node.id}: ` : "";
     let line = `${"#".repeat(depth)} ${labelPart}${idPart}${text}`;
 
+    const lineAttrs = attrs.filter((pair) => NODE_KEY_SET.has(pair.key));
+    const blockAttrs = attrs.filter((pair) => !NODE_KEY_SET.has(pair.key));
     const jumps = links.get(node.id) ?? [];
     const childEdges = children.get(node.id) ?? [];
     const inline =
-      childEdges.length === 0 && attrs.length === 0 && jumps.length > 0 && jumps.every(isSimpleJump);
-    if (inline) line += ` => ${jumps.map((edge) => `@${edge.to}`).join(", ")}`;
-    if (attrs.length) line += ` ${formatAttrBlock(attrs)}`;
+      childEdges.length === 0 && blockAttrs.length === 0 && jumps.length > 0 && jumps.every(isSimpleJump);
+    if (inline) line += ` --> ${jumps.map((edge) => `@${edge.to}`).join(", ")}`;
+    if (blockAttrs.length) line += ` ${formatAttrBlock(blockAttrs)}`;
     body.push(line);
+    for (const pair of lineAttrs) body.push(attributeLine(pair));
 
     if (!inline && jumps.length) {
       // A jump line is not Markdown, so it starts at column 0 to stay out of code blocks.

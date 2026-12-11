@@ -83,6 +83,7 @@ describe("writer", () => {
   test("text that would be read as syntax is quoted", () => {
     const texts = [
       "Roll a 6 => draw a card",
+      "Roll a 6 --> draw a card",
       "[bracket] start",
       "# not a heading",
       "Send mail @home",
@@ -95,6 +96,46 @@ describe("writer", () => {
       const again = parse(written);
       expect(again.doc.nodes[0]?.text).toBe(text);
     }
+
+    const jump = stringify({
+      meta: {},
+      nodes: [{ id: "node", text: "Roll a 6 --> draw a card", kind: "action" }],
+      edges: [],
+    });
+    expect(jump).toContain('"Roll a 6 --> draw a card"');
+
+    const pair = stringify({
+      meta: {},
+      nodes: [{ id: "node", text: "Roll a 6 => draw a card", kind: "action" }],
+      edges: [],
+    });
+    expect(pair).toContain("Roll a 6 => draw a card");
+    expect(pair).not.toContain('"Roll a 6 => draw a card"');
+  });
+
+  test("heading node attributes become key => value lines", () => {
+    const doc = parse(
+      '---\nformat: headings\n---\n\n# act: Act {note: "x"; rule: gameplay}\n',
+    ).doc;
+    const text = stringify(doc);
+    expect(text).toContain("note => x");
+    expect(text).toContain("rule => gameplay");
+    expect(text).not.toContain("{note:");
+    const again = parse(text).doc;
+    expect(again.nodes[0].note).toBe("x");
+    expect(again.nodes[0].rule).toBe("gameplay");
+  });
+
+  test("a heading with attributes can use an inline jump", () => {
+    const doc = parse(
+      '---\nformat: headings\n---\n\n# start: Start\n## pay: Pay {note: "x"}\n--> @start\n',
+    ).doc;
+    const text = stringify(doc);
+    expect(text).toContain("## pay: Pay --> @start");
+    expect(text).toContain("note => x");
+    const again = parse(text).doc;
+    expect(again.nodes[1].note).toBe("x");
+    expect(again.edges.find((edge) => edge.role === "link")?.to).toBe("start");
   });
 
   test("a heading text that starts like a tag gets an explicit ID", () => {
@@ -106,10 +147,10 @@ describe("writer", () => {
 
   test("long or deep edge attributes stay on their own jump line", () => {
     const doc = parse(
-      'Start @start\n  Go\n    [yes] => @end {edgeStyle: orthogonal; edgeDash: dashed; arrow: both; width: 2}\n  End @end\n',
+      'Start @start\n  Go\n    [yes] --> @end {edgeStyle: orthogonal; edgeDash: dashed; arrow: both; width: 2}\n  End @end\n',
     ).doc;
     const text = stringify(doc);
-    expect(text).toContain("[yes] => @end {edgeStyle: orthogonal; edgeDash: dashed; arrow: both; width: 2}");
+    expect(text).toContain("[yes] --> @end {edgeStyle: orthogonal; edgeDash: dashed; arrow: both; width: 2}");
     expect(parse(text).doc.edges.find((edge) => edge.label === "yes")?.width).toBe(2);
   });
 

@@ -6,7 +6,7 @@ start: start
 
 # start: Start
 ## left: Go left
-[to done] => @done
+[to done] --> @done
 ## right: Go right
-[to done] => @done
+[to done] --> @done
 ## done: Done

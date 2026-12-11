@@ -29,7 +29,7 @@ describe("public element classes", () => {
     expect(result.doc.format).toBe("outline");
     expect(tree.doc.nodes).toHaveLength(3);
     expect(host.getAttribute("data-start")).toBe("start");
-    expect(host.getAttribute("data-direction")).toBeNull();
+    expect(host.getAttribute("data-direction")).toBe("down");
     expect(events).toHaveLength(1);
     expect(tree.errors).toEqual([]);
     expect(tree.toText()).toContain("Start @start");
@@ -64,10 +64,23 @@ describe("public element classes", () => {
     window.document.body.innerHTML =
       '<div class="rulebook-shell"><div id="rulebook-content"><div data-gametree>Start</div></div></div>';
 
-    const trees = mountRulebookTrees(window.document as unknown as ParentNode);
+    const content = window.document.querySelector("#rulebook-content") as unknown as HTMLElement;
+    const trees = mountRulebookTrees({ api: { node: content } });
     expect(trees).toHaveLength(1);
     expect(
       window.document.querySelector("[data-gametree]")?.getAttribute("data-pq-mounted"),
     ).toBe("");
+  });
+
+  test("the rulebook adapter needs an api instead of the whole document", async () => {
+    const window = new Window();
+    const { mountRulebookTrees } = await import("../../src/rulebook");
+    window.document.body.innerHTML =
+      '<div class="rulebook-shell"><div id="rulebook-content"><div data-gametree>Start</div></div></div>';
+
+    expect(mountRulebookTrees({})).toEqual([]);
+    expect(window.document.querySelector("[data-gametree]")?.hasAttribute("data-pq-mounted")).toBe(
+      false,
+    );
   });
 });

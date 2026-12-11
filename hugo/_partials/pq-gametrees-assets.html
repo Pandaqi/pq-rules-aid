@@ -1,3 +1,8 @@
-{{- $base := site.Params.pqGametreesBase | default "/pq-gametrees" -}}
-<link rel="stylesheet" href="{{ printf "%s/style.css" $base | relURL }}">
-<script src="{{ printf "%s/pq-gametrees.global.js" $base | relURL }}" defer></script>
+{{- with resources.Get "lib/pq-gametrees/style.css" }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
+{{- with resources.Get "lib/pq-gametrees/auto.js" }}
+  {{- $opts := dict "target" "es2019" "format" "esm" "minify" (not hugo.IsDevelopment) -}}
+  {{- $js := . | js.Build $opts -}}
+  <script type="module" src="{{ $js.RelPermalink }}"></script>
+{{- end }}

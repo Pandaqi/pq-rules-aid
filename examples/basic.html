@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees — interaction demo</title>
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --pq-page: #faf5ea;
+        --pq-surface: #fffdf7;
+        --pq-surface-2: #f1e8d8;
+        --pq-surface-3: #e7dac2;
+        --pq-border: #d9d0be;
+        --pq-border-strong: #b9ad99;
+        --pq-text: #2f2a33;
+        --pq-text-muted: #5f585e;
+        --pq-primary: #7954a3;
+        --pq-primary-strong: #5f3f84;
+        --pq-on-primary: #ffffff;
+        --pq-focus: #6b3fa0;
+        --pq-font-body: Raleway, "Trebuchet MS", Helvetica, sans-serif;
+        --pq-font-heading: Dosis, "Trebuchet MS", Helvetica, sans-serif;
+        --pq-r-md: 0.75rem;
+        --pq-r-sm: 0.4rem;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: clamp(0.75rem, 3vw, 2rem);
+        background: var(--pq-page);
+        color: var(--pq-text);
+        font-family: var(--pq-font-body);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 72rem;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 0.25rem;
+        font-family: var(--pq-font-heading);
+        font-size: clamp(1.5rem, 2vw + 1rem, 2.4rem);
+      }
+      .lede {
+        max-width: 46rem;
+        margin: 0 0 1rem;
+        color: var(--pq-text-muted);
+      }
+      pq-gametree {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>A turn you can walk</h1>
+      <p class="lede">
+        Hover or focus a node for its note, click one to trace the path from the start, or press
+        Play and make a choice. The Display button changes the tree without touching the document.
+      </p>
+
+      <pq-gametree theme="pandaqi" height="620px" settings="true" toolbar="true">
+        <script type="text/plain">
+---
+title: Taking a Turn
+start: turn
+theme: pandaqi
+direction: down
+---
+
+Your turn begins @turn
+  Roll the dice @roll
+    Rolled a 7? @seven
+      [yes] Move the robber --> @robber
+      [no] Produce resources --> @produce
+  Take one action @act {note: Exactly one action per turn.; rule: gameplay}
+    Build @build
+      Pay the cost --> @act
+    Trade @trade
+    Play a development card @play
+  End your turn @end
+    [Next player] --> @turn
+
+Move the robber @robber
+  Steal one card from a player @steal
+    Return to your turn --> @turn
+
+Produce resources @produce
+  Take one resource for each adjacent tile @take
+    Return to your turn --> @turn
+        </script>
+      </pq-gametree>
+    </main>
+    <script src="../dist/pq-gametrees.global.js"></script>
+  </body>
+</html>

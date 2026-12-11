@@ -8,7 +8,8 @@ import type { DiagramPresetLike } from "./interact/controller";
 
 export * from "./model/types";
 export * from "./model/doc";
-export type * from "./layout/contract";
+export * from "./layout";
+export * from "./render";
 export { Diagram } from "./interact/controller";
 export type { DiagramOptions, DiagramChange } from "./interact/controller";
 export type { DiagramPresetLike } from "./interact/controller";

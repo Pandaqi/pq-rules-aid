@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees — renderer</title>
+    <link rel="stylesheet" href="../dist/style.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --pq-page: #faf5ea;
+        --pq-surface: #fffdf7;
+        --pq-surface-2: #f1e8d8;
+        --pq-surface-3: #e7dac2;
+        --pq-border: #d9d0be;
+        --pq-border-strong: #b9ad99;
+        --pq-text: #2f2a33;
+        --pq-text-muted: #5f585e;
+        --pq-text-inverse: #fbf7ee;
+        --pq-primary: #7954a3;
+        --pq-primary-strong: #5f3f84;
+        --pq-on-primary: #ffffff;
+        --pq-success: #3e7a4c;
+        --pq-warning: #8a5a0b;
+        --pq-error: #a03a3a;
+        --pq-focus: #6b3fa0;
+        --pq-shadow-1: 0 1px 2px rgb(74 58 30 / 0.1), 0 2px 6px -3px rgb(74 58 30 / 0.1);
+        --pq-font-body: Raleway, "Trebuchet MS", Helvetica, sans-serif;
+        --pq-font-heading: Dosis, "Trebuchet MS", Helvetica, sans-serif;
+        --pq-r-md: 0.75rem;
+        --pq-r-sm: 0.4rem;
+      }
+      html[data-display-mode="dark"] {
+        color-scheme: dark;
+        --pq-page: #1e1a23;
+        --pq-surface: #2a2431;
+        --pq-surface-2: #342c3e;
+        --pq-surface-3: #41364c;
+        --pq-border: #4d4159;
+        --pq-border-strong: #6b5b7a;
+        --pq-text: #f3eef8;
+        --pq-text-muted: #bcb0c8;
+        --pq-text-inverse: #1e1a23;
+        --pq-primary: #b89ae0;
+        --pq-primary-strong: #d3c0f0;
+        --pq-on-primary: #241b2e;
+        --pq-success: #8fd39c;
+        --pq-warning: #e7bd6a;
+        --pq-error: #e79090;
+        --pq-focus: #d3c0f0;
+        --pq-shadow-1: 0 1px 2px rgb(0 0 0 / 0.35), 0 2px 8px -3px rgb(0 0 0 / 0.4);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 1.5rem;
+        background: var(--pq-page);
+        color: var(--pq-text);
+        font-family: var(--pq-font-body);
+        line-height: 1.5;
+        transition: background 180ms ease, color 180ms ease;
+      }
+      .shell {
+        max-width: 80rem;
+        margin: 0 auto;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        margin: 0;
+        font-family: var(--pq-font-heading);
+        font-size: clamp(1.6rem, 2vw + 1rem, 2.4rem);
+        letter-spacing: 0.01em;
+      }
+      .lede {
+        margin: 0;
+        color: var(--pq-text-muted);
+        max-width: 44rem;
+      }
+      .bar {
+        margin-bottom: 1rem;
+      }
+      .bar label {
+        display: grid;
+        gap: 0.15rem;
+        font-size: 0.78rem;
+        color: var(--pq-text-muted);
+      }
+      .bar select {
+        font-size: 0.9rem;
+      }
+      .bar .spacer {
+        flex: 1 1 2rem;
+      }
+      .status {
+        margin: 0.5rem 0 0;
+        min-height: 1.4em;
+        font-size: 0.85rem;
+        color: var(--pq-text-muted);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+        gap: 1rem;
+        align-items: start;
+      }
+      .stage {
+        padding: 1rem;
+        background: var(--pq-surface);
+        border: 1px solid var(--pq-border);
+        border-radius: var(--pq-r-md);
+        min-width: 0;
+        overflow: auto;
+      }
+      .side {
+        display: grid;
+        gap: 0.75rem;
+      }
+      .side .pq-panel {
+        font-size: 0.88rem;
+      }
+      .side dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.25rem 0.75rem;
+        margin: 0;
+      }
+      .side dt {
+        color: var(--pq-text-muted);
+      }
+      .side dd {
+        margin: 0;
+        text-align: right;
+      }
+      .diag {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.35rem;
+      }
+      .diag li {
+        padding-left: 0.5rem;
+        border-left: 3px solid var(--pq-tree-panel-border);
+      }
+      .diag .error {
+        border-left-color: var(--pq-error);
+        color: var(--pq-error);
+      }
+      .diag .warning {
+        border-left-color: var(--pq-warning);
+        color: var(--pq-warning);
+      }
+      .muted {
+        color: var(--pq-text-muted);
+      }
+      @media (max-width: 900px) {
+        body {
+          padding: 1rem;
+        }
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .side {
+          grid-row: 1;
+        }
+      }
+      @media (max-width: 520px) {
+        .bar {
+          align-items: stretch;
+        }
+        .bar .spacer {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pq-tree shell" id="app" data-theme="pandaqi">
+      <header class="head">
+        <div>
+          <h1>pq-gametrees</h1>
+          <p class="lede">
+            Layout and renderer preview. Switch direction, edge style, theme and display mode. The
+            page defines the real <code>--pq-*</code> tokens, so the tree follows the site palette.
+          </p>
+        </div>
+      </header>
+
+      <div class="pq-toolbar bar">
+        <label>
+          Tree
+          <select id="fixture">
+            <option value="branch-loop.gametree" selected>Taking a Turn</option>
+            <option value="simple-turn.gametree">Simple turn</option>
+            <option value="wide.gametree">Wide flow</option>
+            <option value="media.gametree">Media</option>
+            <option value="grouped.gametree">Groups</option>
+            <option value="second-root.gametree">Two components</option>
+            <option value="attrs.gametree">Attributes</option>
+            <option value="headings-merge.gametree.md">Headings merge</option>
+            <option value="edge-styles.gametree">Edge styles</option>
+          </select>
+        </label>
+        <label>
+          Theme
+          <select id="theme">
+            <option value="pandaqi" selected>Pandaqi</option>
+            <option value="neutral">Neutral</option>
+          </select>
+        </label>
+        <label>
+          Direction
+          <select id="direction">
+            <option value="down" selected>Down</option>
+            <option value="right">Right</option>
+            <option value="up">Up</option>
+            <option value="left">Left</option>
+          </select>
+        </label>
+        <label>
+          Edges
+          <select id="edges">
+            <option value="curve" selected>Curve</option>
+            <option value="orthogonal">Orthogonal</option>
+            <option value="straight">Straight</option>
+          </select>
+        </label>
+        <label>
+          Display
+          <select id="display">
+            <option value="light" selected>Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <span class="spacer"></span>
+        <button type="button" id="print">Print</button>
+        <button type="button" id="export-svg">SVG</button>
+        <button type="button" id="export-png">PNG</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+
+      <div class="layout">
+        <section class="stage" aria-label="Tree preview">
+          <div id="tree"></div>
+        </section>
+        <aside class="side">
+          <div class="pq-panel">
+            <h2>This tree</h2>
+            <dl>
+              <dt>Nodes</dt>
+              <dd id="stat-nodes">—</dd>
+              <dt>Edges</dt>
+              <dd id="stat-edges">—</dd>
+              <dt>Canvas</dt>
+              <dd id="stat-size">—</dd>
+              <dt>Problems</dt>
+              <dd id="stat-problems">—</dd>
+            </dl>
+          </div>
+          <div class="pq-panel">
+            <h2>Diagnostics</h2>
+            <ul class="diag" id="diagnostics">
+              <li class="muted">Nothing yet.</li>
+            </ul>
+          </div>
+          <div class="pq-panel">
+            <h2>Notes</h2>
+            <p class="muted" style="margin: 0">
+              Print uses one A4 page per tree. A large tree gets a hint before the print dialog.
+              Export SVG is self-contained for text; a cross-origin image can block PNG.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="../dist/pq-gametrees.global.js"></script>
+    <script>
+      const api = window.PQ_GAMETREES;
+      const host = document.getElementById("tree");
+      const app = document.getElementById("app");
+      const status = document.getElementById("status");
+      const fixtureSelect = document.getElementById("fixture");
+      const themeSelect = document.getElementById("theme");
+      const directionSelect = document.getElementById("direction");
+      const edgeSelect = document.getElementById("edges");
+      const displaySelect = document.getElementById("display");
+      const diagnostics = document.getElementById("diagnostics");
+
+      let tree = null;
+      let filename = fixtureSelect.value;
+
+      function setStatus(text) {
+        status.textContent = text || "";
+      }
+
+      function updateStats() {
+        if (!tree) return;
+        const result = tree.layoutResult;
+        document.getElementById("stat-nodes").textContent = tree.doc.nodes.length;
+        document.getElementById("stat-edges").textContent = tree.doc.edges.length;
+        document.getElementById("stat-size").textContent = result
+          ? Math.round(result.bounds.w) + " × " + Math.round(result.bounds.h)
+          : "—";
+        const errors = tree.errors.length;
+        const warnings = tree.warnings.length;
+        document.getElementById("stat-problems").textContent =
+          errors + " error(s), " + warnings + " warning(s)";
+
+        diagnostics.replaceChildren();
+        if (!tree.diagnostics.length) {
+          const row = document.createElement("li");
+          row.className = "muted";
+          row.textContent = "No problems found.";
+          diagnostics.append(row);
+        }
+        for (const entry of tree.diagnostics) {
+          const row = document.createElement("li");
+          row.className = entry.severity;
+          row.textContent =
+            entry.code + " · line " + entry.line + ":" + entry.column + " · " + entry.message;
+          diagnostics.append(row);
+        }
+      }
+
+      function themeBackground() {
+        const value = getComputedStyle(document.documentElement)
+          .getPropertyValue("--pq-page")
+          .trim();
+        return value || "#ffffff";
+      }
+
+      async function loadFixture() {
+        if (!api) {
+          setStatus("The bundle did not load. Run `bun run build` first.");
+          return;
+        }
+        filename = fixtureSelect.value;
+        try {
+          const response = await fetch("../tests/fixtures/" + filename);
+          if (!response.ok) throw new Error(String(response.status));
+          const text = await response.text();
+          if (!tree) {
+            tree = new api.GameTree(host, {
+              theme: themeSelect.value,
+              direction: directionSelect.value,
+              edgeStyle: edgeSelect.value,
+              toolbar: false,
+              settings: false,
+            });
+          }
+          tree.load(text, { filename });
+          updateStats();
+          setStatus("");
+        } catch (error) {
+          setStatus("Could not load " + filename + ": " + error);
+        }
+      }
+
+      themeSelect.addEventListener("change", () => {
+        if (tree) tree.setTheme(themeSelect.value);
+      });
+      directionSelect.addEventListener("change", () => {
+        if (tree) tree.setDirection(directionSelect.value);
+        updateStats();
+      });
+      edgeSelect.addEventListener("change", () => {
+        if (tree) tree.setEdgeStyle(edgeSelect.value);
+      });
+      displaySelect.addEventListener("change", () => {
+        document.documentElement.dataset.displayMode = displaySelect.value;
+      });
+      fixtureSelect.addEventListener("change", loadFixture);
+
+      document.getElementById("print").addEventListener("click", () => {
+        if (!tree || !tree.svg) return;
+        const scale = api.printTree(app, tree.svg, tree.direction);
+        if (scale && scale < 0.55) setStatus("Printed with the large-tree hint.");
+        else setStatus("Print dialog opened.");
+      });
+
+      document.getElementById("export-svg").addEventListener("click", () => {
+        if (!tree || !tree.svg) return;
+        const markup = api.exportSvgString(tree.svg, { background: themeBackground() });
+        const name = api.nameFor(tree.doc.meta.title || "game-tree") + ".svg";
+        api.downloadBlob(new Blob([markup], { type: "image/svg+xml;charset=utf-8" }), name);
+        setStatus("Exported " + name + ".");
+      });
+
+      document.getElementById("export-png").addEventListener("click", () => {
+        if (!tree || !tree.svg) return;
+        setStatus("Rendering PNG…");
+        api
+          .exportPngBlob(tree.svg, { background: themeBackground(), scale: 2 })
+          .then((blob) => {
+            const name = api.nameFor(tree.doc.meta.title || "game-tree") + ".png";
+            api.downloadBlob(blob, name);
+            setStatus("Exported " + name + ".");
+          })
+          .catch((error) => {
+            if (error && error.code === "tainted") setStatus(tree.messages.ui.pngBlocked);
+            else setStatus(error && error.message ? error.message : "PNG export failed.");
+          });
+      });
+
+      if (!api) {
+        setStatus("The bundle did not load. Run `bun run build` first.");
+      } else {
+        loadFixture();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pq-gametrees — layout debug</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Raleway, "Trebuchet MS", Helvetica, sans-serif;
+        --ink: #2f2a33;
+        --muted: #5f585e;
+        --page: #faf5ea;
+        --surface: #fffdf7;
+        --line: #d9d0be;
+        --accent: #7954a3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 1.25rem;
+        background: var(--page);
+        color: var(--ink);
+      }
+      h1 {
+        font-family: Dosis, "Trebuchet MS", Helvetica, sans-serif;
+        margin: 0 0 0.75rem;
+        font-size: 1.5rem;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+        align-items: end;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+      }
+      label {
+        display: grid;
+        gap: 0.2rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      select,
+      input[type="range"] {
+        font: inherit;
+        accent-color: var(--accent);
+      }
+      select {
+        padding: 0.3rem 0.4rem;
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      button {
+        font: inherit;
+        font-size: 0.85rem;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid var(--line);
+        border-radius: 0.4rem;
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #stage {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        padding: 0.5rem;
+        overflow: auto;
+      }
+      #stage svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .stats {
+        margin: 0 0 0.75rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .node rect {
+        fill: #fffdf7;
+        stroke: #b9ad99;
+      }
+      .node.decision rect {
+        fill: #f1e8d8;
+        stroke: #7954a3;
+      }
+      .node text {
+        fill: #2f2a33;
+      }
+      .route {
+        fill: none;
+        stroke: #5f585e;
+        stroke-width: 1.5;
+      }
+      .route.back {
+        stroke: #b9ad99;
+        stroke-dasharray: 6 5;
+      }
+      .label {
+        fill: #5f585e;
+        font-size: 12px;
+      }
+      .group {
+        fill: #f1e8d8;
+        fill-opacity: 0.5;
+        stroke: #d9d0be;
+        stroke-dasharray: 5 4;
+      }
+      .group-label {
+        fill: #5f585e;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .media {
+        fill: #e7dac2;
+      }
+      @media (max-width: 700px) {
+        body {
+          padding: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Layout debug</h1>
+    <div class="bar">
+      <label>
+        Fixture
+        <select id="fixture">
+          <option value="simple-turn.gametree">simple turn</option>
+          <option value="branch-loop.gametree" selected>branch loop</option>
+          <option value="wide.gametree">wide flow</option>
+          <option value="media.gametree">media</option>
+          <option value="second-root.gametree">two components</option>
+          <option value="grouped.gametree">groups</option>
+          <option value="freeform.gametree">freeform pins</option>
+          <option value="headings-merge.gametree.md">headings merge</option>
+          <option value="edge-styles.gametree">edge styles</option>
+        </select>
+      </label>
+      <label>
+        Engine
+        <select id="engine">
+          <option value="layered" selected>layered</option>
+          <option value="manual">manual</option>
+        </select>
+      </label>
+      <label>
+        Edge style
+        <select id="edge-style">
+          <option value="curve" selected>curve</option>
+          <option value="orthogonal">orthogonal</option>
+          <option value="straight">straight</option>
+        </select>
+      </label>
+      <div role="group" aria-label="Direction">
+        <button type="button" data-direction="down" aria-pressed="true">Down</button>
+        <button type="button" data-direction="right">Right</button>
+        <button type="button" data-direction="up">Up</button>
+        <button type="button" data-direction="left">Left</button>
+      </div>
+      <label>
+        Font <span id="font-value">15</span>
+        <input id="font" type="range" min="11" max="22" step="1" value="15" />
+      </label>
+      <label>
+        Rank gap <span id="rank-value">56</span>
+        <input id="rank" type="range" min="24" max="120" step="4" value="56" />
+      </label>
+      <label>
+        Sibling gap <span id="sibling-value">28</span>
+        <input id="sibling" type="range" min="8" max="60" step="2" value="28" />
+      </label>
+      <label>
+        Padding <span id="padding-value">24</span>
+        <input id="padding" type="range" min="8" max="64" step="4" value="24" />
+      </label>
+      <label>
+        Max width <span id="width-value">240</span>
+        <input id="width" type="range" min="140" max="320" step="10" value="240" />
+      </label>
+    </div>
+    <p class="stats" id="stats">Loading…</p>
+    <div id="stage"></div>
+
+    <script src="../dist/pq-gametrees.global.js"></script>
+    <script>
+      const api = window.PQ_GAMETREES;
+      const stage = document.getElementById("stage");
+      const stats = document.getElementById("stats");
+      const fixtureSelect = document.getElementById("fixture");
+      const engineSelect = document.getElementById("engine");
+      const edgeSelect = document.getElementById("edge-style");
+      const sliders = {
+        font: document.getElementById("font"),
+        rank: document.getElementById("rank"),
+        sibling: document.getElementById("sibling"),
+        padding: document.getElementById("padding"),
+        width: document.getElementById("width"),
+      };
+      let direction = "down";
+      let doc = null;
+      let filename = "branch-loop.gametree";
+
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      const measure = (text, style) => {
+        if (!context) return text.length * style.fontSize * 0.56;
+        context.font = style.fontWeight + " " + style.fontSize + "px " + style.fontFamily;
+        return context.measureText(text).width;
+      };
+
+      function draw() {
+        if (!api) {
+          stats.textContent = "The bundle did not load. Run `bun run build` first.";
+          return;
+        }
+        if (!doc) return;
+        const started = performance.now();
+        const result = api.layout(doc, {
+          measure,
+          engine: engineSelect.value,
+          direction,
+          edgeStyle: edgeSelect.value,
+          fontSize: Number(sliders.font.value),
+          rankGap: Number(sliders.rank.value),
+          siblingGap: Number(sliders.sibling.value),
+          padding: Number(sliders.padding.value),
+          maxNodeWidth: Number(sliders.width.value),
+        });
+        const elapsed = performance.now() - started;
+        const overlaps = api.findOverlaps(
+          new Map([...result.boxes].map(([id, box]) => [id, { x: box.x, y: box.y, w: box.w, h: box.h }])),
+        );
+
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", [result.bounds.x, result.bounds.y, result.bounds.w, result.bounds.h].join(" "));
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", "Layout preview");
+
+        for (const group of result.groups || []) {
+          const g = document.createElementNS(ns, "g");
+          const rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("class", "group");
+          rect.setAttribute("x", group.x);
+          rect.setAttribute("y", group.y);
+          rect.setAttribute("width", group.w);
+          rect.setAttribute("height", group.h);
+          rect.setAttribute("rx", 10);
+          const text = document.createElementNS(ns, "text");
+          text.setAttribute("class", "group-label");
+          text.setAttribute("x", group.x + 10);
+          text.setAttribute("y", group.y + 16);
+          text.textContent = group.label;
+          g.append(rect, text);
+          svg.append(g);
+        }
+
+        for (const route of result.routes) {
+          const path = document.createElementNS(ns, "path");
+          path.setAttribute("class", "route" + (route.back ? " back" : ""));
+          path.setAttribute("d", api.pathFromPoints(route.points, route.style));
+          svg.append(path);
+          if (route.label) {
+            const label = document.createElementNS(ns, "text");
+            label.setAttribute("class", "label");
+            label.setAttribute("x", route.label.x);
+            label.setAttribute("y", route.label.y + 4);
+            label.setAttribute("text-anchor", "middle");
+            const edge = doc.edges.find((candidate) => candidate.id === route.id);
+            label.textContent = edge && edge.label ? edge.label : "";
+            svg.append(label);
+          }
+        }
+
+        const fontSize = Number(sliders.font.value);
+        for (const node of doc.nodes) {
+          const box = result.boxes.get(node.id);
+          if (!box) continue;
+          const g = document.createElementNS(ns, "g");
+          g.setAttribute("class", "node" + (node.kind === "decision" ? " decision" : ""));
+          g.setAttribute("transform", "translate(" + box.x + " " + box.y + ")");
+          const rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("width", box.w);
+          rect.setAttribute("height", box.h);
+          rect.setAttribute("rx", 8);
+          g.append(rect);
+          if (box.media && box.media.position !== "background") {
+            const media = document.createElementNS(ns, "rect");
+            media.setAttribute("class", "media");
+            const width = box.media.width || (box.media.position === "top" ? 96 : 64);
+            const height = box.media.height || (box.media.position === "top" ? 48 : 64);
+            media.setAttribute("x", box.media.position === "left" ? 14 : (box.w - width) / 2);
+            media.setAttribute("y", box.media.position === "top" ? 12 : (box.h - height) / 2);
+            media.setAttribute("width", width);
+            media.setAttribute("height", height);
+            media.setAttribute("rx", 4);
+            g.append(media);
+          }
+          const text = document.createElementNS(ns, "text");
+          text.setAttribute("x", 14 + (box.media && box.media.position === "left" ? (box.media.width || 24) + 8 : 0));
+          text.setAttribute("y", 12 + fontSize * 0.8 + (box.media && box.media.position === "top" ? (box.media.height || 48) + 8 : 0));
+          box.lines.forEach((line, index) => {
+            const tspan = document.createElementNS(ns, "tspan");
+            tspan.setAttribute("x", text.getAttribute("x"));
+            tspan.setAttribute("dy", index === 0 ? 0 : fontSize * 1.35);
+            for (const run of line) {
+              const part = document.createElementNS(ns, "tspan");
+              if (run.bold) part.setAttribute("font-weight", "600");
+              if (run.italic) part.setAttribute("font-style", "italic");
+              part.textContent = run.text;
+              tspan.append(part);
+            }
+            text.append(tspan);
+          });
+          g.append(text);
+          svg.append(g);
+        }
+
+        stage.replaceChildren(svg);
+        stats.textContent =
+          doc.nodes.length +
+          " nodes · " +
+          doc.edges.length +
+          " edges · " +
+          Math.round(result.bounds.w) +
+          "×" +
+          Math.round(result.bounds.h) +
+          " · " +
+          overlaps.length +
+          " overlap(s) · " +
+          elapsed.toFixed(1) +
+          " ms";
+      }
+
+      async function loadFixture() {
+        if (!api) {
+          stats.textContent = "The bundle did not load. Run `bun run build` first.";
+          return;
+        }
+        filename = fixtureSelect.value;
+        try {
+          const response = await fetch("../tests/fixtures/" + filename);
+          if (!response.ok) throw new Error(String(response.status));
+          const text = await response.text();
+          doc = api.parse(text, { filename }).doc;
+          draw();
+        } catch (error) {
+          stats.textContent = "Could not load " + filename + ": " + error;
+        }
+      }
+
+      for (const button of document.querySelectorAll("[data-direction]")) {
+        button.addEventListener("click", () => {
+          direction = button.dataset.direction;
+          for (const other of document.querySelectorAll("[data-direction]")) {
+            other.setAttribute("aria-pressed", String(other === button));
+          }
+          draw();
+        });
+      }
+      for (const [key, input] of Object.entries(sliders)) {
+        const output = document.getElementById(key + "-value");
+        input.addEventListener("input", () => {
+          output.textContent = input.value;
+          draw();
+        });
+      }
+      fixtureSelect.addEventListener("change", loadFixture);
+      engineSelect.addEventListener("change", draw);
+      edgeSelect.addEventListener("change", draw);
+      loadFixture();
+    </script>
+  </body>
+</html>

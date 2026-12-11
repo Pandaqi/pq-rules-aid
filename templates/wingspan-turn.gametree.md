@@ -13,13 +13,14 @@ source: Wingspan
 # turn: Your turn begins
 ## choose: What do you do?
 ### play: Play a bird
-#### Pay its cost and place it in a habitat => @resolve
+#### Pay its cost and place it in a habitat --> @resolve
 ### food: Gain food
-#### Take the dice from one habitat row => @resolve
+#### Take the dice from one habitat row --> @resolve
 ### eggs: Lay eggs
-#### Take eggs from one habitat row => @resolve
+#### Take eggs from one habitat row --> @resolve
 ### draw: Draw cards
-#### Take one of three face-up cards, or two from the deck => @resolve
-## resolve: Resolve brown powers {note: "Every brown power in the chosen row may trigger, in order."}
+#### Take one of three face-up cards, or two from the deck --> @resolve
+## resolve: Resolve brown powers
+note => Every brown power in the chosen row may trigger, in order.
 ### end: End your turn
-[Next player] => @turn
+[Next player] --> @turn

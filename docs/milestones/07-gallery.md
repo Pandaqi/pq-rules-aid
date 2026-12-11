@@ -195,7 +195,7 @@ library's normal settings.
   official rules. That is the whole copyright policy; spend no more time on it.
 - Nodes are short: aim for 60 characters or less. Put the exception in the note.
 - Label every decision edge with the word a player would say ("yes", "no", "7", "cannot pay").
-  In both formats use the `[label]` prefix; in a heading, put it before the text. Use an inline `=>`
+  In both formats use the `[label]` prefix; in a heading, put it before the text. Use an inline `-->`
   only when the jump has no extra attributes.
 - Every path ends at a real end or loops back. No dead ends that are not real ends.
 - Every node is reachable from the start. The build treats unreachable nodes as an error.

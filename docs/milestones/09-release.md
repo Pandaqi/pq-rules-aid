@@ -27,7 +27,7 @@ Pages, thirteen in total:
 | --- | --- |
 | `index.md` | Hero, one screenshot, "Try the gallery", install in three lines |
 | `guide/getting-started.md` | Link + script + element + programmatic; CSS; browser support |
-| `guide/syntax.md` | Both formats: outline and Markdown headings, `=>`, `[yes]` labels, inline heading jumps, tabs, attributes, media, edge styles |
+| `guide/syntax.md` | Both formats: outline and Markdown headings, `-->`, `[yes]` labels, heading attribute lines, tabs, attributes, media, edge styles |
 | `guide/layout.md` | Directions, metrics, ports, edge styles, group boxes, manual positions, no-overlap rules |
 | `guide/themes.md` | The token contract, `pandaqi`, `neutral`, a custom theme, light/dark |
 | `guide/media.md` | Images, icons, backgrounds, alt text, edge icons, export caveats |
@@ -181,7 +181,7 @@ The original goals, mapped to where they are finished:
 | Share, templates, edit the text file when it is wrong | M6, M7 |
 | A framework build and a static gallery build | M0, M7 |
 | A generic core that handles non-game connected diagrams | M0, M8 |
-| Both Markdown-like and outline syntaxes, `=>`, tabs | M1 |
+| Both Markdown-like and outline syntaxes, `-->`, tabs | M1 |
 | Pandaqi-native neutral theming | M3 |
 | Responsive, zoomable, configurable visuals | M2, M3, M4 |
 | A manual release that bumps, tags, publishes and opens a GitHub release | M9 |

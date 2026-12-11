@@ -3,7 +3,7 @@
  * replace the engine with one function. Layout never touches the DOM: the
  * controller passes a `measure` callback and CSS-derived numbers.
  */
-import type { EdgeStyle, GraphDoc, Media, NodeId, Shape } from "../model/types";
+import type { EdgeStyle, GraphDoc, GraphNode, Media, NodeId, Shape } from "../model/types";
 
 export type Measure = (text: string, style: TextStyle) => number;
 
@@ -43,6 +43,8 @@ export interface LayoutOptions {
   lineHeight?: number;
   padX?: number;
   padY?: number;
+  /** Shape per node. Defaults to `node.shape ?? "rounded"`. */
+  shapeFor?: (node: GraphNode) => Shape;
 }
 
 export interface LayoutContext {

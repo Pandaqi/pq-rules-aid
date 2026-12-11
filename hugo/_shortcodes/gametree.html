@@ -1,9 +1,15 @@
-{{- /* One .gametree block. Text is inline, or comes from a page resource. */ -}}
-{{- $text := .Inner -}}
-{{- with .Get "src" -}}
-  {{- $name := . -}}
-  {{- $resource := $.Page.Resources.GetMatch $name -}}
-  {{- if not $resource -}}{{- $resource = resources.Get $name -}}{{- end -}}
-  {{- with $resource -}}{{- $text = .Content -}}{{- end -}}
+{{- $src := .Get "src" -}}
+{{- if not $src -}}
+  {{- errorf "gametree: the src parameter is required (%s)" .Page.RelPermalink -}}
 {{- end -}}
-<div class="pq-tree" data-theme="{{ .Get "theme" | default "pandaqi" }}" data-gametree>{{ $text }}</div>
+{{- $res := .Page.Resources.GetMatch $src -}}
+{{- if not $res -}}
+  {{- $res = resources.Get (printf "trees/%s" $src) -}}
+{{- end -}}
+{{- $theme := .Get "theme" -}}
+{{- $direction := .Get "direction" -}}
+{{- $url := $src | relURL -}}
+{{- with $res }}{{ $url = .RelPermalink }}{{ end -}}
+<pq-gametree src="{{ $url }}"
+  {{- with $theme }} theme="{{ . }}"{{ end }}
+  {{- with $direction }} direction="{{ . }}"{{ end }}></pq-gametree>

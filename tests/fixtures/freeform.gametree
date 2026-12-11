@@ -1,0 +1,11 @@
+---
+title: Freeform
+---
+
+One @one {x: 420; y: 140; w: 180; h: 60; group: Pinned}
+  [to two] --> @two
+  [to three] --> @three
+  [to four] --> @four
+Two @two {x: 200; y: 320; group: Pinned}
+Three @three {x: 640; y: 320; group: Pinned}
+Four @four

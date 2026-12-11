@@ -45,6 +45,46 @@ describe("heading parser", () => {
     expect(errors(diagnostics)).toEqual([]);
   });
 
+  test("key => value lines under a heading set node attributes", () => {
+    const { doc, diagnostics } = parseMd(
+      "# act: Take one action\nNote => Exactly one action per turn.\nRule => gameplay\nGroup => Play\nKind => decision\n",
+    );
+    expect(errors(diagnostics)).toEqual([]);
+    expect(doc.nodes[0].note).toBe("Exactly one action per turn.");
+    expect(doc.nodes[0].rule).toBe("gameplay");
+    expect(doc.nodes[0].group).toBe("Play");
+    expect(doc.nodes[0].kind).toBe("decision");
+  });
+
+  test("an attribute line takes a quoted value and an edge key", () => {
+    const { doc, diagnostics } = parseMd(
+      '# start: Start\n## child: Child\nNote => "One; two"\nEdgeStyle => orthogonal\n',
+    );
+    expect(errors(diagnostics)).toEqual([]);
+    expect(doc.nodes[1].note).toBe("One; two");
+    expect(doc.edges[0].style).toBe("orthogonal");
+  });
+
+  test("an unknown key line stays prose and a known key is not a jump", () => {
+    const prose = parseMd("# a: A\nFoo => bar\n## b: B\n");
+    expect(errors(prose.diagnostics)).toEqual([]);
+    expect(prose.doc.nodes).toHaveLength(2);
+    expect(prose.doc.nodes[0].attrs).toBeUndefined();
+
+    const note = parseMd("# a: A\nNote => @b\n# b: B\n");
+    expect(note.doc.nodes[0].note).toBe("@b");
+    expect(note.doc.edges.some((edge) => edge.role === "link")).toBe(false);
+  });
+
+  test("inline attributes and lines merge, with the line last", () => {
+    const { doc, diagnostics } = parseMd(
+      '# act: Act {note: "inline"; rule: old}\nRule => gameplay\n',
+    );
+    expect(errors(diagnostics)).toEqual([]);
+    expect(doc.nodes[0].note).toBe("inline");
+    expect(doc.nodes[0].rule).toBe("gameplay");
+  });
+
   test("levels nest, dedent and mark skipped levels", () => {
     const { doc, diagnostics } = parseMd("# A\n### C\n### D\n# B\n");
     const skip = diagnostics.filter((entry) => entry.code === "W_HEADING_SKIP");
@@ -72,13 +112,13 @@ describe("heading parser", () => {
   });
 
   test("an inline jump can list several targets", () => {
-    const { doc } = parseMd("# start: Start => @a, @b\n# a: A\n# b: B\n");
+    const { doc } = parseMd("# start: Start --> @a, @b\n# a: A\n# b: B\n");
     const links = doc.edges.filter((edge) => edge.from === "start" && edge.role === "link");
     expect(links.map((edge) => edge.to)).toEqual(["a", "b"]);
   });
 
   test("a trailing attribute block after an inline jump stays with the node", () => {
-    const { doc, diagnostics } = parseMd('# a: A => @b {note: "x"}\n# b: B\n');
+    const { doc, diagnostics } = parseMd('# a: A --> @b {note: "x"}\n# b: B\n');
     expect(errors(diagnostics)).toEqual([]);
     expect(doc.nodes[0].note).toBe("x");
     expect(doc.edges[0].to).toBe("b");
@@ -90,7 +130,7 @@ describe("heading parser", () => {
   });
 
   test("a jump line under a heading starts at that heading", () => {
-    const { doc } = parseMd("# start: Start\n[go] => @end\n## child: Child\n### end: End\n");
+    const { doc } = parseMd("# start: Start\n[go] --> @end\n## child: Child\n### end: End\n");
     const link = doc.edges.find((edge) => edge.role === "link");
     expect(link?.from).toBe("start");
     expect(link?.to).toBe("end");
@@ -100,7 +140,7 @@ describe("heading parser", () => {
   });
 
   test("a jump before any heading is an error", () => {
-    const { diagnostics } = parseMd("[go] => @nowhere\n");
+    const { diagnostics } = parseMd("[go] --> @nowhere\n");
     expect(codes(diagnostics)).toContain("E_JUMP_NO_PARENT");
   });
 

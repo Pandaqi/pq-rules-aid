@@ -19,12 +19,12 @@ describe("diagnostics", () => {
   test("errors", () => {
     expect(codesOf("Root\n    Deep\n  Bad\n")).toContain("E_INDENT");
     expect(codesOf("One @a\nTwo @a\n")).toContain("E_DUP_ID");
-    expect(codesOf("Start\n  Go => @nowhere\n")).toContain("E_UNKNOWN_REF");
+    expect(codesOf("Start\n  Go --> @nowhere\n")).toContain("E_UNKNOWN_REF");
     expect(codesOf("Start\n  {note: x}\n")).toContain("E_EMPTY_TEXT");
     expect(codesOf('Start\n  Bad {note "no colon"}\n')).toContain("E_ATTR");
     expect(codesOf("---\nstart: ghost\n---\n\nStart\n")).toContain("E_START");
     expect(codesOf("---\nformat: mindmap\n---\n\nStart\n")).toContain("E_FORMAT");
-    expect(codesOf("=> @a\nOne @a\n")).toContain("E_JUMP_NO_PARENT");
+    expect(codesOf("--> @a\nOne @a\n")).toContain("E_JUMP_NO_PARENT");
     expect(codesOf("# One\n####### Seven\n", "x.gametree.md")).toContain("E_HEADING_DEPTH");
   });
 
@@ -34,7 +34,7 @@ describe("diagnostics", () => {
     expect(codesOf("Root\n  [yes] Child {label: no}\n")).toContain("W_DUP_LABEL");
     expect(codesOf("A\nB\n")).toContain("W_UNREACHABLE");
     expect(codesOf("Done?\n")).toContain("W_NO_OUTCOMES");
-    expect(codesOf("A\n  [x] => @b\n  [y] => @b\nB @b\n")).toContain("W_DUP_EDGE");
+    expect(codesOf("A\n  [x] --> @b\n  [y] --> @b\nB @b\n")).toContain("W_DUP_EDGE");
     expect(codesOf("A {foo: bar}\n")).toContain("W_UNKNOWN_ATTR");
     expect(codesOf("A {shape: blob}\n")).toContain("W_UNKNOWN_SHAPE");
     expect(codesOf("A {arrow: sideways}\n")).toContain("W_UNKNOWN_EDGE");
@@ -48,7 +48,7 @@ describe("diagnostics", () => {
   });
 
   test("an unknown reference names the line and suggests close IDs", () => {
-    const { diagnostics } = parse("Start\n  Go => @star\n");
+    const { diagnostics } = parse("Start\n  Go --> @star\n");
     const unknown = diagnostics.find((entry) => entry.code === "E_UNKNOWN_REF");
     expect(unknown?.line).toBe(2);
     expect(unknown?.message).toContain("@start");

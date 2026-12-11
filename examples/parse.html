@@ -100,15 +100,15 @@
         "Your turn begins @turn",
         "  Roll the dice",
         "    Rolled a 7? @seven",
-        "      [yes] Move the robber => @act",
-        "      [no] Produce resources => @act",
+        "      [yes] Move the robber --> @act",
+        "      [no] Produce resources --> @act",
         '  Take one action @act {note: "Exactly one action per turn."; rule: gameplay}',
         "    Build",
-        "      Pay the cost => @act",
+        "      Pay the cost --> @act",
         "    Trade",
         "    Play a development card",
         "  End your turn",
-        "    [Next player] => @turn",
+        "    [Next player] --> @turn",
       ].join("\n");
 
       const api = window.PQ_GAMETREES;

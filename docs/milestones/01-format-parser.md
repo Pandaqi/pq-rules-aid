@@ -25,15 +25,15 @@ direction: down
 Your turn begins @turn
   Roll the dice
     Rolled a 7? @seven
-      [yes] Move the robber => @act
-      [no] Produce resources => @act
+      [yes] Move the robber --> @act
+      [no] Produce resources --> @act
   Take one action @act {note: "Exactly one action per turn."; rule: gameplay}
     Build
-      Pay the cost => @act
+      Pay the cost --> @act
     Trade
     Play a development card
   End your turn
-    [Next player] => @turn
+    [Next player] --> @turn
 ```
 
 ### Headings
@@ -50,15 +50,17 @@ direction: down
 # turn: Your turn begins
 ## Roll the dice
 ### seven: Rolled a 7?
-#### [yes] Move the robber => @act
-#### [no] Produce resources => @act
-## act: Take one action {note: "Exactly one action per turn."; rule: gameplay}
+#### [yes] Move the robber --> @act
+#### [no] Produce resources --> @act
+## act: Take one action
+note => Exactly one action per turn.
+rule => gameplay
 ### Build
-#### Pay the cost => @act
+#### Pay the cost --> @act
 ### Trade
 ### Play a development card
 ## End your turn
-[Next player] => @turn
+[Next player] --> @turn
 ```
 
 This is a real game loop: a decision with two labeled outcomes, a merge at `@act`, a cycle
@@ -89,33 +91,33 @@ this, stop and fix the format before M2.
 ## Outline format
 
 ```
-[indent] [label] text [@id] [{attrs}] [=> @target, @target]
+[indent] [label] text [@id] [{attrs}] [--> @target, @target]
 ```
 
-A line that starts with `=>` is a **jump line**:
+A line that starts with `-->` is a **jump line**:
 
 ```
-[indent] [label] => @target, @target [{attrs}]
+[indent] [label] --> @target, @target [{attrs}]
 ```
 
 | Part | Rule |
 | --- | --- |
 | `indent` | Tabs and spaces are equal. Tabs advance to the next 4-column tab stop. The common indent is stripped first. Two spaces is the convention, not a requirement. |
 | `label` | Optional `[text]` at the start. It labels the edge from the parent. On a jump line it labels the jump. |
-| `text` | Everything up to ` @`, ` {`, or ` =>`. Trimmed. Must not be empty. |
+| `text` | Everything up to ` @`, ` {`, or ` -->`. Trimmed. Must not be empty. |
 | `@id` | Explicit ID: a letter, then letters, digits, `_` or `-`, at most 32 chars. |
 | `{attrs}` | Optional. `key: value` pairs separated by `;`. See below. |
-| `=> targets` | Optional link edges from this node or from the jump's parent. Comma-separated IDs. |
+| `--> targets` | Optional link edges from this node or from the jump's parent. Comma-separated IDs. |
 
-`->` is **not** special. `Trade 2 -> 1 for a city` is valid unquoted text. Only `=>` starts a jump.
-Text that contains ` =>`, ` @` or ` {` (with the leading space) must be quoted:
+`->` and `=>` are **not** special. `Trade 2 -> 1 for a city` and `Trade 2 => 1 for a city` are valid unquoted text. Only `-->` starts a jump.
+Text that contains ` -->`, ` @` or ` {` (with the leading space) must be quoted:
 
 ```
-"Roll a 6 => draw a card"
+"Roll a 6 --> draw a card"
 ```
 
-Quoted text may contain `\"` and `\\`. Text may contain `#`, `@`, `:` and `?` in the middle without
-quotes. A line whose text starts with `=>` must be quoted, otherwise it is a jump.
+Quoted text may contain `\"` and `\\`. Text may contain `#`, `@`, `:`, `=>` and `?` in the middle without
+quotes. A line whose text starts with `-->` must be quoted, otherwise it is a jump.
 
 A trailing `?` makes the node a **decision**. Override it with `{kind: action}` or
 `{kind: decision}`. Any other `kind` token is a custom kind: it is kept as written, gets a neutral
@@ -125,7 +127,9 @@ shape, and can be styled through `data-kind` on the host page. A node with no ou
 ## Heading format
 
 ```markdown
-## act: Take one action {note: "Exactly one action per turn."; rule: gameplay}
+## act: Take one action
+note => Exactly one action per turn.
+rule => gameplay
 ```
 
 - ATX headings only: one to six `#`, then a space. Setext headings (`===`, `---`) are not supported.
@@ -143,18 +147,34 @@ shape, and can be styled through `data-kind` on the host page. A node with no ou
     gets an auto ID, with `W_BAD_TAG`.
   - `#### [yes] move: Move the robber` is label `yes`, ID `move`, text `Move the robber`.
 - The rest of the heading is the node text. An optional inline jump follows it:
-  `#### [no] Produce resources => @act`. The targets are link edges from this node. The trailing
-  `{attrs}` block still belongs to the node and its incoming edge; use a separate `=>` line when
+  `#### [no] Produce resources --> @act`. The targets are link edges from this node. The trailing
+  `{attrs}` block still belongs to the node and its incoming edge; use a separate `-->` line when
   the jump edge itself needs attributes. An inline jump can list several targets. A heading text
-  that contains ` =>` must quote it; the first ` =>` after the text starts the inline jump. A
+  that contains ` -->` must quote it; the first ` -->` after the text starts the inline jump. A
   heading text that starts with `[` must also quote it; otherwise the bracket is read as the edge
   label.
-- A `=>` line under a heading is a jump from that heading. `[label] => @target` is allowed. Use
+- A `-->` line under a heading is a jump from that heading. `[label] --> @target` is allowed. Use
   this form when the jump needs its own edge attributes or a label on the link edge.
 - Blank lines, HTML comments and any other non-heading, non-jump lines are ignored. This lets the
-  file read like Markdown without turning prose into nodes. Notes use `{note: ...}`, not paragraphs.
+  file read like Markdown without turning prose into nodes. Notes use a `note => ...` line or
+  `{note: ...}`, not paragraphs.
+- Optional fields can sit on their own lines after the heading; see [Optional fields](#optional-fields).
 - Heading depth is limited to 6. A graph deeper than 6 cannot be written in this format; the writer
   falls back to outline and reports `W_FORMAT_FALLBACK`. Outline mode has no depth limit.
+
+### Optional fields
+
+```markdown
+## act: Take one action
+note => Exactly one action per turn.
+rule => gameplay
+```
+
+Split at the first `=>`. The key is case-insensitive and must be a known attribute key. A known key
+sets the same node or incoming-edge field as the attribute table below. Lines apply in order; a later
+line wins over an inline block. An unknown key is not an attribute line: the line stays prose, so
+ordinary text with `=>` is safe. Use `{...}` for an unknown key; it warns with `W_UNKNOWN_ATTR`.
+Use `{...}` for a link edge, because a line belongs to the heading and its incoming edge.
 
 Edge labels use the same `[yes]` prefix in both formats. In a heading, the prefix comes before the
 tag/text: `#### [yes] move: Move the robber`. `{label: "yes"}` remains accepted as an attribute,
@@ -341,7 +361,7 @@ first node), `getDirection`, `pathFromStart` (BFS), `isReachable`, `maxDepth`, `
 | --- | --- | --- |
 | `E_INDENT` | error | A dedent that matches no earlier level. |
 | `E_DUP_ID` | error | Two nodes use the same explicit ID. |
-| `E_UNKNOWN_REF` | error | A `=>` target does not exist. |
+| `E_UNKNOWN_REF` | error | A `-->` target does not exist. |
 | `E_EMPTY_TEXT` | error | A node line or heading has no text. |
 | `E_ATTR` | error | Malformed attribute block. |
 | `E_START` | error | `start` names a missing node. |
@@ -378,25 +398,26 @@ Canonical output, so save and re-open is stable:
    written before it. Emit each node exactly once.
 3. Outline indentation uses tabs when `doc.indent` is `tabs`, otherwise two spaces. Child edges
    nest in edge order. This preserves a tab-indented file instead of silently rewriting it.
-4. Link edges print first, at the child indent, as `[label] => @a, @b` with the edge attributes.
-   Use the inline `Text => @a` form only when the node has no children and the edge has no label or
+4. Link edges print first, at the child indent, as `[label] --> @a, @b` with the edge attributes.
+   Use the inline `Text --> @a` form only when the node has no children and the edge has no label or
    non-default attributes. If two edges on one line need different attributes, write two lines.
 5. Emit `@id` when the node was written with one, or when any edge or `start` references it.
-6. Quote text that starts with `[`, `#` or `=>`, contains ` =>`, ` @` or ` {`, or has leading or
-   trailing spaces. Escape `"` and `\`. `->` is not a trigger anymore.
+6. Quote text that starts with `[`, `#` or `-->`, contains ` -->`, ` @` or ` {`, or has leading or
+   trailing spaces. Escape `"` and `\`. `->` and `=>` are not triggers anymore.
 7. Attributes: node keys first (`note`, `rule`, `group`, `class`, `kind`, `shape`, `image`,
    `imageAlt`, `icon`, `media`, `imageWidth`, `imageHeight`, `x`, `y`, `w`, `h`), then edge keys
    (`label`, `edgeIcon`, `edgeStyle`, `edgeDash`, `arrow`, `width`, `fromPort`, `toPort`,
    `labelPos`), then the rest.
    Omit empty values and defaults. Use `; ` between pairs and quote values that contain `;` or `}`.
 8. Headings: write `#` repeated by depth (1–6), one space, `[label]` when the incoming edge has a
-   label, `id: ` when the node was explicit or is referenced, then the text, then `{attrs}`.
-   Always write an explicit ID when the text's first token would otherwise parse as a tag (for
-   example `Note: ...`). The bracket label is the shorthand; do not also write `{label: ...}`.
-   Write link jumps as inline `=> @target` after the text when the node has no children and all
-   jump edges have no label or non-default attributes; otherwise write `[label] => @target` lines
-   under the heading, before its children. Put edge style/icon keys in the trailing `{...}` block
-   for child edges, or in the jump line attrs for link edges.
+   label, `id: ` when the node was explicit or is referenced, then the text, then `{attrs}` for
+   incoming-edge keys. Write node keys on their own `key => value` lines after the heading, before
+   jumps and children. Always write an explicit ID when the text's first token would otherwise
+   parse as a tag (for example `Note: ...`). The bracket label is the shorthand; do not also write
+   `{label: ...}`. Write link jumps as inline `--> @target` after the text when the node has no
+   children and all jump edges have no label or non-default attributes; otherwise write
+   `[label] --> @target` lines under the heading, before its children. Put edge style/icon keys in
+   the trailing `{...}` block for child edges, or in the jump line attrs for link edges.
 9. If a heading document is deeper than six, write it as outline instead, set `format` to outline
    and return `W_FORMAT_FALLBACK` from `stringifyChecked`. `stringify` returns the outline text.
 10. One final newline. No trailing spaces.
@@ -440,14 +461,16 @@ Preserve comments only if it fits in under an hour at the end of the milestone.
   produce the intended hierarchy. A tab after a space advances to the next multiple of four.
 - A tab-indented fixture round-trips with tabs; `indent: tabs` forces tabs; a mixed fixture uses
   the first indent style for output.
-- `->` survives unquoted in node text. `=>` in text must be quoted and survives a round trip.
+- `->` and `=>` survive unquoted in node text. `-->` in text must be quoted and survives a round trip.
 - Headings: same-level sibling, deeper child, dedent, skipped level warning, tag with colon, text
   with a second colon, prose ignored, jump under a heading, multiple roots, depth >6 error.
 - `[yes]` labels the incoming edge; `[yes] move: Move the robber` parses as label + ID + text.
   `{label: "yes"}` still parses, and `W_DUP_LABEL` fires if both are present.
-- Inline `=>` on a heading works with one or many targets; a trailing node `{attrs}` still applies
-  to the heading, and the inline jump keeps default edge attributes. A separate `[label] =>` line
+- Inline `-->` on a heading works with one or many targets; a trailing node `{attrs}` still applies
+  to the heading, and the inline jump keeps default edge attributes. A separate `[label] -->` line
   with edge attributes still works.
+- Heading attribute lines set node and incoming-edge fields; keys are case-insensitive; quoted
+  values, unknown keys as prose and a later line overriding an inline block are tested.
 - Every diagnostic code fires on its fixture with the right line.
 - Round-trip: idempotent `stringify` for every valid fixture, in both formats. Switching format on
   the same document round-trips.
@@ -465,7 +488,7 @@ Preserve comments only if it fits in under an hour at the end of the milestone.
 - No full Markdown. Inline `**bold**` and `*italic*` in node text only; no lists, links, tables,
   blockquotes or HTML in text.
 - No setext headings and no heading level beyond six.
-- No paragraphs as notes in heading mode; use `{note: ...}`.
+- No paragraphs as notes in heading mode; use a `note => ...` line or `{note: ...}`.
 - No multi-line node text. Use `note`.
 - No nested metadata, lists or includes.
 - No swimlane/cluster layout. `group` draws a visual box only; ranking is unchanged.
