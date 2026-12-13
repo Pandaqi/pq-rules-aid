@@ -50,7 +50,7 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 | `view` | `tree`, `list` | `tree` |
 | `toolbar` | boolean | `true` |
 | `settings` | boolean | `true` |
-| `locale` | string | `en` |
+| `locale` | string | page or browser language, else `en` |
 | `locales` | string[] | every shipped locale |
 | `messages` | `Partial<Messages>` | `{}` |
 | `brief` | boolean | `false` |
@@ -110,19 +110,36 @@ The display panel writes the same values into `ViewSettings`.
 
 ## Languages
 
-`loadMessages(locale)` loads one lazy table.
-`getMessages(locale)` returns a loaded table or English.
-`registerMessages(table)` adds a table the host already has.
-`LOCALES`, `localeInfo` and `localeName(code)` describe the shipped set without loading it.
+No language is in the main bundle. Each table, English included, is a lazy chunk.
+
+| Function | Effect |
+| --- | --- |
+| `loadMessages(locale)` | Load one table. An unknown code loads the fallback |
+| `getMessages(locale)` | The loaded table, or an empty table while it loads |
+| `registerMessages(table)` | Add a table the host already has |
+| `resolveLocale(code)` | A shipped code, or the fallback |
+| `preferLocale(hints)` | The first shipped language in a list, else the fallback |
+| `matchLocale(hint)` | A shipped code, or `""` |
+| `fallbackLocale()` | English when it exists, else the first registered language |
+| `localeName(code)` | The native name, without loading the table |
+| `formatDiagnostic(diagnostic, messages)` | The localized sentence for a diagnostic |
 
 ```ts
-import { loadMessages, LOCALES, localeName } from "@pandaqi/pq-gametrees"
+import { loadMessages, resolveLocale, LOCALES, localeName } from "@pandaqi/pq-gametrees"
 
 await loadMessages("de")
+LOCALES // ["en", "de", ...]
+resolveLocale("de-CH") // "de"
+localeName("de") // "Deutsch"
 ```
 
-English is in the main bundle. Each other language is a separate chunk.
-The [language guide](/guide/i18n) covers the data files and the script-tag build.
+`LOCALES`, `localeInfo` and `localeName` describe the shipped set without loading a table.
+The tree loads its table in the background after the first render.
+Call `loadMessages` before you mount the tree to avoid the short empty state.
+
+With a script tag, `pq-gametrees.global.js` has code only.
+Load `pq-gametrees.<code>.global.js` for each language, before you create the tree.
+The [language guide](/guide/i18n) covers the data files and the script build.
 
 ## Events
 
@@ -139,6 +156,7 @@ const offChange = tree.on("change", ({ doc, diagnostics }) => {})
 | `change` | `{ doc, diagnostics }` |
 | `render` | `{ doc }`. After every SVG render |
 | `settings` | `{ settings }` |
+| `messages` | `{ messages }`. After a language table arrives or a patch changes |
 | `ruleclick` | `{ rule, node? }` |
 
 `setDoc` also sends a DOM event `pq:doc` on the host with `{ doc, diagnostics }`.
@@ -197,14 +215,20 @@ It skips `pre`, `code`, `[data-gametree-skip]` and, unless `force` is true,
 `Arrow`, `Port`, `Shape`, `Media`, `Diagnostic`, `LayoutEngine`, `LayoutResult`, `NodeBox`,
 `Preset`, `PresetDefaults`, `DiagramOptions`, `GameTreeOptions`, `Messages`, `EditorOptions`,
 `EditorHandle`, `ViewSettings`, `DetailLevel`, `LoopbackStyle`, `RulebookOptions`, `LocaleInfo`.
+Locale helpers: `fallbackLocale`, `formatDiagnostic`, `formatMessage`, `getMessages`,
+`isMessagesLoaded`, `loadMessages`, `localeInfo`, `localeName`, `LOCALES`, `matchLocale`,
+`mergeMessages`, `messages`, `preferLocale`, `registerMessages`, `resolveLocale`, `translate`.
 
 `VERSION` is exported from `./core`.
 
 ## Errors
 
 `parse` never throws on user text.
-It returns `E_*` and `W_*` diagnostics with `code`, `severity`, `message`, `line`,
+It returns `E_*` and `W_*` diagnostics with `code`, `severity`, `params`, `line`,
 `column` and an optional `nodeId`.
+
+Diagnostics hold no language.
+Call `formatDiagnostic(diagnostic, messages)` to get a sentence in the loaded interface language.
 
 `stringifyChecked` adds `W_FORMAT_FALLBACK` when a headings document is too deep.
 `downloadPNG` shows a readable error in the status line when a remote image blocks the canvas.

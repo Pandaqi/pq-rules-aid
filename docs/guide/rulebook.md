@@ -1,13 +1,8 @@
 # pq-rulebook
 
-The adapter connects a tree to a pq-rulebook page.
-It has no dependency on pq-rulebook.
-It uses the documented API and a small DOM contract.
+The adapter connects a tree to a pq-rulebook page. It uses the documented pq-rulebook API and a small DOM contract. It has no dependency on the pq-rulebook package.
 
-For pandaqi.com, read [pq-rulebook and pandaqi.com](/guide/pandaqi).
-That page has the exact files and the loader change.
-
-## Mount
+## Mount a tree
 
 Call the adapter after the rulebook is ready:
 
@@ -22,91 +17,106 @@ loadRulebook({
 })
 ```
 
-`loadRulebook()` returns `void`.
-It waits for the window load event.
-The API arrives in `onReady`.
+- Put the call inside `onReady`.
+- Do not call the adapter directly after `loadRulebook()`. The rulebook is not ready yet.
+- Call `loadRulebook()` once per page.
+- The adapter returns the trees it mounted, or an empty array.
 
-Do not call the adapter on the next line.
-That is too early.
-Do not call `loadRulebook()` twice on one page.
+For the full pandaqi.com setup, read [pq-rulebook and pandaqi.com](/guide/pandaqi).
 
 ## Options
 
 | Option | Meaning |
 | --- | --- |
-| `api` | A rulebook API object. Defaults to `window.PQRulebook.active` |
-| `root` | Where to look for trees. Defaults to `api.node` |
-| `follow` | Pan the tree when a rulebook heading is clicked |
-| `autoBind` | Bind a node to a section when their IDs match |
-| `onError` | Report a mount error |
+| `api` | The rulebook API. Defaults to `window.PQRulebook.active` |
+| `root` | Where to look for trees and sections. Defaults to `api.node` |
+| `follow` | Pan the tree to the first match when a section header is clicked |
+| `autoBind` | Bind a node when its own ID matches a section ID |
+| `onError` | Called with an `Error` when one tree fails to mount |
 
-`mountRulebookTrees` never falls back to the document.
-A tree outside a rulebook is a normal page embed.
-The adapter waits for the host's ready event.
+The adapter never falls back to the whole document. A tree outside the rulebook is a normal page embed.
 
-## Both directions
+## Link a node to a section
 
-- Click a rulebook header: every node with that `rule` flashes. With `follow`, the tree pans to the first one.
-- Click a node with a `rule`: the section opens, the heading scrolls into view and flashes.
-- Folded ancestors open first.
-- The URL hash is read after load and checked again when a tree document changes. `#gameplay` highlights that section.
+Add a `rule` attribute with the section ID:
 
 ```text
 What do you want to do? @turn
   Take one action @act {rule: gameplay}
 ```
 
-The `rule` value is the section ID.
-pq-rulebook makes it from the heading text: `Gameplay` becomes `gameplay`.
-A duplicate gets `-2`.
+- Click a node with a `rule`: the section opens, scrolls into view and flashes.
+- Click a section header: every node with that `rule` flashes. With `follow: true`, the first match also scrolls into view in the tree.
+- A folded parent section opens before the target section scrolls in.
+- A URL hash such as `#gameplay` highlights that section after the tree loads.
 
-With `autoBind: true`, a node also binds when its own ID matches a section ID.
-This is opt-in.
-A coincidental `turn` section should not link without your choice.
+Use the exact section ID from the rulebook. In the DOM it is the `data-section-id` on the header or its section. The adapter only compares strings; it does not derive an ID.
+
+With `autoBind: true`, a node also binds when its own ID equals a section ID:
+
+```text
+Set up the board @setup
+```
+
+The node ID `setup` binds to the section `setup`. This is opt-in, because a coincidental section with the same name should not link without your choice.
 
 ## The API surface
 
 ```ts
 interface RulebookAPI {
   node: HTMLElement
-  shell?: HTMLElement
   getSections?: () => { id?: string; node: HTMLElement; headingNode?: HTMLElement }[]
   getSection?: (id: string) => { node: HTMLElement; headingNode?: HTMLElement } | null
 }
 ```
 
-Without `getSections`, the adapter reads the DOM contract:
+Without `getSections`, the adapter reads the DOM:
 
 - `.rulebook-section`
 - `.rulebook-section-header`
-- `data-section-id`
+- `data-section-id` on the header or the section
+- the header `id` as a fallback
 
-All selectors live in `src/rulebook/selectors.ts`.
-A pq-rulebook DOM change is a one-file fix.
+All selectors live in `src/rulebook/selectors.ts`. A pq-rulebook DOM change is a one-file fix.
 
-## Mount only inside the rulebook
+## Mount inside the rulebook
 
-The auto entry skips `#rulebook-content` and `.rulebook-shell`.
-pq-rulebook replaces its source content during the build.
-The adapter is the only owner inside a rulebook.
-It mounts with `mountAll(api.node, { force: true })`.
+- The auto entry skips `#rulebook-content` and `.rulebook-shell`.
+- The adapter is the only owner inside a rulebook.
+- It mounts both `<pq-gametree>` and `[data-gametree]`.
+- The Hugo shortcode emits `<pq-gametree>`:
 
-The shortcode emits `<pq-gametree>`.
-A query for only `[data-gametree]` would miss it.
-The adapter looks for both.
+```markdown
+{{< gametree src="turn.gametree" >}}
+```
 
-## Rules for the page author
+The shortcode uses the page language by default. Pass `locale` to override it:
 
-- There must be one `loadRulebook()` call per page.
-- Put the tree inside the article that pq-rulebook builds.
-- Give the tree a real height.
-- Keep the tree file next to the page or in the site assets.
-- Do not edit heading IDs after pq-rulebook builds them.
+```markdown
+{{< gametree src="turn.gametree" locale="de" >}}
+```
+
+## Check it
+
+1. Load the page with the stylesheet present.
+2. Confirm that `mountRulebookTrees` returns at least one tree.
+3. Click a node with a `rule`.
+4. Click the matching section header.
+5. Reload the page with `#gameplay` at the end of the URL.
+
+## Troubleshooting
+
+| Problem | Check |
+| --- | --- |
+| No trees mount | The call is inside `onReady`, and `api.node` contains the tree |
+| A node click does nothing | The node has a `rule`, and its value matches a section ID |
+| A header click flashes nothing | The header is `.rulebook-section-header` and the header or its section has a section ID |
+| A header click does not pan | `follow` is `true` |
+| The wrong section opens | Two sections share an ID, or the tree is outside `root` |
+| The tree has no height | Load `style.css` and set `height` on the host |
 
 ## Accessibility
 
-Nodes are buttons with names.
-Headers keep their own semantics.
-A header click does not steal focus.
-It only highlights and pans.
-A node click may scroll the page, because the reader asked for the rule text.
+- A node is a focusable button with a name.
+- A header click highlights and pans. It does not steal focus.
+- A node click may scroll the page, because the reader asked for the rule text.

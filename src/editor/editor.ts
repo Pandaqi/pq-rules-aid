@@ -1200,6 +1200,14 @@ export class Editor implements EditorHandle {
       this.updatePanel();
     });
     this.tree.on("render", () => this.decorate());
+    this.tree.on("messages", () => {
+      // A lazy table can arrive after the editor is built. Relabel the panel
+      // and the extra toolbar button, then keep the current edit state.
+      this.panel.setMessages(this.tree.messages);
+      this.editButton?.setLabel(this.t(this.enabled ? "editor.done" : "editor.edit"));
+      this.updatePanel();
+      this.document.defaultView?.requestAnimationFrame(() => this.decorate());
+    });
     this.tree.on("settings", () => {
       this.document.defaultView?.requestAnimationFrame(() => this.decorate());
     });

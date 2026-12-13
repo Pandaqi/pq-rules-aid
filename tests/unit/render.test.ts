@@ -14,6 +14,7 @@ import {
   render,
 } from "../../src/render";
 import { arrowPath } from "../../src/render/paths";
+import { en } from "../../src/i18n/messages/en";
 import { fixture } from "./helpers";
 
 const measure: Measure = (text, style) =>
@@ -311,6 +312,7 @@ describe("export and print", () => {
     };
     printTree(host as unknown as HTMLElement, svg, "down", {
       window: window as unknown as Window,
+      messages: en,
     });
     expect(printed).toBe(1);
     expect(host.querySelector(".pq-print-hint")?.textContent).toContain("Large tree");

@@ -100,10 +100,12 @@ if (!bundle.success) {
 // ---- pages ----------------------------------------------------------------
 
 const byFile = new Map(records.map((record) => [record.file, record]));
-const heroIndex = Math.max(
-  0,
-  entries.findIndex((entry) => entry.slug.startsWith("catan")),
-);
+// The hero is the first impression. Prefer a turn with several clear choices,
+// so the short view fills the card and stays readable.
+const preferredHero = ["wingspan-turn", "carcassonne-turn", "catan-turn"]
+  .map((slug) => entries.findIndex((entry) => entry.slug === slug))
+  .find((index) => index >= 0);
+const heroIndex = preferredHero ?? 0;
 const heroEntry = entries[heroIndex];
 const heroRecord = heroEntry ? byFile.get(heroEntry.file) : undefined;
 

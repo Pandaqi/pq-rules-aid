@@ -131,7 +131,6 @@ export const nl: Messages = {
     "shape.ellipse": "Ellips",
     "shape.diamond": "Ruit",
     "shape.none": "Geen",
-    "brief.more": "nog {count}",
     "brief.showFull": "Toon de volledige boom",
     "brief.showBrief": "Toon de korte boom",
     "brief.hint": "Dit is de korte versie. Open de volledige boom als je alle stappen wilt zien.",

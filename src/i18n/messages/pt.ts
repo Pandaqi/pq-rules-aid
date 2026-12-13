@@ -131,7 +131,6 @@ export const pt: Messages = {
     "shape.ellipse": "Elipse",
     "shape.diamond": "Losango",
     "shape.none": "Nenhuma",
-    "brief.more": "mais {count}",
     "brief.showFull": "Mostrar a árvore completa",
     "brief.showBrief": "Mostrar a árvore curta",
     "brief.hint": "Esta é a versão curta. Abra a árvore completa para ver todos os passos.",

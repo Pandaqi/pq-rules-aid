@@ -34,7 +34,10 @@ import {
   getMessages,
   isMessagesLoaded,
   loadMessages as loadLocaleTable,
+  matchLocale,
   mergeMessages,
+  preferLocale,
+  resolveLocale,
   translate,
 } from "../i18n/translate";
 import { VERSION } from "../version";
@@ -87,6 +90,17 @@ export interface ToolbarButtonSpec {
 export interface ToolbarButtonHandle {
   remove(): void;
   setLabel(label: string): void;
+}
+
+export interface ViewSnapshot {
+  selected: NodeId | null;
+  path: NodeId[];
+  zoom: number;
+  pan: { x: number; y: number };
+  userZoomed: boolean;
+  view: ViewKind;
+  detail: NodeId | null;
+  detailPinned: boolean;
 }
 
 const ZOOM_MIN = 0.2;
@@ -281,14 +295,14 @@ export class Diagram {
     this._hostLang = element.getAttribute("lang") ?? undefined;
     this._hostDir = element.getAttribute("dir") ?? undefined;
     this._customMessages = options.messages;
-    const locale =
-      options.locale ?? this._doc.meta.locale ?? this.preset?.defaults?.locale ?? "en";
     const presetMessages = this.preset?.messages;
     this._customMessages = mergeMessagePatches(presetMessages, options.messages);
-    this._requestedLocale = normalizeLocale(locale);
-    this.messages = mergeMessages(getMessages(locale), this._customMessages);
-    // Keep the requested code while its table loads. English supplies the text.
-    this.messages = { ...this.messages, locale: this._requestedLocale };
+    const requested = this.preferredLocale();
+    this._requestedLocale = requested;
+    this.messages = mergeMessages(getMessages(requested), this._customMessages);
+    // Keep the requested code while its table loads. No other language is
+    // bundled or shown in the meantime.
+    this.messages = { ...this.messages, locale: requested };
     element.classList.add("pq-tree", "pq-tree--host");
     this._settings = this.initialSettings();
     this._defaults = { ...this._settings };
@@ -314,14 +328,53 @@ export class Diagram {
     this.maybeLoadPersisted();
     this.applySettingsAttributes();
     this._settingsPanel.setValues(this._settings);
+    // A stored language choice replaces the first guess before the first draw.
+    if (normalizeLocale(this._settings.locale) !== normalizeLocale(this.messages.locale)) {
+      this.reloadMessages();
+    }
     this.applyDoc(false, this._modeRequest);
     this.observe();
     this.observeMotion();
     this.rewriteOnFontLoad();
     if (this._modeRequest === "walk" && this.hasWalk) this.play();
-    if (!isMessagesLoaded(this._requestedLocale)) {
+    if (!this.localeReady(this._requestedLocale)) {
+      this.element.setAttribute("data-i18n-pending", "");
       void this.loadLocaleMessages(this._requestedLocale);
     }
+  }
+
+  /** The locale from the host, the document, the page, or the browser. */
+  private preferredLocale(): string {
+    const explicit =
+      this._options.locale ??
+      this._doc.meta.locale ??
+      this._hostLang ??
+      this._document.documentElement?.lang ??
+      this.preset?.defaults?.locale;
+    if (explicit) return this.localeFor(explicit);
+    const navigator = this.window.navigator;
+    return preferLocale([...(navigator?.languages ?? []), navigator?.language]);
+  }
+
+  /** True when the host declared a table for this code. */
+  private customTableFor(code: string): boolean {
+    const custom = normalizeLocale(this._customMessages?.locale ?? "");
+    return !!custom && custom === normalizeLocale(code);
+  }
+
+  private localeReady(code: string): boolean {
+    return isMessagesLoaded(code) || this.customTableFor(code);
+  }
+
+  /** A shipped or host-supplied code; anything else becomes the fallback. */
+  private localeFor(code: string): string {
+    const normalized = normalizeLocale(code || "");
+    if (matchLocale(normalized)) return normalized;
+    if (this.customTableFor(normalized)) return normalized;
+    if (this._options.locales?.some((value) => normalizeLocale(value) === normalized)) {
+      return normalized;
+    }
+    return resolveLocale(normalized);
   }
 
   /** The complete document, also while the short view is active. */
@@ -519,9 +572,9 @@ export class Diagram {
   setLocale(locale: string, messages?: Partial<Messages>): void {
     if (messages) this.mergeCustomMessages(messages);
     this._explicitSettings.add("locale");
-    this._settings.locale = locale;
+    this._settings.locale = this.localeFor(locale);
     this.reloadMessages();
-    this.onLocaleChange(locale);
+    this.onLocaleChange(this._settings.locale);
     this._settingsPanel.setValues(this._settings);
     this.persist();
     this.emit("settings", { settings: this.getSettings() });
@@ -574,7 +627,7 @@ export class Diagram {
     this.applySettingsAttributes();
     if (localeChanged) {
       this.reloadMessages();
-      this.onLocaleChange(next.locale);
+      this.onLocaleChange(this._settings.locale);
     }
     this._settingsPanel.setValues(this._settings);
     // Rotating always fits; other setting changes keep a manual zoom.
@@ -588,6 +641,7 @@ export class Diagram {
       this.element.style.removeProperty(NUMBER_TOKENS[key]);
     }
     this._inlineSettings.clear();
+    const previousLocale = this._settings.locale;
     this._settings = { ...this._defaults };
     this._explicitSettings.clear();
     this._doc = this._fullDoc;
@@ -595,6 +649,9 @@ export class Diagram {
     this._doc = this._settings.detail === "brief" ? briefDoc(this._fullDoc) : this._fullDoc;
     this.applySettingsAttributes();
     this.reloadMessages();
+    if (normalizeLocale(previousLocale) !== normalizeLocale(this._settings.locale)) {
+      this.onLocaleChange(this._settings.locale);
+    }
     this._settingsPanel.setValues(this._settings);
     this.draw(true);
     this.clearPersisted();
@@ -630,6 +687,40 @@ export class Diagram {
 
   getSelection(): NodeId | null {
     return this._state.selected;
+  }
+
+  /** Capture the reader's place before a same-tree text swap, such as a locale change. */
+  protected captureView(): ViewSnapshot | null {
+    if (!this._svg) return null;
+    return {
+      selected: this._state.selected,
+      path: [...this._state.path],
+      zoom: this._state.zoom,
+      pan: { ...this._state.pan },
+      userZoomed: this._state.userZoomed,
+      view: this._state.view,
+      detail: this._detail.isOpen ? this._detail.nodeId : null,
+      detailPinned: this._detailPinned,
+    };
+  }
+
+  /** Put the reader back on the same step and zoom after the new text lands. */
+  protected restoreView(snapshot: ViewSnapshot): void {
+    const selected =
+      snapshot.selected && nodeById(this._doc, snapshot.selected) ? snapshot.selected : null;
+    this._state.selected = selected;
+    this._state.path = snapshot.path.filter((id) => !!nodeById(this._doc, id));
+    this._state.zoom = snapshot.zoom;
+    this._state.pan = { ...snapshot.pan };
+    this._state.userZoomed = snapshot.userZoomed;
+    this._state.view = snapshot.view;
+    this._syncView();
+    this.applyViewport();
+    this._renderState();
+    if (snapshot.detail) {
+      const node = nodeById(this._doc, snapshot.detail);
+      if (node) this.openDetail(node, snapshot.detailPinned);
+    }
   }
 
   render(): void {
@@ -988,7 +1079,7 @@ export class Diagram {
       padding: clamp(Math.round(Number(settings.padding) || 24), 8, 64),
       edgeStyle,
       motion,
-      locale: settings.locale || this.messages.locale,
+      locale: this.localeFor(settings.locale || this.messages.locale),
       detail: settings.detail === "brief" ? "brief" : "full",
       loopbacks: settings.loopbacks === "full" ? "full" : "auto",
     };
@@ -1081,16 +1172,31 @@ export class Diagram {
   }
 
   private localeOptions(): string[] {
-    const values = new Set<string>([...LOCALES, ...(this._options.locales ?? []), this.messages.locale]);
+    const values = new Set<string>([
+      ...LOCALES,
+      ...(this._options.locales ?? []),
+      this._settings.locale,
+    ]);
     return [...values];
   }
 
   private applyHostLanguage(): void {
-    if (this._hostLang == null) this.element.setAttribute("lang", this.messages.locale);
-    const code = normalizeLocale(this.messages.locale);
-    const dir = this._options.dir ?? this._hostDir ?? localeInfo[code]?.dir ?? this.messages.dir;
+    const code = normalizeLocale(this._settings.locale || this.messages.locale || "en");
+    if (this._hostLang == null) this.element.setAttribute("lang", code);
+    const dir =
+      this._options.dir ??
+      this._hostDir ??
+      localeInfo[code]?.dir ??
+      (normalizeLocale(this.messages.locale) === code ? this.messages.dir : "ltr");
     this.element.setAttribute("dir", dir);
-    if (this._options.title) this.element.setAttribute("aria-label", this._options.title);
+  }
+
+  /** The host name: an explicit title, the document title, else the UI label. */
+  private updateHostLabel(): void {
+    const label =
+      this._options.title ?? this._doc.meta.title ?? this.messages.ui.treeLabel ?? "";
+    if (label) this.element.setAttribute("aria-label", label);
+    else this.element.removeAttribute("aria-label");
   }
 
   // ---- settings and messages -------------------------------------------
@@ -1159,15 +1265,20 @@ export class Diagram {
   }
 
   private reloadMessages(): void {
-    const requested = normalizeLocale(this._settings.locale);
+    const requested = this.localeFor(this._settings.locale);
     this._requestedLocale = requested;
-    if (!isMessagesLoaded(requested)) void this.loadLocaleMessages(requested);
-    const table = getMessages(requested);
+    const loaded = this.localeReady(requested);
+    if (!loaded) void this.loadLocaleMessages(requested);
+    // Keep the previous table on screen while the next one loads. On the very
+    // first load there is no table, so the empty state waits for its text.
+    const table = loaded ? getMessages(requested) : this.messages;
     const merged = mergeMessages(table, this._customMessages);
-    // A table that is not loaded yet shows English, but the locale stays.
-    this.messages = merged.locale === requested ? merged : { ...merged, locale: requested };
+    this.messages = { ...merged, locale: requested };
     this._settings.locale = requested;
+    const pending = !loaded && Object.keys(table.strings).length === 0;
+    this.element.toggleAttribute("data-i18n-pending", pending);
     this.applySettingsAttributes();
+    this.updateHostLabel();
     this._toolbar?.setMessages(this.messages);
     this._settingsPanel.setMessages(this.messages);
     this._settingsPanel.setValues(this._settings);
@@ -1175,6 +1286,7 @@ export class Diagram {
     this._walkBar.setMessages(this.messages);
     this._live.setAttribute("aria-label", this.t("a11y.live"));
     this.syncOutline();
+    this.syncEmptyText();
     this.renderDiagnostics();
     this.updateSvgA11y();
     if (this._detail.isOpen && this._detail.nodeId) {
@@ -1183,14 +1295,17 @@ export class Diagram {
     }
     if (this._state.mode === "walk") this.renderWalk();
     this._renderState();
+    this.emit("messages", { messages: this.messages });
   }
 
   /** Load one lazy table, then refresh the chrome if it is still wanted. */
   private async loadLocaleMessages(locale: string): Promise<void> {
     const token = ++this._messagesToken;
-    const table = await loadLocaleTable(locale);
+    await loadLocaleTable(locale);
     if (token !== this._messagesToken) return;
-    if (normalizeLocale(this._settings.locale) !== table.locale) return;
+    if (normalizeLocale(this._settings.locale) !== normalizeLocale(locale)) return;
+    // This updates the chrome and the accessible names, but it keeps the SVG
+    // and its current selection, zoom and inspected edge in place.
     this.reloadMessages();
   }
 
@@ -1314,10 +1429,7 @@ export class Diagram {
     this.element.setAttribute("data-start", this.startId ?? "");
     if (!this.startId) this.element.removeAttribute("data-start");
     this._title = undefined;
-    this.element.setAttribute(
-      "aria-label",
-      this._options.title ?? this._doc.meta.title ?? this.messages.ui.treeLabel,
-    );
+    this.updateHostLabel();
     this.draw(true);
     if (withEvent) this.emit("change", { doc: this._doc, diagnostics: this.diagnostics });
   }
@@ -1552,28 +1664,41 @@ export class Diagram {
   private updateSvgA11y(): void {
     if (!this._svg) return;
     const title = this.titleText();
-    this._svg.setAttribute(
-      "aria-label",
-      this.t("a11y.tree", { title, count: this._doc.nodes.length }),
-    );
+    const treeLabel = title
+      ? this.t("a11y.tree", { title, count: this._doc.nodes.length })
+      : "";
+    if (treeLabel) this._svg.setAttribute("aria-label", treeLabel);
+    else this._svg.removeAttribute("aria-label");
     const titleElement = this._svg.querySelector("title");
     if (titleElement) titleElement.textContent = title;
     for (const element of this._svg.querySelectorAll<NodeElement>(".pq-node")) {
       const id = element.dataset.nodeId;
       const node = id ? nodeById(this._doc, id) : undefined;
       if (!node) continue;
-      element.setAttribute(
-        "aria-label",
-        nodeAriaLabel(this.messages, node, visibleOutgoing(this._doc, node.id).length),
+      const label = nodeAriaLabel(
+        this.messages,
+        node,
+        visibleOutgoing(this._doc, node.id).length,
       );
+      if (label) element.setAttribute("aria-label", label);
     }
     for (const element of this._svg.querySelectorAll<SVGGElement>(".pq-edge-label")) {
       const id = element.dataset.edgeLabelTo;
       const node = id ? nodeById(this._doc, id) : undefined;
       if (!node) continue;
       const text = element.querySelector(".pq-edge-label-text")?.textContent ?? "";
-      element.setAttribute("aria-label", edgeAriaLabel(this.messages, node, text));
+      const label = edgeAriaLabel(this.messages, node, text);
+      if (label) element.setAttribute("aria-label", label);
     }
+  }
+
+  /** Fill the empty state again when its table arrives. */
+  private syncEmptyText(): void {
+    if (!this._empty) return;
+    const title = this._empty.querySelector("h2");
+    const body = this._empty.querySelector("p");
+    if (title) title.textContent = this.t("empty.title");
+    if (body) body.textContent = this.t("empty.body");
   }
 
   // ---- view state -------------------------------------------------------
@@ -1585,7 +1710,8 @@ export class Diagram {
       this._title ??
       this._options.title ??
       this._doc.meta.title ??
-      this.messages.ui.treeLabel
+      this.messages.ui.treeLabel ??
+      ""
     );
   }
 

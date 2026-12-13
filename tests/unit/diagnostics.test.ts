@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { parse, stringifyChecked } from "../../src/parser";
 import { DIAGNOSTIC_CODES } from "../../src/model/types";
 import { en } from "../../src/i18n/messages/en";
+import { formatDiagnostic } from "../../src/i18n/translate";
 import { codes } from "./helpers";
 
 function codesOf(source: string, filename?: string): string[] {
@@ -51,7 +52,7 @@ describe("diagnostics", () => {
     const { diagnostics } = parse("Start\n  Go --> @star\n");
     const unknown = diagnostics.find((entry) => entry.code === "E_UNKNOWN_REF");
     expect(unknown?.line).toBe(2);
-    expect(unknown?.message).toContain("@start");
+    expect(unknown && formatDiagnostic(unknown, en)).toContain("@start");
   });
 
   test("format falls back to outline and the file still opens", () => {

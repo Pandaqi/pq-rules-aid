@@ -1,30 +1,9 @@
 import type { GraphEdge, GraphNode } from "../model/types";
 import type { Messages } from "../i18n/types";
 import { translate } from "../i18n/translate";
+import { plainText } from "../i18n/a11y";
 
-const KNOWN_KINDS = new Set(["action", "decision", "end"]);
-
-export function plainText(text: string): string {
-  return text.replace(/\*\*\*/g, "").replace(/\*\*/g, "").replace(/\*/g, "").trim();
-}
-
-export function kindLabel(messages: Messages, kind: string): string {
-  const key = KNOWN_KINDS.has(kind) ? `kind.${kind}` : "kind.custom";
-  return translate(messages, key);
-}
-
-export function nodeAriaLabel(messages: Messages, node: GraphNode, outcomes: number): string {
-  const text = plainText(node.text) || node.id;
-  const extra = node.media?.alt ? ` ${node.media.alt}` : "";
-  const more = node.briefMore
-    ? ` ${translate(messages, "brief.more", { count: node.briefMore })}`
-    : "";
-  return translate(messages, "a11y.node", {
-    text: `${text}${extra}${more}`,
-    kind: kindLabel(messages, node.kind),
-    count: outcomes,
-  });
-}
+export { kindLabel, nodeAriaLabel, plainText } from "../i18n/a11y";
 
 export function edgeAriaLabel(
   messages: Messages,

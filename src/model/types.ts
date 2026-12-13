@@ -140,9 +140,8 @@ export type DiagnosticCode = (typeof DIAGNOSTIC_CODES)[number];
 
 export interface Diagnostic {
   severity: "error" | "warning";
+  /** Stable identifier. The interface turns it into a sentence. */
   code: DiagnosticCode;
-  /** Resolved English default. The message table can replace it per locale. */
-  message: string;
   params?: Record<string, string | number>;
   line: number;
   column: number;

@@ -48,9 +48,9 @@ await bundle(
 );
 
 // The script-tag bundle: one global object, no module loader needed. It ships
-// English only; one small script per other language registers its table.
-const englishOnlyLocales = {
-  name: "english-only-locales",
+// no language; one small script per language registers its table.
+const codeOnlyLocales = {
+  name: "code-only-locales",
   setup(build) {
     build.onResolve({ filter: /(^|\/)registry$/ }, () => ({
       path: join(root, "src/i18n/registry.global.ts"),
@@ -62,13 +62,12 @@ await bundle(["src/global.ts"], {
   naming: "pq-gametrees.global.[ext]",
   format: "iife",
   globalName: "PQ_GAMETREES",
-  plugins: [englishOnlyLocales],
+  plugins: [codeOnlyLocales],
 });
 
 const localeCodes = readdirSync(join(root, "src/i18n/messages"))
   .filter((file) => /^[a-z]{2}\.ts$/.test(file))
-  .map((file) => file.slice(0, 2))
-  .filter((code) => code !== "en");
+  .map((file) => file.slice(0, 2));
 for (const code of localeCodes) {
   await bundle([`src/i18n/global/${code}.ts`], {
     naming: `pq-gametrees.${code}.global.[ext]`,
@@ -91,6 +90,9 @@ if (tsc.exitCode !== 0) {
   process.exit(tsc.exitCode ?? 1);
 }
 
+const locales = readdirSync(join(root, "src/i18n/messages"))
+  .filter((file) => file.endsWith(".ts"))
+  .map((file) => file.slice(0, -3));
 const required = [
   "dist/index.js",
   "dist/core.js",
@@ -98,6 +100,7 @@ const required = [
   "dist/index.d.ts",
   "dist/style.css",
   "dist/pq-gametrees.global.js",
+  ...locales.map((code) => `dist/pq-gametrees.${code}.global.js`),
   "dist/hugo/_shortcodes/gametree.html",
 ];
 const missing = required.filter((file) => !existsSync(join(root, file)));

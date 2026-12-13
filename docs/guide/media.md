@@ -1,30 +1,28 @@
 # Images and icons
 
-A node can carry an image, an icon or a background texture.
-An edge can carry a small icon next to its label.
+A node can carry an image, an icon or a background texture. An edge can carry a small icon next to its label.
 
-The tree stores URLs and tokens.
-There is no upload.
+The tree stores URLs and icon names. There is no upload.
 
 ## Add an image to a node
 
 ```text
-Attach the release note @docs {image: "./banner.svg"; imageWidth: 96; imageHeight: 32; media: top; imageAlt: "Release banner"}
+Attach the release note @docs {image: "./banner.svg"; imageAlt: "Release banner"; media: top; imageWidth: 96; imageHeight: 32}
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `image` | URL. `http`, `https`, `data:image/*` and relative paths are allowed |
-| `imageWidth`, `imageHeight` | Reserved space in pixels |
-| `media` | `left`, `top` or `background` |
-| `imageAlt` | Alt text. Use an empty value for decoration |
-| `icon` | A built-in token or a safe image URL |
+| `image` | Image URL |
+| `imageAlt` | Alt text. Leave it empty for decoration |
+| `media` | `left`, `top` or `background`. Default `left` |
+| `imageWidth`, `imageHeight` | Reserved space in pixels. Clamped to 8–1024 |
+| `icon` | A built-in icon name or an absolute image URL |
 
-Give the size when you can.
-The layout reserves the box, so the text does not move when the image loads.
+- Give the size when you can. The layout reserves the space, so the text does not move when the image loads.
+- The image fills its box and is cropped to fit.
+- The default box is 96 × 48 for `top`, 64 × 64 for a left image and 24 × 24 for a left icon.
 
-A broken image shows a placeholder frame.
-The editor keeps the URL so you can fix it.
+A broken image keeps its reserved space. In read mode the space stays empty. The editor draws a dashed placeholder so you can find the node and fix the URL.
 
 ## Add an icon
 
@@ -32,56 +30,100 @@ The editor keeps the URL so you can fix it.
 Roll the dice {icon: arrow}
 ```
 
-The built-in set is small on purpose:
+Built-in icons:
 
-`start`, `end`, `person`, `question`, `warning`, `info`, `check`, `cross`, `arrow`.
+- `start`
+- `end`
+- `person`
+- `question`
+- `warning`
+- `info`
+- `check`
+- `cross`
+- `arrow`
 
-A custom preset can add tokens:
+An icon name must start with a lowercase letter and contain only lowercase letters, digits and hyphens. An unknown name draws nothing.
 
-```ts
-const preset: Preset = {
-  id: "flow",
-  icons: { ship: ["M4 12 L20 4 L14 20 L11 13 Z"] },
-}
+For a game tree, use a built-in name or an absolute image URL:
+
+```text
+Ship the order {icon: "https://example.com/icons/ship.svg"}
 ```
 
-The value is one or more SVG path strings in a 24 by 24 box.
-The paths use the theme's ink colour.
+A relative path is not accepted for `icon`. Use `image` for a relative file, or a custom icon set for a game tree that needs its own icons.
 
-## Add an icon to an edge
+## Add an edge icon
 
 ```text
 [hotfix] --> @ship {edgeDash: dashed; edgeIcon: warning}
 ```
 
-The icon sits on the label pill.
-It does not sit in the middle of the line, so it cannot hide a node.
+The icon sits on the label pill, not in the middle of the line, so it cannot hide a node.
+
+## Use a custom icon set
+
+A custom icon set belongs to a preset. A `GameTree` uses the game preset, so use the generic `Diagram` when you need one.
+
+```ts
+import { Diagram } from "@pandaqi/pq-gametrees/core"
+import type { Preset } from "@pandaqi/pq-gametrees/core"
+
+const flowPreset: Preset = {
+  id: "flow",
+  icons: {
+    ship: ["M4 12 L20 4 L14 20 L11 13 Z"],
+  },
+}
+
+// doc is any GraphDoc.
+new Diagram(host, { doc, preset: flowPreset })
+```
+
+- Each value is one SVG path or a list of paths.
+- Paths use a 24 × 24 grid.
+- The icons use the theme ink colour.
+
+Read [Generic diagrams](/guide/core) for the rest of the preset.
 
 ## Use a background texture
 
-`media: background` paints the image behind the node text.
-The image is clipped to the node shape.
+`media: background` paints the image behind the node text. The image is clipped to the node shape and covered by a tint.
 
-Give the texture an empty alt when it is decoration.
-Give it a short description when it carries meaning.
+```text
+Final scoring @score {image: "./confetti.jpg"; media: background; imageAlt: "Confetti"}
+```
+
+- The background image is hidden when the page prints.
+- Use an empty `imageAlt` for pure decoration.
+- Alt text still becomes part of the node's accessible name.
 
 ## Keep it safe
 
-Image and icon URLs pass a scheme check.
+Image and icon URLs pass a scheme check before they reach the SVG.
 
-- `http:`, `https:` and relative paths are allowed.
-- `data:image/*` is allowed for common image types.
-- `javascript:`, `vbscript:` and other schemes are dropped with `W_BAD_URL`.
+Allowed for `image`:
 
-The renderer inserts URLs into SVG attributes.
-It never inserts HTML from a URL.
+- `http:` and `https:` URLs.
+- Relative paths such as `./banner.svg`, `../img/banner.png` and `/assets/banner.png`.
+- `data:image/` URLs for PNG, JPEG, GIF, WebP, AVIF and SVG.
 
-## Export
+Allowed for `icon`:
 
-SVG export keeps text, shapes and local images.
-Remote images stay remote URLs.
-A viewer without network access shows a gap.
+- A built-in icon name.
+- An absolute `http:`, `https:` or `data:image/` URL.
 
-PNG export draws the SVG onto a canvas.
-A remote image without CORS headers can block the export.
-Use a local image or a CORS-enabled host for PNG.
+A relative path works for `image`, not for `icon`.
+
+Dropped:
+
+- `javascript:`, `vbscript:` and every other scheme.
+
+A dropped URL produces the `W_BAD_URL` warning. The URL is inserted as an SVG attribute, never as HTML.
+
+## Export and print
+
+SVG export keeps text, shapes and image URLs. A remote image stays a remote URL, so a viewer without network access shows a gap.
+
+PNG export draws the SVG onto a canvas. A remote image without CORS headers can block the canvas, and the export shows an error. Use a local image, a `data:` image, or a host that sends `Access-Control-Allow-Origin`.
+
+Print keeps node images and icons. It hides background textures and the tint over them.

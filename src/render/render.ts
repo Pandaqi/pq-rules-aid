@@ -8,11 +8,11 @@ import { getStart } from "../model/doc";
 import type { LayoutResult, NodeBox, TextStyle } from "../layout/contract";
 import { mediaReservation } from "../layout/measure";
 import type { Messages } from "../i18n/types";
-import { en } from "../i18n/messages/en";
 import { iconPaths, isIconUrl, safeImageUrl } from "./icons";
 import { createShape, shapePathData, svgElement } from "./shapes";
 import { arrowPath, pathFromPoints } from "./paths";
 import { formatMessage } from "../i18n/format";
+import { nodeAriaLabel } from "../i18n/a11y";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -320,23 +320,9 @@ function drawNode(
   group.setAttribute("tabindex", "-1");
   group.setAttribute("aria-pressed", "false");
   const outcomeCount = doc.edges.filter((edge) => edge.from === node.id).length;
-  const text = node.text.replace(/\*\*\*/g, "").replace(/\*\*/g, "").replace(/\*/g, "");
-  const kindLabel =
-    options.messages?.strings?.[`kind.${node.kind}`] ??
-    en.strings[`kind.${node.kind}`] ??
-    (node.kind === "action" || node.kind === "decision" || node.kind === "end"
-      ? node.kind
-      : "Step");
-  const nodeTemplate = options.messages?.strings?.["a11y.node"] ?? en.strings["a11y.node"];
-  const alt = node.media?.alt ? ` ${node.media.alt}` : "";
-  group.setAttribute(
-    "aria-label",
-    formatMessage(nodeTemplate, {
-      text: `${text}${alt}`,
-      kind: kindLabel,
-      count: outcomeCount,
-    }),
-  );
+  // The renderer never supplies a language. Without a table it uses the node
+  // text, which is already the reader's language.
+  group.setAttribute("aria-label", nodeAriaLabel(options.messages, node, outcomeCount));
 
   // A transparent plate makes the whole node card clickable, not only the
   // painted shape and its text.
@@ -368,8 +354,9 @@ function drawNode(
 
   if (node.briefMore && node.briefMore > 0) {
     const fontSize = metrics.style.fontSize * 0.72;
-    const moreTemplate = options.messages?.strings?.["brief.more"] ?? en.strings["brief.more"];
-    const moreText = formatMessage(moreTemplate, { count: node.briefMore });
+    // A plus sign and a number read the same in every language, and the badge
+    // never needs a redraw when a lazy table arrives.
+    const moreText = `+${node.briefMore}`;
     const badgeWidth = Math.min(box.w - 8, estimateTextWidth(moreText, fontSize) + 14);
     const badgeHeight = fontSize + 8;
     const badge = svgElement(document, "g");
@@ -423,7 +410,7 @@ export function render(
   const document = activeDocument(options);
   const metrics = metricsOf(options);
   const messages = options.messages;
-  const label = messages?.ui?.treeLabel ?? en.ui.treeLabel;
+  const label = messages?.ui?.treeLabel ?? "";
   const title = options.title ?? doc.meta.title ?? label;
   const start = getStart(doc)?.id;
 
@@ -433,13 +420,15 @@ export function render(
   svg.setAttribute("viewBox", viewBoxOf(layout));
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   svg.setAttribute("role", "group");
-  svg.setAttribute("aria-label", title);
+  if (title) svg.setAttribute("aria-label", title);
   if (options.theme) svg.setAttribute("data-theme", options.theme);
   if (options.direction) svg.setAttribute("data-direction", options.direction);
 
-  const titleNode = svgElement(document, "title");
-  titleNode.textContent = title;
-  svg.append(titleNode);
+  if (title) {
+    const titleNode = svgElement(document, "title");
+    titleNode.textContent = title;
+    svg.append(titleNode);
+  }
   if (options.description) {
     const desc = svgElement(document, "desc");
     desc.textContent = options.description;
@@ -537,15 +526,17 @@ export function render(
       labelGroup.setAttribute("tabindex", "-1");
       const targetNode = doc.nodes.find((node) => node.id === route.to);
       const targetText = (targetNode?.text ?? route.to).replace(/\*\*\*/g, "").replace(/\*\*/g, "").replace(/\*/g, "");
-      const edgeLabelA11y =
-        messages?.strings?.["a11y.edge"] ?? en.strings["a11y.edge"] ?? "Go to {text}.";
-      const edgeName = formatMessage(edgeLabelA11y, { text: targetText });
-      const stubBackTo =
-        messages?.strings?.["loopback.backTo"] ?? en.strings["loopback.backTo"] ?? "Back to {text}.";
-      labelGroup.setAttribute(
-        "aria-label",
-        route.stub ? formatMessage(stubBackTo, { text: targetText }) : edge?.label ? `${edge.label}. ${edgeName}` : edgeName,
-      );
+      const edgeLabelA11y = messages?.strings?.["a11y.edge"];
+      const edgeName = edgeLabelA11y ? formatMessage(edgeLabelA11y, { text: targetText }) : targetText;
+      const stubBackTo = messages?.strings?.["loopback.backTo"];
+      const labelName = route.stub
+        ? stubBackTo
+          ? formatMessage(stubBackTo, { text: targetText })
+          : `↩ ${targetText}`
+        : edge?.label
+          ? `${edge.label}. ${edgeName}`
+          : edgeName;
+      if (labelName) labelGroup.setAttribute("aria-label", labelName);
 
       const hit = svgElement(document, "rect");
       hit.setAttribute("class", "pq-edge-label-hit");

@@ -1,19 +1,10 @@
 # Quickstart
 
-This page puts a tree on your web page.
-It takes a few minutes.
+This page puts a tree on a web page.
+You need a page where you can edit HTML and a script.
+It takes about five minutes.
 
-## Before you start
-
-You need two things:
-
-- A page where you can add HTML and a script.
-- A container element with a width.
-
-The tree reads its width from the container.
-On a very narrow container the tree stays readable, but it can be wider than the screen.
-
-## Install
+## 1. Install the package
 
 ```sh
 bun add @pandaqi/pq-gametrees
@@ -25,9 +16,9 @@ With npm:
 npm install @pandaqi/pq-gametrees
 ```
 
-## Add the styles
+## 2. Add the stylesheet
 
-Import the stylesheet once in your app:
+Import it once in your app:
 
 ```ts
 import "@pandaqi/pq-gametrees/style.css"
@@ -39,11 +30,16 @@ If you use plain HTML, link the built file instead:
 <link rel="stylesheet" href="/vendor/pq-gametrees/style.css" />
 ```
 
-## Mount a tree
+## 3. Add a container
+
+The tree reads its size from the container.
+Give it a height.
 
 ```html
 <div id="tree" style="height: 560px"></div>
 ```
+
+## 4. Mount the tree
 
 ```ts
 import { GameTree } from "@pandaqi/pq-gametrees"
@@ -55,10 +51,49 @@ const tree = new GameTree(document.querySelector("#tree")!, {
 })
 ```
 
-The tree appears as soon as the constructor runs.
-It fits the container and listens for size changes.
+The tree appears at once.
+It fills the container and reacts to size changes.
 
-## Or use the HTML element
+## 5. Check the result
+
+Open the page and check these points:
+
+- The tree fills the container.
+- The toolbar appears above the tree.
+- Hovering a step highlights it.
+- The step text is the text you wrote.
+
+If the page is empty, read [If it does not work](#if-it-does-not-work).
+
+## Use a file instead of inline text
+
+Inline text is fine for a short tree.
+A file is better for a real turn.
+
+```ts
+const tree = new GameTree(host, {
+  src: "/trees/catan.gametree",
+  filename: "catan.gametree",
+})
+```
+
+The extension picks the format:
+
+- `.gametree` is the outline form.
+- `.gametree.md` is the heading form.
+
+You can force a format when the file has another extension:
+
+```ts
+const tree = new GameTree(host, {
+  src: "/trees/flow.md",
+  format: "headings",
+})
+```
+
+Read [Write a tree](/guide/syntax) for the syntax.
+
+## Use the HTML element
 
 Load the auto entry once:
 
@@ -78,22 +113,23 @@ What do you want to do? @turn
 </pq-gametree>
 ```
 
-The `text/plain` script keeps the indentation.
-Text placed directly in the element is also read, but HTML formatting can remove spaces.
+The `text/plain` block keeps the indentation.
+Text placed directly in the element also works, but the HTML parser can remove spaces.
 
-The element also accepts `src`:
+The element also accepts a file:
 
 ```html
 <pq-gametree src="/trees/catan.gametree" height="560px"></pq-gametree>
 ```
 
-## Or use one script tag
+## Use script tags
 
-For a page without a build step:
+For a page without a build step, load the all-in-one code bundle and **one language file**:
 
 ```html
 <link rel="stylesheet" href="pq-gametrees/style.css" />
 <script src="pq-gametrees/pq-gametrees.global.js"></script>
+<script src="pq-gametrees/pq-gametrees.en.global.js"></script>
 <script>
   new PQ_GAMETREES.GameTree(document.querySelector("#tree"), {
     text: "Start\n  Next\n",
@@ -101,50 +137,24 @@ For a page without a build step:
 </script>
 ```
 
-This bundle includes the game parser and the game preset.
-It has the English interface only.
-Add `pq-gametrees.<code>.global.js` for another language, before you create the tree:
+The code bundle has no interface text.
+Each language file registers one language.
+Use `pq-gametrees.de.global.js` for German, `pq-gametrees.fr.global.js` for French, and so on.
 
-```html
-<script src="pq-gametrees/pq-gametrees.global.js"></script>
-<script src="pq-gametrees/pq-gametrees.de.global.js"></script>
-```
+Load the language file before you create the tree.
+Load more than one if you want the language picker.
 
-## Choose a file or inline text
+Read [Languages](/guide/i18n) for the full list and the lazy module build.
 
-`text` is best for short trees that live with the page.
-`src` is best for a file you edit on its own.
+## Common changes
 
-```ts
-const tree = new GameTree(host, {
-  src: "/trees/catan.gametree",
-  filename: "catan.gametree",
-})
-```
-
-A file can use the outline syntax or Markdown headings.
-The extension decides the format:
-
-- `.gametree` means outline.
-- `.gametree.md` means headings.
-
-You can override it:
-
-```ts
-const tree = new GameTree(host, {
-  src: "/trees/flow.md",
-  format: "headings",
-})
-```
-
-## Set the height
-
-The stylesheet gives the host a default height of 560 px.
-Change it with the option or with CSS.
+Set the height with an option:
 
 ```ts
 const tree = new GameTree(host, { text, height: "min(70vh, 720px)" })
 ```
+
+Or with CSS:
 
 ```css
 #tree {
@@ -152,10 +162,7 @@ const tree = new GameTree(host, { text, height: "min(70vh, 720px)" })
 }
 ```
 
-The tree is 560px tall by default.
-Set a height when you want a different one.
-
-## Pick a theme and a direction
+Pick a theme and a direction:
 
 ```ts
 const tree = new GameTree(host, {
@@ -165,14 +172,8 @@ const tree = new GameTree(host, {
 })
 ```
 
-Themes are `pandaqi` and `neutral`.
-Any other name waits for your own CSS block.
-Read [Themes](/guide/themes) for the token list.
-
-Directions are `down`, `right`, `up` and `left`.
-The tree is laid out again for each direction, so the text stays upright.
-
-## Keep it short
+- Themes: `pandaqi`, `playful` and `neutral`. Any other name waits for your own CSS block.
+- Directions: `down`, `right`, `up` and `left`.
 
 Start with the short view:
 
@@ -184,23 +185,10 @@ const tree = new GameTree(host, {
 })
 ```
 
-The short view keeps the start and the first child level.
-A cut branch shows a tag with the number of hidden steps.
-The full tree is one setting away.
+The short view keeps the first choices and tags the hidden branches.
+Open the Display settings to switch to the full tree.
 
-- Open Display settings and set Detail to Full.
-- Call `tree.setBrief(false)`.
-- In the gallery, use Show the full tree.
-
-- `loopbacks` is `auto` by default in a game tree.
-- A plain diagram keeps every return path by default.
-- A long return edge becomes a short tag such as `↩ Start`.
-- Set `loopbacks: "full"` to draw every return edge.
-- In a file, use `brief: true` and `loopbacks: auto` in the front matter.
-
-Read [Languages](/guide/i18n) for a tree file per language.
-
-## Turn the chrome off
+Hide the chrome for a small preview:
 
 ```ts
 const tree = new GameTree(host, {
@@ -211,46 +199,49 @@ const tree = new GameTree(host, {
 })
 ```
 
-Use this for a small preview.
-With `toolbar: false`, call `tree.play()` yourself if you want walk mode.
+Use another language:
 
-## Check that it worked
+```ts
+const tree = new GameTree(host, { text, locale: "de" })
+```
 
-Open the page.
+The interface language does not translate the tree text.
+Read [Languages](/guide/i18n) for tree files per language.
 
-- The tree should fill the container.
-- The toolbar should appear at the top.
-- Hovering a node should highlight it.
-- A file load should show a readable error if the path is wrong.
-- The short view should show a tag on a cut branch.
-
-If the page is blank, check these first:
+## If it does not work
 
 | Problem | What to check |
 | --- | --- |
-| No tree, no error | The host has a width and a height |
+| No tree and no error | The container has a width and a height |
 | A fetch error | The `src` path is correct and the server serves the file |
-| Text looks small | The container is narrow, so the tree is scaled down |
 | No styles | `style.css` is loaded |
+| Text looks small | The container is narrow, so the tree is scaled down |
+| Empty buttons | Load a language file, or call `loadMessages("en")` before you mount |
 | A parse error | The banner names the line and the fix |
 
-## Use the parser alone
+## Technical details
 
-```ts
-import { parse, stringify } from "@pandaqi/pq-gametrees/parser"
+The package exports these entries:
 
-const { doc, diagnostics } = parse(text)
-const canonical = stringify(doc)
-```
+- `@pandaqi/pq-gametrees` — the game tree, the parser and the core.
+- `@pandaqi/pq-gametrees/core` — the generic diagram engine, without the game parser.
+- `@pandaqi/pq-gametrees/parser` — `parse`, `stringify` and `stringifyChecked` only.
+- `@pandaqi/pq-gametrees/auto` — mounts `[data-gametree]` and `<pq-gametree>` on load.
+- `@pandaqi/pq-gametrees/editor` — the in-page editor.
+- `@pandaqi/pq-gametrees/rulebook` — the pq-rulebook adapter.
+- `@pandaqi/pq-gametrees/global` — the ESM build that assigns `globalThis.PQ_GAMETREES`.
 
-`parse` never throws on user text.
+The parser never throws on user text.
 Every problem becomes a diagnostic with a code, a line and a column.
 
-## Browser support
-
-Current Chrome, Firefox and Safari.
-No Internet Explorer and no polyfills.
-
+Current Chrome, Firefox and Safari work.
+There is no Internet Explorer support and no polyfill.
 The renderer is plain SVG.
-`ResizeObserver`, `Intl` and container queries are used when they exist.
-A missing feature changes the layout, not the content.
+
+## Next steps
+
+- [Write a tree](/guide/syntax): every syntax rule with short examples.
+- [Print and export](/guide/print): a usable sheet for the table.
+- [Walk mode](/guide/walk): play one path at a time.
+- [Languages](/guide/i18n): one tree file per language.
+- [API reference](/reference/api): every option and method.

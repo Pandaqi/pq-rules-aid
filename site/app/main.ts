@@ -384,6 +384,15 @@ function initIndex(): void {
   form?.addEventListener("submit", (event) => event.preventDefault());
   byId("filter-clear")?.addEventListener("click", reset);
   byId("empty-clear")?.addEventListener("click", reset);
+  // `/` is the common shortcut for site search. It never steals a key from a
+  // field the reader is already typing in.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+    event.preventDefault();
+    search?.focus();
+  });
   onLanguage((next) => {
     lang = next;
     render();
@@ -406,6 +415,7 @@ function initHero(): void {
       locale: lang,
       theme: currentTreeTheme(),
       brief: true,
+      direction: "right",
       toolbar: false,
       settings: false,
       persist: false,
@@ -454,6 +464,37 @@ function mountGame(): void {
     persist: false,
   });
 
+  // A wide tree is unreadable on a phone. Put the layers on top of each other
+  // there; the rotate button still overrides the choice for this visit.
+  const narrow = window.matchMedia("(max-width: 720px)");
+  const syncDirection = (): void => tree.setDirection(narrow.matches ? "down" : "right");
+  narrow.addEventListener("change", syncDirection);
+  syncDirection();
+
+  // Some short trees still have four wide choices. A list shows every choice
+  // on a phone; Tree view is one click away for readers who want the diagram.
+  let autoListChecked = false;
+  const maybeAutoList = (): void => {
+    if (autoListChecked || !narrow.matches || !tree.isBrief) return;
+    const canvas = host.querySelector<HTMLElement>(".pq-canvas");
+    if (!canvas) return;
+    const nodes = [...host.querySelectorAll<SVGGElement>(".pq-node")];
+    if (!nodes.length) return;
+    const box = canvas.getBoundingClientRect();
+    const clipped = nodes.some((node) => {
+      const rect = node.getBoundingClientRect();
+      return rect.left < box.left - 1 || rect.right > box.right + 1;
+    });
+    autoListChecked = true;
+    if (clipped) {
+      autoListed = true;
+      tree.setView("list");
+      tree.setHeight("min(82vh, 600px)");
+    }
+  };
+  tree.on("render", maybeAutoList);
+  window.requestAnimationFrame(() => window.requestAnimationFrame(maybeAutoList));
+
   const status = byId("pq-game-status");
   const say = (message: string): void => {
     if (status) status.textContent = message;
@@ -464,13 +505,25 @@ function mountGame(): void {
   const edit = byId<HTMLButtonElement>("edit-tree");
   let stopEditing: (() => void) | undefined;
 
+  let autoListed = false;
   const syncDetail = (): void => {
     setLabel(detail, t(lang, tree.isBrief ? "game.brief" : "game.full"));
     if (hint) {
       hint.hidden = false;
       hint.textContent = t(lang, tree.isBrief ? "game.shortHint" : "game.fullHint");
     }
+    // A short tree looks lost in a full-height canvas. Give the expanded tree
+    // the room it needs, and keep the preview compact. A phone list needs more
+    // room than the tree preview.
+    tree.setHeight(
+      autoListed
+        ? "min(82vh, 600px)"
+        : tree.isBrief
+          ? "420px"
+          : "min(70vh, 720px)",
+    );
   };
+  tree.on("settings", syncDetail);
 
   const requestedSources = new Set<string>();
   const syncSource = (): void => {

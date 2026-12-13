@@ -63,7 +63,13 @@ export function getLang(): Lang {
     const stored = known(localStorage.getItem(STORAGE_KEY));
     if (stored) return stored;
   } catch {
-    // Private mode: use the page language.
+    // Private mode: keep going with the browser language.
+  }
+  // A visitor who never chose a language gets the language of their browser,
+  // when this site has it. The English HTML is only the no-JavaScript fallback.
+  for (const hint of [...(navigator.languages ?? []), navigator.language]) {
+    const code = known(hint);
+    if (code) return code;
   }
   return known(document.documentElement.lang) ?? "en";
 }

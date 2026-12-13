@@ -51,10 +51,28 @@ describe("brief view", () => {
       ],
     };
     const brief = briefDoc(doc, { depth: 1 });
-    expect(brief.nodes.map((node) => node.id)).toEqual(["a", "b"]);
-    expect(brief.nodes[1].briefMore).toBe(2);
+    // The short view follows the entry chain to the first real choice and
+    // shows both options, instead of hiding the question's answers.
+    expect(brief.nodes.map((node) => node.id)).toEqual(["a", "b", "c", "d"]);
+    expect(brief.nodes[2].briefMore).toBe(1);
+    expect(brief.nodes[3].briefMore).toBeUndefined();
     expect(doc.nodes[1].briefMore).toBeUndefined();
-    expect(brief.edges.map((edge) => edge.id)).toEqual(["a-b"]);
+    expect(brief.edges.map((edge) => edge.id)).toEqual(["a-b", "b-c", "b-d"]);
+  });
+
+  test("follows a single chain to the first real choice", () => {
+    const doc: GraphDoc = {
+      meta: { start: "a" },
+      nodes: ["a", "b", "c", "d", "e"].map((id) => ({ id, text: id, kind: "action" })),
+      edges: [
+        { id: "a-b", from: "a", to: "b", role: "child" },
+        { id: "b-c", from: "b", to: "c", role: "child" },
+        { id: "c-d", from: "c", to: "d", role: "child" },
+        { id: "c-e", from: "c", to: "e", role: "child" },
+      ],
+    };
+    const brief = briefDoc(doc, { depth: 1 });
+    expect(brief.nodes.map((node) => node.id)).toEqual(["a", "b", "c", "d", "e"]);
   });
 
   test("auto marks a big or deep tree", () => {

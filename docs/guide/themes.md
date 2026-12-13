@@ -1,103 +1,177 @@
 # Themes
 
-A theme is a set of CSS custom properties on the host.
-There is no theme object and no JavaScript palette.
-
-Two themes are built in:
-
-- `pandaqi`
-  - Uses warm cream, plum, amber and mint. It follows the Pandaqi site tokens when they exist.
-  - Has 16 px corners, Dosis headings and Raleway body text.
-- `neutral`
-  - Uses warm paper and a soft blue. It has 16 px corners and Nunito text.
-  - Follows the operating system dark mode.
-
-Both themes are friendly by default.
-Nodes are rounded, shadows are soft and the palette has low contrast edges.
+A theme is a set of CSS custom properties on the tree host. There is no theme object and no JavaScript palette.
 
 ```ts
-new GameTree(host, { text, theme: "pandaqi" })
+new GameTree(host, { src: "/trees/turn.gametree", theme: "pandaqi" })
 ```
 
-Any other name passes through.
-Your own CSS can then define the tokens.
+`pandaqi` is the default for `GameTree`.
 
-```html
-<div class="pq-tree" data-theme="blueprint">…</div>
+## Built-in themes
+
+| Name | Look | Dark mode |
+| --- | --- | --- |
+| `pandaqi` | Warm cream, plum and amber. Uses the Pandaqi site tokens when they exist | Follows the site tokens |
+| `playful` | Bright yellow, pink and purple, with bolder type and rounder corners | Follows the OS and `data-display-mode` |
+| `neutral` | Calm paper and soft blue, with plain system-like colours | Follows the OS |
+
+Switch at runtime:
+
+```ts
+tree.setTheme("playful")
 ```
 
-## Colour tokens
+Any other name passes through. The host gets `data-theme="blueprint"`, for example, and waits for your CSS block. Without a block it keeps the base system colours.
 
-| Token | Use |
-| --- | --- |
-| `--pq-tree-surface`, `--pq-tree-surface-2` | Page and panel backgrounds |
-| `--pq-tree-ink`, `--pq-tree-muted`, `--pq-tree-inverse` | Text |
-| `--pq-tree-accent`, `--pq-tree-accent-strong`, `--pq-tree-on-accent` | Accent and its label |
-| `--pq-tree-focus` | Focus ring |
-| `--pq-tree-success`, `--pq-tree-warning`, `--pq-tree-danger` | States |
-| `--pq-tree-node-bg`, `--pq-tree-node-border`, `--pq-tree-node-border-strong` | Node boxes |
-| `--pq-tree-node-shadow`, `--pq-tree-media-bg` | Depth and media |
-| `--pq-tree-decision-bg`, `--pq-tree-decision-border`, `--pq-tree-end-bg`, `--pq-tree-end-border` | Kind styles |
-| `--pq-tree-edge`, `--pq-tree-edge-muted` | Lines |
-| `--pq-tree-label-bg`, `--pq-tree-label-border` | Edge labels |
-| `--pq-tree-group-bg`, `--pq-tree-group-border` | Group boxes |
-| `--pq-tree-toolbar-bg`, `--pq-tree-button-bg`, `--pq-tree-button-hover` | Toolbar |
-| `--pq-tree-panel-bg`, `--pq-tree-panel-border`, `--pq-tree-panel-ink` | Panels |
-| `--pq-tree-font`, `--pq-tree-font-heading`, `--pq-tree-font-size` | Type |
-| `--pq-tree-radius`, `--pq-tree-radius-sm` | Corners |
+## Write a custom theme
 
-Override them on the host or on any ancestor:
+1. Pick a name.
+2. Set `theme` to that name.
+3. Add a CSS block for `.pq-tree[data-theme="<name>"]`.
+4. Override only the tokens you care about. The rest keep their base values.
+
+```ts
+const tree = new GameTree(host, { src: "/trees/turn.gametree", theme: "blueprint" })
+```
 
 ```css
 .pq-tree[data-theme="blueprint"] {
   --pq-tree-surface: #0d1b2a;
+  --pq-tree-surface-2: #132a3f;
   --pq-tree-ink: #e3f0fb;
+  --pq-tree-muted: #a8c4dc;
   --pq-tree-accent: #4ea3ff;
+  --pq-tree-accent-strong: #7cbcf7;
+  --pq-tree-on-accent: #07121e;
+  --pq-tree-focus: #8cc7ff;
   --pq-tree-node-bg: #16324a;
   --pq-tree-node-border: #3f6f9f;
+  --pq-tree-node-border-strong: #6fa3d0;
+  --pq-tree-decision-bg: #1d3f5e;
+  --pq-tree-decision-border: #4ea3ff;
+  --pq-tree-end-bg: #123a52;
+  --pq-tree-end-border: #6fa3d0;
   --pq-tree-edge: #79a8d4;
-  --pq-tree-toolbar-bg: #12283c;
+  --pq-tree-edge-muted: #3f6f9f;
+  --pq-tree-label-bg: #0f2438;
+  --pq-tree-label-border: #3f6f9f;
+  --pq-tree-group-bg: #10263a;
+  --pq-tree-group-border: #2f5d8a;
+  --pq-tree-toolbar-bg: #0b1f31;
+  --pq-tree-toolbar-ink: #e3f0fb;
+  --pq-tree-button-bg: #16324a;
+  --pq-tree-button-hover: #1d3f5e;
+  --pq-tree-panel-bg: #0f2438;
+  --pq-tree-panel-border: #2f5d8a;
+  --pq-tree-panel-ink: #e3f0fb;
 }
 ```
 
-The theme changes the graph and the chrome.
-Both read the same tokens.
+- Set tokens on the host or on any ancestor. They inherit like normal CSS.
+- The graph and the chrome read the same tokens.
+- Text contrast is your responsibility. Check node text on the node fill, and menu text on the panel fill.
 
-## Light and dark
+## Dark mode
 
-The package ships light tokens.
-For dark mode, set the same tokens under your own selector.
+`playful` and `neutral` already have dark values.
+
+- `neutral` follows the operating system setting.
+- `playful` follows the OS and the `data-display-mode="dark"` attribute on `<html>`.
+- `pandaqi` follows the `--pq-page`, `--pq-surface` and `--pq-text` tokens of the page.
+
+For a custom theme, add a dark block with the trigger you already use:
 
 ```css
-[data-display-mode="dark"] .pq-tree {
-  --pq-tree-surface: #14131a;
-  --pq-tree-ink: #f2eef8;
-  --pq-tree-node-bg: #211f2b;
-  --pq-tree-node-border: #4a4560;
-  --pq-tree-edge: #8d86a8;
+:root[data-display-mode="dark"] .pq-tree[data-theme="blueprint"] {
+  --pq-tree-surface: #08111c;
+  --pq-tree-ink: #e9f4ff;
+  --pq-tree-node-bg: #10263a;
+  --pq-tree-node-border: #4b7aa8;
+  --pq-tree-edge: #8fbde6;
+  --pq-tree-toolbar-bg: #0b1f31;
+  --pq-tree-panel-bg: #0b1f31;
+  --pq-tree-panel-ink: #e9f4ff;
 }
 ```
 
-The gallery uses this pattern.
-Its dark palette is part of the site, not of the package.
+If the page has no switch, use `@media (prefers-color-scheme: dark)` instead.
+
+Do not mix both triggers unless you want the explicit mode to win over the OS. The built-in `playful` theme does this with `:root:not([data-display-mode="light"])`.
+
+## Tokens
+
+### Colour
+
+| Token | Use |
+| --- | --- |
+| `--pq-tree-surface`, `--pq-tree-surface-2`, `--pq-tree-overlay` | Page, raised areas, overlay |
+| `--pq-tree-ink`, `--pq-tree-muted`, `--pq-tree-inverse` | Text, secondary text, inverse colour |
+| `--pq-tree-accent`, `--pq-tree-accent-strong`, `--pq-tree-accent-soft`, `--pq-tree-on-accent` | Accent, hover accent, soft accent, label on accent |
+| `--pq-tree-success`, `--pq-tree-warning`, `--pq-tree-danger`, `--pq-tree-focus` | State colours and focus ring |
+
+### Graph
+
+| Token | Use |
+| --- | --- |
+| `--pq-tree-node-bg`, `--pq-tree-node-border`, `--pq-tree-node-border-strong`, `--pq-tree-node-shadow` | Node fill, border, strong border, shadow |
+| `--pq-tree-decision-bg`, `--pq-tree-decision-border` | Decision node |
+| `--pq-tree-end-bg`, `--pq-tree-end-border` | End node |
+| `--pq-tree-media-bg` | Frame behind an image or icon |
+| `--pq-tree-edge`, `--pq-tree-edge-muted`, `--pq-tree-edge-width` | Lines and their width |
+| `--pq-tree-label-bg`, `--pq-tree-label-border` | Edge label pill |
+| `--pq-tree-group-bg`, `--pq-tree-group-border`, `--pq-tree-group-ink` | Group box and its label |
+
+### Chrome
+
+| Token | Use |
+| --- | --- |
+| `--pq-tree-toolbar-bg`, `--pq-tree-toolbar-ink` | Toolbar |
+| `--pq-tree-button-bg`, `--pq-tree-button-hover` | Buttons and selects |
+| `--pq-tree-panel-bg`, `--pq-tree-panel-border`, `--pq-tree-panel-ink` | Settings, detail and editor panels |
+
+### Type and spacing
+
+| Token | Use |
+| --- | --- |
+| `--pq-tree-font`, `--pq-tree-font-heading` | Body and heading font stacks |
+| `--pq-tree-font-size`, `--pq-tree-font-weight`, `--pq-tree-line-height` | Text metrics |
+| `--pq-tree-min-node-width`, `--pq-tree-max-node-width` | Node width range |
+| `--pq-tree-node-pad-x`, `--pq-tree-node-pad-y`, `--pq-tree-media-gap` | Space inside a node |
+| `--pq-tree-rank-gap`, `--pq-tree-sibling-gap`, `--pq-tree-component-gap` | Space between levels, siblings and separate parts |
+| `--pq-tree-padding`, `--pq-tree-group-padding` | Space around the drawing and inside a group |
+| `--pq-tree-edge-gap`, `--pq-tree-label-gap` | Space for lines and labels |
+| `--pq-tree-radius`, `--pq-tree-radius-sm` | Corners |
+| `--pq-tree-duration`, `--pq-tree-ease` | Transition time and curve |
+
+The host height is `--pq-tree-height`. Set it in CSS or with the `height` option.
 
 ## Fonts
 
-`--pq-tree-font` and `--pq-tree-font-heading` name font stacks.
+The package does not download fonts.
 
-- The package does not download fonts.
-- The `pandaqi` theme asks for Dosis and Raleway.
-- The `neutral` theme asks for Nunito.
-- Load the font in the page for the intended look.
+- `pandaqi` asks for Raleway body text and Dosis headings.
+- `playful` asks for Nunito body text and Dosis headings.
+- `neutral` asks for Nunito for both.
 
-The gallery loads Dosis, Nunito and Raleway from Google Fonts.
-A host can use local files or the system fallbacks.
-
-Load a custom font before the first measure.
-A late font changes every width, so the tree measures again on `document.fonts.ready`.
+The stacks end in system fonts, so a page without the fonts still works. Load a custom font before the first measure when you can. The tree measures again when `document.fonts.ready` resolves, so a late font does not leave the old widths in place.
 
 ## Print
 
-The print stylesheet copies the tokens into the printed page and expands the tree.
-A dark theme should set a light print palette in `@media print` if you print it often.
-The gallery's print button uses light tokens on purpose.
+The package print styles set a black-on-white palette, remove shadows and hide background images. Built-in themes print light.
+
+A custom theme block that loads after the package CSS can override the print palette. If you print a dark theme, add a print block:
+
+```css
+@media print {
+  .pq-tree[data-theme="blueprint"] {
+    --pq-tree-surface: #fff;
+    --pq-tree-ink: #000;
+    --pq-tree-node-bg: #fff;
+    --pq-tree-node-border: #000;
+    --pq-tree-edge: #000;
+    --pq-tree-panel-bg: #fff;
+    --pq-tree-panel-ink: #000;
+  }
+}
+```

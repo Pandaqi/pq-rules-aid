@@ -113,11 +113,15 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
   const problems = watch(page);
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-node");
-  expect(await page.locator(".pq-node").count()).toBe(2);
+  const briefCount = await page.locator(".pq-node").count();
+  expect(briefCount).toBeGreaterThan(1);
   expect(await page.locator("h1").first().textContent()).toContain("Catan");
 
   await page.click("#detail-tree");
-  await page.waitForFunction(() => document.querySelectorAll(".pq-node").length > 5);
+  await page.waitForFunction(
+    (count) => document.querySelectorAll(".pq-node").length > count,
+    briefCount,
+  );
 
   await page.click(".source-block summary");
   const source = await page.locator("#pq-source-text").textContent();
@@ -193,6 +197,45 @@ test("clicking a line inspects the link in read mode", { timeout: 30_000 }, asyn
   await page.close();
 });
 
+test("the hero tree stays inside its preview on a phone", { timeout: 30_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const problems = watch(page);
+  await page.goto(url("/"));
+  await page.waitForSelector("#pq-hero .pq-node");
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.waitForTimeout(350);
+    const clipped = await page.evaluate(() => {
+      const host = document.querySelector("#pq-hero");
+      const canvas = host?.querySelector(".pq-canvas");
+      if (!host || !canvas) return ["missing"];
+      const box = canvas.getBoundingClientRect();
+      return [...host.querySelectorAll(".pq-node")]
+        .map((node) => node.getBoundingClientRect())
+        .filter((rect) => rect.left < box.left - 1 || rect.right > box.right + 1)
+        .map((rect) => rect.left);
+    });
+    expect(clipped).toEqual([]);
+  }
+  expect(problems).toEqual([]);
+  await page.close();
+});
+
+test("a wide short tree opens as a list on a phone", { timeout: 30_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const problems = watch(page);
+  await page.goto(url("/wingspan-turn/"));
+  await page.waitForSelector(".pq-node", { state: "attached" });
+  await page.waitForFunction(() =>
+    document.querySelector("#pq-game")?.getAttribute("data-view") === "list",
+  );
+  expect(await page.locator("#pq-game").getAttribute("data-view")).toBe("list");
+  expect(await page.locator(".pq-outline").isVisible()).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  expect(problems).toEqual([]);
+  await page.close();
+});
+
 test("the page fits a 360 px screen", { timeout: 30_000 }, async () => {
   const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
   const problems = watch(page);
@@ -205,7 +248,7 @@ test("the page fits a 360 px screen", { timeout: 30_000 }, async () => {
   expect(home.scroll).toBeLessThanOrEqual(home.client + 1);
 
   await page.goto(url("/ticket-to-ride-turn/"));
-  await page.waitForSelector(".pq-node");
+  await page.waitForSelector(".pq-node", { state: "attached" });
   const game = await page.evaluate(() => ({
     scroll: document.documentElement.scrollWidth,
     client: document.documentElement.clientWidth,
@@ -250,6 +293,14 @@ test("the language switch loads one language and survives a reload", { timeout: 
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-node");
 
+  await page.locator("#pq-game .pq-node").nth(1).click();
+  await page.waitForTimeout(150);
+  const viewBefore = await page.evaluate(() => ({
+    selected: document.querySelectorAll("#pq-game .pq-node.is-selected").length,
+    transform: document.querySelector("#pq-game .pq-viewport")?.getAttribute("transform"),
+    detailOpen: !document.querySelector("#pq-game .pq-detail")?.hasAttribute("hidden"),
+  }));
+
   await page.selectOption("#lang-toggle", "de");
   await page.waitForFunction(() => document.documentElement.lang === "de");
   expect(new URL(page.url()).searchParams.get("lang")).toBe("de");
@@ -258,6 +309,13 @@ test("the language switch loads one language and survives a reload", { timeout: 
   );
   expect(await page.locator("#print-tree").textContent()).toContain("Drucken");
   expect(await page.locator("#pq-tree-lang-note").getAttribute("hidden")).not.toBeNull();
+  expect(
+    await page.evaluate(() => ({
+      selected: document.querySelectorAll("#pq-game .pq-node.is-selected").length,
+      transform: document.querySelector("#pq-game .pq-viewport")?.getAttribute("transform"),
+      detailOpen: !document.querySelector("#pq-game .pq-detail")?.hasAttribute("hidden"),
+    })),
+  ).toEqual(viewBefore);
 
   await page.reload();
   await page.waitForSelector(".pq-node");

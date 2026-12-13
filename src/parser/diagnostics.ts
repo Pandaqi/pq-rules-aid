@@ -1,7 +1,9 @@
 import type { Diagnostic, DiagnosticCode, NodeId } from "../model/types";
-import { en } from "../i18n/messages/en";
-import { formatMessage } from "../i18n/format";
 
+/**
+ * A diagnostic is data: a stable code, its parameters and a source position.
+ * The message belongs to the interface language and is built at display time.
+ */
 export function createDiagnostic(
   code: DiagnosticCode,
   line: number,
@@ -9,11 +11,9 @@ export function createDiagnostic(
   params?: Record<string, string | number>,
   nodeId?: NodeId,
 ): Diagnostic {
-  const template = en.codes[code] ?? code;
   const diagnostic: Diagnostic = {
     severity: code.startsWith("E_") ? "error" : "warning",
     code,
-    message: formatMessage(template, params),
     line,
     column,
   };

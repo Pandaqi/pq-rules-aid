@@ -1,10 +1,8 @@
 # Walk mode
 
-Walk mode shows one decision at a time.
-The reader picks an outcome and moves on.
-They can always go back.
+Walk mode shows one step at a time. The reader picks an outcome and moves on. The rest of the tree stays visible.
 
-Use the Play button in the toolbar, or call:
+Use the **Play this tree** button in the toolbar, or call:
 
 ```ts
 tree.play()
@@ -12,57 +10,124 @@ tree.play("roll")
 tree.stop()
 ```
 
-- `play()` starts at the `start` node.
-- `play(id)` starts at a given node.
+- `play()` starts at the start step.
+- `play(id)` starts at a given step.
 - `stop()` returns to read mode.
 
-Walk mode needs the preset to allow it.
-`GameTree` does.
-A custom diagram preset can set `features: { walk: false }` to hide it.
+The toolbar button changes to **Exit walk mode** while a walk is active.
 
 ## What the reader sees
 
-- A bar with the current step.
-- The choices as buttons.
-- Back, Restart and Exit.
-- The chosen path highlighted.
-- The rest of the tree still visible.
+- A bar with the current step and its note.
+- One button per choice.
+- A **Back**, **Start over**, and **Exit walk** button.
+- The chosen path highlighted in the tree.
+- The other steps dimmed, so the current choice stands out.
 
-A step with no choices ends the walk and reports the final node.
+A choice button uses the edge label. Without a label it uses the target text. With one unlabeled choice, the button says **Continue**.
+
+A step with no choices shows **End of this path**. The walk does not move further. Use **Back** or **Start over**.
+
+## Use it
+
+1. Click **Play this tree**.
+2. Read the current step.
+3. Click the choice that matches what happened.
+4. Repeat until the path ends.
+5. Click **Exit walk** to return to read mode.
+
+- **Back** returns one step and keeps the earlier path.
+- **Start over** returns to the first step of this walk.
+- **Exit walk** returns to read mode and selects the current step.
+
+## Start in walk mode
+
+Pass `mode: "walk"` to open the tree in walk mode:
+
+```ts
+new GameTree(host, { text, mode: "walk" })
+```
+
+The custom element accepts the same setting:
+
+```html
+<pq-gametree src="/trees/turn.gametree" mode="walk"></pq-gametree>
+```
+
+A data host uses `data-mode`:
+
+```html
+<div data-gametree data-src="/trees/turn.gametree" data-mode="walk"></div>
+```
+
+Start at a specific step with `play("step-id")`. The detail card also has **Start here** on every step.
 
 ## Keyboard
 
 | Key | Action |
 | --- | --- |
-| `Tab` and `Shift+Tab` | Move focus through the tree and the walk bar |
-| `Enter` or `Space` | Select a node. On the current node, take its only choice |
-| Arrow keys | Move focus between nodes |
-| `Escape` | Exit walk mode |
+| `Tab`, `Shift+Tab` | Move focus through the toolbar, tree, and walk bar |
+| `Enter`, `Space` | Activate the focused node. On the current step with one choice, take it |
+| Arrow keys | Move focus to a neighbouring node |
+| `Home` | Focus the start step |
+| `R` | Rotate the tree |
+| `+`, `-` | Zoom in or out |
+| `0` | Fit the whole tree |
+| `Escape` | Close the display settings, the detail card, or fullscreen |
 
-The focus ring uses `--pq-tree-focus`.
-Nodes are buttons in the accessibility tree, not clickable `div`s.
-
-## Read mode
-
-Read mode is a preview.
-
-- Hover a node to highlight it and its path.
-- Click a node to open its detail card.
-- Click a line to inspect it.
-- Click the background to clear the selection.
-
-The list view shows the same content as an outline.
-It is the readable fallback on a phone.
+`Escape` does not end a walk. Use **Exit walk** or the toolbar **Exit walk mode** button.
 
 ## Screen readers
 
-- The host has a name from `title` and a description from `description`.
-- Changes are announced through a live region.
-- The SVG has `role="group"` and a title.
-- Every node has a name from its text.
+- The walk bar is a labelled region.
+- Each step is announced through a live region.
+- The end of a path is announced too.
+- Every node has a name made from its text and kind.
+- The tree itself uses `role="group"` and a title.
 
-Walk steps announce the current text.
-The end of the walk is announced too.
+The announcements use `walk.announce` and `walk.finished`. A host can replace those strings with the `messages` option.
+
+## Turn the toolbar off
+
+A small preview may hide the toolbar:
+
+```ts
+new GameTree(host, { text, toolbar: false })
+```
+
+Then the reader cannot click Play. Call `tree.play()` from your own button.
+
+## Events
+
+```ts
+const offStep = tree.on("walkstep", ({ node, edge, path }) => {
+  console.log("now at", node.id, "via", edge?.id, path)
+})
+
+const offEnd = tree.on("walkend", ({ node, path }) => {
+  console.log("path ended at", node.id, path)
+})
+
+offStep()
+offEnd()
+```
+
+- `walkstep` fires for the first step and for every move.
+- `edge` is missing on the first step.
+- `walkend` fires when the reader arrives at a step with no choices.
+
+## Preset support
+
+Walk mode needs the preset flag `features.walk`. The `GameTree` preset sets it.
+
+```ts
+const preset = {
+  ...gameTreePreset,
+  features: { walk: false },
+}
+```
+
+With `walk: false`, the Play button is hidden and `play()` does nothing. Read [Generic diagrams](/guide/core) for custom presets.
 
 ## Motion
 
@@ -73,8 +138,8 @@ new GameTree(host, { text, motion: "reduced" })
 | Value | Effect |
 | --- | --- |
 | `auto` | Follow `prefers-reduced-motion` |
-| `full` | Keep pans, transitions and the draw-in |
-| `reduced` | Keep the fade, remove the movement |
+| `full` | Keep pans, fades, and the draw-in |
+| `reduced` | Keep fades, remove movement |
 | `none` | Remove all animation |
 
-The display panel offers the same choices.
+The display panel offers the same choices. Read [Layout](/guide/layout) for the other view settings.

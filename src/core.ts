@@ -22,16 +22,22 @@ export type {
 } from "./interact/controller";
 export { VERSION } from "./version";
 export {
-  en,
+  fallbackLocale,
+  formatDiagnostic,
+  formatMessage,
   getMessages,
   isMessagesLoaded,
   loadMessages,
   localeInfo,
   localeName,
   LOCALES,
+  matchLocale,
+  mergeMessages,
   messages,
+  preferLocale,
   registerMessages,
-  formatMessage,
+  resolveLocale,
+  translate,
 } from "./i18n";
 export type { Messages, LocaleInfo } from "./i18n";
 

@@ -1,6 +1,5 @@
 import type { Direction } from "../model/types";
 import type { Messages } from "../i18n/types";
-import { en } from "../i18n/messages/en";
 
 /** A4 at 96 dpi with 10 mm margins. */
 const PAGE = {
@@ -54,17 +53,16 @@ export function printTree(
   const page = landscape ? PAGE.landscape : PAGE.portrait;
   const scale = Math.min(page.w / box.w, page.h / box.h, 1);
 
-  if (scale < 0.55) {
+  const hintText =
+    options.messages?.strings?.["print.large"] ?? options.messages?.ui?.printHint ?? "";
+  if (scale < 0.55 && hintText) {
     let hint = container.querySelector<HTMLElement>(".pq-print-hint");
     if (!hint) {
       hint = document.createElement("p");
       hint.className = "pq-print-hint";
       container.append(hint);
     }
-    hint.textContent =
-      options.messages?.strings?.["print.large"] ??
-      options.messages?.ui?.printHint ??
-      en.ui.printHint;
+    hint.textContent = hintText;
   }
 
   const previous = {

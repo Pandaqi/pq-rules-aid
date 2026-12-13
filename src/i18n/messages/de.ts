@@ -131,7 +131,6 @@ export const de: Messages = {
     "shape.ellipse": "Ellipse",
     "shape.diamond": "Raute",
     "shape.none": "Keine",
-    "brief.more": "noch {count}",
     "brief.showFull": "Ganzen Baum zeigen",
     "brief.showBrief": "Kurzen Baum zeigen",
     "brief.hint": "Das ist die kurze Fassung. Öffne den ganzen Baum, wenn du alle Schritte sehen willst.",

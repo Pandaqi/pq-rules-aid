@@ -51,6 +51,28 @@ export function briefDoc(doc: GraphDoc, options: BriefOptions = {}): GraphDoc {
     }
   }
 
+  // A root with one child is not a choice yet. Follow only that entry chain
+  // until the tree reaches its first branch, then show the options of that
+  // branch. Do not expand single-child steps below a branch that already has
+  // several options (Wingspan has four actions with one resolver each).
+  const chain = new Set<NodeId>([start.id]);
+  let current = start.id;
+  while (keep.size < maxNodes) {
+    const kids = children.get(current) ?? [];
+    if (kids.length !== 1) break;
+    const child = kids[0];
+    if (chain.has(child)) break;
+    keep.add(child);
+    chain.add(child);
+    current = child;
+  }
+  if (chain.size > 1) {
+    for (const child of children.get(current) ?? []) {
+      if (keep.size >= maxNodes) break;
+      keep.add(child);
+    }
+  }
+
   const nodes: GraphNode[] = [];
   for (const node of doc.nodes) {
     if (!keep.has(node.id)) continue;

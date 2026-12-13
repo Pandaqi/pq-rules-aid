@@ -103,21 +103,22 @@ export class GameTree extends Diagram {
   private editing = false;
 
   constructor(element: HTMLElement, options: GameTreeOptions = {}) {
-    const locale = options.locale ?? "en";
-    const entryText =
-      options.texts?.[locale] ?? options.texts?.[locale.split("-")[0].toLowerCase()];
-    const initialText = entryText ?? options.text;
     super(element, {
       ...options,
       locale: options.locale,
       preset: gameTreePreset,
       settingsKey: options.settingsKey ?? options.src,
     });
+    // The controller has resolved the host option, the document, the page and
+    // the browser language by now. The tree text follows that same choice.
+    const locale = this.messages.locale;
+    const entryText =
+      options.texts?.[locale] ?? options.texts?.[locale.split("-")[0].toLowerCase()];
     this.texts = options.texts;
     this.filename = options.filename ?? options.src;
     this.silentErrors = options.silentErrors === true;
     this.source = options.src;
-    this.sourceLocale = options.src ? "en" : undefined;
+    this.sourceLocale = options.src ? (localeOfSource(options.src) ?? "en") : undefined;
     if (options.rulebook) element.setAttribute("data-gametree-rulebook", "");
     const view = element.ownerDocument.defaultView;
     const shared = view ? readShare(view.location.hash) : undefined;
@@ -138,7 +139,7 @@ export class GameTree extends Diagram {
       // A `texts` entry wins over `src`, as the language guide says.
       this.setText(entryText, { filename: options.filename, format: options.format });
     } else if (options.src) {
-      const initial = options.locale;
+      const initial = this.messages.locale;
       if (initial && initial.split("-")[0].toLowerCase() !== "en") {
         // The base text can paint first; the language file follows.
         if (options.text !== undefined) {
@@ -176,6 +177,14 @@ export class GameTree extends Diagram {
     this.clearError();
     const result = parse(text, options);
     this.setDoc(result.doc, result.diagnostics);
+    return result;
+  }
+
+  /** A locale variant is the same turn in another language. Keep the reader's place. */
+  private setTextKeepingView(text: string, options: ParseOptions = {}): ParseResult {
+    const view = this.captureView();
+    const result = this.setText(text, options);
+    if (view) this.restoreView(view);
     return result;
   }
 
@@ -219,13 +228,14 @@ export class GameTree extends Diagram {
    * file is loaded as `name.<locale>.gametree`, with the base file as fallback.
    */
   protected override onLocaleChange(locale: string): void {
-    const text = this.texts?.[locale];
+    const code = locale.split("-")[0].toLowerCase();
+    const text = this.texts?.[locale] ?? this.texts?.[code];
     if (text !== undefined) {
-      this.setText(text, { filename: this.filename });
+      this.setTextKeepingView(text, { filename: this.filename });
       return;
     }
-    if (this.source && locale !== this.sourceLocale) {
-      void this.loadLocalized(this.source, locale).catch(() => undefined);
+    if (this.source && code !== (this.sourceLocale ?? "en")) {
+      void this.loadLocalized(this.source, code).catch(() => undefined);
     }
   }
 
@@ -234,7 +244,7 @@ export class GameTree extends Diagram {
     const localized = localizedSource(source, locale);
     const view = this.element.ownerDocument.defaultView;
     const fetcher = view?.fetch ?? (globalThis as { fetch?: typeof fetch }).fetch;
-    if (!localized || !fetcher) return this.setText(this.toText(), {});
+    if (!localized || !fetcher) return this.setTextKeepingView(this.toText(), {});
     const candidates = [localized, baseSource(source), source].filter(
       (url, index, all): url is string => !!url && all.indexOf(url) === index,
     );
@@ -247,14 +257,15 @@ export class GameTree extends Diagram {
     for (const url of candidates) {
       try {
         const text = await read(url);
-        if (token !== this.localeToken) return this.setText(this.toText(), {});
-        this.sourceLocale = url === localized ? locale : (localeOfSource(url) ?? "en");
-        return this.setText(text, { filename: url });
+        if (token !== this.localeToken) return this.setTextKeepingView(this.toText(), {});
+        this.sourceLocale =
+          url === localized ? locale : (localeOfSource(url) ?? "en");
+        return this.setTextKeepingView(text, { filename: url });
       } catch (error) {
         lastError = error;
       }
     }
-    if (token !== this.localeToken) return this.setText(this.toText(), {});
+    if (token !== this.localeToken) return this.setTextKeepingView(this.toText(), {});
     // No translation and no base: report the original source, not the variant.
     const message = translate(this.messages, "error.fetch", { url: source });
     if (this.silentErrors) console.error("[pq-gametrees]", lastError);

@@ -149,6 +149,8 @@ export interface DiagramEventMap {
   /** After every SVG render; the editor re-adds its handles here. */
   render: { doc: GraphDoc };
   settings: { settings: ViewSettings };
+  /** The interface table changed. Chrome and the editor relabel themselves. */
+  messages: { messages: Messages };
   ruleclick: { rule: string; node?: GraphNode };
 }
 

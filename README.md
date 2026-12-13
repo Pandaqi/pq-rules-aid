@@ -25,7 +25,7 @@ With npm:
 npm install @pandaqi/pq-gametrees
 ```
 
-Add a host element with a height:
+Add a container with a height:
 
 ```html
 <div id="tree" style="height: 560px"></div>
@@ -47,7 +47,7 @@ const tree = new GameTree(document.querySelector("#tree")!, {
 That is the whole setup.
 The tree fills its container and reacts to size changes.
 
-The [quickstart](https://pandaqi.github.io/pq-gametrees/guide/getting-started) also shows the `<pq-gametree>` element and the global bundle.
+The [quickstart](https://pandaqi.github.io/pq-gametrees/guide/getting-started) also shows the `<pq-gametree>` element and the code-plus-language script setup.
 
 ## Write a tree
 
@@ -87,8 +87,8 @@ Both forms make the same graph.
 - Short loopback stubs instead of long arrows across the tree.
 - One-page print, SVG export and PNG export.
 - Edit mode with drag, resize, inline text, undo, drafts and share links.
-- Friendly `pandaqi` and `neutral` themes, custom themes in CSS and dark mode.
-- Seven interface languages (English, Dutch, German, French, Spanish, Italian, Portuguese), plus one tree file per language.
+- Friendly `pandaqi`, `playful` and `neutral` themes, custom themes in CSS, and dark mode.
+- Seven interface languages, plus one tree file per language.
 - A generic core for org charts, process flows and lore maps.
 
 ## Languages
@@ -96,8 +96,10 @@ Both forms make the same graph.
 The interface ships in English, Dutch, German, French, Spanish, Italian and Portuguese.
 Set `locale: "de"` to use German.
 
-English is in the main bundle.
-Every other table is a lazy chunk: a page loads only the language it uses.
+No language sits in the main bundle.
+Every table, English included, is a lazy chunk.
+Without `locale`, the tree follows the page or browser language when it ships.
+A page downloads only the table it uses.
 
 A tree file can have one variant per language:
 
@@ -116,7 +118,15 @@ It shows a tree's German file when one exists and a note when it does not.
 
 A new language is data: add `src/i18n/messages/<code>.ts` and `site/app/locales/<code>.ts`, then run `bun run locales`.
 No code or list changes.
-The [language guide](https://pandaqi.github.io/pq-gametrees/guide/i18n) covers inline texts, the custom element and the lazy build.
+The [language guide](https://pandaqi.github.io/pq-gametrees/guide/i18n) covers the script-tag build, auto-detection and inline texts.
+
+With a script tag, the code bundle has no language.
+Load one language file next to it:
+
+```html
+<script src="pq-gametrees/pq-gametrees.global.js"></script>
+<script src="pq-gametrees/pq-gametrees.en.global.js"></script>
+```
 
 ## Use it with pq-rulebook
 
@@ -142,8 +152,7 @@ loadRulebook({
 A node click opens its section.
 A section header click highlights the matching node.
 
-The full pandaqi.com setup is in
-[docs/guide/pandaqi.md](docs/guide/pandaqi.md).
+The full pandaqi.com setup is in [docs/guide/pandaqi.md](docs/guide/pandaqi.md).
 It lists the exact files to change and the order to change them.
 
 ## Package layout
@@ -165,18 +174,6 @@ bun run dev        # http://127.0.0.1:4173/examples/blank.html
 - `bun run test:e2e` builds the package and runs Playwright in Chromium.
 - Run `bunx playwright install chromium` once.
 - `bun run docs:dev` serves the docs.
-
-## Bundle sizes
-
-Gzipped, measured from `dist/`:
-
-- Main entry: 51.1 KB
-- Generic core: 40.9 KB
-- Global bundle: 51.9 KB
-- Editor entry: 29.9 KB
-- Stylesheet: 8.2 KB
-
-Source maps are included in the package.
 
 ## Browser support
 

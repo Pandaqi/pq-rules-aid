@@ -2,6 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
 import { GameTree } from "../../src/presets/game-tree";
 import { enableEditing } from "../../src/editor";
+import { en } from "../../src/i18n/messages/en";
+import { registerMessages } from "../../src/i18n/translate";
 import {
   SHARE_MAX_LENGTH,
   decodeShare,
@@ -10,6 +12,10 @@ import {
   hashText,
   readShare,
 } from "../../src/share";
+
+// These tests read English labels synchronously. Load the table up front, as a
+// host that knows its language would.
+registerMessages(en);
 
 const SOURCE = `---
 title: Turn
