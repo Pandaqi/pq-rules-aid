@@ -21,37 +21,37 @@
     "svg",
     "typescript"
   ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/entries/index.js",
+  "module": "./dist/entries/index.js",
+  "types": "./dist/entries/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./dist/entries/index.d.ts",
+      "default": "./dist/entries/index.js"
     },
     "./core": {
-      "types": "./dist/core.d.ts",
-      "default": "./dist/core.js"
+      "types": "./dist/entries/core.d.ts",
+      "default": "./dist/entries/core.js"
     },
     "./parser": {
       "types": "./dist/parser/index.d.ts",
       "default": "./dist/parser/index.js"
     },
     "./auto": {
-      "types": "./dist/auto.d.ts",
-      "default": "./dist/auto.js"
+      "types": "./dist/entries/auto.d.ts",
+      "default": "./dist/entries/auto.js"
     },
     "./editor": {
-      "types": "./dist/editor.d.ts",
-      "default": "./dist/editor.js"
+      "types": "./dist/entries/editor.d.ts",
+      "default": "./dist/entries/editor.js"
     },
     "./rulebook": {
-      "types": "./dist/rulebook.d.ts",
-      "default": "./dist/rulebook.js"
+      "types": "./dist/entries/rulebook.d.ts",
+      "default": "./dist/entries/rulebook.js"
     },
     "./global": {
-      "types": "./dist/global.d.ts",
-      "default": "./dist/global.js"
+      "types": "./dist/entries/global.d.ts",
+      "default": "./dist/entries/global.js"
     },
     "./style.css": "./dist/style.css",
     "./hugo/*": "./dist/hugo/*",
@@ -59,14 +59,15 @@
     "./*": "./dist/*"
   },
   "files": ["dist", "templates", "README.md", "LICENSE.md"],
-  "sideEffects": ["./dist/style.css", "./dist/auto.js", "./dist/global.js"],
+  "sideEffects": ["./dist/style.css", "./dist/entries/auto.js", "./dist/entries/global.js"],
   "scripts": {
     "dev": "bun run scripts/serve.mjs",
     "locales": "bun run scripts/build-locales.mjs",
     "build": "bun run scripts/build-locales.mjs && bun run scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "bun run scripts/build-locales.mjs --check && bun test tests/unit",
-    "test:unit": "bun run scripts/build-locales.mjs --check && bun test tests/unit",
+    "check:size": "bun run scripts/check-size.mjs",
+    "test": "bun run check:size && bun run scripts/build-locales.mjs --check && bun test tests/unit",
+    "test:unit": "bun run check:size && bun run scripts/build-locales.mjs --check && bun test tests/unit",
     "test:e2e": "bun run build && bun test tests/e2e",
     "build:gallery": "bun run scripts/build-locales.mjs && bun run scripts/build-gallery.mjs",
     "docs:dev": "vitepress dev docs",

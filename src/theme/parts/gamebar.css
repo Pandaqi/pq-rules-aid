@@ -1,0 +1,199 @@
+/* ---- Settings panel --------------------------------------------------- */
+
+.pq-settings {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 7;
+  width: min(320px, 92%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 0.8rem;
+  background: var(--pq-tree-panel-bg);
+  color: var(--pq-tree-panel-ink);
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--pq-tree-ink) 20%, transparent);
+}
+
+.pq-settings[hidden] {
+  display: none;
+}
+
+.pq-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.pq-settings-title {
+  font-size: 1rem;
+}
+
+.pq-settings-form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pq-field {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.pq-field label,
+.pq-field-label {
+  color: var(--pq-tree-muted);
+  font-size: 0.8em;
+}
+
+.pq-field-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pq-field-value {
+  color: var(--pq-tree-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pq-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--pq-tree-accent);
+}
+
+.pq-field select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.85em;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius-sm);
+  background: var(--pq-tree-button-bg);
+  color: inherit;
+}
+
+.pq-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding-top: 0.2rem;
+}
+
+/* ---- Walk ------------------------------------------------------------- */
+
+.pq-walk {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, auto);
+  gap: 0.6rem 1rem;
+  align-items: start;
+  max-height: 38%;
+  margin-top: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  overflow: auto;
+  background: var(--pq-tree-surface-2);
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius);
+}
+
+.pq-walk[hidden] {
+  display: none;
+}
+
+.pq-walk-current {
+  min-width: 0;
+}
+
+.pq-walk-kicker {
+  color: var(--pq-tree-muted);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pq-walk-title {
+  margin: 0.1rem 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+.pq-walk-note {
+  margin: 0.25rem 0 0;
+  color: var(--pq-tree-muted);
+  font-size: 0.85em;
+}
+
+.pq-walk-media {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+  font-size: 0.8em;
+  color: var(--pq-tree-muted);
+}
+
+.pq-walk-media img {
+  max-width: 6rem;
+  max-height: 3.5rem;
+  border-radius: var(--pq-tree-radius-sm);
+  object-fit: cover;
+}
+
+.pq-walk-media svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.pq-walk-choices {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.pq-walk-choice {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--pq-tree-accent);
+  border-radius: var(--pq-tree-radius-sm);
+  background: var(--pq-tree-panel-bg);
+  color: var(--pq-tree-panel-ink);
+  font: inherit;
+  font-size: 0.88em;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pq-walk-choice:hover,
+.pq-walk-choice:focus-visible {
+  background: color-mix(in srgb, var(--pq-tree-accent) 14%, var(--pq-tree-panel-bg));
+}
+
+.pq-walk-end {
+  margin: 0;
+  color: var(--pq-tree-muted);
+  font-size: 0.9em;
+}
+
+.pq-walk-nav {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.pq-walk-nav button {
+  font-size: 0.8em;
+  padding: 0.3rem 0.5rem;
+}
+
+.pq-walk-nav button:last-child {
+  margin-inline-start: auto;
+}
+

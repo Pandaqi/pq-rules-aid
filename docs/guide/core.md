@@ -146,6 +146,7 @@ const off = tree.on("nodeclick", ({ node }) => {
 | `ruleclick` | `{ rule, node? }` |
 | `walkstep` | `{ node, edge?, path }`. With walk mode |
 | `walkend` | `{ node, path }`. With walk mode |
+| `select` | `{ node }`. The open step, or `null` when it closes |
 
 `on()` returns an unsubscribe function.
 
@@ -155,7 +156,7 @@ The common methods are:
 - `setTheme(name)`, `setDirection(dir)`, `setEdgeStyle(style)`
 - `setView("tree" | "list")`, `setBrief(bool)`
 - `setSettings(patch)`, `setLayoutOptions(patch)`
-- `fit()`, `select(id)`, `play(from?)`, `stop()`
+- `fit()`, `select(id)`, `openStep(id)`, `play(from?)`, `stop()`
 - `print()`, `downloadSVG()`, `downloadPNG()`
 - `destroy()`
 

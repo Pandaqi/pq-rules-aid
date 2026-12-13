@@ -1,0 +1,138 @@
+  display: grid;
+  gap: 0.35rem;
+  padding: var(--pq-space-3);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--pq-font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.card-meta {
+  margin: 0;
+  color: var(--pq-text-muted);
+  font-size: 0.9rem;
+}
+
+.card-cta {
+  color: var(--pq-primary);
+  font-family: var(--pq-font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.card-cta::after {
+  content: " →";
+}
+
+.empty {
+  margin-block-start: var(--pq-space-4);
+  padding: var(--pq-space-4);
+  background: var(--pq-surface);
+  border: 1px dashed var(--pq-border-strong);
+  border-radius: var(--pq-r-md);
+  text-align: center;
+}
+
+.noscript-list,
+.plain-list {
+  padding-inline-start: 1.1rem;
+}
+
+.noscript-list li,
+.plain-list li {
+  margin-block-end: 0.4rem;
+}
+
+/* ---- Syntax ------------------------------------------------------------ */
+
+.syntax {
+  margin-block-start: var(--pq-space-5);
+  padding-block-start: var(--pq-space-4);
+  border-top: 1px solid var(--pq-border);
+}
+
+.syntax-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pq-space-3);
+  margin-block-start: var(--pq-space-3);
+}
+
+.syntax-card {
+  margin: 0;
+  min-width: 0;
+}
+
+.syntax-card figcaption {
+  margin-block-end: 0.35rem;
+  color: var(--pq-text-muted);
+  font-family: var(--pq-font-heading);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+/* ---- Game page --------------------------------------------------------- */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: var(--pq-space-2);
+  color: var(--pq-text-muted);
+  font-size: 0.9rem;
+}
+
+.breadcrumb a {
+  color: var(--pq-text-muted);
+}
+
+.breadcrumb span[aria-current] {
+  color: var(--pq-text);
+  overflow-wrap: anywhere;
+}
+
+.game-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: var(--pq-space-3);
+  margin-block-end: var(--pq-space-2);
+}
+
+.game-intro {
+  min-width: 0;
+}
+
+.game-intro h1 {
+  font-size: clamp(1.8rem, 1.4rem + 1.8vw, 2.6rem);
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem var(--pq-space-3);
+  margin: 0 0 var(--pq-space-2);
+  padding: 0;
+  list-style: none;
+  color: var(--pq-text);
+  font-family: var(--pq-font-heading);
+  font-weight: 600;
+}
+
+.meta-row li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.meta-row .icon {
+  width: 1em;
+  height: 1em;
+  color: var(--pq-text-muted);

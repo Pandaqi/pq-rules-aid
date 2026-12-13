@@ -86,6 +86,8 @@ Both forms make the same graph.
 - A short view that keeps the first choices and tags the rest.
 - Short loopback stubs instead of long arrows across the tree.
 - One-page print, SVG export and PNG export.
+- Step links that open one node and keep it in the URL.
+- A gallery with tag filters, a random-tree button and a filter-aware URL.
 - Edit mode with drag, resize, inline text, undo, drafts and share links.
 - Friendly `pandaqi`, `playful` and `neutral` themes, custom themes in CSS, and dark mode.
 - Seven interface languages, plus one tree file per language.
@@ -158,6 +160,16 @@ It lists the exact files to change and the order to change them.
 ## Package layout
 
 The [API reference](https://pandaqi.github.io/pq-gametrees/reference/api) lists every entry point.
+
+## Code size
+
+- A code file has at most 500 lines, including CSS.
+- A folder has at most about 12 entries.
+
+`bun run check:size` checks both, and `bun run test` runs it first. Split by
+responsibility, not by cutting a file in half. Large stylesheets live in
+`src/theme/parts/` and `site/styles/`; the build joins each into one file. See [CONTRIBUTING.md](CONTRIBUTING.md)
+for the layout and the checks.
 
 ## Development
 

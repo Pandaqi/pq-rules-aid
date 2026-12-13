@@ -250,8 +250,9 @@ Score points @scoring
       })();
     </script>
     <script src="../dist/pq-gametrees.global.js"></script>
+    <script src="../dist/pq-gametrees.en.global.js"></script>
     <script type="module">
-      import { mountRulebookTrees } from "../dist/rulebook.js";
+      import { mountRulebookTrees } from "../dist/entries/rulebook.js";
       const api = window.PQRulebook.active;
       mountRulebookTrees({ api, autoBind: true, follow: true });
     </script>

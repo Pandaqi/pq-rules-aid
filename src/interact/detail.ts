@@ -8,6 +8,8 @@ import { kindLabel, nodeAriaLabel, plainText } from "./text";
 
 export interface DetailActions {
   onClose: () => void;
+  /** Present when the host can build a shareable step URL. Resolves false on failure. */
+  onCopyLink?: (id: NodeId) => Promise<boolean>;
   onSelect: (id: NodeId) => void;
   onRule: (rule: string, node: GraphNode) => void;
   onStartHere: (id: NodeId) => void;
@@ -25,6 +27,7 @@ export class DetailCard {
   private readonly actions: DetailActions;
   private messages: Messages;
   private openNode: NodeId | null = null;
+  private copyStatus: HTMLElement | null = null;
 
   constructor(document: Document, messages: Messages, actions: DetailActions) {
     this.document = document;
@@ -66,8 +69,32 @@ export class DetailCard {
     title.id = this.headingId;
     const close = controlButton(this.document, this.t("panel.close"), "close", "pq-icon-button");
     close.addEventListener("click", () => this.actions.onClose());
-    header.append(title, close);
+    if (this.actions.onCopyLink) {
+      const copy = controlButton(this.document, this.t("panel.link"), "link", "pq-icon-button");
+      copy.addEventListener("click", () => {
+        void this.actions.onCopyLink?.(node.id).then((ok) => {
+          if (this.openNode !== node.id || !this.copyStatus) return;
+          this.copyStatus.textContent = this.t(ok ? "panel.linkCopied" : "panel.linkFailed");
+          this.copyStatus.hidden = false;
+          window.setTimeout(() => {
+            if (this.copyStatus) this.copyStatus.hidden = true;
+          }, 2600);
+        });
+      });
+      header.append(title, copy, close);
+    } else {
+      header.append(title, close);
+    }
     this.element.append(header);
+    if (this.actions.onCopyLink) {
+      // The confirmation lives in the card, so a bottom sheet cannot hide it.
+      this.copyStatus = h(this.document, "p", "pq-detail-copied");
+      this.copyStatus.setAttribute("role", "status");
+      this.copyStatus.hidden = true;
+      this.element.append(this.copyStatus);
+    } else {
+      this.copyStatus = null;
+    }
 
     const meta = h(this.document, "div", "pq-detail-meta");
     meta.append(h(this.document, "span", "pq-kind-badge", kindLabel(this.messages, node.kind)));
@@ -189,6 +216,7 @@ export class DetailCard {
 
   close(): void {
     this.openNode = null;
+    this.copyStatus = null;
     this.element.hidden = true;
     this.element.replaceChildren();
   }

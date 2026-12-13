@@ -1,12 +1,12 @@
-import type { DiagramOptions, Preset } from "../core";
-import { Diagram } from "../core";
+import type { DiagramOptions, Preset } from "../entries/core";
+import { Diagram } from "../entries/core";
 import type { ParseOptions, ParseResult, StringifyOptions } from "../parser";
 import { parse, stringify } from "../parser";
 import type { Diagnostic, Format, GraphDoc, Shape } from "../model/types";
 import { markSequence } from "../model/sequence";
 import { translate } from "../i18n/translate";
 import { downloadBlob, nameFor } from "../render";
-import { readShare } from "../share";
+import { readShare } from "../lib/share";
 
 export const gameTreePreset: Preset = {
   id: "game-tree",

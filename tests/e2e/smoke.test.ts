@@ -79,7 +79,7 @@ test("the renderer page switches, prints and exports without errors", async () =
   await page.waitForFunction(() => document.getElementById("tree")?.dataset.direction === "right");
   expect(await page.locator("#tree").getAttribute("data-theme")).toBe("neutral");
 
-  await page.selectOption("#fixture", "grouped.gametree");
+  await page.selectOption("#fixture", "trees/grouped.gametree");
   await page.waitForFunction(() => document.querySelectorAll(".pq-node").length === 7);
   expect(await page.locator(".pq-group").count()).toBe(2);
 

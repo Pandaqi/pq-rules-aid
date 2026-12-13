@@ -1,5 +1,6 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { writeCss } from "./css.mjs";
 import { gzipSync } from "node:zlib";
 
 const root = process.cwd();
@@ -35,13 +36,13 @@ async function bundle(entrypoints, extra) {
 
 await bundle(
   [
-    "src/index.ts",
-    "src/core.ts",
+    "src/entries/index.ts",
+    "src/entries/core.ts",
     "src/parser/index.ts",
-    "src/auto.ts",
-    "src/editor.ts",
-    "src/rulebook.ts",
-    "src/global.ts",
+    "src/entries/auto.ts",
+    "src/entries/editor.ts",
+    "src/entries/rulebook.ts",
+    "src/entries/global.ts",
   ],
   // One chunk per lazy message table, so a page ships only the languages it loads.
   { splitting: true },
@@ -58,7 +59,7 @@ const codeOnlyLocales = {
   },
 };
 
-await bundle(["src/global.ts"], {
+await bundle(["src/entries/global.ts"], {
   naming: "pq-gametrees.global.[ext]",
   format: "iife",
   globalName: "PQ_GAMETREES",
@@ -75,7 +76,7 @@ for (const code of localeCodes) {
   });
 }
 
-cpSync(join(root, "src/theme/style.css"), join(root, "dist/style.css"));
+writeCss(join(root, "src/theme/style.css"), join(root, "dist/style.css"));
 if (existsSync(join(root, "hugo"))) {
   cpSync(join(root, "hugo"), join(root, "dist/hugo"), { recursive: true });
 }
@@ -94,10 +95,11 @@ const locales = readdirSync(join(root, "src/i18n/messages"))
   .filter((file) => file.endsWith(".ts"))
   .map((file) => file.slice(0, -3));
 const required = [
-  "dist/index.js",
-  "dist/core.js",
+  "dist/entries/index.js",
+  "dist/entries/core.js",
   "dist/parser/index.js",
-  "dist/index.d.ts",
+  "dist/entries/index.d.ts",
+  "dist/entries/core.d.ts",
   "dist/style.css",
   "dist/pq-gametrees.global.js",
   ...locales.map((code) => `dist/pq-gametrees.${code}.global.js`),
@@ -111,7 +113,7 @@ if (missing.length) {
 
 console.log(`Built @pandaqi/pq-gametrees v${pkg.version}`);
 console.log(required.map((file) => `  ${file}`).join("\n"));
-for (const file of ["dist/core.js", "dist/index.js", "dist/pq-gametrees.global.js"]) {
+for (const file of ["dist/entries/core.js", "dist/entries/index.js", "dist/pq-gametrees.global.js"]) {
   const gzipped = gzipSync(readFileSync(join(root, file))).byteLength / 1024;
   console.log(`  ${file}: ${gzipped.toFixed(1)} KB gzipped`);
 }

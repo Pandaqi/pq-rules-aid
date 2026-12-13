@@ -102,6 +102,10 @@ export interface ViewOptions {
   measure?: Measure;
   /** Called after a node is selected. */
   onNodeClick?: (node: GraphNode) => void;
+  /** Open this step on the first draw. A hidden step expands the full tree. */
+  step?: NodeId;
+  /** Build a shareable URL for one step; adds the detail card's copy button. */
+  linkForNode?: (id: NodeId) => string | undefined;
   /** Keep display settings for this tree in localStorage. Default true. */
   persist?: boolean;
   /** Log fetch and parse problems instead of showing them inline. */
@@ -143,6 +147,8 @@ export interface DiagramChange {
 
 export interface DiagramEventMap {
   nodeclick: { node: GraphNode };
+  /** The selected step changed; null means nothing is selected. */
+  select: { node: GraphNode | null };
   walkstep: { node: GraphNode; edge?: import("../model/types").GraphEdge; path: NodeId[] };
   walkend: { node: GraphNode; path: NodeId[] };
   change: DiagramChange;

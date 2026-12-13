@@ -32,6 +32,15 @@ function emptyMessages(locale: string): Messages {
 }
 
 const pending = new Map<string, Promise<Messages>>();
+const registrations = new Set<(code: string) => void>();
+
+/** Called when a host script registers a table after a diagram was built. */
+export function onMessagesRegistered(listener: (code: string) => void): () => void {
+  registrations.add(listener);
+  return () => {
+    registrations.delete(listener);
+  };
+}
 
 /** A shipped or registered language, else "". A regional code uses its base. */
 export function matchLocale(hint?: string | null): string {
@@ -108,6 +117,7 @@ export function registerMessages(table: Messages): void {
   messages[code] = table;
   if (!LOCALES.includes(code)) LOCALES.push(code);
   localeInfo[code] = { code, name: table.name, dir: table.dir };
+  for (const listener of registrations) listener(code);
 }
 
 /** The name for a picker, without loading the table when it can be avoided. */

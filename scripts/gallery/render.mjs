@@ -31,6 +31,7 @@ const ICONS = {
   check: '<path d="m5 12 5 5L20 7"/>',
   arrowLeft: '<path d="M19 12H5m0 0 6-6m-6 6 6 6"/>',
   arrowRight: '<path d="M5 12h14m0 0-6-6m6 6-6 6"/>',
+  shuffle: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
 };
 
 function icon(name, className = "icon") {
@@ -176,7 +177,9 @@ function filters() {
       <option value="heavy" data-i18n="filter.heavy">Heavy</option>
     </select>
   </label>
+  <button class="button button--quiet" id="random-tree" type="button">${icon("shuffle")}<span data-i18n="filter.random">Random tree</span></button>
   <button class="button button--quiet" id="filter-clear" type="button">${icon("close")}<span data-i18n="filter.clear">Clear</span></button>
+  <div class="tag-filter" id="tag-filter" role="group" aria-label="Filter by tag" data-i18n-aria-label="filter.tags" hidden></div>
 </form>`;
 }
 

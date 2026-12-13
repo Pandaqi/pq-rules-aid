@@ -1,0 +1,269 @@
+/* ---- Interactive host ------------------------------------------------ */
+
+.pq-tree--host {
+  display: flex;
+  flex-direction: column;
+  height: var(--pq-tree-height, 560px);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pq-tree--host.pq-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: auto;
+  max-height: none;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+  background: var(--pq-tree-surface);
+  isolation: isolate;
+}
+
+.pq-tree--host.pq-fullscreen .pq-canvas {
+  touch-action: none;
+}
+
+.pq-stage {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pq-stage.has-detail {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+}
+
+.pq-canvas {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.pq-canvas.is-panning {
+  cursor: grabbing;
+}
+
+.pq-tree--host .pq-canvas svg,
+.pq-tree--host .pq-canvas .pq-tree-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.pq-viewport {
+  transform-origin: 0 0;
+  transition: transform var(--pq-tree-duration) var(--pq-tree-ease);
+}
+
+.pq-viewport.is-smooth {
+  transition-duration: 400ms;
+}
+
+.pq-canvas.is-panning .pq-viewport {
+  transition: none;
+}
+
+.pq-tree[data-motion="reduced"] .pq-viewport,
+.pq-tree[data-motion="none"] .pq-viewport {
+  transition: none;
+}
+
+/* ---- Toolbar ---------------------------------------------------------- */
+
+.pq-tree--host .pq-toolbar {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  margin-bottom: 0.5rem;
+}
+
+.pq-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.pq-toolbar-group + .pq-toolbar-group {
+  padding-inline-start: 0.35rem;
+  border-inline-start: 1px solid var(--pq-tree-panel-border);
+}
+
+.pq-btn,
+.pq-toolbar button,
+.pq-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-width: 2.1rem;
+  min-height: 2.1rem;
+}
+
+.pq-control-icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.pq-control-label {
+  pointer-events: none;
+}
+
+.pq-button--primary,
+.pq-toolbar button.pq-button--primary {
+  background: var(--pq-tree-accent);
+  border-color: var(--pq-tree-accent);
+  color: var(--pq-tree-on-accent);
+}
+
+.pq-button--primary:hover,
+.pq-toolbar button.pq-button--primary:hover {
+  background: var(--pq-tree-accent-strong);
+  border-color: var(--pq-tree-accent-strong);
+}
+
+.pq-toolbar button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--pq-tree-accent) 16%, var(--pq-tree-button-bg));
+}
+
+.pq-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.25rem;
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pq-icon-button .pq-control-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Node and edge states -------------------------------------------- */
+
+.pq-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.pq-node:focus-visible .pq-node-shape,
+.pq-node:focus-visible .pq-node-start-ring {
+  stroke: var(--pq-tree-focus);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+.pq-node.is-hover .pq-node-shape {
+  stroke: var(--pq-tree-accent);
+  stroke-width: 2;
+}
+
+.pq-node.is-selected .pq-node-shape {
+  stroke: var(--pq-tree-accent-strong);
+  stroke-width: 2.5;
+}
+
+.pq-node.is-path .pq-node-shape {
+  stroke: var(--pq-tree-accent);
+  stroke-width: 2.5;
+}
+
+/* Keep text readable; only the shape, ring and media recede. */
+.pq-node.is-dim .pq-node-shape,
+.pq-node.is-dim .pq-node-start-ring,
+.pq-node.is-dim .pq-node-media {
+  opacity: 0.55;
+}
+
+.pq-node.is-dim .pq-node-shape {
+  stroke: var(--pq-tree-node-border);
+}
+
+.pq-node.is-dim .pq-node-text {
+  fill: var(--pq-tree-ink);
+}
+
+.pq-node.is-current .pq-node-shape {
+  stroke: var(--pq-tree-accent-strong);
+  stroke-width: 3.5;
+  animation: pq-current 1.8s var(--pq-tree-ease) infinite;
+}
+
+.pq-node.is-choice .pq-node-shape {
+  stroke-dasharray: 5 3;
+  stroke: var(--pq-tree-accent);
+} 
+
+.pq-node.is-rulebook-active .pq-node-shape {
+  animation: pq-rulebook-flash 0.5s var(--pq-tree-ease) 4;
+}
+
+.is-rulebook-flash {
+  animation: pq-rulebook-heading-flash 0.45s var(--pq-tree-ease) 4;
+}
+
+.pq-edge {
+  transition: opacity var(--pq-tree-duration) var(--pq-tree-ease);
+}
+
+.pq-edge.is-path .pq-edge-path {
+  stroke: var(--pq-tree-accent);
+  stroke-width: 2.5;
+}
+
+.pq-edge.is-path .pq-edge-arrow {
+  fill: var(--pq-tree-accent);
+}
+
+.pq-edge.is-choice .pq-edge-path {
+  stroke: var(--pq-tree-accent);
+  stroke-width: 2;
+}
+
+.pq-edge.is-dim {
+  opacity: 0.3;
+}
+
+.pq-edge-label {
+  pointer-events: all;
+  cursor: pointer;
+  outline: none;
+}
+
+.pq-edge-label-hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.pq-edge-label:focus-visible .pq-edge-label-bg {
+  stroke: var(--pq-tree-focus);
+  stroke-width: 2.5;
+}
+

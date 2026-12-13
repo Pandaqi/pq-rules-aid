@@ -72,6 +72,27 @@ test("the code bundle has no language until a language script registers one", { 
   await page.close();
 });
 
+test("a tree waits for a late language script and refreshes when it arrives", { timeout: 30_000 }, async () => {
+  const page = await browser.newPage();
+  await page.setContent('<!doctype html><div id="tree"></div>');
+  await page.addScriptTag({ path: join(ROOT, "dist/pq-gametrees.global.js") });
+  await page.evaluate(() => {
+    const api = (window as unknown as { PQ_GAMETREES: Api }).PQ_GAMETREES;
+    new api.GameTree(document.querySelector("#tree") as HTMLElement, {
+      text: "Start @start\n  Next @next\n",
+    });
+  });
+  // No table exists yet. The page must stay responsive instead of retrying.
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => document.querySelectorAll(".pq-node").length)).toBe(2);
+
+  await page.addScriptTag({ path: join(ROOT, "dist/pq-gametrees.en.global.js") });
+  await page.waitForFunction(
+    () => document.querySelector(".pq-toolbar")?.getAttribute("aria-label") === "Tree controls",
+  );
+  await page.close();
+});
+
 test("an empty code bundle falls back to the only registered language", { timeout: 30_000 }, async () => {
   const page = await browser.newPage();
   await page.setContent('<!doctype html><div id="tree"></div>');

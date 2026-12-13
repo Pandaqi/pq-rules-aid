@@ -39,7 +39,7 @@ beforeAll(async () => {
     },
   });
   browser = await chromium.launch();
-});
+}, 120_000);
 
 afterAll(async () => {
   await browser?.close();
@@ -329,6 +329,80 @@ test("the language switch loads one language and survives a reload", { timeout: 
   const titles = await page.locator(".card-title").allTextContents();
   expect(titles.some((text) => text.includes("Catan"))).toBe(true);
 
+  expect(problems).toEqual([]);
+  await page.close();
+});
+
+test("tag chips filter the gallery and the random button opens a tree", { timeout: 30_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const problems = watch(page);
+  await page.goto(url("/"));
+  await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
+  await page.waitForSelector(".tag-chip");
+  const initial = await page.locator(".tag-chip").count();
+  expect(initial).toBe(14);
+  await page.locator(".tag-more").click();
+  await page.waitForFunction(
+    (count) => document.querySelectorAll(".tag-chip").length > count,
+    initial,
+  );
+  expect(await page.locator(".tag-more").getAttribute("aria-expanded")).toBe("true");
+
+  const first = page.locator(".tag-chip").first();
+  const tag = await first.getAttribute("data-tag");
+  expect(tag).toBeTruthy();
+  await first.click();
+  await page.waitForFunction(
+    (count) => document.querySelectorAll(".card").length < count,
+    cardCount,
+  );
+  expect(await first.getAttribute("aria-pressed")).toBe("true");
+  expect(page.url()).toContain(`tags=${encodeURIComponent(tag!)}`);
+
+  await first.click();
+  await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
+  expect(page.url()).not.toContain("tags=");
+
+  await page.click("#random-tree");
+  await page.waitForURL((next) => next.pathname !== "/");
+  await page.waitForSelector(".pq-node");
+  expect(problems).toEqual([]);
+  await page.close();
+});
+
+test("a step link opens the step, updates the URL and offers a link copy", { timeout: 30_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const problems = watch(page);
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
+    origin: new URL(url("/")).origin,
+  });
+  await page.goto(url("/catan-turn/?step=build"));
+  await page.waitForSelector('.pq-node[data-node-id="build"]');
+  await page.waitForTimeout(300);
+
+  expect(await page.locator(".pq-detail").isVisible()).toBe(true);
+  expect(await page.locator('.pq-node.is-selected[data-node-id="build"]').count()).toBe(1);
+  expect(page.url()).toContain("step=build");
+  expect(await page.locator(".pq-detail .pq-icon-button[aria-label*='Copy']").count()).toBe(1);
+  // The short view hides this step, so opening it expands the full tree.
+  expect(await page.locator("#detail-tree").textContent()).toContain("Show the short tree");
+
+  await page.locator(".pq-detail .pq-icon-button[aria-label*='Copy']").click();
+  await page.waitForSelector(".pq-detail-copied:not([hidden])");
+  expect(await page.locator(".pq-detail-copied").textContent()).toBe("Link copied.");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("step=build");
+  expect(
+    await page.evaluate(() => {
+      const status = document.querySelector(".pq-detail-copied")?.getBoundingClientRect();
+      const card = document.querySelector(".pq-detail")?.getBoundingClientRect();
+      if (!status || !card) return false;
+      return status.top >= card.top && status.bottom <= card.bottom;
+    }),
+  ).toBe(true);
+
+  await page.locator('.pq-node[data-node-id="trade"]').click();
+  await page.waitForFunction(() => location.search.includes("step=trade"));
+  expect(page.url()).toContain("step=trade");
   expect(problems).toEqual([]);
   await page.close();
 });

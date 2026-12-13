@@ -1,0 +1,354 @@
+/*! Pandaqi Game Trees — gallery shell (MIT). The design language is Pandaqi's, not a custom palette. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--pq-page);
+  color: var(--pq-text);
+  font-family: var(--pq-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--pq-space-2);
+  font-family: var(--pq-font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-family: var(--pq-font-display);
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 var(--pq-space-2);
+  max-width: 62ch;
+}
+
+a {
+  color: var(--pq-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--pq-primary-strong);
+}
+
+code,
+pre {
+  font-family: var(--pq-font-mono);
+  font-size: 0.86rem;
+}
+
+pre {
+  margin: 0;
+  padding: var(--pq-space-3);
+  max-width: 100%;
+  overflow: auto;
+  background: var(--pq-surface-2);
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-md);
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pq-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--pq-primary);
+  color: var(--pq-on-primary);
+}
+
+.muted {
+  color: var(--pq-text-muted);
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: var(--pq-space-3);
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  background: var(--pq-surface);
+  border: 2px solid var(--pq-primary);
+  border-radius: var(--pq-r-sm);
+}
+
+.skip-link:focus {
+  inset-block-start: var(--pq-space-2);
+}
+
+/* ---- Header ------------------------------------------------------------ */
+
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pq-space-2) var(--pq-space-4);
+  max-width: var(--pq-max);
+  margin: 0 auto;
+  padding: var(--pq-space-3) var(--pq-gap);
+  border-bottom: 1px solid var(--pq-border);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--pq-text);
+  font-family: var(--pq-font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark:hover {
+  color: var(--pq-primary-strong);
+}
+
+.wordmark-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--pq-primary);
+  border-radius: var(--pq-r-sm);
+  color: var(--pq-on-primary);
+  font-family: var(--pq-font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pq-space-1) var(--pq-space-3);
+  margin-inline-start: auto;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--pq-text-muted);
+  font-family: var(--pq-font-heading);
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--pq-primary-strong);
+}
+
+.nav-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: 0.25rem;
+}
+
+.nav-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--pq-text-muted);
+}
+
+.nav-select {
+  min-height: 2.4rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-pill);
+  background: var(--pq-surface);
+  color: var(--pq-text-muted);
+  font-family: var(--pq-font-heading);
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-select:hover {
+  background: var(--pq-surface-2);
+  color: var(--pq-text);
+}
+
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: 0 0 auto;
+}
+
+/* ---- Main and shared pieces ------------------------------------------- */
+
+main {
+  display: block;
+  max-width: var(--pq-max);
+  min-width: 0;
+  margin: 0 auto;
+  padding: var(--pq-space-5) var(--pq-gap);
+}
+
+main.narrow {
+  max-width: 44rem;
+}
+
+.eyebrow {
+  margin: 0 0 var(--pq-space-2);
+  color: var(--pq-honey);
+  font-family: var(--pq-font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede {
+  color: var(--pq-text-muted);
+  font-size: 1.08rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pq-space-2);
+  margin-block-end: var(--pq-space-3);
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.7rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--pq-border-strong);
+  border-radius: var(--pq-r-pill);
+  background: var(--pq-surface);
+  color: var(--pq-text);
+  font-family: var(--pq-font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--pq-t-base) var(--pq-ease),
+    border-color var(--pq-t-base) var(--pq-ease),
+    transform var(--pq-t-base) var(--pq-ease);
+}
+
+.button:hover {
+  background: var(--pq-surface-2);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--primary {
+  border-color: var(--pq-primary);
+  background: var(--pq-primary);
+  color: var(--pq-on-primary);
+}
+
+.button--primary:hover {
+  border-color: var(--pq-primary-strong);
+  background: var(--pq-primary-strong);
+  color: var(--pq-on-primary);
+}
+
+.button--accent {
+  border-color: var(--pq-honey);
+  background: var(--pq-honey-soft);
+  color: var(--pq-text);
+}
+
+.button--accent:hover {
+  border-color: var(--pq-honey);
+  background: color-mix(in srgb, var(--pq-honey-soft) 70%, var(--pq-honey));
+}
+
+.button--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--pq-primary-strong);
+}
+
+.button--quiet:hover {
+  background: var(--pq-surface-2);
+}
+
+.button[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--pq-primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.badge,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-pill);
+  background: var(--pq-surface-2);
+  color: var(--pq-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+

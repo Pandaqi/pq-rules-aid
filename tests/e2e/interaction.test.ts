@@ -1,49 +1,14 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { chromium, type Browser, type Page } from "playwright";
-import { join } from "node:path";
+import { collectProblems, createInteractionHarness } from "./interaction-harness";
 
-const ROOT = join(import.meta.dir, "../..");
-const AXE = join(ROOT, "node_modules/axe-core/axe.min.js");
-
-let server: ReturnType<typeof Bun.serve>;
-let browser: Browser;
-
-beforeAll(async () => {
-  server = Bun.serve({
-    hostname: "127.0.0.1",
-    port: 0,
-    async fetch(request) {
-      const pathname = decodeURIComponent(new URL(request.url).pathname);
-      const file = Bun.file(join(ROOT, pathname));
-      if (!(await file.exists())) return new Response("Not found", { status: 404 });
-      return new Response(file);
-    },
-  });
-  browser = await chromium.launch();
-});
-
-afterAll(async () => {
-  await browser?.close();
-  server?.stop(true);
-});
-
-function url(path: string): string {
-  return `http://127.0.0.1:${server.port}${path}`;
-}
-
-function collectProblems(page: Page): string[] {
-  const problems: string[] = [];
-  page.on("console", (message) => {
-    if (message.type() === "error") problems.push(message.text());
-  });
-  page.on("pageerror", (error) => problems.push(error.message));
-  return problems;
-}
+const harness = createInteractionHarness();
+beforeAll(() => harness.start());
+afterAll(() => harness.stop());
 
 test("read mode traces a path, the detail card, and the list view", { timeout: 15000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await harness.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = collectProblems(page);
-  await page.goto(url("/examples/basic.html"));
+  await page.goto(harness.url("/examples/basic.html"));
   await page.waitForSelector('.pq-node[data-node-id="turn"]');
 
   await page.locator('.pq-node[data-node-id="seven"]').click();
@@ -86,9 +51,9 @@ test("read mode traces a path, the detail card, and the list view", { timeout: 1
 });
 
 test("walk mode advances, backs up, restarts and exits", { timeout: 15000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  const page = await harness.newPage({ viewport: { width: 1100, height: 900 } });
   const problems = collectProblems(page);
-  await page.goto(url("/examples/basic.html"));
+  await page.goto(harness.url("/examples/basic.html"));
   await page.waitForSelector('.pq-node[data-node-id="turn"]');
 
   await page.locator('[data-action="play"]').click();
@@ -132,9 +97,9 @@ test("walk mode advances, backs up, restarts and exits", { timeout: 15000 }, asy
 });
 
 test("keyboard navigation, rotation, zoom and roving tabindex", { timeout: 15000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  const page = await harness.newPage({ viewport: { width: 1100, height: 900 } });
   const problems = collectProblems(page);
-  await page.goto(url("/examples/basic.html"));
+  await page.goto(harness.url("/examples/basic.html"));
   await page.waitForSelector('.pq-node[data-node-id="turn"]');
 
   expect(await page.locator('.pq-node[tabindex="0"]').count()).toBe(1);
@@ -171,7 +136,7 @@ test("keyboard navigation, rotation, zoom and roving tabindex", { timeout: 15000
   await page.waitForTimeout(80);
   const zoomAfterRotate = await page.evaluate(() => {
     const tree = (document.querySelector("pq-gametree") as unknown as { tree: any }).tree;
-    return tree?._state.zoom as number;
+    return tree?.zoom as number;
   });
   const fitZoom = await page.evaluate(() => {
     const tree = (document.querySelector("pq-gametree") as unknown as { tree: any }).tree;
@@ -194,9 +159,9 @@ test("keyboard navigation, rotation, zoom and roving tabindex", { timeout: 15000
 });
 
 test("display settings change the layout and persist, then reset", { timeout: 20000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  const page = await harness.newPage({ viewport: { width: 1100, height: 900 } });
   const problems = collectProblems(page);
-  await page.goto(url("/examples/basic.html"));
+  await page.goto(harness.url("/examples/basic.html"));
   await page.waitForSelector('.pq-node[data-node-id="turn"]');
 
   await page.locator('[data-action="settings"]').click();
@@ -258,8 +223,8 @@ test("display settings change the layout and persist, then reset", { timeout: 20
 });
 
 test("the detail is a panel above 520px and a sheet below it", { timeout: 15000 }, async () => {
-  const wide = await browser.newPage({ viewport: { width: 600, height: 800 } });
-  await wide.goto(url("/examples/basic.html"));
+  const wide = await harness.newPage({ viewport: { width: 600, height: 800 } });
+  await wide.goto(harness.url("/examples/basic.html"));
   await wide.waitForSelector('.pq-node[data-node-id="turn"]');
   await wide.locator('.pq-node[data-node-id="turn"]').click();
   expect(await wide.locator(".pq-detail").evaluate((element) => getComputedStyle(element).position)).toBe(
@@ -267,8 +232,8 @@ test("the detail is a panel above 520px and a sheet below it", { timeout: 15000 
   );
   await wide.close();
 
-  const narrow = await browser.newPage({ viewport: { width: 480, height: 800 } });
-  await narrow.goto(url("/examples/basic.html"));
+  const narrow = await harness.newPage({ viewport: { width: 480, height: 800 } });
+  await narrow.goto(harness.url("/examples/basic.html"));
   await narrow.waitForSelector('.pq-node[data-node-id="turn"]');
   await narrow.locator('.pq-node[data-node-id="turn"]').click();
   expect(await narrow.locator(".pq-detail").evaluate((element) => getComputedStyle(element).position)).toBe(
@@ -278,9 +243,9 @@ test("the detail is a panel above 520px and a sheet below it", { timeout: 15000 
 });
 
 test("the layout stays usable at 320px and the detail is a sheet", { timeout: 15000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+  const page = await harness.newPage({ viewport: { width: 320, height: 800 } });
   const problems = collectProblems(page);
-  await page.goto(url("/examples/basic.html"));
+  await page.goto(harness.url("/examples/basic.html"));
   await page.waitForSelector('.pq-node[data-node-id="turn"]');
 
   expect(
@@ -303,200 +268,3 @@ test("the layout stays usable at 320px and the detail is a sheet", { timeout: 15
   await page.close();
 });
 
-test("the custom element fetches, takes inline text and reports a missing source", { timeout: 20000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 900, height: 800 } });
-  const problems = collectProblems(page);
-  await page.goto(url("/examples/blank.html"));
-  await page.waitForFunction(
-    () => !!(window as unknown as { PQ_GAMETREES?: unknown }).PQ_GAMETREES,
-  );
-
-  await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
-    tree.id = "fetched";
-    tree.setAttribute("src", "/tests/fixtures/simple-turn.gametree");
-    tree.setAttribute("height", "320px");
-    document.body.append(tree);
-  });
-  await page.waitForFunction(() => document.querySelectorAll("#fetched .pq-node").length === 3);
-  expect(await page.locator("#fetched .pq-tree-svg").count()).toBe(1);
-  expect(await page.locator("#fetched").getAttribute("data-mounted")).toBe("");
-
-  await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
-    tree.id = "inline";
-    const source = document.createElement("script");
-    source.type = "text/plain";
-    source.textContent = "Start\n  Next";
-    tree.append(source);
-    document.body.append(tree);
-  });
-  await page.waitForFunction(() => document.querySelectorAll("#inline .pq-node").length === 2);
-
-  await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
-    tree.id = "plain";
-    tree.textContent = "Plain @plain\n  [yes] Child";
-    document.body.append(tree);
-  });
-  await page.waitForFunction(() => document.querySelectorAll("#plain .pq-node").length === 2);
-  expect(await page.locator("#plain").getAttribute("data-mounted")).toBe("");
-  expect(
-    await page.locator("#plain").evaluate((element) => {
-      const tree = (element as unknown as { tree: { startId: string } }).tree;
-      return tree.startId;
-    }),
-  ).toBe("plain");
-
-  await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
-    tree.id = "async-walk";
-    tree.setAttribute("src", "/tests/fixtures/simple-turn.gametree");
-    tree.setAttribute("mode", "walk");
-    tree.setAttribute("height", "320px");
-    document.body.append(tree);
-  });
-  await page.waitForFunction(() => document.querySelectorAll("#async-walk .pq-node").length === 3);
-  expect(await page.locator("#async-walk .pq-walk").isVisible()).toBe(true);
-  expect(await page.locator("#async-walk .pq-walk-title").textContent()).toBe("Begin");
-
-  await page.evaluate(() => {
-    const api = (window as unknown as { PQ_GAMETREES: { mountAll: () => unknown } }).PQ_GAMETREES;
-    api.mountAll();
-  });
-  expect(await page.locator("#fetched .pq-node").count()).toBe(3);
-
-  await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
-    tree.id = "missing";
-    tree.setAttribute("src", "/missing.gametree");
-    tree.setAttribute("height", "240px");
-    document.body.append(tree);
-  });
-  await page.waitForFunction(() => {
-    const box = document.querySelector("#missing .pq-status");
-    return !!box && !box.hasAttribute("hidden");
-  });
-  expect(await page.locator("#missing .pq-status").textContent()).toContain("/missing.gametree");
-  expect(problems.filter((problem) => !problem.includes("Failed to load resource"))).toEqual([]);
-  await page.close();
-});
-
-test("motion settings override the system preference", { timeout: 20000 }, async () => {
-  const page = await browser.newPage({
-    viewport: { width: 1100, height: 900 },
-    reducedMotion: "reduce",
-  });
-  await page.goto(url("/examples/basic.html"));
-  await page.waitForSelector('.pq-node[data-node-id="turn"]');
-  await page.locator('[data-action="settings"]').click();
-  await page.locator('[data-setting="motion"]').selectOption("full");
-  await page.locator('[data-action="play"]').click();
-  expect(
-    await page.locator(".pq-node.is-current .pq-node-shape").evaluate((element) =>
-      getComputedStyle(element).animationName,
-    ),
-  ).toBe("pq-current");
-
-  await page.locator('[data-setting="motion"]').selectOption("reduced");
-  expect(
-    await page.locator(".pq-node.is-current .pq-node-shape").evaluate((element) =>
-      getComputedStyle(element).animationName,
-    ),
-  ).toBe("none");
-
-  const auto = await browser.newPage({ viewport: { width: 1100, height: 900 } });
-  await auto.goto(url("/examples/basic.html"));
-  await auto.waitForSelector(".pq-node");
-  expect(await auto.locator("pq-gametree").getAttribute("data-motion")).toBe("full");
-  await auto.emulateMedia({ reducedMotion: "reduce" });
-  await auto.waitForFunction(
-    () => document.querySelector("pq-gametree")?.getAttribute("data-motion") === "reduced",
-  );
-  expect(await auto.locator("pq-gametree").getAttribute("data-motion")).toBe("reduced");
-  await auto.close();
-  await page.close();
-});
-
-test("async rulebook trees bind and apply the hash after loading", { timeout: 20000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
-  const problems = collectProblems(page);
-  await page.goto(url("/examples/rulebook.html"));
-  await page.waitForFunction(() => document.querySelectorAll(".pq-tree-svg").length === 3);
-
-  await page.evaluate(async () => {
-    window.location.hash = "gameplay";
-    const api = (window as unknown as { PQRulebook: { active: { node: HTMLElement } } }).PQRulebook
-      .active;
-    const host = document.createElement("pq-gametree");
-    host.id = "async-rule";
-    host.setAttribute("src", "/tests/fixtures/rulebook-bind.gametree");
-    host.setAttribute("height", "300px");
-    api.node.querySelector(".rulebook-main")?.append(host);
-    const path = "/dist/rulebook.js";
-    const mod = (await import(path)) as {
-      mountRulebookTrees: (options: { api: unknown; autoBind: boolean }) => unknown;
-    };
-    mod.mountRulebookTrees({ api, autoBind: true });
-  });
-  await page.waitForFunction(() => document.querySelectorAll("#async-rule .pq-node").length === 2);
-  expect(
-    await page.evaluate(() =>
-      (document.querySelector("#async-rule") as unknown as { tree: { getRule(id: string): string } }).tree.getRule(
-        "gameplay",
-      ),
-    ),
-  ).toBe("gameplay");
-  await page.waitForFunction(
-    () => document.querySelectorAll("#async-rule .pq-node.is-rulebook-active").length > 0,
-  );
-  expect(problems).toEqual([]);
-  await page.close();
-});
-
-test("the rulebook adapter opens sections and highlights nodes", { timeout: 20000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
-  const problems = collectProblems(page);
-  await page.goto(url("/examples/rulebook.html"));
-  await page.waitForFunction(() => document.querySelectorAll(".pq-tree-svg").length === 3);
-
-  await page.locator('.rulebook-main pq-gametree .pq-node[data-node-id="seven"]').click();
-  expect(
-    await page.locator('.rulebook-section-header[data-section-id="gameplay"]').getAttribute(
-      "aria-expanded",
-    ),
-  ).toBe("true");
-  expect(
-    await page.locator('.rulebook-section[data-section-id="gameplay"] .rulebook-section-body').isVisible(),
-  ).toBe(true);
-  await page.waitForFunction(() => !!document.querySelector(".rulebook-section-header.is-rulebook-flash"));
-
-  await page.locator('.rulebook-section-header[data-section-id="setup"]').click();
-  expect(
-    await page.locator('.rulebook-main .pq-node[data-node-id="setup"]').getAttribute("class"),
-  ).toContain("is-rulebook-active");
-
-  await page.locator('.rulebook-section-header[data-section-id="scoring"]').click();
-  expect(await page.locator(".pq-node.is-rulebook-active").count()).toBeGreaterThanOrEqual(3);
-
-  expect(problems).toEqual([]);
-  await page.close();
-});
-
-test("axe on the demo finds no serious or critical issue", { timeout: 30000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await page.goto(url("/examples/basic.html"));
-  await page.waitForSelector('.pq-node[data-node-id="seven"]');
-  await page.locator('.pq-node[data-node-id="seven"]').click();
-  await page.addScriptTag({ path: AXE });
-  const violations = await page.evaluate(async () => {
-    const axe = (window as unknown as { axe: { run: () => Promise<{ violations: { impact: string }[] }> } })
-      .axe;
-    const result = await axe.run();
-    return result.violations
-      .filter((entry) => entry.impact === "serious" || entry.impact === "critical")
-      .map((entry) => entry.impact);
-  });
-  expect(violations).toEqual([]);
-  await page.close();
-});

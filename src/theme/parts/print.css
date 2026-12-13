@@ -1,0 +1,62 @@
+/* ---- Print ------------------------------------------------------------- */
+
+/*
+ * One page per tree in v1. The helper injects @page and sets the SVG width in
+ * mm; this block forces the palette, removes shadows and hides the chrome.
+ */
+@media print {
+  .pq-tree,
+  .pq-tree[data-theme] {
+    --pq-tree-surface: #fff;
+    --pq-tree-surface-2: #fff;
+    --pq-tree-ink: #000;
+    --pq-tree-muted: #000;
+    --pq-tree-node-bg: #fff;
+    --pq-tree-node-border: #000;
+    --pq-tree-node-border-strong: #000;
+    --pq-tree-node-shadow: none;
+    --pq-tree-decision-bg: #fff;
+    --pq-tree-decision-border: #000;
+    --pq-tree-end-bg: #fff;
+    --pq-tree-end-border: #000;
+    --pq-tree-media-bg: #fff;
+    --pq-tree-edge: #000;
+    --pq-tree-edge-muted: #000;
+    --pq-tree-label-bg: #fff;
+    --pq-tree-label-border: #000;
+    --pq-tree-group-bg: transparent;
+    --pq-tree-group-border: #000;
+    --pq-tree-group-ink: #000;
+    --pq-tree-toolbar-bg: #fff;
+    --pq-tree-toolbar-ink: #000;
+    --pq-tree-panel-bg: #fff;
+    --pq-tree-panel-border: #000;
+    --pq-tree-panel-ink: #000;
+  }
+
+  .pq-tree .pq-toolbar,
+  .pq-tree .pq-panel,
+  .pq-tree .pq-print-hint {
+    display: none !important;
+  }
+
+  .pq-tree .pq-node-shape {
+    filter: none;
+  }
+
+  .pq-tree .pq-node-bg-image,
+  .pq-tree .pq-node-overlay {
+    display: none;
+  }
+
+  .pq-tree svg {
+    max-width: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pq-tree.pq-printing {
+    padding: 0;
+  }
+}
+

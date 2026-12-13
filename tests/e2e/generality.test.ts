@@ -22,7 +22,7 @@ let browser: Browser;
 let origin = "";
 
 beforeAll(async () => {
-  if (!existsSync(join(ROOT, "dist/core.js"))) {
+  if (!existsSync(join(ROOT, "dist/entries/core.js"))) {
     const build = Bun.spawnSync(["bun", "run", "build"], {
       cwd: ROOT,
       stdout: "inherit",
@@ -299,10 +299,10 @@ test("all three demos fit a 360 px screen without horizontal scroll", async () =
 });
 
 test("the core bundle stays small and carries no game parser", () => {
-  const core = readFileSync(join(ROOT, "dist/core.js"));
-  const index = readFileSync(join(ROOT, "dist/index.js"));
-  console.log(`dist/core.js ${(gzipSync(core).byteLength / 1024).toFixed(1)} KB gzipped`);
-  console.log(`dist/index.js ${(gzipSync(index).byteLength / 1024).toFixed(1)} KB gzipped`);
+  const core = readFileSync(join(ROOT, "dist/entries/core.js"));
+  const index = readFileSync(join(ROOT, "dist/entries/index.js"));
+  console.log(`dist/entries/core.js ${(gzipSync(core).byteLength / 1024).toFixed(1)} KB gzipped`);
+  console.log(`dist/entries/index.js ${(gzipSync(index).byteLength / 1024).toFixed(1)} KB gzipped`);
   const text = core.toString("utf8");
   for (const word of ["GameTree", "gameTreePreset", "enableEditing", "mountRulebookTrees"]) {
     expect(text.includes(word)).toBe(false);

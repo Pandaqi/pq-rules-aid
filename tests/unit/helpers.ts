@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import type { Diagnostic, GraphDoc } from "../../src/model/types";
 
 const FIXTURES = join(import.meta.dir, "../fixtures");
@@ -11,6 +11,14 @@ export function fixture(name: string): string {
 
 export function template(name: string): string {
   return readFileSync(join(TEMPLATES, name), "utf8");
+}
+
+/** Read a CSS manifest with its parts inlined, as the build does. */
+export function cssFile(name: string): string {
+  const file = join(import.meta.dir, "../..", name);
+  return readFileSync(file, "utf8").replace(/@import\s+["']([^"']+)["'];?/g, (_match, part) =>
+    readFileSync(join(dirname(file), part), "utf8"),
+  );
 }
 
 export function codes(diagnostics: Diagnostic[]): string[] {
@@ -61,17 +69,17 @@ export function graphOf(doc: GraphDoc) {
 }
 
 export const VALID_FIXTURES = [
-  "simple-turn.gametree",
-  "branch-loop.gametree",
-  "headings-turn.gametree.md",
-  "headings-merge.gametree.md",
-  "second-root.gametree",
-  "tabs-mixed.gametree",
-  "attrs.gametree",
-  "media.gametree",
-  "edge-styles.gametree",
-  "deep-headings.gametree.md",
-  "wide.gametree",
+  "trees/simple-turn.gametree",
+  "trees/branch-loop.gametree",
+  "headings/headings-turn.gametree.md",
+  "headings/headings-merge.gametree.md",
+  "trees/second-root.gametree",
+  "trees/tabs-mixed.gametree",
+  "trees/attrs.gametree",
+  "trees/media.gametree",
+  "styles/edge-styles.gametree",
+  "headings/deep-headings.gametree.md",
+  "trees/wide.gametree",
 ] as const;
 
 export const VALID_TEMPLATES = [

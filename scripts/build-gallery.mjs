@@ -7,6 +7,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { gzipSync } from "node:zlib";
+import { writeCss } from "./css.mjs";
 import { buildManifest, GALLERY_DIR } from "./gallery/manifest.mjs";
 import {
   render404,
@@ -68,7 +69,11 @@ for (const [from, to] of assets) {
     console.error(`Missing asset: ${from}`);
     process.exit(1);
   }
-  cpSync(source, join(out, to));
+  if (from.endsWith("style.css")) {
+    writeCss(source, join(out, to));
+  } else {
+    cpSync(source, join(out, to));
+  }
 }
 
 // ---- raw trees ------------------------------------------------------------

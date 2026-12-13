@@ -65,6 +65,8 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 | `showStart` | boolean | `true` |
 | `measure` | `Measure` | canvas text measure |
 | `onNodeClick` | `(node) => void` | none |
+| `step` | `NodeId` | none. Open this step on the first real document |
+| `linkForNode` | `(id) => string` | none. Adds a copy-link button to the detail card |
 | `persist` | boolean | `true` |
 | `silentErrors` | boolean | `false` |
 | `settingsKey` | string | `src`, else a text hash |
@@ -97,6 +99,7 @@ The display panel writes the same values into `ViewSettings`.
 | `setLayoutOptions(patch)` | Change layout metrics |
 | `setSettings(patch)`, `resetSettings()` | Change display settings. They persist |
 | `select(id or null)` | Select a node |
+| `openStep(id)` | Select a step from a link. A hidden step opens the full tree |
 | `fit({ maxScale?, minScale? })` | Fit the tree to the canvas |
 | `play(from?)`, `stop()` | Walk mode |
 | `print()` | Print the page with `pq-printing` |
@@ -151,6 +154,7 @@ const offChange = tree.on("change", ({ doc, diagnostics }) => {})
 | Event | Payload |
 | --- | --- |
 | `nodeclick` | `{ node }` |
+| `select` | `{ node }`, or `{ node: null }` when the selection clears |
 | `walkstep` | `{ node, edge?, path }` |
 | `walkend` | `{ node, path }` |
 | `change` | `{ doc, diagnostics }` |
@@ -160,6 +164,31 @@ const offChange = tree.on("change", ({ doc, diagnostics }) => {})
 | `ruleclick` | `{ rule, node? }` |
 
 `setDoc` also sends a DOM event `pq:doc` on the host with `{ doc, diagnostics }`.
+
+## Step links
+
+A host can link to one step. The tree selects it, opens the full tree when the
+short view hides it, and centres it.
+
+```ts
+const link = (id: string) => `${location.origin}${location.pathname}?step=${id}`
+
+const tree = new GameTree(host, {
+  text,
+  step: new URLSearchParams(location.search).get("step") ?? undefined,
+  linkForNode: link,
+})
+
+tree.on("select", ({ node }) => {
+  const url = new URL(location.href)
+  if (node) url.searchParams.set("step", node.id)
+  else url.searchParams.delete("step")
+  history.replaceState(null, "", url)
+})
+```
+
+With `linkForNode`, the detail card shows a copy-link button. `openStep(id)`
+does the same from code, for example on a `popstate` event.
 
 ## Editor
 
