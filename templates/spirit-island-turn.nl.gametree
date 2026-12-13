@@ -1,0 +1,31 @@
+---
+title: "Spirit Island"
+slug: spirit-island-turn
+format: outline
+start: growth
+theme: pandaqi
+direction: down
+players: 1-4
+time: 120
+complexity: heavy
+tags: coöperatief, strategie
+source: https://greaterthangames.com/product/spirit-island/
+---
+
+Geestenfase: kies een groeioptie @growth
+  Krijg energie, kaarten of aanwezigheid @gain
+    Plaats aanwezigheid op het eiland @presence
+      Dat geeft meer energie en kaarten om te spelen --> @powers
+  Kies en betaal voor krachtkaarten @powers
+    Snelle krachten werken meteen @fast
+      Trage krachten wachten op de indringerfase --> @invaders
+  Indringerfase @invaders
+    Verwoest, bouw en verken @invade
+      Verdedig, vernietig of verdrijf indringers @defend
+        Het land verloedert als je het niet verdedigt --> @fear
+  Controleer vrees en de winvoorwaarde @fear
+    Alle steden vernietigd of vreesstapel leeg? @win
+      [Ja] De geesten winnen --> @stop
+      [Nee] De volgende geestenfase begint --> @growth
+  Spel voorbij @stop
+    [Nieuw spel] --> @growth

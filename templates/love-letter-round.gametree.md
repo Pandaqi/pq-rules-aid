@@ -1,5 +1,5 @@
 ---
-title: "Love Letter: one round"
+title: "Love Letter"
 slug: love-letter-round
 format: headings
 start: turn

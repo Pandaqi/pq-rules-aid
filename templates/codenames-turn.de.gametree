@@ -1,0 +1,31 @@
+---
+title: "Codenames"
+slug: codenames-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-8
+time: 20
+complexity: light
+tags: partyspiel, wörter
+source: https://boardgamegeek.com/boardgame/178900/codenames
+---
+
+Der Geheimdienstchef gibt einen Hinweis @clue
+  Sage ein Wort und eine Zahl @say
+    Das Team darf bis zu dieser Zahl plus eins raten @guess
+      Welches Wort? @word
+        [Unser Agent] Decke es ab und rate weiter oder höre auf --> @again
+        [Unbeteiligter] Beende den Zug --> @end
+        [Ihr Agent] Beende den Zug, sie sind näher dran --> @end
+        [Attentäter] Das andere Team gewinnt --> @stop
+  Noch einmal raten? @again
+    [Ja] --> @word
+    [Nein] Beende den Zug --> @end
+  Beende den Zug @end
+    Alle unsere Agenten abgedeckt? @win
+      [Ja] Wir gewinnen --> @stop
+      [Nein] Der andere Geheimdienstchef gibt einen Hinweis --> @clue
+  Spiel vorbei @stop
+    [Neues Spiel] --> @clue

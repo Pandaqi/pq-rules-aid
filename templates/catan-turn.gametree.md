@@ -1,5 +1,5 @@
 ---
-title: "Catan: one turn in Markdown"
+title: "Catan"
 slug: catan-turn-markdown
 format: headings
 start: turn

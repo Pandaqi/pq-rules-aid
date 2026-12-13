@@ -1,0 +1,35 @@
+---
+title: "Les Charlatans de Belcastel"
+slug: quacks-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: construction de sac, risque
+source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
+---
+
+Pioche un ingrédient de ton sac @draw
+  Ajoute sa valeur à ton chaudron @cauldron
+    Le total dépasse sept ? @boom
+      [Oui] Ton chaudron explose ; arrête de piocher --> @buy
+      [Non] Garde l'ingrédient et choisis encore --> @choice
+  Piocher encore ? @choice
+    [Oui] --> @draw
+    [Non] Arrête et compte --> @buy
+  Achète des ingrédients @buy
+    Dépense des pièces pour de nouvelles tuiles @shop
+      Place-les dans ton sac pour la manche suivante --> @end
+  Termine ton tour @end
+    Chaque joueur a brassé ? @round
+      [Oui] Compte la manche et révèle la carte de la voyante --> @next
+      [Non] Le joueur suivant pioche --> @draw
+  Fin de manche @next
+    Neuvième manche terminée ? @over
+      [Oui] Le meilleur score gagne --> @stop
+      [Non] --> @draw
+  Fin de partie @stop
+    [Nouvelle partie] --> @draw

@@ -1,0 +1,29 @@
+---
+title: "Wavelength"
+slug: wavelength-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 3-12
+time: 30
+complexity: light
+tags: engaño, adivinanzas, fiesta
+source: https://www.wavelength.zone/
+---
+
+El médium roba un objetivo y un espectro @clue
+  Da una pista @say
+    Tu equipo gira el dial hacia el objetivo @dial
+      Cuanto más cerca, más puntos: cuatro en el centro, dos en el borde @score
+        El otro equipo puede adivinar --> @guess
+  El otro equipo puede adivinar izquierda o derecha @guess
+    ¿Lado correcto? @side
+      [sí] Se llevan un punto extra --> @check
+      [no] Sin extra --> @check
+  Comprueba la puntuación @check
+    ¿El primer equipo en llegar a diez? @over
+      [sí] Ganan --> @stop
+      [no] El otro equipo juega su turno --> @clue
+  Fin de la partida @stop
+    [Nueva partida] --> @clue

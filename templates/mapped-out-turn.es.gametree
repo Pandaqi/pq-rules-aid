@@ -1,0 +1,32 @@
+---
+title: "Mapped Out"
+slug: mapped-out-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-5
+time: 30
+complexity: medium
+tags: tablero, pandaqi, loseta
+source: https://pandaqi.com/mapped-out/
+---
+
+Juega una loseta de mapa @play
+  Colócala en el mapa compartido @place
+    Resuelve la acción de colocación de la loseta @action
+      [Revelar] Revela una carta de movimiento --> @draw
+      [Cambiar] Cambia una carta de movimiento por otra --> @draw
+      [Estudiar] Mira varias cartas de movimiento --> @draw
+  Roba una loseta nueva @draw
+    ¿Se han revelado las ocho cartas de movimiento o se acaban las losetas? @over
+      [Sí] Termina la fase de mapa --> @walk
+      [No] El siguiente jugador coloca una loseta --> @play
+  Recorre tu fila de movimiento de izquierda a derecha @walk
+    Encuentra el tipo de pez que más has visitado @fish
+      Las visitas repetidas no cuentan --> @score
+  Puntúa ese tipo de pez @score
+    Un punto por cada pez de ese tipo --> @winner
+      Gana la puntuación más alta --> @winner
+  Fin de la partida @winner
+    [Nueva partida] --> @play

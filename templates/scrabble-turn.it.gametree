@@ -1,0 +1,34 @@
+---
+title: "Scrabble"
+slug: scrabble-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: medium
+tags: parole, famiglia
+source: https://en.wikipedia.org/wiki/Scrabble
+---
+
+Gioca una parola dal tuo rastrello @play
+  Deve collegarsi a una parola sul tabellone @connect
+    Un altro giocatore la mette in dubbio? @challenge
+      [Sì] Controlla il dizionario --> @check
+      [No] Punteggia la parola --> @score
+  Controlla il dizionario @check
+    È valida? @valid
+      [Sì] Chi ha dubitato perde un turno --> @score
+      [No] Perdi un turno e riprendi le tessere --> @end
+  Punteggia la parola @score
+    Somma i valori delle lettere e i bonus delle caselle @points
+      Usi tutte e sette le tessere? Aggiungi 50 --> @end
+  Termina il tuo turno @end
+    Pesca fino ad avere sette tessere @draw
+      Sacco vuoto e un giocatore ha usato tutte le tessere? @bag
+        [Sì] La partita finisce --> @final
+        [No] Il prossimo giocatore gioca --> @play
+  Punteggi finali @final
+    Sottrai le tessere rimaste in mano @win
+      Vince il punteggio più alto --> @win

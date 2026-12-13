@@ -1,0 +1,31 @@
+---
+title: "D&D 5e"
+slug: dnd-5e-combat-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-7
+time: 60
+complexity: heavy
+tags: gevecht, rpg
+source: https://dnd.wizards.com/
+---
+
+Je beurt begint @turn {note: "Een wezen op 0 hitpunten doet dodereddingsworpen: drie successen of mislukkingen."}
+  Beweeg tot je snelheid @move
+    Doe één actie @action
+      [Aanvallen] Rol om te raken --> @attack
+      [Een spreuk uitspreken] Los de spreuk op --> @spell
+      [Sprinten, Terugtrekken, Verbergen, Helpen of Voorbereiden] Gebruik de actie --> @bonus
+  Aanvallen @attack
+    Versla je de pantserklasse van het doelwit? @hit
+      [Ja] Rol schade --> @bonus
+      [Nee] De aanval mist --> @bonus
+  Spreek een spreuk uit @spell
+    Vraagt de spreuk om een redding? @save
+      [Ja] Het doelwit redt voor de helft of geen effect --> @bonus
+      [Nee] Los het volledige effect op --> @bonus
+  Doe een bonusactie, als je er een hebt @bonus
+    Beëindig je beurt @end
+      [Volgende in initiatief] --> @turn

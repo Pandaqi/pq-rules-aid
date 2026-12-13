@@ -1,0 +1,31 @@
+---
+title: "Waterfall"
+slug: waterfall-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, riesgo, loseta
+source: https://pandaqi.com/waterfall/
+---
+
+Juega cualquier número de cartas de la mano @play
+  Sus números suman tu distancia de caída @sum
+    Por cada casilla, elige abajo a la izquierda o abajo a la derecha @fall
+      Ejecuta la loseta en la que caes --> @tile
+  Ejecuta la loseta @tile
+    [Vacía] Sal de la cascada y vuelve arriba --> @end
+    [Gema] Puedes guardarla para más tarde --> @score
+    [Ocupada] No puedes entrar salvo que las dos opciones estén bloqueadas --> @fall
+  Puntúa desde tu mano @score
+    Guarda hasta 2 losetas de la mano que coincidan con una gema visitada @bank
+      Sus valores puntúan al final --> @end
+  Termina tu turno @end
+    ¿El mazo está vacío o hay 20 losetas colocadas? @over
+      [sí] Suma los valores de tus losetas puntuadas --> @final
+      [no] El siguiente jugador juega cartas --> @play
+  Gana la puntuación más alta @final
+    [Nueva partida] --> @play

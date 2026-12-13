@@ -1,0 +1,35 @@
+---
+title: "Skull"
+slug: skull-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 3-6
+time: 20
+complexity: light
+tags: engaño, fiesta
+source: https://boardgamegeek.com/boardgame/92415/skull
+---
+
+Coloca un disco boca abajo @place
+  Todos los demás colocan también un disco @others
+    Empieza la puja inicial @bid
+      La puja más alta gana el derecho a voltear @flip
+        Voltea esa cantidad de discos, empezando por tu pila @attempt
+          ¿Una calavera? @skull
+            [sí] Pierdes un disco --> @lose
+            [no] ¿Has volteado todos los discos? @done
+              [sí] Ganas la ronda --> @win
+              [no] Voltea otro disco --> @attempt
+  Gana la ronda @win
+    ¿Dos rondas ganadas? @over
+      [sí] Ganas la partida --> @stop
+      [no] Empieza la siguiente ronda --> @place
+  Pierde un disco @lose
+    Elige uno de tus discos para descartarlo @discard
+      ¿Te quedas sin discos? @out
+        [sí] Quedas eliminado --> @stop
+        [no] Empieza la siguiente ronda --> @place
+  Fin de la partida @stop
+    [Nueva partida] --> @place

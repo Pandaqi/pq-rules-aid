@@ -1,0 +1,36 @@
+---
+title: "Decrypto"
+slug: decrypto-round
+format: outline
+start: code
+theme: pandaqi
+direction: down
+players: 3-8
+time: 30
+complexity: medium
+tags: deductie, feest
+source: https://www.scorpionmasque.com/
+---
+
+De aanwijzinggever schrijft een code van drie getallen @code
+  Geef drie aanwijzingen voor die sleutelwoorden @clues
+    Je team raadt de code @teamguess
+      Juiste volgorde? @right
+        [Ja] Geen token --> @intercept
+        [Nee] Pak een miscommunicatietoken --> @intercept
+  Het andere team mag onderscheppen @intercept
+    Proberen ze het? @try
+      [Ja] Ze noemen hun gok @theirs
+        Klopt het? @caught
+          [Ja] Ze pakken een onderscheppingstoken --> @check
+          [Nee] Er gebeurt niets --> @check
+      [Nee] --> @check
+  Controleer de tokens @check
+    Twee onderscheppingstokens? @win
+      [Ja] Dat team wint --> @stop
+    Twee miscommunicatietokens? @lose
+      [Ja] Dat team verliest --> @stop
+    Nog geen einde? @next
+      [Ja] Geef de beurt aan de volgende aanwijzinggever --> @code
+  Einde spel @stop
+    [Nieuw spel] --> @code

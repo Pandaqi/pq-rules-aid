@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
@@ -43,15 +43,38 @@ await bundle(
     "src/rulebook.ts",
     "src/global.ts",
   ],
-  {},
+  // One chunk per lazy message table, so a page ships only the languages it loads.
+  { splitting: true },
 );
 
-// The script-tag bundle: one global object, no module loader needed.
+// The script-tag bundle: one global object, no module loader needed. It ships
+// English only; one small script per other language registers its table.
+const englishOnlyLocales = {
+  name: "english-only-locales",
+  setup(build) {
+    build.onResolve({ filter: /(^|\/)registry$/ }, () => ({
+      path: join(root, "src/i18n/registry.global.ts"),
+    }));
+  },
+};
+
 await bundle(["src/global.ts"], {
   naming: "pq-gametrees.global.[ext]",
   format: "iife",
   globalName: "PQ_GAMETREES",
+  plugins: [englishOnlyLocales],
 });
+
+const localeCodes = readdirSync(join(root, "src/i18n/messages"))
+  .filter((file) => /^[a-z]{2}\.ts$/.test(file))
+  .map((file) => file.slice(0, 2))
+  .filter((code) => code !== "en");
+for (const code of localeCodes) {
+  await bundle([`src/i18n/global/${code}.ts`], {
+    naming: `pq-gametrees.${code}.global.[ext]`,
+    format: "iife",
+  });
+}
 
 cpSync(join(root, "src/theme/style.css"), join(root, "dist/style.css"));
 if (existsSync(join(root, "hugo"))) {

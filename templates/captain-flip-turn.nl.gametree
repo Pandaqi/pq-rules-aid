@@ -1,0 +1,32 @@
+---
+title: "Captain Flip"
+slug: captain-flip-turn
+format: outline
+start: flip
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: geheugen, pandaqi, tegel
+source: https://pandaqi.com/captain-flip/
+---
+
+Draai één tegel om @flip
+  Welke kant ligt boven? @side
+    [Hart] Voer de hartactie uit --> @action
+    [Schedel] Voer de schedelactie uit --> @action
+  Los de actie op @action
+    Scoor een omgedraaide tegel? @score
+      [Ja] Verplaats hem naar je scorestapel --> @refill
+      [Nee] Laat hem op de kaart liggen --> @clear
+  Vul het gat met een open tegel @refill
+    Een volle open rij of kolom? @clear
+      [Ja] Ruim hem op en vul met omgedraaide tegels --> @end
+      [Nee] --> @end
+  Beëindig je beurt @end
+    Is de kaart leeg? @empty
+      [Ja] Voeg elke tegel uit je scorestapel toe --> @winner
+      [Nee] De volgende speler draait om --> @flip
+  Hoogste score wint @winner
+    [Nieuw spel] --> @flip

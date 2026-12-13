@@ -1,0 +1,31 @@
+---
+title: "Escape Room"
+slug: escape-room-turn
+format: outline
+start: read
+theme: pandaqi
+direction: down
+players: 2-6
+time: 60
+complexity: medium
+tags: partyspiel, echtzeit
+source: https://buddy.pandaqi.com/template/escape-room/
+---
+
+Lies die Einleitung und die Regeln @read
+  Starte den Timer @timer
+    Durchsuche den Raum @search
+      Öffne ein Schloss oder einen Behälter @lock
+        Einen Code oder Schlüssel gefunden? @found
+          [Ja] Öffne ihn und nimm, was drin ist --> @puzzle
+          [Nein] Suche woanders --> @search
+  Löse das Haupträtsel @puzzle
+    Brauchst du einen Hinweis? @hint
+      [Ja] Nimm einen Hinweis und bekomme eine Zeitstrafe --> @solve
+      [Nein] --> @solve
+  Gib die endgültige Antwort ein @solve
+    Richtig? @correct
+      [Ja] Entkomme, bevor der Timer abläuft --> @stop
+      [Nein] Arbeitet weiter --> @search
+  Die Zeit ist um @stop
+    [Neuer Raum] --> @read

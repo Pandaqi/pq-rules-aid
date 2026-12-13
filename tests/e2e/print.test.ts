@@ -97,8 +97,9 @@ test("Catan and Wingspan print on one A4 page without losing nodes", { timeout: 
       // A4 is 210 x 297 mm; printTree reserves 10 mm margins.
       expect(printed.mmW).toBeGreaterThan(20);
       expect(printed.mmH).toBeGreaterThan(20);
-      expect(printed.mmW).toBeLessThanOrEqual(190.5);
-      expect(printed.mmH).toBeLessThanOrEqual(277.5);
+      // Landscape trees turn the page: the short side still fits 190.5 mm.
+      expect(Math.min(printed.mmW, printed.mmH)).toBeLessThanOrEqual(190.5);
+      expect(Math.max(printed.mmW, printed.mmH)).toBeLessThanOrEqual(277.5);
       const pdf = await page.pdf({ printBackground: true, preferCSSPageSize: true });
       expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
       expect(pageCount(pdf)).toBe(1);

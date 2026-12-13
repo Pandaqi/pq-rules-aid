@@ -1,0 +1,37 @@
+---
+title: "Hasty Accusations"
+slug: hasty-accusations-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-7
+time: 30
+complexity: medium
+tags: blefe, cartas, dedução, pandaqi
+source: https://pandaqi.com/hasty-accusations/
+---
+
+Jogue cartas sob suspeitos vivos @play
+  Virada para cima ou para baixo? @side
+    [Para cima] Execute a ação e avance a lupa --> @end
+    [Para baixo] Recue a lupa --> @end
+  Não jogue nada @nothing
+    Descarte sua mão e avance a lupa --> @end
+  Encerre seu turno @end
+    Todos os jogadores já jogaram?
+      [Sim] A volta da lupa analisa a maior pilha de evidências --> @wrap
+      [Não] O próximo jogador age --> @play
+  Analise a maior pilha @wrap
+    Revele-a de cima para baixo @reveal
+      Um suspeito assassinado é virado para baixo --> @eliminate
+  Resolva o assassinato @eliminate
+    Seu suspeito secreto morreu? @out
+      [Sim] Você está fora --> @check
+      [Não] Complete sua mão até 4 --> @check
+  Verifique os jogadores @check
+    Resta um jogador? @win
+      [Sim] Esse jogador vence --> @stop
+      [Não] --> @end
+  Fim de jogo @stop
+    [Novo jogo] --> @play

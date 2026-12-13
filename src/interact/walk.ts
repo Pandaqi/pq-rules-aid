@@ -1,5 +1,5 @@
 import type { GraphDoc, GraphEdge, GraphNode, NodeId } from "../model/types";
-import { nodeById, outgoing } from "../model/doc";
+import { nodeById, visibleOutgoing } from "../model/doc";
 import type { Messages } from "../i18n/types";
 import { translate } from "../i18n/translate";
 import { iconPaths, isIconUrl, safeImageUrl } from "../render/icons";
@@ -54,7 +54,7 @@ export class WalkBar {
     }
     this.element.append(current);
 
-    const edges = outgoing(doc, node.id).filter((edge) => nodeById(doc, edge.to));
+    const edges = visibleOutgoing(doc, node.id).filter((edge) => nodeById(doc, edge.to));
     const choices = h(this.document, "div", "pq-walk-choices");
     if (!edges.length) {
       choices.append(h(this.document, "p", "pq-walk-end", this.t("walk.end")));

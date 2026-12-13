@@ -1,0 +1,29 @@
+---
+title: "Magnetmen"
+slug: magnetmen-turn
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, paper, rätsel
+source: https://pandaqi.com/magnetmen/
+---
+
+Wähle ein unbenutztes Feld @pick
+  Streiche es durch und zeichne sein Symbol @collect
+    Prüfe die Symbole, die du schon hast @block
+      Eine Kopie blockiert horizontale Nachbarn
+      Zwei Kopien blockieren horizontale und vertikale Nachbarn
+      Drei oder mehr blockieren alle acht Nachbarn --> @full
+  Ist dein Inventar voll? @full
+    [Ja] Keine weiteren Züge für dich --> @end
+    [Nein] Der nächste Spieler wählt --> @pick
+  Beende deinen Zug @end
+    Kann niemand mehr ziehen? @over
+      [Ja] Addiere die Werte deiner gesammelten Magnetmen --> @score
+      [Nein] Der nächste Spieler wählt --> @pick
+  Die höchste Punktzahl gewinnt @score
+    [Neues Spiel] --> @pick

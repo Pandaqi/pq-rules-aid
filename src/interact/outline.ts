@@ -1,5 +1,5 @@
 import type { GraphDoc, GraphNode, NodeId } from "../model/types";
-import { childrenOf, getStart, roots } from "../model/doc";
+import { getStart, nodeById } from "../model/doc";
 import type { Messages } from "../i18n/types";
 import { translate } from "../i18n/translate";
 import { h } from "./dom";
@@ -20,14 +20,6 @@ export function createOutline(
   nav.setAttribute("aria-label", translate(messages, "a11y.outline"));
   const list = h(document, "ul", "pq-outline-list");
   nav.append(list);
-
-  const nodeById = new Map(doc.nodes.map((node) => [node.id, node]));
-  const edgeByTarget = new Map<string, { label?: string; from: NodeId }>();
-  for (const edge of doc.edges) {
-    if (!edgeByTarget.has(`${edge.from}\u0000${edge.to}`)) {
-      edgeByTarget.set(`${edge.from}\u0000${edge.to}`, { label: edge.label, from: edge.from });
-    }
-  }
 
   const visited = new Set<NodeId>();
   const start = getStart(doc)?.id;
@@ -74,32 +66,27 @@ export function createOutline(
       );
     }
 
-    const children = childrenOf(doc, node.id);
-    const otherEdges = doc.edges.filter(
-      (edge) => edge.from === node.id && !children.some((child) => child.id === edge.to),
+    const outgoing = doc.edges.filter(
+      (edge) => edge.from === node.id && edge.to !== node.id && !edge.sequence,
     );
-    if (children.length || otherEdges.length) {
+    if (outgoing.length) {
       const nested = h(document, "ul", "pq-outline-children");
-      for (const child of children) {
-        if (visited.has(child.id)) {
-          nested.append(linkItem(child, edgeLabelFor(node.id, child.id)));
+      const seenTargets = new Set<NodeId>();
+      for (const edge of outgoing) {
+        if (seenTargets.has(edge.to)) continue;
+        seenTargets.add(edge.to);
+        const target = nodeById(doc, edge.to);
+        if (!target) continue;
+        if (visited.has(target.id)) {
+          nested.append(linkItem(target, edge.label));
           continue;
         }
-        visited.add(child.id);
-        nested.append(row(child, edgeLabelFor(node.id, child.id)));
-      }
-      for (const edge of otherEdges) {
-        const target = nodeById.get(edge.to);
-        if (!target || target.id === node.id) continue;
-        nested.append(linkItem(target, edge.label));
+        visited.add(target.id);
+        nested.append(row(target, edge.label));
       }
       item.append(nested);
     }
     return item;
-  };
-
-  const edgeLabelFor = (from: NodeId, to: NodeId): string | undefined => {
-    return edgeByTarget.get(`${from}\u0000${to}`)?.label;
   };
 
   const linkItem = (node: GraphNode, label?: string): HTMLElement => {
@@ -116,8 +103,10 @@ export function createOutline(
     return item;
   };
 
-  const rootNodes = roots(doc);
-  const ordered = [...rootNodes, ...doc.nodes.filter((node) => !rootNodes.includes(node))];
+  const startNode = getStart(doc);
+  const ordered = startNode
+    ? [startNode, ...doc.nodes.filter((node) => node.id !== startNode.id)]
+    : doc.nodes;
   for (const node of ordered) {
     if (visited.has(node.id)) continue;
     visited.add(node.id);

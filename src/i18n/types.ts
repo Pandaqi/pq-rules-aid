@@ -1,5 +1,7 @@
 export interface Messages {
   locale: string;
+  /** The language name in that language, for the picker. */
+  name: string;
   dir: "ltr" | "rtl";
   /** Diagnostic templates, keyed by code. */
   codes: Record<string, string>;

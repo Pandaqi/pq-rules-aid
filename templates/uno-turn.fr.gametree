@@ -1,0 +1,36 @@
+---
+title: "UNO"
+slug: uno-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 2-10
+time: 30
+complexity: light
+tags: famille, cartes, association
+source: https://www.mattelgames.com/en-us/cards/uno
+---
+
+Que veux-tu jouer ? @turn
+  Assemble la carte du dessus @match
+    [chiffre] Joue le même chiffre --> @action
+    [couleur] Joue la même couleur --> @action
+    [joker] Joue un joker --> @wild
+    [aucune] Pioche à la place --> @draw
+Joue un joker @wild
+  Annonce une couleur --> @action
+Joue la carte @action
+  A-t-elle un effet ? @power
+    [oui] Applique l'effet --> @end
+    [non] Joueur suivant --> @end
+Pioche une carte @draw
+  Est-elle jouable ? @playable
+    [oui] Joue-la maintenant --> @action
+    [non] Garde-la et termine ton tour --> @end
+Termine ton tour @end
+  Plus de cartes ? @win
+    [Oui] Tu gagnes la manche --> @stop
+    [Non] --> @turn
+Fin de partie @stop
+  [Nouvelle partie] --> @turn

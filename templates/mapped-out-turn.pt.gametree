@@ -1,0 +1,32 @@
+---
+title: "Mapped Out"
+slug: mapped-out-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-5
+time: 30
+complexity: medium
+tags: tabuleiro, pandaqi, peça
+source: https://pandaqi.com/mapped-out/
+---
+
+Jogue uma peça de mapa @play
+  Coloque-a no mapa compartilhado @place
+    Resolva a ação de colocação da peça @action
+      [Revelar] Revele uma carta de movimento --> @draw
+      [Trocar] Troque uma carta de movimento por outra --> @draw
+      [Estudar] Olhe várias cartas de movimento --> @draw
+  Compre uma nova peça @draw
+    As oito cartas de movimento reveladas, ou as peças acabaram? @over
+      [Sim] A fase do mapa termina --> @walk
+      [Não] O próximo jogador coloca uma peça --> @play
+  Percorra sua fileira de movimento da esquerda para a direita @walk
+    Encontre o tipo de peixe que você mais visitou @fish
+      Visitas repetidas não contam --> @score
+  Pontue esse tipo de peixe @score
+    Um ponto por peixe daquele tipo --> @winner
+      Quem tem mais pontos vence --> @winner
+  Fim de jogo @winner
+    [Novo jogo] --> @play

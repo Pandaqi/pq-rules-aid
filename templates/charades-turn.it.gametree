@@ -1,0 +1,28 @@
+---
+title: "Sciarade"
+slug: charades-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-16
+time: 30
+complexity: light
+tags: disegno, indovinelli, festa, tempo reale
+source: https://buddy.pandaqi.com/template/charades/
+---
+
+Prendi una carta e avvia il timer @clue
+  Recitala senza parole @act
+    La tua squadra indovina @guess
+      Indovinato prima del tempo? @correct
+        [Sì] Segna un punto --> @end
+        [No] Nessun punto in questo turno --> @end
+  Termina il turno @end
+    Avete raggiunto il punteggio obiettivo? @target
+      [Sì] --> @win
+      [No] Stessa squadra o si cambia? @rotate
+        [Cambia] Recita l'altra squadra --> @clue
+        [Stessa squadra] Recita un nuovo attore --> @clue
+  La prima squadra che raggiunge l'obiettivo vince @win
+    [Nuova partita] --> @clue

@@ -1,0 +1,33 @@
+---
+title: "Le Jeu des Dilemmes"
+slug: the-game-of-dilemmas-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: fête, vote, dilemmes
+source: https://pandaqi.com/the-game-of-dilemmas/rules/
+---
+
+Commence une manche @turn
+  Pioche des cartes @draw
+    Prends une carte positive et une carte négative @hand
+      Compose un dilemme avec ta main --> @reveal
+  Révélez les dilemmes @reveal
+    Vote avec des jetons oui et non @vote
+      Additionnez les votes @count
+        Une égalité pour la première place ? @tie
+          [oui] Les joueurs à égalité se partagent les points --> @score
+          [non] Le premier joueur prend les points --> @score
+  Compte la manche @score
+    Ton dilemme a-t-il reçu le plus de votes ? @most
+      [oui] Tu marques pour la manche --> @next
+      [non] Tu ne marques rien cette manche --> @next
+  Commence la manche suivante @next
+    Cinq manches jouées ? @rounds
+      [oui] Le meilleur score gagne --> @end
+      [non] --> @turn
+  Fin de partie @end

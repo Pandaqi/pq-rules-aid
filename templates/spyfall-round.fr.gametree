@@ -1,0 +1,29 @@
+---
+title: "Spyfall"
+slug: spyfall-round
+format: outline
+start: question
+theme: pandaqi
+direction: down
+players: 3-8
+time: 20
+complexity: light
+tags: fête, déduction, bluff
+source: https://boardgamegeek.com/boardgame/166384/spyfall
+---
+
+Pose une question à un joueur sur le lieu @question
+  Il répond comme s'il le connaissait @answer
+    Ne nomme pas le lieu @rule
+      Le joueur suivant pose une question --> @question
+  Chacun peut demander un vote à tout moment @vote
+    La table désigne un joueur @point
+      Ce joueur est-il l'espion ? @caught
+        [Oui] L'espion a droit à une tentative pour deviner le lieu --> @guess
+        [Non] L'espion gagne --> @stop
+  L'espion devine le lieu @guess
+    Correct ? @correct
+      [Oui] L'espion gagne --> @stop
+      [Non] Les autres gagnent --> @stop
+  Manche terminée @stop
+    [Nouvelle manche] --> @question

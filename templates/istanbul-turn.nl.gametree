@@ -1,0 +1,31 @@
+---
+title: "Istanbul"
+slug: istanbul-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2-5
+time: 60
+complexity: medium
+tags: bord, handel, werkplaatsing
+source: https://boardgamegeek.com/boardgame/148949/istanbul
+---
+
+Verplaats je koopman één of twee tegels @move
+  Los de actie van de tegel op waar je eindigt @action
+    [Markt] Koop of verkoop goederen --> @goods
+    [Moskee of fontein] Pak een bonus --> @bonus
+    [Postkantoor of wagenmaker] Gebruik de speciale actie --> @bonus
+  Koop of verkoop goederen @goods
+    Vul je kar en betaal de prijs @trade
+      Let op: de marktprijs verandert --> @end
+  Gebruik de speciale actie @bonus
+    Pak de munten, kaarten of beweging @effect
+      Beëindig je beurt --> @end
+  Beëindig je beurt @end
+    Vijf robijnen? @rubies
+      [Ja] Je wint --> @stop
+      [Nee] De volgende koopman verplaatst --> @move
+  Einde spel @stop
+    [Nieuw spel] --> @move

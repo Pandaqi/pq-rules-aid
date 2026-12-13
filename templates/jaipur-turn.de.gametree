@@ -1,0 +1,35 @@
+---
+title: "Jaipur"
+slug: jaipur-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: karten, handel
+source: https://boardgamegeek.com/boardgame/54043/jaipur
+---
+
+Führe eine Aktion aus @action
+  [Nehmen] Nimm eine Karte vom Markt oder vom Stapel --> @market
+  [Verkaufen] Verkaufe eine oder mehrere Karten einer Ware --> @sell
+  [Tauschen] Tausche Karten mit dem Markt --> @market
+  Nimm eine Karte @market
+    Nimm sie auf die Hand @hand
+      Der Markt füllt sich vom Stapel auf --> @end
+  Verkaufe Waren @sell
+    Der Verkaufswert hängt davon ab, wie viele vorher verkauft wurden @value
+      Drei oder mehr Karten? @bonuscards
+        [Ja] Nimm einen Bonus-Marker --> @coins
+        [Nein] --> @coins
+    Diamanten, Gold und Silber brauchen zwei Karten für einen Verkauf @minimum
+  Addiere die Münzen zu deinem Ergebnis @coins
+    Beende deinen Zug --> @end
+  Beende deinen Zug @end
+    Drei Warensorten leer oder Stapel leer? @over
+      [Ja] Zähle die Kamele und Bonus-Marker --> @score
+      [Nein] Der andere Spieler führt eine Aktion aus --> @action
+  Die höchste Punktzahl gewinnt @score
+    [Neue Runde] --> @action

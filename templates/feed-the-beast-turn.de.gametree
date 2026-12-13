@@ -1,0 +1,27 @@
+---
+title: "Feed the Beast"
+slug: feed-the-beast-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: brett, familie, pandaqi
+source: https://pandaqi.com/feed-the-beast/
+---
+
+Lege ein Futterplättchen auf das Biest @place {note: "Eine höhere Stufe kann eine niedrigere ersetzen. Prüfe die Speisekarte, bevor du legst."}
+  Steht es auf der Speisekarte? @menu
+    [Ja] Nimm die Belohnung oder werte ein Futterplättchen auf --> @reset
+    [Nein] Werte ein Futter ab und ziehe ein Futter der Stufe 1 --> @reset
+  Erreicht das Biest 10 Futter? @reset
+    [Ja] Tausche die Speisekarte, räume das Futter ab und fülle den Markt auf --> @end
+    [Nein] --> @end
+  Beende deinen Zug @end
+    Ist dein Futtervorrat leer? @win
+      [Ja] Du gewinnst sofort --> @stop
+      [Nein] Der nächste Spieler legt --> @place
+  Spiel vorbei @stop
+    [Neues Spiel] --> @place

@@ -1,0 +1,33 @@
+---
+title: "Phase 10"
+slug: phase-10-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: cartas, familia
+source: https://www.mattelgames.com/
+---
+
+Roba una carta @draw
+  [Mazo] Coge la carta superior del mazo --> @phase
+  [Descarte] Coge la carta superior del montón de descartes --> @phase
+  ¿Puedes completar tu fase? @phase
+    [sí] Baja las cartas --> @hit
+    [no] Guarda las cartas en la mano --> @hit
+  Pide o pasa @hit
+    [Pedir] Añade una carta a una fase bajada --> @discard
+    [Pasar] No pidas --> @discard
+  Descarta una carta @discard
+    ¿Te has quedado sin cartas este turno? @out
+      [sí] Puntúa las cartas que quedan en las otras manos --> @next
+      [no] El siguiente jugador roba --> @draw
+  Siguiente ronda @next
+    ¿Habéis terminado la fase 10? @win
+      [sí] Gana la puntuación total más baja --> @stop
+      [no] Pasa a la siguiente fase --> @draw
+  Fin de la partida @stop
+    [Nueva partida] --> @draw

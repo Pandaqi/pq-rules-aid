@@ -1,0 +1,30 @@
+---
+title: "Jackbox Night"
+slug: jackbox-night-round
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-8
+time: 45
+complexity: light
+tags: feest, videospel
+source: https://buddy.pandaqi.com/template/jackbox-night/
+---
+
+Kies een Jackbox-spel @pick
+  Open de kamer op het hoofdscherm @room
+    Iedereen doet mee met de kamercode @join
+      Start het spel als alle spelers binnen zijn @start --> @round
+  Speel de rondes @round
+    Volg de opdrachten op je telefoon @prompt
+      Dien een antwoord, tekening of stem in voor de timer @submit
+        Het hoofdscherm toont het resultaat --> @score
+  Scoor de ronde @score
+    Punten gaan naar de beste antwoorden en stemmen @points
+      Nog een ronde? @more
+        [Ja] --> @round
+        [Nee] --> @final
+  Eindresultaten @final
+    De hoogste score wint de avond @stop
+    [Nieuw spel] --> @pick

@@ -1,0 +1,37 @@
+---
+title: "Monopoly"
+slug: monopoly-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 120
+complexity: medium
+tags: plateau, dés, famille
+source: https://www.hasbro.com/en-us/product/monopoly
+---
+
+Lance les dés @roll
+  Avance d'autant de cases @move
+    Quelle case ? @space
+      [Propriété] Achète-la ou laisse-la aux enchères --> @end
+      [Loyer] Paie le propriétaire --> @pay
+      [Taxe] Paie la banque --> @pay
+      [Carte] Pioche Chance ou Caisse de communauté --> @card
+      [Va en prison] Va là-bas et termine le tour --> @end
+  Résous la carte @card
+    Suis le texte de la carte @follow
+      Termine le tour --> @end
+  Paie ce que tu dois @pay
+    Peux-tu payer ? @afford
+      [Oui] --> @end
+      [Non] --> @bankrupt
+  Termine ton tour @end
+    Un double ? @doubles {note: "Trois doubles de suite t'envoient en prison."}
+      [Oui] Relance et avance encore --> @roll
+      [Non] Le joueur suivant lance --> @roll
+  Fais faillite @bankrupt
+    Tu es éliminé ; tes propriétés vont à la banque ou à un créancier --> @stop
+  Dernier joueur en jeu @stop
+    [Nouvelle partie] --> @roll

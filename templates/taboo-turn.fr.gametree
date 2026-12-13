@@ -1,0 +1,29 @@
+---
+title: "Taboo"
+slug: taboo-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 30
+complexity: light
+tags: minuteur, tours, fête
+source: https://www.hasbro.com/en-us/product/taboo
+---
+
+Prends une carte et démarre le minuteur @clue
+  Décris le mot sans utiliser les mots interdits @describe
+    Ton équipe devine @guess
+      [Correct] Marque un point --> @next
+      [Passer] Passe la carte, aucun point --> @next
+      [Interdit] Défausse la carte, aucun point --> @next
+  Carte suivante @next
+    Il reste du temps ? @time
+      [Oui] --> @clue
+      [Non] L'autre équipe joue son tour --> @other
+  Fin du tour @other
+    Compte les cartes @score
+      La première équipe à atteindre l'objectif gagne --> @stop
+  Fin de partie @stop
+    [Nouvelle partie] --> @clue

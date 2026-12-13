@@ -1,0 +1,34 @@
+---
+title: "Kitchen Rush"
+slug: kitchen-rush-timers-turn
+format: outline
+start: shift
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: timer, marker
+source: https://buddy.pandaqi.com/template/kitchen-rush-timers/
+---
+
+Beginne eine Schicht @shift
+  Drehe deine Sanduhren @timers
+    Setze einen Arbeiter und führe eine Aktion aus @worker
+      Koche, spüle oder fülle auf @action
+        Zahle den Timer und die Zutaten der Aktion --> @order
+  Erfülle einen Auftrag @order
+    Liefere das Gericht und nimm die Münzen @deliver
+      Ist ein Auftrag zu langsam? @late
+        [Ja] Verliere den Auftrag und seine Münzen --> @end
+        [Nein] --> @end
+  Beende die Schicht @end
+    Laufen die Timer ab, bevor die Aufträge fertig sind? @fail
+      [Ja] Die Schicht scheitert --> @next
+      [Nein] Zahle Löhne und werte --> @next
+  Nächste Schicht @next
+    Letzte Schicht beendet? @final
+      [Ja] Die höchste Punktzahl gewinnt --> @stop
+      [Nein] --> @shift
+  Spiel vorbei @stop
+    [Neues Spiel] --> @shift

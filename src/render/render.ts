@@ -473,6 +473,9 @@ export function render(
   const edgesById = new Map(doc.edges.map((edge) => [edge.id, edge]));
   const edgeLayer = svgElement(document, "g");
   edgeLayer.setAttribute("class", "pq-edges");
+  // Labels live above every line, so a later edge can never cover a pill.
+  const labelLayer = svgElement(document, "g");
+  labelLayer.setAttribute("class", "pq-edge-labels");
   for (const route of layout.routes) {
     const edge = edgesById.get(route.id);
     const style = (edge?.style ?? route.style) as EdgeStyle;
@@ -518,7 +521,7 @@ export function render(
       group.append(begin);
     }
 
-    if (route.label && (route.stub || edge?.label)) {
+    if (route.label && (route.stub || edge?.label || route.icon !== undefined || edge?.icon !== undefined)) {
       const labelText = route.stub ? (route.stubText ?? edge?.label ?? "") : (edge?.label ?? "");
       const fontSize = metrics.style.fontSize * 0.85;
       const icon = route.stub ? undefined : (route.icon ?? edge?.icon);
@@ -583,12 +586,12 @@ export function render(
       text.setAttribute("dominant-baseline", "central");
       text.textContent = labelText;
       labelGroup.append(text);
-      group.append(labelGroup);
+      labelLayer.append(labelGroup);
     }
 
     edgeLayer.append(group);
   }
-  svg.append(edgeLayer);
+  svg.append(edgeLayer, labelLayer);
 
   const nodeLayer = svgElement(document, "g");
   nodeLayer.setAttribute("class", "pq-nodes");

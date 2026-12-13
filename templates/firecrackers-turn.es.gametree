@@ -1,0 +1,33 @@
+---
+title: "Firecrackers"
+slug: firecrackers-turn
+format: outline
+start: reveal
+theme: pandaqi
+direction: down
+players: 2-10
+time: 60
+complexity: medium
+tags: cartas, deckbuilding, pandaqi, riesgo
+source: https://pandaqi.com/firecrackers/
+---
+
+Revela la carta superior o para @reveal
+  Revela una carta @card
+    Resuelve su acción y luego suma los números del mismo color @sum
+      ¿Un total de color llega a 10? @boom
+        [Sí] Explotas y quedas fuera de la ronda --> @end
+        [No] Revela otra vez o para --> @reveal
+  Para y toma monedas @stop
+    Cada carta revelada vale 1 moneda @coins
+      Compra cartas de la tienda y ponlas en tu descarte --> @end
+  Termina tu turno @end
+    ¿Todos han parado o explotado? @round
+      [Sí] El último jugador que queda se convierte en Maestro del Fuego --> @next
+      [No] El siguiente jugador revela --> @reveal
+  Fin de la ronda @next
+    ¿La tienda está vacía? @shop
+      [Sí] Termina la ronda y luego suma todos los números del mazo --> @score
+      [No] Empieza una nueva ronda --> @reveal
+  Gana la puntuación más alta @score
+    [Nueva partida] --> @reveal

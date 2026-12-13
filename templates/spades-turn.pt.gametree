@@ -1,0 +1,41 @@
+---
+title: "Spades"
+slug: spades-turn
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 4
+time: 45
+complexity: medium
+tags: cartas, vazas
+source: https://buddy.pandaqi.com/template/spades/
+---
+
+Olhe sua mão e faça seu lance @bid
+  Aposte pelo menos uma vaza @number
+    Seu parceiro também aposta @partner
+      O lance combinado é a meta da equipe --> @lead
+  Lidere a primeira vaza @lead
+    Siga o naipe se puder @follow
+      [Sim] Jogue esse naipe --> @play
+      [Não] Jogue qualquer carta, inclusive espadas --> @play
+  A vaza termina @play
+    A maior espada vence, ou a maior carta do naipe líder @trick
+      Ainda há cartas? @left
+        [Sim] O vencedor lidera a próxima vaza --> @lead
+        [Não] Conte as vazas --> @score
+  Conte as vazas @score
+    A equipe cumpriu o lance? @made
+      [Sim] Marque 10 por lance, mais sacos --> @nil
+      [Não] Perca 10 por lance --> @nil
+  Confira o lance nil @nil
+    Quem apostou nil não fez vazas? @nils
+      [Sim] Some 100 pontos --> @end
+      [Não] Subtraia 100 pontos --> @end
+  Fim da rodada @end
+    Alguém chegou a 500? @over
+      [Sim] Essa equipe vence --> @stop
+      [Não] Distribua uma nova rodada --> @bid
+  Fim de jogo @stop
+    [Novo jogo] --> @bid

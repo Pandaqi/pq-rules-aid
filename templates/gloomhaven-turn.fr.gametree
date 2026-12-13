@@ -1,0 +1,36 @@
+---
+title: "Gloomhaven"
+slug: gloomhaven-turn
+format: outline
+start: cards
+theme: pandaqi
+direction: down
+players: 1-4
+time: 90
+complexity: heavy
+tags: campagne, rpg
+source: https://cephalofair.com/
+---
+
+Choisis deux cartes et fixe l'initiative @cards
+  L'initiative la plus basse agit en premier @order
+    Joue l'action du haut d'une carte @top {note: "Joue le haut d'une carte et le bas de l'autre, dans l'ordre que tu veux."}
+      Déplace-toi, attaque ou utilise l'action @act
+        Attaque : tire un modificateur et compare @attack
+          Blesse la cible, ou rate sur un nul --> @bottom
+  Joue l'action du bas de l'autre carte @bottom
+    Ou utilise l'alternative de l'action du haut
+      Les monstres agissent ensuite --> @monsters
+  Les monstres agissent à leur initiative @monsters
+    Avance vers sa cible et attaque @monster
+      Subis des dégâts ou défausse une carte pour les annuler --> @end
+  Termine ton tour @end
+    Te reposer pour récupérer des cartes ? @rest
+      [Oui] Un repos court coûte une carte, un repos long soigne 2 --> @next
+      [Non] --> @next
+  Manche terminée @next
+    Objectif du scénario atteint ? @goal
+      [Oui] Gagne le scénario --> @stop
+      [Non] Choisis à nouveau deux cartes --> @cards
+  Scénario terminé @stop
+    [Scénario suivant] --> @cards

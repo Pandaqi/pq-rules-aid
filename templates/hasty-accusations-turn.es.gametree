@@ -1,0 +1,37 @@
+---
+title: "Hasty Accusations"
+slug: hasty-accusations-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-7
+time: 30
+complexity: medium
+tags: engaño, cartas, deducción, pandaqi
+source: https://pandaqi.com/hasty-accusations/
+---
+
+Juega cartas bajo sospechosos vivos @play
+  ¿Boca arriba o boca abajo? @side
+    [Boca arriba] Ejecuta la acción y avanza la lupa --> @end
+    [Boca abajo] Retrocede la lupa --> @end
+  No juegues nada @nothing
+    Descarta tu mano y avanza la lupa --> @end
+  Termina tu turno @end
+    ¿Todos los jugadores han tenido un turno?
+      [Sí] La vuelta de la lupa revisa el montón de pruebas más grande --> @wrap
+      [No] El siguiente jugador actúa --> @play
+  Revisa el montón más grande @wrap
+    Revélalo de arriba abajo @reveal
+      Un sospechoso asesinado se gira boca abajo --> @eliminate
+  Resuelve el asesinato @eliminate
+    ¿Ha muerto tu sospechoso secreto? @out
+      [Sí] Quedas fuera --> @check
+      [No] Rellena tu mano hasta 4 --> @check
+  Comprueba a los jugadores @check
+    ¿Queda un jugador? @win
+      [Sí] Ese jugador gana --> @stop
+      [No] --> @end
+  Fin de la partida @stop
+    [Nueva partida] --> @play

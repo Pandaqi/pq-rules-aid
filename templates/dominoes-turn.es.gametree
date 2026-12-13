@@ -1,0 +1,30 @@
+---
+title: "Dominó"
+slug: dominoes-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: familia, loseta
+source: https://buddy.pandaqi.com/template/dominoes/
+---
+
+Juega una loseta que coincida @play
+  ¿Alguna loseta coincide con un extremo abierto? @match
+    [Sí] Colócala en ese extremo --> @end
+    [No] Roba del montón --> @draw
+  Roba una loseta @draw
+    ¿Coincide? @drawn
+      [Sí] Juégala --> @end
+      [No] Roba otra vez o pasa si el montón está vacío --> @draw
+  Termina tu turno @end
+    ¿Tu mano está vacía? @empty
+      [Sí] Ganas la ronda --> @stop
+      [No] El siguiente jugador juega --> @play
+    ¿Partida bloqueada? @blocked
+      [Sí] Gana el que tenga menos puntos --> @stop
+  Fin de la partida @stop
+    [Nueva ronda] --> @play

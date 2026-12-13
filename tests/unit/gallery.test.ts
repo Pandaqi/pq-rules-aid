@@ -9,6 +9,7 @@ const TEMPLATES = join(ROOT, "templates");
 // The gallery build scripts are plain JS; the tests share their functions.
 // @ts-ignore -- no declaration file for the build helper
 import { buildManifest, isLocaleVariant, templateFiles } from "../../scripts/gallery/manifest.mjs";
+import { LOCALES } from "../../src/i18n/registry";
 // @ts-ignore -- plain JS build helper, there are no declarations
 import { embedSource, escapeHTML, renderGamePage, renderIndex } from "../../scripts/gallery/render.mjs";
 
@@ -81,6 +82,18 @@ describe("gallery templates", () => {
       expect(entry.nodeCount).toBeGreaterThanOrEqual(4);
       expect(entry.nodeCount).toBeLessThanOrEqual(60);
     }
+  });
+
+  test("every tree has a variant in every shipped language", () => {
+    const wanted = LOCALES.filter((code) => code !== "en");
+    const entries = manifest.entries as (Entry & { variants?: Record<string, unknown> })[];
+    const missing: string[] = [];
+    for (const entry of entries) {
+      for (const code of wanted) {
+        if (!entry.variants?.[code]) missing.push(`${entry.file}: ${code}`);
+      }
+    }
+    expect(missing).toEqual([]);
   });
 });
 

@@ -1,0 +1,44 @@
+---
+title: "Puerto Rico"
+slug: puerto-rico-turn
+format: outline
+start: role
+theme: pandaqi
+direction: down
+players: 3-5
+time: 90
+complexity: heavy
+tags: bord, economie, strategie
+source: https://boardgamegeek.com/boardgame/3076/puerto-rico
+---
+
+De huidige speler kiest een rol @role
+  Iedereen mag de rolactie uitvoeren @choose
+    [Pionier] Neem een plantageplaatje --> @place
+    [Burgemeester] Plaats kolonisten op gebouwen --> @place
+    [Bouwer] De kiezer koopt met korting; anderen betalen vol --> @place
+    [Ambachtsman] Produceer goederen --> @produce
+    [Handelaar] Verkoop een goed --> @sell
+    [Kapitein] Verscheep goederen voor punten --> @ship
+    [Goudzoeker] Pak één dubloen --> @end
+  Voer de rolactie uit @place
+    Los haar met de klok mee op @resolve
+      De rolkiezer krijgt het voorrecht --> @end
+  Produceer of verkoop @produce
+    Voeg goederen toe aan je plantages @goods
+      De goederen wachten op de kapitein of handelaar --> @end
+  Verkoop een goed @sell
+    Pak de prijs van de handelaar in dubloenen --> @end
+  Verscheep goederen @ship
+    Laad goederen op de schepen @load
+      Verdien overwinningspunten voor verscheepte goederen --> @end
+  Beëindig de ronde @end
+    Heeft elke speler een rol gekozen? @next
+      [Ja] Geef de gouverneur door --> @governor
+      [Nee] De volgende speler kiest een rol --> @role
+  Nieuwe gouverneur @governor
+    Stadhuis leeg of overwinningspunten vol? @over
+      [Ja] Tel gebouw- en bonupunten --> @score
+      [Nee] --> @role
+  De hoogste score wint @score
+    [Nieuw spel] --> @role

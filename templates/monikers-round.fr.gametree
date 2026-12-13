@@ -1,0 +1,32 @@
+---
+title: "Monikers"
+slug: monikers-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 45
+complexity: light
+tags: fête, mots
+source: https://www.monikersgame.com/
+---
+
+Ton équipe devine le nom @clue {note: "La manche dure 60 secondes."}
+  Donne des indices sans dire le nom @give
+    Ton équipe devine juste ? @right
+      [Oui] Garde la carte et devine encore --> @next
+      [Non] Passe ; la carte va à la défausse --> @next
+  Carte suivante @next
+    Du temps reste ? @repeat
+      [Oui] --> @clue
+      [Non] Compte tes cartes --> @tally
+  Compte la manche @tally
+    Un point par carte gardée @score
+      Joue trois manches : indices libres, un mot, mime --> @end
+  Termine la manche @end
+    Les trois manches terminées ? @over
+      [Oui] Le total le plus élevé gagne --> @stop
+      [Non] L'équipe suivante commence --> @clue
+  Fin de partie @stop
+    [Nouvelle partie] --> @clue

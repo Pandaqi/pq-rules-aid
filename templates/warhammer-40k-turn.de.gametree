@@ -1,0 +1,33 @@
+---
+title: "Warhammer 40,000"
+slug: warhammer-40k-turn
+format: outline
+start: command
+theme: pandaqi
+direction: down
+players: 2
+time: 180
+complexity: heavy
+tags: kampf, strategie
+source: https://www.warhammer.com/
+---
+
+Kommandophase @command
+  Erhalte Kommandopunkte und teste Kampfschock @gain
+    Nutze eine Strategie, wenn du willst --> @move
+  Bewegungsphase @move
+    Bewege dich, rücke vor oder ziehe dich zurück @maneuver
+      Stelle Reserven auf oder positioniere neu --> @shoot
+  Schussphase @shoot
+    Wähle eine Einheit, dann ein Ziel @target
+      Würfle auf Treffer, Verwundung und Rettung @roll
+        Entferne Modelle für jede misslungene Rettung --> @charge
+  Angriffsphase @charge
+    Bewege dich in Kontaktreichweite @dice
+      Würfle zwei Würfel und erreiche das Ziel --> @fight
+  Nahkampfphase @fight
+    Modelle in Reichweite schlagen zu, dann formieren sie sich @strike
+      Löse Nahkampfangriffe in beide Richtungen aus --> @end
+  Beende deinen Zug @end
+    Prüfe Missionspunkte und Ziele @score
+      [Nächster Spieler] --> @command

@@ -1,0 +1,30 @@
+---
+title: "Dominoes"
+slug: dominoes-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: familie, plättchen
+source: https://buddy.pandaqi.com/template/dominoes/
+---
+
+Spiele ein passendes Plättchen @play
+  Passt ein Plättchen an ein offenes Ende? @match
+    [Ja] Lege es an dieses Ende --> @end
+    [Nein] Ziehe aus dem Vorrat --> @draw
+  Ziehe ein Plättchen @draw
+    Passt es? @drawn
+      [Ja] Spiele es --> @end
+      [Nein] Ziehe erneut oder passe, wenn der Vorrat leer ist --> @draw
+  Beende deinen Zug @end
+    Hand leer? @empty
+      [Ja] Du gewinnst die Runde --> @stop
+      [Nein] Der nächste Spieler spielt --> @play
+    Blockiertes Spiel? @blocked
+      [Ja] Die wenigsten Punkte gewinnen --> @stop
+  Spiel vorbei @stop
+    [Neue Runde] --> @play

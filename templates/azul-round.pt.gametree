@@ -1,0 +1,29 @@
+---
+title: "Azul"
+slug: azul-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: draft, peças, padrão
+source: https://www.planbgames.com/en/azul
+---
+
+Pegue peças @turn
+  Escolha uma fábrica ou o centro @pick
+    Pegue todas as peças de uma cor @take {note: "A primeira retirada do centro também pega o marcador e perde 1 ponto."}
+      Coloque-as em uma linha de padrão @line
+        A linha está cheia? @full
+          [Sim] Ela pontua no fim da rodada --> @round
+          [Não] As peças extras vão para a tampa --> @round
+  Todas as fábricas e o centro estão vazios? @round
+    [Sim] Pontue a parede --> @score
+    [Não] O próximo jogador pega peças --> @turn
+  Pontue a parede @score
+    Mova uma peça de cada linha cheia para a parede @wall
+      Pontue cada linha, coluna e cor completas --> @refill
+  Reabasteça as fábricas @refill
+    [Nova rodada] --> @turn

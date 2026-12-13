@@ -1,0 +1,31 @@
+---
+title: "Waterfall"
+slug: waterfall-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, rischio, tessera
+source: https://pandaqi.com/waterfall/
+---
+
+Gioca qualsiasi numero di carte dalla mano @play
+  I loro numeri sommano la tua distanza di caduta @sum
+    Per ogni spazio, scegli in basso a sinistra o a destra @fall
+      Esegui la tessera su cui atterri --> @tile
+  Esegui la tessera @tile
+    [Vuota] Esci dalla cascata e torna in cima --> @end
+    [Gemma] Puoi metterla da parte dopo --> @score
+    [Occupata] Non puoi entrare a meno che entrambe le scelte siano bloccate --> @fall
+  Segna dalla tua mano @score
+    Metti da parte fino a 2 tessere in mano che corrispondono a una gemma visitata @bank
+      I loro valori segnano alla fine --> @end
+  Termina il tuo turno @end
+    Mazzo vuoto o 20 tessere piazzate? @over
+      [Sì] Somma i valori delle tessere segnate --> @final
+      [No] Il prossimo giocatore gioca carte --> @play
+  Vince il punteggio più alto @final
+    [Nuova partita] --> @play

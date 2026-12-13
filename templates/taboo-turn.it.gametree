@@ -1,0 +1,29 @@
+---
+title: "Taboo"
+slug: taboo-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 30
+complexity: light
+tags: timer, turni, festa
+source: https://www.hasbro.com/en-us/product/taboo
+---
+
+Prendi una carta e avvia il timer @clue
+  Descrivi la parola senza usare le parole vietate @describe
+    La tua squadra indovina @guess
+      [Corretto] Segna un punto --> @next
+      [Passa] Salta la carta, nessun punto --> @next
+      [Beep] Scarta la carta, nessun punto --> @next
+  Prossima carta @next
+    Tempo rimasto? @time
+      [Sì] --> @clue
+      [No] L'altra squadra fa il suo turno --> @other
+  Termina il turno @other
+    Punteggia le carte @score
+      Chi arriva primo al punteggio obiettivo vince --> @stop
+  Fine della partita @stop
+    [Nuova partita] --> @clue

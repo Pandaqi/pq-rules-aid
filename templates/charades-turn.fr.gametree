@@ -1,0 +1,28 @@
+---
+title: "Charades"
+slug: charades-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-16
+time: 30
+complexity: light
+tags: dessin, devinettes, fête, temps réel
+source: https://buddy.pandaqi.com/template/charades/
+---
+
+Prends une carte et lance le minuteur @clue
+  Mime-la sans parler @act
+    Ton équipe devine @guess
+      Trouvé avant la fin du temps ? @correct
+        [Oui] Marque un point --> @end
+        [Non] Aucun point ce tour --> @end
+  Termine le tour @end
+    Le score cible est-il atteint ? @target
+      [Oui] --> @win
+      [Non] La même équipe ou on tourne ? @rotate
+        [On tourne] L'autre équipe mime --> @clue
+        [Même équipe] Un nouveau mimeur joue --> @clue
+  La première équipe à atteindre le score cible gagne @win
+    [Nouvelle partie] --> @clue

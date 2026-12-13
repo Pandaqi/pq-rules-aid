@@ -1,0 +1,31 @@
+---
+title: "D&D 5e"
+slug: dnd-5e-combat-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-7
+time: 60
+complexity: heavy
+tags: combate, rpg
+source: https://dnd.wizards.com/
+---
+
+Seu turno começa @turn {note: "Uma criatura com 0 pontos de vida faz testes de morte: três sucessos ou três falhas."}
+  Mova até o seu limite de velocidade @move
+    Faça uma ação @action
+      [Atacar] Role para acertar --> @attack
+      [Lançar uma magia] Resolva a magia --> @spell
+      [Correr, Desengajar, Esconder, Ajudar ou Preparar] Use a ação --> @bonus
+  Ataque @attack
+    Superou a classe de armadura do alvo? @hit
+      [Sim] Role o dano --> @bonus
+      [Não] O ataque erra --> @bonus
+  Lance uma magia @spell
+    A magia pede um teste de resistência? @save
+      [Sim] O alvo resiste para metade ou nenhum efeito --> @bonus
+      [Não] Resolva o efeito completo --> @bonus
+  Faça uma ação bônus, se tiver uma @bonus
+    Encerre seu turno @end
+      [Próximo na iniciativa] --> @turn

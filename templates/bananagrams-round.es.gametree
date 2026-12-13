@@ -1,0 +1,34 @@
+---
+title: "Bananagrams"
+slug: bananagrams-round
+format: outline
+start: split
+theme: pandaqi
+direction: down
+players: 2-8
+time: 15
+complexity: light
+tags: tiempo real, palabras
+source: https://en.wikipedia.org/wiki/Bananagrams
+---
+
+Pon todas las letras boca abajo @split
+  Cada jugador toma una mano inicial @take {note: "21 losetas con 2-4 jugadores, 15 con 5-6 y 11 con 7-8."}
+    --> @race
+  Di «¡Split!» y empieza @race
+    Construye tu propia cuadrícula de palabras @build
+      ¿Has usado todas las losetas? @stuck
+        [Sí] Di «¡Peel!» --> @peel
+        [No] Cambia una loseta por tres --> @dump
+  Roba una loseta del montón @peel
+    ¿Se ha acabado el montón? @empty
+      [Sí] Todos revisan las cuadrículas --> @check
+      [No] Todos añaden la loseta a su cuadrícula --> @build
+  Cambia una loseta por tres @dump
+    Devuelve la loseta boca abajo --> @race
+  Revisa todas las cuadrículas @check
+    ¿Hay alguna palabra no válida? @invalid
+      [Sí] Ese jugador queda eliminado --> @winner
+      [No] La primera cuadrícula válida gana --> @winner
+  Gana la primera cuadrícula válida @winner
+    [Nueva ronda] --> @split

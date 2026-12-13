@@ -1,0 +1,37 @@
+---
+title: "Terraforming Mars"
+slug: terraforming-mars-turn
+format: outline
+start: actions
+theme: pandaqi
+direction: down
+players: 1-5
+time: 120
+complexity: heavy
+tags: bord, engine, strategie
+source: https://fryxgames.se/product/terraforming-mars/
+---
+
+Neem één of twee acties @actions
+  [Speel een kaart] Betaal en voer een project uit --> @card
+  [Gebruik een blauwe kaart] Voer de actie uit --> @effect
+  [Claim een mijlpaal of prijs] Geef grondstoffen uit --> @end
+  [Pas] Je bent klaar voor deze generatie --> @end
+  Voer het project uit @card
+    Verhoog een wereldwijde waarde of bouw op Mars @raise
+      Temperatuur, zuurstof of oceanen stijgen --> @end
+  Gebruik een blauwe kaart @effect
+    Voer de actie uit en doe daarna weer een actie of pas --> @end
+  Beëindig je acties @end
+    Heeft iedereen gepast? @allpassed
+      [Nee] De volgende speler doet een actie --> @actions
+      [Ja] --> @production
+  Productiefase @production
+    Verzamel energie, planten, staal, titanium en warmte @produce
+      Zet warmte en planten om als je kunt --> @over
+  Controleer de planeet @over
+    Alle drie de waarden op maximaal? @win
+      [Ja] Tel je terraformrating en scoor --> @score
+      [Nee] De volgende generatie begint --> @actions
+  De hoogste score wint @score
+    [Nieuw spel] --> @actions

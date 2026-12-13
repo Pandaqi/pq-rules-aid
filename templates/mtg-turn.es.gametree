@@ -1,0 +1,27 @@
+---
+title: "Magic"
+slug: mtg-turn
+format: outline
+start: untap
+theme: pandaqi
+direction: down
+players: 2-4
+time: 30
+complexity: heavy
+tags: cartas, duelo
+source: https://magic.wizards.com/
+---
+
+Endereza tus permanentes @untap
+  Roba una carta @draw
+    Juega una tierra si tienes una @land
+      Gírala para obtener maná --> @cast
+  Lanza conjuros @cast
+    Paga su coste de maná @pay
+      La criatura, el instantáneo o el conjuro se resuelven --> @combat
+  Pasa al combate @combat
+    Declara atacantes @attack
+      Los defensores bloquean y luego se asigna el daño @damage
+        Un jugador con 0 vidas pierde --> @end
+  Termina tu turno @end
+    [Siguiente jugador] --> @untap

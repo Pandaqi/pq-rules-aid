@@ -1,0 +1,29 @@
+---
+title: "Magnetmen"
+slug: magnetmen-turn
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, papier, puzzel
+source: https://pandaqi.com/magnetmen/
+---
+
+Kies een ongebruikt vakje @pick
+  Streep het weg en teken het pictogram @collect
+    Controleer de pictogrammen die je al hebt @block
+      Eén exemplaar blokkeert horizontale buren
+      Twee exemplaren blokkeren horizontale en verticale buren
+      Drie of meer blokkeren alle acht buren --> @full
+  Is je voorraad vol? @full
+    [Ja] Je hebt geen beurten meer --> @end
+    [Nee] De volgende speler kiest --> @pick
+  Beëindig je beurt @end
+    Kan niemand meer zetten? @over
+      [Ja] Tel de waarden van je verzamelde Magnetmen op --> @score
+      [Nee] De volgende speler kiest --> @pick
+  Hoogste score wint @score
+    [Nieuw spel] --> @pick

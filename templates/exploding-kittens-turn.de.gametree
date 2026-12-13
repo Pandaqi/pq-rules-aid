@@ -1,0 +1,30 @@
+---
+title: "Exploding Kittens"
+slug: exploding-kittens-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2-5
+time: 15
+complexity: light
+tags: karten, partyspiel
+source: https://boardgamegeek.com/boardgame/172225/exploding-kittens
+---
+
+Spiele Karten oder ziehe @action
+  Spiele eine Karte @play
+    Kann jemand es mit „Nope“ stoppen? @nope
+      [Ja] Das „Nope“ hebt sie auf --> @action
+      [Nein] Führe die Karte aus --> @action
+  Ziehe eine Karte @draw
+    Ist es ein explodierendes Kätzchen? @kitten
+      [Ja] Hast du eine Entschärfung? --> @defuse
+      [Nein] Nimm sie auf die Hand --> @end
+  Entschärfe das Kätzchen @defuse
+    [Ja] Lege es an einer geheimen Stelle zurück in den Stapel --> @end
+    [Nein] Du scheidest aus --> @end
+  Beende deinen Zug @end
+    [Nächster Spieler] --> @action
+    Ein Spieler übrig @win
+      [Neues Spiel] --> @action

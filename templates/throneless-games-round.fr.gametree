@@ -1,0 +1,43 @@
+---
+title: "Throneless Games"
+slug: throneless-games-round
+format: outline
+start: game
+theme: pandaqi
+direction: down
+players: 4-10
+time: 20-30
+complexity: medium
+tags: cartes, déduction, pandaqi, fête
+source: https://pandaqi.com/throneless-games/
+---
+
+Choisis un jeu @game
+  [Kingseat] Donne une carte à ton voisin, puis vote --> @kingseat
+  [Smallseat] Le Conteur annonce un Animal --> @smallseat
+  [Queenseat] Tiens le Queenseat à la fin du vote --> @queenseat
+  [Kaizerseat] Le Chercheur avec le plus de votes gagne --> @kaizerseat
+  Kingseat : donne une carte @kingseat {note: "Le Prince vainqueur marque avec chaque Loyauté correspondante."}
+    La direction alterne à chaque manche @give
+      Chacun vote en secret @vote
+        Le Prince avec le plus de votes gagne --> @actions
+  Kingseat : actions @actions
+    Les cartes gagnantes vont au Conte @tell
+      Les autres joueurs utilisent leur action ou échangent leur siège et une carte en main --> @end
+  Smallseat @smallseat
+    Le Conteur commence sans cartes et annonce un Animal @call
+      Compte uniquement les cartes secrètes dans la main du Conteur @count
+        L'Animal le plus fréquent gagne @common
+          Si c'est l'Animal annoncé, le Conteur gagne seul @alone
+  Queenseat @queenseat
+    Celui qui occupe le Queenseat quand plus personne ne peut voter gagne @seatwin
+      Pour gagner, il faut aussi la bonne Loyauté --> @end
+  Kaizerseat @kaizerseat
+    Le Chercheur avec le plus de votes gagne, et les Loyautés correspondantes aussi @seekerwin
+      Pour gagner, il faut aussi la bonne Loyauté --> @end
+  Manche terminée @end
+    Mains vides ? @over
+      [Oui] Vérifie la condition de victoire de ce jeu --> @stop
+      [Non] Le joueur suivant vote ou agit --> @vote
+  Fin de partie @stop
+    [Nouvelle partie] --> @game

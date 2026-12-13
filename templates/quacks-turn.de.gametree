@@ -1,0 +1,35 @@
+---
+title: "Die Quacksalber von Quedlinburg"
+slug: quacks-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: beutelbau, glücksspiel
+source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
+---
+
+Ziehe eine Zutat aus deinem Beutel @draw
+  Addiere ihren Wert zu deinem Kessel @cauldron
+    Gesamtwert über sieben? @boom
+      [Ja] Dein Trank explodiert; höre auf zu ziehen --> @buy
+      [Nein] Behalte die Zutat und wähle erneut --> @choice
+  Noch einmal ziehen? @choice
+    [Ja] --> @draw
+    [Nein] Höre auf und werte --> @buy
+  Kaufe Zutaten @buy
+    Gib Münzen für neue Plättchen aus @shop
+      Lege sie für die nächste Runde in deinen Beutel --> @end
+  Beende deinen Zug @end
+    Haben alle gebraut? @round
+      [Ja] Werte die Runde und decke die Wahrsagerkarte auf --> @next
+      [Nein] Der nächste Spieler zieht --> @draw
+  Runde vorbei @next
+    Neunte Runde geschafft? @over
+      [Ja] Die höchste Punktzahl gewinnt --> @stop
+      [Nein] --> @draw
+  Spiel vorbei @stop
+    [Neues Spiel] --> @draw

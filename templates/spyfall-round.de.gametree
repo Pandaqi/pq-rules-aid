@@ -1,0 +1,29 @@
+---
+title: "Spyfall"
+slug: spyfall-round
+format: outline
+start: question
+theme: pandaqi
+direction: down
+players: 3-8
+time: 20
+complexity: light
+tags: partyspiel, deduktion, bluffen
+source: https://boardgamegeek.com/boardgame/166384/spyfall
+---
+
+Stelle einem Spieler eine Frage zum Ort @question
+  Er antwortet, als kenne er ihn @answer
+    Nenne den Ort nicht @rule
+      Der nächste Spieler stellt eine Frage --> @question
+  Jeder darf jederzeit eine Abstimmung verlangen @vote
+    Der Tisch zeigt auf einen Spieler @point
+      Ist dieser Spieler der Spion? @caught
+        [Ja] Der Spion darf den Ort einmal raten --> @guess
+        [Nein] Der Spion gewinnt --> @stop
+  Der Spion rät den Ort @guess
+    Richtig? @correct
+      [Ja] Der Spion gewinnt --> @stop
+      [Nein] Die anderen gewinnen --> @stop
+  Runde vorbei @stop
+    [Neue Runde] --> @question

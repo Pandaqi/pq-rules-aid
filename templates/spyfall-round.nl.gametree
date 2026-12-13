@@ -1,0 +1,29 @@
+---
+title: "Spyfall"
+slug: spyfall-round
+format: outline
+start: question
+theme: pandaqi
+direction: down
+players: 3-8
+time: 20
+complexity: light
+tags: feest, deductie, bluffen
+source: https://boardgamegeek.com/boardgame/166384/spyfall
+---
+
+Stel één speler een vraag over de plek @question
+  Die antwoordt alsof hij de plek kent @answer
+    Noem de locatie niet @rule
+      De volgende speler stelt een vraag --> @question
+  Iedereen mag op elk moment om een stemming vragen @vote
+    De tafel wijst één speler aan @point
+      Is die speler de spion? @caught
+        [Ja] De spion mag één keer de locatie raden --> @guess
+        [Nee] De spion wint --> @stop
+  De spion raadt de locatie @guess
+    Goed? @correct
+      [Ja] De spion wint --> @stop
+      [Nee] De anderen winnen --> @stop
+  Ronde voorbij @stop
+    [Nieuwe ronde] --> @question

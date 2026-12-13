@@ -1,0 +1,30 @@
+---
+title: "Mammoth Messages"
+slug: mammoth-messages-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: coopératif, dessin, pandaqi, fête
+source: https://pandaqi.com/mammoth-messages/
+---
+
+Dessine la tuile de choix @draw
+  Note le nombre et la couleur @choice
+    Ce sont tes deux mots secrets @words
+      Révèle jusqu'à cinq dessins de grotte @reveal
+        Lance le minuteur de 60 secondes @timer
+          La table devine @guess
+            Dis et montre les deux mots @answer
+              Les deux sont justes ? @correct
+                [Oui] Marque 10 moins les dessins révélés --> @end
+                [Non] Marque 0 pour ce tour --> @end
+  Termine le tour @end
+    Dix manches jouées ? @over
+      [Oui] Ajoute les points de la table --> @score
+      [Non] Le joueur suivant dessine une tuile --> @draw
+  Score de la table @score
+    [Nouvelle partie] --> @draw

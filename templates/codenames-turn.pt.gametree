@@ -1,0 +1,31 @@
+---
+title: "Codenames"
+slug: codenames-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-8
+time: 20
+complexity: light
+tags: festa, palavras
+source: https://boardgamegeek.com/boardgame/178900/codenames
+---
+
+O mestre-espião dá uma dica @clue
+  Diga uma palavra e um número @say
+    A equipe pode adivinhar até esse número mais um @guess
+      Qual palavra? @word
+        [Nosso agente] Cubra-a e adivinhe de novo ou pare --> @again
+        [Espectador] Encerre o turno --> @end
+        [Agente deles] Encerre o turno, eles estão mais perto --> @end
+        [Assassino] A outra equipe vence --> @stop
+  Adivinhar de novo? @again
+    [Sim] --> @word
+    [Não] Encerre o turno --> @end
+  Encerre o turno @end
+    Todos os nossos agentes cobertos? @win
+      [Sim] Nós vencemos --> @stop
+      [Não] O outro mestre-espião dá uma dica --> @clue
+  Fim de jogo @stop
+    [Novo jogo] --> @clue

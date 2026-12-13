@@ -1,0 +1,32 @@
+---
+title: "Keebble"
+slug: keebble-turn
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, papier, woorden
+source: https://pandaqi.com/keebble-games/
+---
+
+Speel een woord uit je hand @word
+  Volg Scrabble-plaatsing op het rooster @place
+    Klinkers scoren 1, medeklinkers 3 @score
+      Een letter die niemand anders heeft, scoort 5 --> @call
+  Roep twee letters @call
+    Voeg beide toe aan je hand @hand
+      Elke andere speler pakt er één of tekent een muur --> @others
+  De anderen reageren @others
+    Teken een muur op een lege rand @wall
+      Houden tien randvakjes letters? @late
+        [Ja] Speel vanaf nu alleen woorden --> @end
+        [Nee] --> @end
+  Beëindig je beurt @end
+    Je hand leeg? @empty
+      [Ja] Het spel eindigt --> @winner
+      [Nee] De volgende speler speelt een woord --> @word
+  Hoogste score wint @winner
+    [Nieuw spel] --> @word

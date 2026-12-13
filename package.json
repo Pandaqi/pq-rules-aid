@@ -62,12 +62,13 @@
   "sideEffects": ["./dist/style.css", "./dist/auto.js", "./dist/global.js"],
   "scripts": {
     "dev": "bun run scripts/serve.mjs",
-    "build": "bun run scripts/build.mjs",
+    "locales": "bun run scripts/build-locales.mjs",
+    "build": "bun run scripts/build-locales.mjs && bun run scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "bun test tests/unit",
-    "test:unit": "bun test tests/unit",
+    "test": "bun run scripts/build-locales.mjs --check && bun test tests/unit",
+    "test:unit": "bun run scripts/build-locales.mjs --check && bun test tests/unit",
     "test:e2e": "bun run build && bun test tests/e2e",
-    "build:gallery": "bun run scripts/build-gallery.mjs",
+    "build:gallery": "bun run scripts/build-locales.mjs && bun run scripts/build-gallery.mjs",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "prepublishOnly": "bun run build"

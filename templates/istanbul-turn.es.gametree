@@ -1,0 +1,31 @@
+---
+title: "Estambul"
+slug: istanbul-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2-5
+time: 60
+complexity: medium
+tags: tablero, comercio, colocación de trabajadores
+source: https://boardgamegeek.com/boardgame/148949/istanbul
+---
+
+Mueve a tu mercader una o dos losetas @move
+  Resuelve la acción de la loseta donde caes @action
+    [Mercado] Compra o vende mercancías --> @goods
+    [Mezquita o fuente] Consigue una bonificación --> @bonus
+    [Oficina de correos o carretero] Usa la acción especial --> @bonus
+  Compra o vende mercancías @goods
+    Llena tu carro y paga el precio @trade
+      Ten en cuenta que el precio de mercado cambia --> @end
+  Usa la acción especial @bonus
+    Toma sus monedas, cartas o movimiento @effect
+      Termina tu turno --> @end
+  Termina tu turno @end
+    ¿Cinco rubíes? @rubies
+      [Sí] Ganas --> @stop
+      [No] El siguiente mercader se mueve --> @move
+  Fin de la partida @stop
+    [Nueva partida] --> @move

@@ -1,0 +1,38 @@
+---
+title: "Cribbage"
+slug: cribbage-round
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: carte, famiglia
+source: https://buddy.pandaqi.com/template/cribbage/
+---
+
+Distribuisci sei carte a testa @deal
+  Ogni giocatore scarta due carte nel crib @crib
+    Taglia il mazzo per la carta iniziale @cut
+      La carta iniziale è un fante? @heels
+        [Fante] Il mazziere segna 2 --> @play
+        [Altra] --> @play
+  Gioca il round del pegging @play
+    Gioca una carta che mantiene il conteggio a 31 o meno @card
+      Segna i punti @count
+        [15] Segna 2
+        [31] Segna 2 e azzera
+        [Coppia] Segna 2 per una coppia, 6 per tre
+        [Scala] Segna la scala subito
+      Entrambi i giocatori hanno finito le carte? @out
+        [Sì] --> @hands
+        [No] Il giocatore successivo gioca una carta --> @card
+  Conta le mani @hands
+    Mano del non mazziere, poi del mazziere, poi il crib @score
+      I quindici, le coppie, le scale e il colore segnano @points
+        Qualcuno è a 121? @win
+          [Sì] --> @end
+          [No] Inizia la distribuzione successiva --> @deal
+  Fine partita @end
+    [Nuova partita] --> @deal

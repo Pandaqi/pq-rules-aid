@@ -1,0 +1,29 @@
+---
+title: "7 Wonders Duel"
+slug: 7-wonders-duel-turn
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: karten, duell, strategie
+source: https://boardgamegeek.com/boardgame/173346/7-wonders-duel
+---
+
+Wähle eine verfügbare Karte @choose
+  [Bauen] Zahle ihre Kosten und lege sie in deine Stadt --> @resolve
+  [Abwerfen] Nimm 2 Münzen plus 1 pro gelber Karte --> @end
+  [Wunder] Schiebe sie unter ein Wunder und zahle die Kosten --> @resolve
+  Löse den Effekt aus @resolve
+    Erreicht das Militär die Hauptstadt? @military
+      [Ja] Du gewinnst sofort --> @stop
+      [Nein] Sechs verschiedene Wissenschaftssymbole? @science
+        [Ja] Du gewinnst sofort --> @stop
+        [Nein] Gib den Zug weiter --> @end
+  Beende deinen Zug @end
+    Decke die nächste Karte auf und lass den anderen Spieler wählen @turn
+      [Nächster Spieler] --> @choose
+  Spiel vorbei @stop
+    [Neues Spiel] --> @choose

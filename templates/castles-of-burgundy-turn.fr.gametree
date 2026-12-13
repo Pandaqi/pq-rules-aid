@@ -1,0 +1,41 @@
+---
+title: "Les Châteaux de Bourgogne"
+slug: castles-of-burgundy-turn
+format: outline
+start: die
+theme: pandaqi
+direction: down
+players: 2-4
+time: 90
+complexity: heavy
+tags: plateau, dés, stratégie
+source: https://boardgamegeek.com/boardgame/84876/castles-of-burgundy
+---
+
+Utilise l'un de tes deux dés @die
+  [Prendre une tuile] Prends une tuile d'entrepôt qui correspond au dé --> @tile
+  [Poser une tuile en main] Pose-la sur un hexagone correspondant --> @place
+  [Vendre des marchandises] Vends toutes les marchandises d'un type --> @ship
+  Prendre une tuile @tile
+    Ajoute-la à ton domaine @estate
+      Pose-la maintenant ou garde-la pour plus tard --> @after
+  Poser une tuile @place
+    L'hexagone doit correspondre à la tuile @match
+      Résous son effet --> @after
+  Vendre des marchandises @ship
+    Prends 1 argent et 2 à 4 points par tuile @bonus
+      Ajoute les points à ton total --> @after
+  Après ton action @after
+    Un deuxième dé reste ? @second
+      [Oui] Utilise-le --> @die
+      [Non] Le joueur suivant lance les dés --> @next
+  Le joueur suivant @next
+    Tous les joueurs ont utilisé leurs deux dés ? @round
+      [Oui] Vide les marchandises et remplis les entrepôts --> @roundend
+      [Non] --> @die
+  Fin de la manche @roundend
+    Dernière manche terminée ? @over
+      [Oui] Le score le plus élevé gagne --> @stop
+      [Non] --> @die
+  Fin de partie @stop
+    [Nouvelle partie] --> @die

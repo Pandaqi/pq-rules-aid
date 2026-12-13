@@ -1,0 +1,37 @@
+---
+title: "Agricola"
+slug: agricola-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 1-4
+time: 90
+complexity: heavy
+tags: bord, boeren, strategie
+source: https://boardgamegeek.com/boardgame/31260/agricola
+---
+
+Plaats een familielid op een lege actieruimte @place
+  Voer die actie uit @action
+    [Verzamelen] Hout, klei, riet, steen of voedsel --> @again
+    [Bouwen] Kamers, hekken of verbeteringen --> @again
+    [Plaggen of zaaien] Maak akkers en graan klaar --> @again
+    [Familie of dieren] Groei je familie of pak dieren --> @again
+  Nog familieleden te plaatsen? @again
+    [Ja] De volgende speler plaatst een arbeider --> @place
+    [Nee] Oogst --> @harvest
+  Oogst @harvest
+    Neem gewassen en voed je familie @feed
+      Betaal 2 voedsel per volwassene en 1 per nieuwkomer @enough
+        [Genoeg] Geen bedelkaart --> @breed
+        [Niet genoeg] Pak een bedelkaart, min 3 punten --> @breed
+  Fok dieren @breed
+    Elk paar van hetzelfde dier geeft één jong @young
+      Onthul de actiekaarten van de volgende ronde --> @round
+  Volgende ronde @round
+    Veertien rondes gespeeld? @over
+      [Ja] Tel akkers, weiden, dieren, familie en verbeteringen --> @score
+      [Nee] --> @place
+  Hoogste score wint @score
+    [Nieuw spel] --> @place

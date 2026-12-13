@@ -1,0 +1,30 @@
+---
+title: "Mammoth Messages"
+slug: mammoth-messages-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: kooperativ, zeichnen, pandaqi, partyspiel
+source: https://pandaqi.com/mammoth-messages/
+---
+
+Ziehe das Wahlplättchen @draw
+  Merke dir die Zahl und die Farbe @choice
+    Das sind deine beiden Geheimwörter @words
+      Decke bis zu fünf Höhlenzeichnungen auf @reveal
+        Starte den 60-Sekunden-Timer @timer
+          Der Tisch rät @guess
+            Sage und tippe beide Wörter an @answer
+              Beide richtig? @correct
+                [Ja] 10 Punkte minus die aufgedeckten Zeichnungen --> @end
+                [Nein] 0 Punkte für diesen Zug --> @end
+  Beende den Zug @end
+    Zehn Runden gespielt? @over
+      [Ja] Addiere die Punkte des Tisches --> @score
+      [Nein] Der nächste Spieler zieht ein Plättchen --> @draw
+  Punkte des Tisches @score
+    [Neues Spiel] --> @draw

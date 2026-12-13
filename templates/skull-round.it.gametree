@@ -1,0 +1,35 @@
+---
+title: "Skull"
+slug: skull-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 3-6
+time: 20
+complexity: light
+tags: bluff, festa
+source: https://boardgamegeek.com/boardgame/92415/skull
+---
+
+Metti un disco a faccia in giù @place
+  Anche gli altri mettono un disco @others
+    Inizia l'offerta di apertura @bid
+      L'offerta più alta vince il diritto di girare @flip
+        Gira quel numero di dischi, iniziando dalla tua pila @attempt
+          Un teschio? @skull
+            [Sì] Perdi un disco --> @lose
+            [No] Hai girato tutti i dischi? @done
+              [Sì] Vinci il round --> @win
+              [No] Gira un altro disco --> @attempt
+  Vinci il round @win
+    Hai vinto due round? @over
+      [Sì] Vinci la partita --> @stop
+      [No] Inizia il prossimo round --> @place
+  Perdi un disco @lose
+    Scegli un tuo disco da scartare @discard
+      Nessun disco rimasto? @out
+        [Sì] Sei fuori --> @stop
+        [No] Inizia il prossimo round --> @place
+  Fine della partita @stop
+    [Nuova partita] --> @place

@@ -1,0 +1,37 @@
+---
+title: "Agricola"
+slug: agricola-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 1-4
+time: 90
+complexity: heavy
+tags: brett, landwirtschaft, strategie
+source: https://boardgamegeek.com/boardgame/31260/agricola
+---
+
+Setze ein Familienmitglied auf ein freies Aktionsfeld @place
+  Führe seine Aktion aus @action
+    [Sammeln] Holz, Lehm, Schilf, Stein oder Nahrung --> @again
+    [Bauen] Räume, Zäune oder Ausbauten --> @again
+    [Pflügen oder säen] Bereite Felder und Getreide vor --> @again
+    [Familie oder Tiere] Vergrößere deine Familie oder nimm Tiere --> @again
+  Noch Familienmitglieder zu setzen? @again
+    [Ja] Der nächste Spieler setzt einen Arbeiter --> @place
+    [Nein] Ernte --> @harvest
+  Ernte @harvest
+    Nimm Feldfrüchte, dann ernähre deine Familie @feed
+      Zahle 2 Nahrung pro Erwachsenem und 1 pro Neugeborenem @enough
+        [Genug] Keine Bettelkarte --> @breed
+        [Nicht genug] Nimm eine Bettelkarte, minus 3 Punkte --> @breed
+  Züchte Tiere @breed
+    Jedes Paar derselben Tierart gibt ein Jungtier @young
+      Decke die Aktionskarten der nächsten Runde auf --> @round
+  Nächste Runde @round
+    Vierzehn Runden gespielt? @over
+      [Ja] Werte Felder, Weiden, Tiere, Familie und Ausbauten --> @score
+      [Nein] --> @place
+  Die höchste Punktzahl gewinnt @score
+    [Neues Spiel] --> @place

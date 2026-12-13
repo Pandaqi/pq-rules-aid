@@ -1,0 +1,37 @@
+---
+title: "Splendor Duel"
+slug: splendor-duel-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: cartes, duel, moteur
+source: https://boardgamegeek.com/boardgame/363641/splendor-duel
+---
+
+Fais une action @action
+  [Prendre des jetons] Prends jusqu'à trois jetons --> @tokens
+  [Acheter une carte] Paie son coût et prends-la --> @card
+  [Réserver] Garde une carte et prends un jeton or --> @reserve
+  Prends des jetons @tokens
+    Le plateau se remplit depuis le sac @refill
+      Termine ton tour --> @end
+  Achète une carte @card
+    Elle donne des bonus et des points @bonus
+      Un pouvoir de couronne ou de bonus se déclenche --> @end
+  Réserve une carte @reserve
+    L'autre joueur pourra l'acheter plus tard --> @end
+  Termine ton tour @end
+    Vingt points ? @points
+      [Oui] Tu gagnes --> @stop
+    Dix couronnes ? @crowns
+      [Oui] Tu gagnes --> @stop
+    Dix points dans une même couleur ? @colour
+      [Oui] Tu gagnes --> @stop
+    Pas encore de victoire ? @next
+      [Non] L'autre joueur agit --> @action
+  Fin de partie @stop
+    [Nouvelle partie] --> @action

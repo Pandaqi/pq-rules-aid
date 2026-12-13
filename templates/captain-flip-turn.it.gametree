@@ -1,0 +1,32 @@
+---
+title: "Captain Flip"
+slug: captain-flip-turn
+format: outline
+start: flip
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: memoria, pandaqi, tessera
+source: https://pandaqi.com/captain-flip/
+---
+
+Gira una tessera @flip
+  Quale lato è in su? @side
+    [Cuore] Esegui l'azione cuore --> @action
+    [Teschio] Esegui l'azione teschio --> @action
+  Risolvi l'azione @action
+    Segni una tessera a faccia in giù? @score
+      [Sì] Spostala nella tua pila dei punti --> @refill
+      [No] Lasciala sulla mappa --> @clear
+  Riempi lo spazio con una tessera a faccia in su @refill
+    Una riga o colonna completa a faccia in su? @clear
+      [Sì] Svuotala e riempila con tessere a faccia in giù --> @end
+      [No] --> @end
+  Termina il tuo turno @end
+    La mappa è vuota? @empty
+      [Sì] Somma ogni tessera nella tua pila dei punti --> @winner
+      [No] Il giocatore successivo gira --> @flip
+  Vince il punteggio più alto @winner
+    [Nuova partita] --> @flip

@@ -1,0 +1,33 @@
+---
+title: "Slippery Slopes"
+slug: slippery-slopes-turn
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 2-10
+time: 20
+complexity: light
+tags: indovinelli, pandaqi, festa
+source: https://pandaqi.com/slippery-slopes/
+---
+
+Pesca una parola segreta @word
+  Sostituisci uno o più cursori, mai tutti @sliders
+    Segna la posizione della tua parola con una carta di lato @mark
+      Avvia il timer @timer --> @show
+  Comunica solo con i cursori @show
+    Chiunque può indovinare o fare domande @guess
+      Corretto? @correct
+        [Sì] Segna 5 punti --> @end
+        [No] Continua a indovinare finché il timer non finisce --> @guess
+  Termina il turno @end
+    Indovinato? @scored
+      [Sì] Segna 5 punti --> @next
+      [No] Segna 0 punti --> @next
+  Prossimo turno @next
+    Dieci round giocati? @score
+      [Sì] Somma i punti del tavolo --> @stop
+      [No] Il prossimo giocatore pesca una parola --> @word
+  Fine della partita @stop
+    [Nuova partita] --> @word

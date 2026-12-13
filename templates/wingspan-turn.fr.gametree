@@ -1,0 +1,25 @@
+---
+title: "Wingspan"
+slug: wingspan-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 1-5
+time: 40-70
+complexity: medium
+tags: oiseaux, moteur, dés
+source: https://stonemaiergames.com/games/wingspan/
+---
+
+Que veux-tu faire ce tour ? @turn
+  Joue un oiseau @played {note: "Paie son coût et place-le dans un habitat."}
+    Résous son pouvoir brun --> @end
+  Gagne de la nourriture @food {note: "Prends un dé dans la mangeoire."}
+    Résous les pouvoirs bruns de cette rangée d'habitat --> @end
+  Ponds des œufs @eggs {note: "Prends des œufs dans une rangée d'habitat."}
+    Résous les pouvoirs bruns de cette rangée --> @end
+  Pioche des cartes @draw {note: "Prends une des trois cartes visibles, ou deux dans la pioche."}
+    Résous les pouvoirs bruns de cette rangée --> @end
+Termine ton tour @end
+  [Joueur suivant] --> @turn

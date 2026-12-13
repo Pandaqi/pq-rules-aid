@@ -1,0 +1,32 @@
+---
+title: "Captain Flip"
+slug: captain-flip-turn
+format: outline
+start: flip
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: memoria, pandaqi, loseta
+source: https://pandaqi.com/captain-flip/
+---
+
+Voltea una loseta @flip
+  ¿Qué lado queda arriba? @side
+    [Corazón] Ejecuta la acción de corazón --> @action
+    [Calavera] Ejecuta la acción de calavera --> @action
+  Resuelve la acción @action
+    ¿Puntúas una loseta boca abajo? @score
+      [Sí] Muévela a tu pila de puntos --> @refill
+      [No] Déjala en el mapa --> @clear
+  Rellena el hueco con una loseta boca arriba @refill
+    ¿Una fila o columna completa boca arriba? @clear
+      [Sí] Límpiala y rellena con losetas boca abajo --> @end
+      [No] --> @end
+  Termina tu turno @end
+    ¿El mapa está vacío? @empty
+      [Sí] Suma todas las losetas de tu pila de puntos --> @winner
+      [No] El siguiente jugador voltea --> @flip
+  Gana la puntuación más alta @winner
+    [Nueva partida] --> @flip

@@ -1,0 +1,33 @@
+---
+title: "Dixit"
+slug: dixit-round
+format: outline
+start: teller
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: karten, partyspiel
+source: https://www.libellud.com/
+---
+
+Der Erzähler gibt einen Hinweis @teller
+  Sage ein Wort, einen Satz oder einen Laut @clue
+    Jeder andere Spieler legt eine passende Karte dazu @others
+      Mische und decke alle Karten auf @reveal
+        Alle anderen stimmen für die Karte des Erzählers @vote --> @score
+  Werte die Stimmen @score
+    Wurde die Karte des Erzählers von einigen, aber nicht allen gefunden? @normal
+      [Ja] Erzähler und richtige Wähler bekommen 3 Punkte --> @bonus
+      [Nein] Alle anderen bekommen 2 Punkte und der Erzähler 0 --> @bonus
+    Bekommt die Karte eines Spielers Stimmen? @bonus
+      [Ja] Dieser Spieler bekommt 1 Punkt pro Stimme --> @next
+      [Nein] --> @next
+  Starte die nächste Runde @next
+    Neuer Erzähler, teile wieder bis zu sechs Karten aus @deal
+      Stapel leer? @empty
+        [Ja] Die höchste Punktzahl gewinnt --> @end
+        [Nein] --> @teller
+  Spiel vorbei @end
+    [Neues Spiel] --> @teller

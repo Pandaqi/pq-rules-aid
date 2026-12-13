@@ -1,0 +1,33 @@
+---
+title: "Slippery Slopes"
+slug: slippery-slopes-turn
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 2-10
+time: 20
+complexity: light
+tags: raten, pandaqi, partyspiel
+source: https://pandaqi.com/slippery-slopes/
+---
+
+Ziehe ein geheimes Wort @word
+  Ersetze einen oder mehrere Regler, niemals alle @sliders
+    Markiere mit einer seitlichen Karte, wo dein Wort liegt @mark
+      Starte die Zeit @timer --> @show
+  Kommuniziere nur mit den Reglern @show
+    Alle dürfen raten oder Fragen stellen @guess
+      Richtig? @correct
+        [Ja] Erhalte 5 Punkte --> @end
+        [Nein] Rate weiter, bis die Zeit endet --> @guess
+  Beende den Zug @end
+    Richtig geraten? @scored
+      [Ja] Erhalte 5 Punkte --> @next
+      [Nein] Erhalte 0 Punkte --> @next
+  Nächster Zug @next
+    Zehn Runden gespielt? @score
+      [Ja] Addiere die Punkte des Tisches --> @stop
+      [Nein] Der nächste Spieler zieht ein Wort --> @word
+  Spiel vorbei @stop
+    [Neues Spiel] --> @word

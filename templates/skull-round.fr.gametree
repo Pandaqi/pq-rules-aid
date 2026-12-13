@@ -1,0 +1,35 @@
+---
+title: "Skull"
+slug: skull-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 3-6
+time: 20
+complexity: light
+tags: bluff, fête
+source: https://boardgamegeek.com/boardgame/92415/skull
+---
+
+Pose un disque face cachée @place
+  Chacun pose aussi un disque @others
+    La première enchère commence @bid
+      La plus haute enchère obtient le droit de retourner @flip
+        Retourne autant de disques, en commençant par ta propre pile @attempt
+          Un crâne ? @skull
+            [Oui] Tu perds un disque --> @lose
+            [Non] Tous les disques sont retournés ? @done
+              [Oui] Tu gagnes la manche --> @win
+              [Non] Retourne un autre disque --> @attempt
+  Gagne la manche @win
+    Deux manches gagnées ? @over
+      [Oui] Tu gagnes la partie --> @stop
+      [Non] Commence la manche suivante --> @place
+  Perds un disque @lose
+    Choisis l'un de tes disques à défausser @discard
+      Plus de disques ? @out
+        [Oui] Tu es éliminé --> @stop
+        [Non] Commence la manche suivante --> @place
+  Fin de partie @stop
+    [Nouvelle partie] --> @place

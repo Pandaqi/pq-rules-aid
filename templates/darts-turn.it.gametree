@@ -1,0 +1,35 @@
+---
+title: "Freccette"
+slug: darts-turn
+format: outline
+start: throw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: scommesse, festa
+source: https://buddy.pandaqi.com/template/darts/
+---
+
+Lancia tre freccette @throw
+  Segna ogni freccetta @score
+    Dove è finita? @land
+      [Triplo] Tre volte il segmento --> @total
+      [Doppio] Due volte il segmento --> @total
+      [Singolo] Valore nominale --> @total
+      [Centro] 25, o 50 per il centro interno --> @total
+  Somma il totale del turno @total
+    Giocate a 501? @count
+      [Sì] Sottrai dal tuo punteggio --> @bust
+      [No] Aggiungi al tuo punteggio --> @end
+  Controlla il punteggio @bust
+    Sei andato sotto zero o è rimasto 1? @reset
+      [Sì] Il turno non segna nulla --> @end
+      [No] Zero con un doppio? @win
+        [Sì] Vinci il leg --> @stop
+        [No] Lancia il giocatore successivo --> @throw
+  Termina il turno @end
+    [Giocatore successivo] --> @throw
+  Fine partita @stop
+    [Nuovo leg] --> @throw

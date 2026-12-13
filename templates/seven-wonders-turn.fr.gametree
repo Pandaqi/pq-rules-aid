@@ -1,0 +1,42 @@
+---
+title: "7 Wonders"
+slug: seven-wonders-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 3-7
+time: 45
+complexity: medium
+tags: draft, cartes, civilisation
+source: https://www.rprod.com/en/games/7-wonders
+---
+
+Que veux-tu faire ce tour ? @turn
+  Regarde ta main @look
+    Que veux-tu faire de ta carte ? @choose
+      [construire] --> @build
+      [défausser] --> @coins
+      [merveille] --> @wonder
+Construis la carte @build
+  Paie son coût à la banque, et aux voisins pour leurs ressources @pay
+    [peut payer] Pose la carte --> @pass
+    [ne peut pas payer] Choisis une autre carte --> @choose
+Défausse pour trois pièces @coins
+  Prends les pièces --> @pass
+Construis une étape de merveille @wonder
+  Paie le coût de l'étape --> @pass
+Passe la main @pass
+  [Âge 1] Passe à gauche --> @end
+  [Âge 2] Passe à droite --> @end
+  [Âge 3] Passe à gauche --> @end
+Fin du tour @end
+  Sixième carte de cet âge jouée ? @age
+    [Oui] Résous le conflit militaire --> @ageend
+    [Non] Le joueur suivant choisit --> @turn
+Résous l'âge @ageend
+  Troisième âge ? @last
+    [Oui] Compte le militaire, les pièces, les merveilles, le civil, la science et les guildes --> @score
+    [Non] Distribue l'âge suivant --> @turn
+Score final @score
+  [Nouvelle partie] --> @turn

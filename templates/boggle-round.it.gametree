@@ -1,0 +1,28 @@
+---
+title: "Boggle"
+slug: boggle-round
+format: outline
+start: shake
+theme: pandaqi
+direction: down
+players: 2-8
+time: 15
+complexity: light
+tags: festa, parole
+source: https://en.wikipedia.org/wiki/Boggle
+---
+
+Scuoti il vassoio dei dadi @shake
+  Avvia il timer di tre minuti @timer
+    Scrivi parole con lettere adiacenti @find
+      Le lettere devono toccarsi in ordine @rule
+        Nessun dado lettera due volte nella stessa parola @once --> @stop
+Tempo scaduto @stop
+  Confronta le liste @compare
+    Una parola è su due liste? @duplicate
+      [Sì] Cancellala da entrambe --> @score
+      [No] Tieni la parola --> @score
+Segna le parole @score {note: "Tre o quattro lettere valgono 1. Cinque valgono 2, sei valgono 3. Sette valgono 5, otto o più valgono 11."}
+  --> @next
+Round finito @next
+  [Round successivo] --> @shake

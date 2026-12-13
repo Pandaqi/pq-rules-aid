@@ -1,0 +1,29 @@
+---
+title: "Scattergories"
+slug: scattergories-round
+format: outline
+start: letter
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: wörter, timer, partyspiel
+source: https://www.hasbro.com/en-us/product/scattergories
+---
+
+Würfle den Buchstabenwürfel @letter
+  Starte die Zeit @timer
+    Schreibe eine Antwort pro Kategorie @write
+      Jede Antwort muss mit dem Buchstaben beginnen @rule
+        Höre auf, wenn die Zeit endet --> @compare
+  Vergleiche die Listen @compare
+    Streiche Antworten, die ein anderer Spieler auch hat @duplicate
+      [Doppelt] Kein Punkt für diese Antwort --> @score
+      [Einzigartig] Ein Punkt, wenn die Antwort gilt --> @score
+  Werte die Runde @score
+    Ein Punkt pro einzigartiger Antwort @points
+      Spiele drei Runden mit denselben Kategorien --> @end
+  Spiel vorbei @end
+    Die höchste Gesamtsumme gewinnt @win
+      [Neues Spiel] --> @letter

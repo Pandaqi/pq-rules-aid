@@ -1,0 +1,31 @@
+---
+title: "Istanbul"
+slug: istanbul-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2-5
+time: 60
+complexity: medium
+tags: tabuleiro, comércio, colocação de trabalhadores
+source: https://boardgamegeek.com/boardgame/148949/istanbul
+---
+
+Mova seu mercador uma ou duas peças @move
+  Resolva a ação da peça onde você parar @action
+    [Mercado] Compre ou venda mercadorias --> @goods
+    [Mesquita ou fonte] Ganhe um bônus --> @bonus
+    [Correio ou carroceiro] Use a ação especial --> @bonus
+  Compre ou venda mercadorias @goods
+    Encha sua carroça e pague o preço @trade
+      Lembre que o preço de mercado muda --> @end
+  Use a ação especial @bonus
+    Receba moedas, cartas ou movimento @effect
+      Encerre seu turno --> @end
+  Encerre seu turno @end
+    Cinco rubis? @rubies
+      [Sim] Você vence --> @stop
+      [Não] O próximo mercador se move --> @move
+  Fim de jogo @stop
+    [Novo jogo] --> @move

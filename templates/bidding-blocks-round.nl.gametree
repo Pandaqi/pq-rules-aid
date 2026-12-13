@@ -1,0 +1,34 @@
+---
+title: "Bidding Blocks"
+slug: bidding-blocks-round
+format: outline
+start: deal
+theme: pandaqi
+direction: right
+players: 3-6
+time: 30
+complexity: medium
+tags: bieden, slagen, bouwen
+source: https://pandaqi.com/bidding-blocks/rules/
+---
+
+Deel acht kaarten @deal
+  Bied of pas @bid {note: "Schrijf BOD / KAARTEN: je gok en hoeveel kaarten je had."}
+    [bied] Zeg hoeveel uitdagingen je wint --> @play
+    [pas] De volgende speler biedt --> @bid
+  Speel een uitdaging @play
+    [samen] Iedereen speelt tegelijk omgekeerd --> @win
+    [om de beurt] Speel in volgorde op de laatste kaart --> @win
+  Wie wint de uitdaging? @win
+    [hoogste getal] De hoogste passende kaart wint --> @next
+    [laatste kaart] De laatst gespeelde kaart wint --> @next
+  Volgende uitdaging @next
+    Kaarten over? @left
+      [ja] De winnaar wordt de deler --> @play
+      [nee] Scoor de ronde --> @score
+  Scoor de ronde @score
+    Klopt je bod? @match
+      [precies] 100 punten, gedeeld door je aantal kaarten --> @end
+      [één ernaast] 50 punten, gedeeld door je aantal kaarten --> @end
+      [slechter] Geen punten --> @end
+  Einde van de ronde @end

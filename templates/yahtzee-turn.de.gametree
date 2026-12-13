@@ -1,0 +1,33 @@
+---
+title: "Yahtzee"
+slug: yahtzee-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: würfel, familie
+source: https://www.hasbro.com/en-us/product/yahtzee
+---
+
+Würfle mit allen fünf Würfeln @roll
+  Behalte beliebige Würfel und würfle neu @reroll
+    Noch einmal würfeln? @again
+      [Ja] Bis zu zwei weitere Würfe --> @reroll
+      [Nein] Wähle eine Kategorie --> @score
+  Wähle eine Kategorie @score
+    Werte jetzt oder streiche @pick
+      [Werten] Schreibe den Wert in ein freies Feld --> @end
+      [Streichen] Schreibe null und sperre das Feld --> @end
+  Beende deinen Zug @end
+    Alle Felder gefüllt? @over
+      [Ja] Addiere die Summen --> @final
+      [Nein] Der nächste Spieler würfelt --> @roll
+  Endpunktzahl @final
+    Oberer Abschnitt 63 oder mehr? @bonus
+      [Ja] Addiere den 35-Punkte-Bonus --> @winner
+      [Nein] --> @winner
+  Die höchste Punktzahl gewinnt @winner
+    [Neues Spiel] --> @roll

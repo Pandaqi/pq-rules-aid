@@ -1,0 +1,41 @@
+---
+title: "Espadas"
+slug: spades-turn
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 4
+time: 45
+complexity: medium
+tags: cartas, bazas
+source: https://buddy.pandaqi.com/template/spades/
+---
+
+Mira tu mano y apuesta @bid
+  Apuesta al menos una baza @number
+    Tu pareja también apuesta @partner
+      La apuesta combinada es el objetivo del equipo --> @lead
+  Abre la primera baza @lead
+    Sigue el palo si puedes @follow
+      [sí] Juega de ese palo --> @play
+      [no] Juega cualquier carta, incluida una espada --> @play
+  La baza termina @play
+    Gana la espada más alta, o la carta más alta del palo de salida @trick
+      ¿Quedan cartas? @left
+        [sí] El ganador abre la siguiente baza --> @lead
+        [no] Cuenta las bazas --> @score
+  Cuenta las bazas @score
+    ¿El equipo ha cumplido su apuesta? @made
+      [sí] Suma 10 por apuesta, más las bolsas --> @nil
+      [no] Resta 10 por apuesta --> @nil
+  Comprueba la apuesta nula @nil
+    ¿El que apostó nulo no se llevó ninguna baza? @nils
+      [sí] Suma 100 puntos --> @end
+      [no] Resta 100 puntos --> @end
+  Ronda terminada @end
+    ¿Alguien ha llegado a 500? @over
+      [sí] Ese equipo gana --> @stop
+      [no] Reparte una nueva ronda --> @bid
+  Fin de la partida @stop
+    [Nueva partida] --> @bid

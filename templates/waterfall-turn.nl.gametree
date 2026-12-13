@@ -1,0 +1,31 @@
+---
+title: "Waterfall"
+slug: waterfall-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, geluk beproeven, tegel
+source: https://pandaqi.com/waterfall/
+---
+
+Speel zoveel handkaarten als je wilt @play
+  Hun waarden tellen op tot je valafstand @sum
+    Kies voor elk vakje linksonder of rechtsonder @fall
+      Voer het plaatje uit waar je landt --> @tile
+  Voer het plaatje uit @tile
+    [Leeg] Verlaat de waterval en keer terug naar boven --> @end
+    [Edelsteen] Je mag hem later innen --> @score
+    [Bezet] Je mag er niet komen tenzij beide keuzes geblokkeerd zijn --> @fall
+  Scoor met je hand @score
+    Zet maximaal 2 handplaatjes opzij die passen bij een bezochte edelsteen @bank
+      Hun waarden tellen aan het einde mee --> @end
+  Beëindig je beurt @end
+    Stapel leeg of 20 plaatjes geplaatst? @over
+      [Ja] Tel de waarden van je gescoorde plaatjes op --> @final
+      [Nee] De volgende speler speelt kaarten --> @play
+  De hoogste score wint @final
+    [Nieuw spel] --> @play

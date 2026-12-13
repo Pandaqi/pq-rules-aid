@@ -1,0 +1,34 @@
+---
+title: "Kitchen Rush"
+slug: kitchen-rush-timers-turn
+format: outline
+start: shift
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: temporizador, fichas
+source: https://buddy.pandaqi.com/template/kitchen-rush-timers/
+---
+
+Empieza un servicio @shift
+  Gira tus relojes de arena @timers
+    Coloca un trabajador y realiza una acción @worker
+      Cocina, lava o repón @action
+        Paga el temporizador y los ingredientes de la acción --> @order
+  Completa un pedido @order
+    Entrega el plato y toma las monedas @deliver
+      ¿Un pedido ha tardado demasiado? @late
+        [Sí] Pierdes el pedido y sus monedas --> @end
+        [No] --> @end
+  Termina el servicio @end
+    ¿Se acaban los temporizadores antes de terminar los pedidos? @fail
+      [Sí] El servicio fracasa --> @next
+      [No] Paga los salarios y puntúa --> @next
+  Siguiente servicio @next
+    ¿Ha terminado el último servicio? @final
+      [Sí] Gana la puntuación más alta --> @stop
+      [No] --> @shift
+  Fin de la partida @stop
+    [Nueva partida] --> @shift

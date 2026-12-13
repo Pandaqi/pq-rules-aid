@@ -1,0 +1,28 @@
+---
+title: "Catan"
+slug: catan-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 3-4
+time: 60-90
+complexity: medium
+tags: échange, dés, construction
+source: https://www.catan.com/board-games
+---
+
+Que veux-tu faire d'abord ? @turn
+  Lance les dés @roll
+    Un 7 ? @seven
+      [oui] Défausse, déplace le voleur, vole --> @actions
+      [non] Produis des ressources --> @actions
+Que veux-tu faire maintenant ? @actions {note: "Autant d'actions que tu veux, dans n'importe quel ordre. Une carte de développement par tour."}
+  Construis @build
+    Paie le coût et pose --> @actions
+  Échange @trade
+    Échange des cartes avec les joueurs ou la banque --> @actions
+  Joue une carte de développement @card
+    Résous la carte --> @actions
+  Termine le tour @end
+    [Joueur suivant] --> @turn

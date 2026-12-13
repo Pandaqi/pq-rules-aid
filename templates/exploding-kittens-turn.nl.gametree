@@ -1,0 +1,30 @@
+---
+title: "Exploding Kittens"
+slug: exploding-kittens-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2-5
+time: 15
+complexity: light
+tags: kaarten, feest
+source: https://boardgamegeek.com/boardgame/172225/exploding-kittens
+---
+
+Speel kaarten of trek @action
+  Speel een kaart @play
+    Kan iemand er Nope tegen zeggen? @nope
+      [Ja] De Nope annuleert hem --> @action
+      [Nee] Los de kaart op --> @action
+  Trek een kaart @draw
+    Is het een Exploding Kitten? @kitten
+      [Ja] Heb je een Defuse? --> @defuse
+      [Nee] Voeg hem toe aan je hand --> @end
+  Ontmantel het kitten @defuse
+    [Ja] Leg hem op een geheime plek terug in het deck --> @end
+    [Nee] Je ligt uit het spel --> @end
+  Beëindig je beurt @end
+    [Volgende speler] --> @action
+    Eén speler over @win
+      [Nieuw spel] --> @action

@@ -1,0 +1,37 @@
+---
+title: "Agricola"
+slug: agricola-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 1-4
+time: 90
+complexity: heavy
+tags: tabellone, agricoltura, strategia
+source: https://boardgamegeek.com/boardgame/31260/agricola
+---
+
+Colloca un membro della famiglia su uno spazio azione libero @place
+  Esegui la sua azione @action
+    [Raccogli] Legno, argilla, canne, pietra o cibo --> @again
+    [Costruisci] Stanze, recinti o miglioramenti --> @again
+    [Ara o semina] Prepara campi e grano --> @again
+    [Famiglia o animali] Fai crescere la famiglia o prendi animali --> @again
+  Altri membri della famiglia da collocare? @again
+    [Sì] Il giocatore successivo colloca un lavoratore --> @place
+    [No] Raccolto --> @harvest
+  Raccolto @harvest
+    Raccogli i raccolti, poi sfama la famiglia @feed
+      Paga 2 cibo per ogni adulto e 1 per ogni neonato @enough
+        [Basta] Nessuna carta mendicante --> @breed
+        [Non basta] Prendi una carta mendicante, meno 3 punti --> @breed
+  Alleva gli animali @breed
+    Ogni coppia dello stesso animale dà un piccolo @young
+      Rivela le carte azione del round successivo --> @round
+  Round successivo @round
+    Quattordici round giocati? @over
+      [Sì] Punteggio per campi, pascoli, animali, famiglia e miglioramenti --> @score
+      [No] --> @place
+  Vince il punteggio più alto @score
+    [Nuova partita] --> @place

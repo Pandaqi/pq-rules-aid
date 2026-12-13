@@ -1,0 +1,42 @@
+---
+title: "Coup"
+slug: coup-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20
+complexity: light
+tags: blefe, dedução, cartas
+source: https://indieboardsandcards.com/our-games/coup/
+---
+
+Faça uma ação @turn
+  Escolha uma ação @choose {note: "Você pode alegar qualquer ação de personagem, mesmo sem aquela carta."}
+    [renda] Pegue uma moeda --> @end
+    [ajuda externa] Pegue duas moedas --> @aid
+    [golpe] Pague sete moedas e remova uma carta --> @end
+    [personagem] Alegue uma ação de personagem --> @claim
+  Pegue ajuda externa @aid
+    Alguém bloqueia com o Duque? @block
+      [Sim] Nenhuma moeda neste turno --> @end
+      [Não] Pegue duas moedas --> @end
+  Alegue um personagem @claim
+    Alguém contesta? @challenge
+      [Sim] Revele a carta @reveal
+        A alegação era verdadeira? @truth
+          [Sim] O desafiante perde uma carta --> @resolve
+          [Não] Você perde uma carta --> @end
+      [Não] Resolva a ação --> @resolve
+  Resolva a ação @resolve
+    Ela pode ser bloqueada? @canblock {note: "O Duque bloqueia ajuda externa, a Condessa bloqueia assassinato, o Capitão ou o Embaixador bloqueiam roubo."}
+      [Sim] Alguém bloqueia? @blockit
+        [Sim] O bloqueador revela a carta @counter
+          O bloqueio era verdadeiro? @blocktrue
+            [Sim] A ação falha --> @end
+            [Não] O bloqueador perde uma carta e a ação é resolvida --> @end
+        [Não] A ação é resolvida --> @end
+      [Não] A ação é resolvida --> @end
+  Encerre seu turno @end
+    [Próximo jogador] --> @turn

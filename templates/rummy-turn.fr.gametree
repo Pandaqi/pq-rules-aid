@@ -1,0 +1,30 @@
+---
+title: "Rummy"
+slug: rummy-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 40
+complexity: light
+tags: cartes, famille
+source: https://buddy.pandaqi.com/template/rummy/
+---
+
+Pioche une carte @draw
+  [Pioche] Prends la carte du dessus de la pioche --> @meld
+  [Défausse] Prends la carte du dessus de la défausse --> @meld
+  Tu peux poser ou compléter des combinaisons @meld
+    Un brelan est trois ou quatre cartes de même rang @set
+    Une suite est trois cartes ou plus de la même couleur @run
+      Complète une combinaison existante si la carte convient --> @discard
+  Défausse une carte @discard
+    Main vide ? @empty
+      [Oui] Tu gagnes la manche --> @score
+      [Non] Le joueur suivant pioche --> @draw
+  Compte la manche @score
+    Chacun ajoute la valeur de ses cartes mortes @points
+      Le premier à 100 points perd --> @over
+  Fin de partie @over
+    [Nouvelle partie] --> @draw

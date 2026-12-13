@@ -1,0 +1,32 @@
+---
+title: "King of Tokyo"
+slug: king-of-tokyo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dadi, festa
+source: https://www.ienjoygames.com/
+---
+
+Tira sei dadi @roll
+  Tieni i dadi che vuoi e ritira gli altri @reroll
+    Tiri ancora? @again
+      [Sì] Ritira fino a due altre volte --> @reroll
+      [No] Risolvi i dadi --> @resolve
+  Risolvi i dadi @resolve
+    Gli artigli infliggono danni, i cuori curano @claw
+    I numeri danno punti vittoria @points
+    L'energia compra carte @energy --> @tokyo
+  Sei a Tokyo? @tokyo
+    [Sì] Gli artigli colpiscono tutti gli altri; non puoi curarti --> @end
+    [No] Gli artigli colpiscono solo Tokyo; entrare a Tokyo termina il tuo turno --> @end
+  Termina il tuo turno @end
+    Venti punti o ultimo mostro in piedi? @win
+      [Sì] Vinci --> @stop
+      [No] Tira il giocatore successivo --> @roll
+  Fine partita @stop
+    [Nuova partita] --> @roll

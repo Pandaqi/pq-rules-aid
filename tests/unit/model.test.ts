@@ -12,7 +12,9 @@ import {
   pathFromStart,
   roots,
   sources,
+  visibleChildrenOf,
 } from "../../src/model/doc";
+import { markSequence } from "../../src/model/sequence";
 
 function makeDoc(): GraphDoc {
   return {
@@ -139,5 +141,61 @@ describe("model helpers", () => {
       ["c", { x: 20, y: 0, w: 5, h: 5 }],
     ]);
     expect(findOverlaps(boxes)).toEqual([{ a: "a", b: "b" }]);
+  });
+
+  test("a later sibling is a sequence shortcut, a choice stays", () => {
+    const doc: GraphDoc = {
+      meta: { start: "a" },
+      nodes: [
+        { id: "a", text: "A", kind: "action" },
+        { id: "b", text: "B", kind: "action" },
+        { id: "c", text: "C", kind: "action" },
+      ],
+      edges: [
+        { id: "a-b", from: "a", to: "b", role: "child" },
+        { id: "a-c", from: "a", to: "c", role: "child" },
+        { id: "b-c", from: "b", to: "c", role: "link" },
+      ],
+    };
+    const marked = markSequence(doc);
+    expect(marked.edges.find((edge) => edge.id === "a-c")?.sequence).toBe(true);
+    expect(visibleChildrenOf(marked, "a").map((node) => node.id)).toEqual(["b"]);
+  });
+
+  test("a choice loop is not a sequence, and an intermediate step is", () => {
+    const loop: GraphDoc = {
+      meta: { start: "a" },
+      nodes: [
+        { id: "a", text: "A", kind: "decision" },
+        { id: "b", text: "B", kind: "action" },
+        { id: "c", text: "C", kind: "action" },
+      ],
+      edges: [
+        { id: "a-b", from: "a", to: "b", role: "child" },
+        { id: "a-c", from: "a", to: "c", role: "child" },
+        { id: "b-c", from: "b", to: "c", role: "child" },
+        { id: "c-b", from: "c", to: "b", role: "child" },
+      ],
+    };
+    expect(visibleChildrenOf(markSequence(loop), "a").map((node) => node.id)).toEqual(["b", "c"]);
+
+    const chain: GraphDoc = {
+      meta: { start: "a" },
+      nodes: [
+        { id: "a", text: "A", kind: "action" },
+        { id: "b", text: "B", kind: "action" },
+        { id: "c", text: "C", kind: "action" },
+        { id: "d", text: "D", kind: "action" },
+      ],
+      edges: [
+        { id: "a-b", from: "a", to: "b", role: "child" },
+        { id: "b-c", from: "b", to: "c", role: "child" },
+        { id: "b-d", from: "b", to: "d", role: "child" },
+        { id: "c-d", from: "c", to: "d", role: "link" },
+      ],
+    };
+    const marked = markSequence(chain);
+    expect(marked.edges.find((edge) => edge.id === "b-d")?.sequence).toBe(true);
+    expect(visibleChildrenOf(marked, "b").map((node) => node.id)).toEqual(["c"]);
   });
 });

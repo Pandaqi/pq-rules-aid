@@ -1,0 +1,26 @@
+---
+title: "Chess"
+slug: chess-blitz-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2
+time: 10-60
+complexity: heavy
+tags: bord, duel
+source: https://www.fide.com/
+---
+
+Doe één geldige zet @move
+  Verplaats een stuk @piece
+    Geeft het schaak? @check
+      [Ja] De tegenstander moet het schaak beantwoorden --> @answer
+      [Nee] De tegenstander zet --> @move
+  De koning staat schaak @answer
+    Verplaats de koning, blokkeer of sla de aanvaller @out
+      Geen geldige zet? @mate
+        [Ja] Schaakmat beëindigt het spel --> @end
+        [Nee] De tegenstander zet --> @move
+  Einde spel @end {note: "Pat, herhaling of overeenkomst is remise."}
+    [Nieuw spel] --> @move

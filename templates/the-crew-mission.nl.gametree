@@ -1,0 +1,33 @@
+---
+title: "The Crew"
+slug: the-crew-mission
+format: outline
+start: lead
+theme: pandaqi
+direction: down
+players: 3-5
+time: 20
+complexity: medium
+tags: kaart, coöperatief, slagen
+source: https://www.kosmos.de/
+---
+
+De commandant begint de eerste slag @lead
+  Volg de kleur als je kunt @follow
+    [Ja] Speel een kaart van de beginkleur --> @trick
+    [Nee] Speel een kaart naar keuze --> @trick
+  Eén communicatie per speler @talk
+    Leg één kaart en één fiche op tafel @signal
+      De kaart zegt welke van jouw kaarten het is --> @trick
+  De slag eindigt @trick
+    De hoogste troef, of de hoogste beginkleur, wint @winner
+      Nog kaarten? @cards
+        [Ja] De winnaar begint de volgende slag --> @lead
+        [Nee] --> @task
+  Controleer de opdrachten @task
+    Heeft de juiste speler elke opdracht gewonnen? @complete
+      [Ja] De missie is voltooid --> @stop
+      [Nee] De missie mislukt en wordt opnieuw geprobeerd --> @start
+  Opnieuw of andere missie @start
+    [Nieuwe missie] --> @lead
+  Missie gewonnen @stop

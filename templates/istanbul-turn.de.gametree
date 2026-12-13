@@ -1,0 +1,31 @@
+---
+title: "Istanbul"
+slug: istanbul-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2-5
+time: 60
+complexity: medium
+tags: brett, handel, arbeiterplatzierung
+source: https://boardgamegeek.com/boardgame/148949/istanbul
+---
+
+Bewege deinen Händler ein oder zwei Felder @move
+  Führe die Aktion des Feldes aus, auf dem du landest @action
+    [Markt] Kaufe oder verkaufe Waren --> @goods
+    [Moschee oder Brunnen] Erhalte einen Bonus --> @bonus
+    [Post oder Stellmacher] Nutze die Sonderaktion --> @bonus
+  Kaufe oder verkaufe Waren @goods
+    Fülle deinen Karren und zahle den Preis @trade
+      Beachte, dass sich der Marktpreis ändert --> @end
+  Nutze die Sonderaktion @bonus
+    Nimm seine Münzen, Karten oder Bewegung @effect
+      Beende deinen Zug --> @end
+  Beende deinen Zug @end
+    Fünf Rubine? @rubies
+      [Ja] Du gewinnst --> @stop
+      [Nein] Der nächste Händler zieht --> @move
+  Spiel vorbei @stop
+    [Neues Spiel] --> @move

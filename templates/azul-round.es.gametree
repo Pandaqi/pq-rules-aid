@@ -1,0 +1,29 @@
+---
+title: "Azul"
+slug: azul-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: draft, losetas, patrón
+source: https://www.planbgames.com/en/azul
+---
+
+Elige losetas @turn
+  Escoge una fábrica o el centro @pick
+    Toma todas las losetas de un color @take {note: "La primera vez que se toma del centro también se toma el marcador y se pierde 1 punto."}
+      Colócalas en una línea de patrón @line
+        ¿Está llena la línea? @full
+          [Sí] Puntúa al final de la ronda --> @round
+          [No] Las losetas sobrantes van a la tapa --> @round
+  ¿Están vacías todas las fábricas y el centro? @round
+    [Sí] Puntúa el muro --> @score
+    [No] El siguiente jugador elige --> @turn
+  Puntúa el muro @score
+    Mueve una loseta de cada línea llena al muro @wall
+      Puntúa cada fila, columna y color completos --> @refill
+  Rellena las fábricas @refill
+    [Nueva ronda] --> @turn

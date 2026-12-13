@@ -1,0 +1,29 @@
+---
+title: "Wavelength"
+slug: wavelength-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 3-12
+time: 30
+complexity: light
+tags: bluffen, raden, feest
+source: https://www.wavelength.zone/
+---
+
+De helderziende trekt een doel en een spectrum @clue
+  Geef één aanwijzing @say
+    Jouw team draait de wijzer naar het doel @dial
+      Dichterbij scoort meer: vier in het midden, twee aan de rand @score
+        Het andere team mag raden --> @guess
+  Het andere team mag links of rechts raden @guess
+    Juiste kant? @side
+      [Ja] Zij scoren één bonuspunt --> @check
+      [Nee] Geen bonus --> @check
+  Controleer de score @check
+    Eerste team bij tien? @over
+      [Ja] Zij winnen --> @stop
+      [Nee] Het andere team is aan de beurt --> @clue
+  Spel voorbij @stop
+    [Nieuw spel] --> @clue

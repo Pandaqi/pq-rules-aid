@@ -1,0 +1,25 @@
+---
+title: "Wingspan"
+slug: wingspan-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 1-5
+time: 40-70
+complexity: medium
+tags: vögel, engine, würfel
+source: https://stonemaiergames.com/games/wingspan/
+---
+
+Was willst du in diesem Zug tun? @turn
+  Spiele einen Vogel @played {note: "Bezahle seine Kosten und lege ihn in einen Lebensraum."}
+    Führe seine braune Kraft aus --> @end
+  Nimm Nahrung @food {note: "Nimm einen Würfel aus der Vogelfutterstation."}
+    Führe die braunen Kräfte in dieser Lebensraumreihe aus --> @end
+  Lege Eier @eggs {note: "Nimm Eier aus einer Lebensraumreihe."}
+    Führe die braunen Kräfte in dieser Reihe aus --> @end
+  Ziehe Karten @draw {note: "Nimm eine von drei offenen Karten oder zwei vom Stapel."}
+    Führe die braunen Kräfte in dieser Reihe aus --> @end
+Beende deinen Zug @end
+  [Nächster Spieler] --> @turn

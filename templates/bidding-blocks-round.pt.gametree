@@ -1,0 +1,34 @@
+---
+title: "Bidding Blocks"
+slug: bidding-blocks-round
+format: outline
+start: deal
+theme: pandaqi
+direction: right
+players: 3-6
+time: 30
+complexity: medium
+tags: leilões, vazas, construção
+source: https://pandaqi.com/bidding-blocks/rules/
+---
+
+Distribua oito cartas @deal
+  Faça uma aposta ou passe @bid {note: "Escreva APOSTA / CARTAS: seu palpite e quantas cartas você tinha."}
+    [aposta] Diga quantos desafios você vai vencer --> @play
+    [passe] O próximo jogador aposta --> @bid
+  Jogue um desafio @play
+    [juntos] Todos jogam virados para baixo ao mesmo tempo --> @win
+    [em turnos] Jogue em ordem sobre a última carta --> @win
+  Quem vence o desafio? @win
+    [maior número] A carta mais alta que combina vence --> @next
+    [última carta] A última carta jogada vence --> @next
+  Próximo desafio @next
+    Ainda há cartas? @left
+      [sim] O vencedor vira o distribuidor --> @play
+      [não] Pontue a rodada --> @score
+  Pontue a rodada @score
+    Acertou sua aposta? @match
+      [exatamente] 100 pontos, divididos pelas suas cartas --> @end
+      [errou por um] 50 pontos, divididos pelas suas cartas --> @end
+      [pior] Sem pontos --> @end
+  Encerre a rodada @end

@@ -1,0 +1,38 @@
+---
+title: "Hearts"
+slug: hearts-turn
+format: outline
+start: pass
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: light
+tags: karten, stichspiel
+source: https://buddy.pandaqi.com/template/hearts/
+---
+
+Gib drei Karten weiter @pass
+  Der Spieler mit der Kreuz-Zwei beginnt @lead
+    Folge der Farbe, wenn du kannst @follow
+      [Ja] Spiele ein Kreuz --> @trick
+      [Nein] Spiele eine beliebige Karte --> @trick
+    Der Stich endet @trick
+      Die höchste Karte der angespielten Farbe gewinnt @win
+        Letzter Stich? @last
+          [Ja] Werte die Runde --> @points
+          [Nein] --> @broken
+        Sind die Herzen gebrochen? @broken
+          [Ja] Herzen und die Pik-Dame dürfen angespielt werden --> @lead
+          [Nein] Spiele eine Karte, die kein Herz ist --> @lead
+  Werte die Runde @points
+    Jedes Herz gibt 1 Punkt, die Pik-Dame 13 @score
+      Den Mond geschossen? @moon
+        [Ja] Du bekommst 0, alle anderen 26 --> @next
+        [Nein] Addiere die Punkte deiner Karten --> @next
+  Runde vorbei @next
+    Hat jemand 100 erreicht? @end
+      [Ja] Die niedrigste Punktzahl gewinnt --> @stop
+      [Nein] Teile eine neue Runde aus --> @pass
+  Spiel vorbei @stop
+    [Neues Spiel] --> @pass

@@ -1,0 +1,30 @@
+---
+title: "Dominó"
+slug: dominoes-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: família, peça
+source: https://buddy.pandaqi.com/template/dominoes/
+---
+
+Jogue uma peça que combine @play
+  Alguma peça combina com uma ponta aberta? @match
+    [Sim] Coloque-a naquela ponta --> @end
+    [Não] Compre do monte --> @draw
+  Compre uma peça @draw
+    Ela combina? @drawn
+      [Sim] Jogue-a --> @end
+      [Não] Compre de novo ou passe se o monte estiver vazio --> @draw
+  Encerre seu turno @end
+    Sua mão está vazia? @empty
+      [Sim] Você vence a rodada --> @stop
+      [Não] O próximo jogador joga --> @play
+    Jogo bloqueado? @blocked
+      [Sim] Quem tem menos pontos nas peças vence --> @stop
+  Fim de jogo @stop
+    [Nova rodada] --> @play

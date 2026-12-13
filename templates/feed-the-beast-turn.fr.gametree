@@ -1,0 +1,27 @@
+---
+title: "Feed the Beast"
+slug: feed-the-beast-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: plateau, famille, pandaqi
+source: https://pandaqi.com/feed-the-beast/
+---
+
+Place un jeton nourriture sur la bête @place {note: "Un palier supérieur peut remplacer un palier inférieur. Vérifie le menu avant de placer."}
+  Est-il au menu ? @menu
+    [Oui] Prends la récompense ou améliore un jeton nourriture --> @reset
+    [Non] Rétrograde une nourriture et pioche une nourriture de palier 1 --> @reset
+  La bête atteint 10 nourritures ? @reset
+    [Oui] Change le menu, vide la nourriture et remplis le marché --> @end
+    [Non] --> @end
+  Termine ton tour @end
+    Ta réserve de nourriture est vide ? @win
+      [Oui] Tu gagnes immédiatement --> @stop
+      [Non] Le joueur suivant place --> @place
+  Fin de partie @stop
+    [Nouvelle partie] --> @place

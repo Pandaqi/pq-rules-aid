@@ -102,6 +102,13 @@ For a page without a build step:
 ```
 
 This bundle includes the game parser and the game preset.
+It has the English interface only.
+Add `pq-gametrees.<code>.global.js` for another language, before you create the tree:
+
+```html
+<script src="pq-gametrees/pq-gametrees.global.js"></script>
+<script src="pq-gametrees/pq-gametrees.de.global.js"></script>
+```
 
 ## Choose a file or inline text
 

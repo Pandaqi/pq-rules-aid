@@ -1,5 +1,5 @@
 ---
-title: "Magnetmen: one turn"
+title: "Magnetmen"
 slug: magnetmen-turn
 format: outline
 start: pick
@@ -17,7 +17,7 @@ Pick an unused square @pick
     Check the icons you already hold @block
       One copy blocks horizontal neighbours
       Two copies block horizontal and vertical neighbours
-      Three or more block all eight neighbours
+      Three or more block all eight neighbours --> @full
   Your inventory is full? @full
     [Yes] No more turns for you --> @end
     [No] The next player picks --> @pick

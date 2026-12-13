@@ -1,0 +1,32 @@
+---
+title: "Mapped Out"
+slug: mapped-out-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-5
+time: 30
+complexity: medium
+tags: bord, pandaqi, tegel
+source: https://pandaqi.com/mapped-out/
+---
+
+Speel één kaarttegel @play
+  Leg hem op de gedeelde kaart @place
+    Los de plaatsactie van de tegel op @action
+      [Onthullen] Onthul een bewegingskaart --> @draw
+      [Ruilen] Ruil één bewegingskaart met een andere --> @draw
+      [Bestuderen] Bekijk meerdere bewegingskaarten --> @draw
+  Trek een nieuwe tegel @draw
+    Alle acht bewegingskaarten onthuld, of geen tegels meer? @over
+      [Ja] De kaartfase eindigt --> @walk
+      [Nee] De volgende speler legt een tegel --> @play
+  Loop je bewegingsrij van links naar rechts @walk
+    Zoek het vissoort dat je het vaakst hebt bezocht @fish
+      Herhaalbezoeken tellen niet mee --> @score
+  Scoor dat vissoort @score
+    Eén punt per vis van dat soort --> @winner
+      De hoogste score wint --> @winner
+  Einde spel @winner
+    [Nieuw spel] --> @play

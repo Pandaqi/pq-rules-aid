@@ -1,0 +1,32 @@
+---
+title: "Lost Cities"
+slug: lost-cities-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: kaarten, duel
+source: https://boardgamegeek.com/boardgame/50/lost-cities
+---
+
+Speel of leg één kaart af @play
+  [Spelen] Voeg een kaart toe aan één expeditie --> @expedition
+  [Afleggen] Leg een kaart op de bijbehorende aflegstapel --> @draw
+  Voeg toe aan een expeditie @expedition
+    Kaarten moeten in die kleur oplopen @ascend
+      Een inzetkaart moet eerst komen --> @draw
+  Trek een kaart @draw {note: "Niet de kaart die je net hebt afgelegd."}
+    [Deck] Trek van het omgekeerde deck --> @end
+    [Aflegstapel] Pak de bovenste kaart van een aflegstapel --> @end
+  Beëindig je beurt @end
+    Deck leeg? @over
+      [Ja] Scoor elke expeditie --> @score
+      [Nee] De andere speler speelt --> @play
+  Scoor de expedities @score
+    Tel de kaarten op, trek 20 af, tel 20 op voor acht kaarten, vermenigvuldig met inzetten plus één @points
+      Het hoogste totaal wint --> @winner
+  Einde spel @winner
+    [Nieuwe ronde] --> @play

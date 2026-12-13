@@ -1,0 +1,32 @@
+---
+title: "Keebble"
+slug: keebble-turn
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, papel, palabras
+source: https://pandaqi.com/keebble-games/
+---
+
+Juega una palabra de tu mano @word
+  Sigue la colocación de Scrabble en la cuadrícula @place
+    Las vocales valen 1; las consonantes, 3 @score
+      Una letra que nadie más tiene vale 5 --> @call
+  Pide dos letras @call
+    Añade ambas a tu mano @hand
+      Cada otro jugador toma una o dibuja una pared --> @others
+  Los demás responden @others
+    Dibuja una pared en un borde vacío @wall
+      ¿Diez celdas del borde tienen letras? @late
+        [Sí] A partir de ahora solo se juegan palabras --> @end
+        [No] --> @end
+  Termina tu turno @end
+    ¿Tu mano está vacía? @empty
+      [Sí] La partida termina --> @winner
+      [No] El siguiente jugador juega una palabra --> @word
+  Gana la puntuación más alta @winner
+    [Nueva partida] --> @word

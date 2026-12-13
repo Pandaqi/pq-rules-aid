@@ -1,0 +1,26 @@
+---
+title: "Chess"
+slug: chess-blitz-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2
+time: 10-60
+complexity: heavy
+tags: brett, duell
+source: https://www.fide.com/
+---
+
+Mache einen erlaubten Zug @move
+  Bewege eine Figur @piece
+    Gibt es Schach? @check
+      [Ja] Der Gegner muss das Schach beantworten --> @answer
+      [Nein] Der Gegner zieht --> @move
+  Der König steht im Schach @answer
+    Ziehe den König, blocke oder schlage den Angreifer @out
+      Kein erlaubter Zug? @mate
+        [Ja] Schachmatt beendet das Spiel --> @end
+        [Nein] Der Gegner zieht --> @move
+  Spiel vorbei @end {note: "Patt, Wiederholung oder Einigung ist ein Remis."}
+    [Neues Spiel] --> @move

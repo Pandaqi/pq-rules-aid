@@ -1,0 +1,31 @@
+---
+title: "D&D 5e"
+slug: dnd-5e-combat-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-7
+time: 60
+complexity: heavy
+tags: combat, rpg
+source: https://dnd.wizards.com/
+---
+
+Ton tour commence @turn {note: "Une créature à 0 point de vie fait des jets de sauvegarde contre la mort : trois réussites ou trois échecs."}
+  Déplace-toi jusqu'à ta vitesse @move
+    Fais une action @action
+      [Attaquer] Lance les dés pour toucher --> @attack
+      [Lancer un sort] Résous le sort --> @spell
+      [Foncer, se désengager, se cacher, aider ou se préparer] Utilise l'action --> @bonus
+  Attaque @attack
+    Tu bats la classe d'armure de la cible ? @hit
+      [Oui] Lance les dégâts --> @bonus
+      [Non] L'attaque rate --> @bonus
+  Lance un sort @spell
+    Le sort demande un jet de sauvegarde ? @save
+      [Oui] La cible sauvegarde pour moitié ou annule --> @bonus
+      [Non] Résous tout l'effet --> @bonus
+  Fais une action bonus, si tu en as une @bonus
+    Termine ton tour @end
+      [Suivant dans l'initiative] --> @turn

@@ -1,0 +1,38 @@
+---
+title: "Cribbage"
+slug: cribbage-round
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: karten, familie
+source: https://buddy.pandaqi.com/template/cribbage/
+---
+
+Teile je sechs Karten aus @deal
+  Jeder Spieler legt zwei Karten in die Krippe ab @crib
+    Schneide das Deck für die Startkarte @cut
+      Bube als Startkarte? @heels
+        [Bube] Der Geber bekommt 2 Punkte --> @play
+        [Andere] --> @play
+  Spielt die Pegging-Runde @play
+    Lege eine Karte, sodass die Zählung bei 31 oder weniger bleibt @card
+      Werte alle Punkte @count
+        [15] 2 Punkte
+        [31] 2 Punkte und zurück auf null
+        [Paar] 2 Punkte für ein Paar, 6 für drei
+        [Folge] Werte die Folge sofort
+      Haben beide Spieler keine Karten mehr? @out
+        [Ja] --> @hands
+        [Nein] Der nächste Spieler legt eine Karte --> @card
+  Zählt die Hände @hands
+    Erst die Hand des Nichtgebers, dann die des Gebers, dann die Krippe @score
+      Fünfzehner, Paare, Folgen und die Farbe zählen @points
+        Hat jemand 121 erreicht? @win
+          [Ja] --> @end
+          [Nein] Die nächste Ausgabe beginnt --> @deal
+  Spiel vorbei @end
+    [Neues Spiel] --> @deal

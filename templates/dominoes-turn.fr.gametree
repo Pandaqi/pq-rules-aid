@@ -1,0 +1,30 @@
+---
+title: "Dominoes"
+slug: dominoes-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: famille, tuile
+source: https://buddy.pandaqi.com/template/dominoes/
+---
+
+Joue une tuile correspondante @play
+  Une tuile correspond à un bout ouvert ? @match
+    [Oui] Pose-la sur ce bout --> @end
+    [Non] Pioche dans la réserve --> @draw
+  Pioche une tuile @draw
+    Correspond-elle ? @drawn
+      [Oui] Joue-la --> @end
+      [Non] Pioche encore ou passe si la réserve est vide --> @draw
+  Termine ton tour @end
+    Main vide ? @empty
+      [Oui] Tu gagnes la manche --> @stop
+      [Non] Le joueur suivant joue --> @play
+    Partie bloquée ? @blocked
+      [Oui] Le plus petit total de points gagne --> @stop
+  Fin de partie @stop
+    [Nouvelle manche] --> @play

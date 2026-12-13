@@ -1,0 +1,30 @@
+---
+title: "Rummy"
+slug: rummy-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 40
+complexity: light
+tags: cartas, família
+source: https://buddy.pandaqi.com/template/rummy/
+---
+
+Compre uma carta @draw
+  [Baralho] Compre do monte --> @meld
+  [Descarte] Pegue a carta de cima do descarte --> @meld
+  Você pode baixar ou encaixar cartas @meld
+    Um conjunto é três ou quatro cartas do mesmo valor @set
+    Uma sequência é três ou mais cartas do mesmo naipe @run
+      Encaixe em um jogo baixado se couber --> @discard
+  Descarte uma carta @discard
+    Ficou sem cartas na mão? @empty
+      [Sim] Você vence a rodada --> @score
+      [Não] O próximo jogador compra --> @draw
+  Pontue a rodada @score
+    Todos somam o valor das cartas que sobraram na mão @points
+      O primeiro a chegar a 100 pontos perde --> @over
+  Fim de jogo @over
+    [Novo jogo] --> @draw

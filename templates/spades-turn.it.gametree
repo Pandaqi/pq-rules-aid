@@ -1,0 +1,41 @@
+---
+title: "Spades"
+slug: spades-turn
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 4
+time: 45
+complexity: medium
+tags: carte, prese
+source: https://buddy.pandaqi.com/template/spades/
+---
+
+Guarda la tua mano e dichiara @bid
+  Dichiara almeno una presa @number
+    Anche il tuo compagno dichiara @partner
+      La dichiarazione combinata è l'obiettivo della squadra --> @lead
+  Apri la prima presa @lead
+    Rispondi al seme se puoi @follow
+      [Sì] Gioca quel seme --> @play
+      [No] Gioca qualsiasi carta, anche una picche --> @play
+  La presa finisce @play
+    Vince la picche più alta, o la più alta del seme giocato @trick
+      Carte rimaste? @left
+        [Sì] Il vincitore apre la prossima presa --> @lead
+        [No] Conta le prese --> @score
+  Conta le prese @score
+    La squadra ha mantenuto la dichiarazione? @made
+      [Sì] Segna 10 per dichiarazione, più i sacchetti --> @nil
+      [No] Perdi 10 per dichiarazione --> @nil
+  Controlla la dichiarazione nil @nil
+    Chi ha dichiarato nil non ha fatto prese? @nils
+      [Sì] Aggiungi 100 punti --> @end
+      [No] Sottrai 100 punti --> @end
+  Round finito @end
+    Qualcuno ha raggiunto 500? @over
+      [Sì] Quella squadra vince --> @stop
+      [No] Distribuisci un nuovo round --> @bid
+  Fine della partita @stop
+    [Nuova partita] --> @bid

@@ -1,0 +1,30 @@
+---
+title: "Mammoth Messages"
+slug: mammoth-messages-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: cooperativo, dibujo, pandaqi, fiesta
+source: https://pandaqi.com/mammoth-messages/
+---
+
+Roba la loseta de elección @draw
+  Anota el número y el color @choice
+    Esas son tus dos palabras secretas @words
+      Revela hasta cinco dibujos rupestres @reveal
+        Pon el temporizador de 60 segundos @timer
+          La mesa adivina @guess
+            Di y toca ambas palabras @answer
+              ¿Las dos son correctas? @correct
+                [Sí] Suma 10 menos los dibujos que revelaste --> @end
+                [No] Suma 0 en este turno --> @end
+  Termina el turno @end
+    ¿Se han jugado diez rondas? @over
+      [Sí] Suma los puntos de la mesa --> @score
+      [No] El siguiente jugador roba una loseta --> @draw
+  Puntuación de la mesa @score
+    [Nueva partida] --> @draw

@@ -1,0 +1,41 @@
+---
+title: "Spades"
+slug: spades-turn
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 4
+time: 45
+complexity: medium
+tags: cartes, pli
+source: https://buddy.pandaqi.com/template/spades/
+---
+
+Regarde ta main et annonce @bid
+  Annonce au moins un pli @number
+    Ton partenaire annonce aussi @partner
+      Le total des annonces est l'objectif de l'équipe --> @lead
+  Entame le premier pli @lead
+    Fournis la couleur demandée si tu peux @follow
+      [Oui] Joue cette couleur --> @play
+      [Non] Joue n'importe quelle carte, même un pique --> @play
+  Le pli se termine @play
+    Le plus haut pique gagne, ou la plus haute carte de la couleur demandée @trick
+      Des cartes restent ? @left
+        [Oui] Le vainqueur entame le pli suivant --> @lead
+        [Non] Compte les plis --> @score
+  Compte les plis @score
+    L'équipe a tenu son annonce ? @made
+      [Oui] Marque 10 par annonce, plus les sacs --> @nil
+      [Non] Perds 10 par annonce --> @nil
+  Vérifie l'annonce nulle @nil
+    Celui qui a annoncé zéro n'a pris aucun pli ? @nils
+      [Oui] Ajoute 100 points --> @end
+      [Non] Soustrais 100 points --> @end
+  Manche terminée @end
+    Une équipe a atteint 500 ? @over
+      [Oui] Cette équipe gagne --> @stop
+      [Non] Distribue une nouvelle manche --> @bid
+  Fin de partie @stop
+    [Nouvelle partie] --> @bid

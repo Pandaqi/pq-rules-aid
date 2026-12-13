@@ -1,0 +1,32 @@
+---
+title: "Perudo"
+slug: perudo-round
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dados, engaño
+source: https://boardgamegeek.com/boardgame/45/perudo
+---
+
+Haz una apuesta o duda @bid
+  [Apostar] Di una cantidad y una cara --> @raise
+  [Dudar] Cuestiona la última apuesta --> @reveal
+  Sube la apuesta @raise
+    Más cantidad, o la misma cantidad y una cara más alta @rule
+      Los ases son comodines hasta que alguien apuesta por ellos @aces
+        El siguiente jugador apuesta o duda --> @bid
+  Revela todos los dados @reveal
+    Cuenta la cara, más los ases si son comodines @count
+      ¿Es cierta la apuesta? @true
+        [sí] El que dudó pierde un dado --> @end
+        [no] El que apostó pierde un dado --> @end
+  Termina la ronda @end
+    ¿Solo queda un jugador con dados? @over
+      [sí] Ese jugador gana --> @stop
+      [no] Empieza una nueva ronda --> @bid
+  Fin de la partida @stop
+    [Nueva partida] --> @bid

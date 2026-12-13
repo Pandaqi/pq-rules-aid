@@ -8,7 +8,7 @@ import type {
   NodeId,
 } from "../model/types";
 import { DIRECTIONS, emptyDoc, isDirection, isEdgeStyle } from "../model/types";
-import { getStart, nodeById, outgoing } from "../model/doc";
+import { getStart, nodeById, outgoing, visibleOutgoing } from "../model/doc";
 import { briefDoc, isLargeTree } from "../model/brief";
 import type {
   LayoutOptions,
@@ -27,8 +27,16 @@ import {
   render as renderSvg,
 } from "../render";
 import type { Messages } from "../i18n/types";
-import { directionForLocale, getMessages, LOCALES } from "../i18n/messages/en";
-import { formatDiagnostic, mergeMessages, translate } from "../i18n/translate";
+import { normalizeLocale } from "../i18n/direction";
+import { LOCALES, localeInfo } from "../i18n/registry";
+import {
+  formatDiagnostic,
+  getMessages,
+  isMessagesLoaded,
+  loadMessages as loadLocaleTable,
+  mergeMessages,
+  translate,
+} from "../i18n/translate";
 import { VERSION } from "../version";
 import type {
   DiagramChange,
@@ -211,6 +219,8 @@ export class Diagram {
   private _inlineSettings = new Set<NumberSetting>();
   private _settingsKey = "";
   private _loadedSettingsKey = "";
+  private _requestedLocale = "en";
+  private _messagesToken = 0;
   private readonly _explicitSettings = new Set<keyof ViewSettings>();
   private _destroyed = false;
   private _fullscreen = false;
@@ -275,7 +285,10 @@ export class Diagram {
       options.locale ?? this._doc.meta.locale ?? this.preset?.defaults?.locale ?? "en";
     const presetMessages = this.preset?.messages;
     this._customMessages = mergeMessagePatches(presetMessages, options.messages);
+    this._requestedLocale = normalizeLocale(locale);
     this.messages = mergeMessages(getMessages(locale), this._customMessages);
+    // Keep the requested code while its table loads. English supplies the text.
+    this.messages = { ...this.messages, locale: this._requestedLocale };
     element.classList.add("pq-tree", "pq-tree--host");
     this._settings = this.initialSettings();
     this._defaults = { ...this._settings };
@@ -306,6 +319,9 @@ export class Diagram {
     this.observeMotion();
     this.rewriteOnFontLoad();
     if (this._modeRequest === "walk" && this.hasWalk) this.play();
+    if (!isMessagesLoaded(this._requestedLocale)) {
+      void this.loadLocaleMessages(this._requestedLocale);
+    }
   }
 
   /** The complete document, also while the short view is active. */
@@ -1071,7 +1087,8 @@ export class Diagram {
 
   private applyHostLanguage(): void {
     if (this._hostLang == null) this.element.setAttribute("lang", this.messages.locale);
-    const dir = this._options.dir ?? this._hostDir ?? directionForLocale(this.messages.locale);
+    const code = normalizeLocale(this.messages.locale);
+    const dir = this._options.dir ?? this._hostDir ?? localeInfo[code]?.dir ?? this.messages.dir;
     this.element.setAttribute("dir", dir);
     if (this._options.title) this.element.setAttribute("aria-label", this._options.title);
   }
@@ -1142,8 +1159,14 @@ export class Diagram {
   }
 
   private reloadMessages(): void {
-    this.messages = mergeMessages(getMessages(this._settings.locale), this._customMessages);
-    this._settings.locale = this.messages.locale;
+    const requested = normalizeLocale(this._settings.locale);
+    this._requestedLocale = requested;
+    if (!isMessagesLoaded(requested)) void this.loadLocaleMessages(requested);
+    const table = getMessages(requested);
+    const merged = mergeMessages(table, this._customMessages);
+    // A table that is not loaded yet shows English, but the locale stays.
+    this.messages = merged.locale === requested ? merged : { ...merged, locale: requested };
+    this._settings.locale = requested;
     this.applySettingsAttributes();
     this._toolbar?.setMessages(this.messages);
     this._settingsPanel.setMessages(this.messages);
@@ -1160,6 +1183,15 @@ export class Diagram {
     }
     if (this._state.mode === "walk") this.renderWalk();
     this._renderState();
+  }
+
+  /** Load one lazy table, then refresh the chrome if it is still wanted. */
+  private async loadLocaleMessages(locale: string): Promise<void> {
+    const token = ++this._messagesToken;
+    const table = await loadLocaleTable(locale);
+    if (token !== this._messagesToken) return;
+    if (normalizeLocale(this._settings.locale) !== table.locale) return;
+    this.reloadMessages();
   }
 
   private settingsKey(): string {
@@ -1532,7 +1564,7 @@ export class Diagram {
       if (!node) continue;
       element.setAttribute(
         "aria-label",
-        nodeAriaLabel(this.messages, node, outgoing(this._doc, node.id).length),
+        nodeAriaLabel(this.messages, node, visibleOutgoing(this._doc, node.id).length),
       );
     }
     for (const element of this._svg.querySelectorAll<SVGGElement>(".pq-edge-label")) {
@@ -1575,7 +1607,7 @@ export class Diagram {
     const choices = new Set<string>();
     const choiceNodes = new Set<string>();
     if (walk) {
-      for (const edge of outgoing(this._doc, walk.current)) {
+      for (const edge of visibleOutgoing(this._doc, walk.current)) {
         choices.add(edge.id);
         choiceNodes.add(edge.to);
       }
@@ -1877,11 +1909,11 @@ export class Diagram {
       if (!current) return;
       if (current === id) {
         // Enter on the current node advances when there is no choice to make.
-        const choices = outgoing(this._doc, current);
+        const choices = visibleOutgoing(this._doc, current);
         if (choices.length === 1) this.walkStep(choices[0].id);
         return;
       }
-      const edge = outgoing(this._doc, current).find((candidate) => candidate.to === id);
+      const edge = visibleOutgoing(this._doc, current).find((candidate) => candidate.to === id);
       // A walk only moves through an outgoing choice. Never replace its path.
       if (edge) this.walkStep(edge.id);
       return;
@@ -2141,7 +2173,7 @@ export class Diagram {
   private walkStep(edgeId: string): void {
     const walk = this._state.walk;
     if (!walk || this._state.mode !== "walk") return;
-    const edge = outgoing(this._doc, walk.current).find((candidate) => candidate.id === edgeId);
+    const edge = visibleOutgoing(this._doc, walk.current).find((candidate) => candidate.id === edgeId);
     if (!edge) return;
     const target = nodeById(this._doc, edge.to);
     if (!target) return;
@@ -2156,7 +2188,7 @@ export class Diagram {
     this.centerOn(target.id, true);
     this.announce(this.t("walk.announce", { text: plainText(target.text) || target.id }));
     this.emit("walkstep", { node: target, edge, path: [...this._state.path] });
-    if (!outgoing(this._doc, target.id).length) {
+    if (!visibleOutgoing(this._doc, target.id).length) {
       this.announce(
         this.t("walk.finished", { text: plainText(target.text) || target.id }),
       );

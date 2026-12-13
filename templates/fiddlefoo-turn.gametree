@@ -1,5 +1,5 @@
 ---
-title: "Fiddlefoo: one card"
+title: "Fiddlefoo"
 slug: fiddlefoo-turn
 format: outline
 start: card
@@ -24,7 +24,7 @@ Add one card to the map @card
         The cards go into your hand --> @end
   End your turn @end
     Your hand empty? @win
-      [Yes] The game ends and you win --> @stop
+      [Yes] The game ends and you win --> @score
       [No] The next player adds a card --> @card
   Count the music notes left @score
     Fewest notes wins over several games --> @stop

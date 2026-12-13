@@ -1,0 +1,29 @@
+---
+title: "Wavelength"
+slug: wavelength-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 3-12
+time: 30
+complexity: light
+tags: blefe, adivinhação, festa
+source: https://www.wavelength.zone/
+---
+
+O vidente tira um alvo e um espectro @clue
+  Dê uma dica @say
+    Sua equipe gira o ponteiro até o alvo @dial
+      Mais perto pontua mais: quatro no centro, dois na borda @score
+        A outra equipe pode adivinhar --> @guess
+  A outra equipe pode adivinhar esquerda ou direita @guess
+    Lado certo? @side
+      [Sim] Ela marca um ponto de bônus --> @check
+      [Não] Sem bônus --> @check
+  Confira a pontuação @check
+    Primeira equipe a dez? @over
+      [Sim] Ela vence --> @stop
+      [Não] A outra equipe joga --> @clue
+  Fim de jogo @stop
+    [Novo jogo] --> @clue

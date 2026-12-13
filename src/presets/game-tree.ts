@@ -2,7 +2,8 @@ import type { DiagramOptions, Preset } from "../core";
 import { Diagram } from "../core";
 import type { ParseOptions, ParseResult, StringifyOptions } from "../parser";
 import { parse, stringify } from "../parser";
-import type { Format, GraphDoc, Shape } from "../model/types";
+import type { Diagnostic, Format, GraphDoc, Shape } from "../model/types";
+import { markSequence } from "../model/sequence";
 import { translate } from "../i18n/translate";
 import { downloadBlob, nameFor } from "../render";
 import { readShare } from "../share";
@@ -12,7 +13,7 @@ export const gameTreePreset: Preset = {
   name: "Game tree",
   defaults: {
     theme: "pandaqi",
-    direction: "down",
+    direction: "right",
     edgeStyle: "curve",
     arrow: "end",
     loopbacks: "auto",
@@ -99,10 +100,13 @@ export class GameTree extends Diagram {
   private source?: string;
   private sourceLocale?: string;
   private localeToken = 0;
+  private editing = false;
 
   constructor(element: HTMLElement, options: GameTreeOptions = {}) {
     const locale = options.locale ?? "en";
-    const initialText = options.texts?.[locale] ?? options.text;
+    const entryText =
+      options.texts?.[locale] ?? options.texts?.[locale.split("-")[0].toLowerCase()];
+    const initialText = entryText ?? options.text;
     super(element, {
       ...options,
       locale: options.locale,
@@ -130,20 +134,41 @@ export class GameTree extends Diagram {
           );
         },
       });
-    } else if (initialText !== undefined) {
-      this.setText(initialText, {
-        filename: options.filename,
-        format: options.format,
-      });
+    } else if (entryText !== undefined) {
+      // A `texts` entry wins over `src`, as the language guide says.
+      this.setText(entryText, { filename: options.filename, format: options.format });
     } else if (options.src) {
       const initial = options.locale;
       if (initial && initial.split("-")[0].toLowerCase() !== "en") {
+        // The base text can paint first; the language file follows.
+        if (options.text !== undefined) {
+          this.setText(options.text, { filename: options.filename, format: options.format });
+        }
         void this.loadLocalized(options.src, initial).catch(() => undefined);
+      } else if (options.text !== undefined) {
+        this.setText(options.text, { filename: options.filename, format: options.format });
       } else {
         void this.loadSource(options.src).catch(() => undefined);
       }
+    } else if (options.text !== undefined) {
+      this.setText(options.text, { filename: options.filename, format: options.format });
     }
     if (options.view === "list") this.setView("list");
+  }
+
+  /**
+   * In edit mode, show the literal graph. The author must see a line they
+   * draw, even when it looks like a start shortcut in read mode.
+   */
+  setEditing(editing: boolean): void {
+    if (this.editing === editing) return;
+    this.editing = editing;
+    if (!editing) super.setDoc(markSequence(this.doc), []);
+  }
+
+  /** A game tree hides start shortcuts that repeat a later step. */
+  override setDoc(doc: GraphDoc, diagnostics: Diagnostic[] = []): void {
+    super.setDoc(this.editing ? doc : markSequence(doc), diagnostics);
   }
 
   /** Parse text and make it the current document. Diagnostics are kept, not thrown. */

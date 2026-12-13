@@ -1,0 +1,33 @@
+---
+title: "The Crew"
+slug: the-crew-mission
+format: outline
+start: lead
+theme: pandaqi
+direction: down
+players: 3-5
+time: 20
+complexity: medium
+tags: cartes, coopératif, pli
+source: https://www.kosmos.de/
+---
+
+Le commandant entame le premier pli @lead
+  Fournis la couleur demandée si tu peux @follow
+    [Oui] Joue une carte de la couleur demandée --> @trick
+    [Non] Joue n'importe quelle carte --> @trick
+  Une communication par joueur @talk
+    Pose une carte et un jeton sur la table @signal
+      La carte indique laquelle des tiennes c'est --> @trick
+  Le pli se termine @trick
+    Le plus haut atout, ou la plus haute carte demandée, gagne @winner
+      Des cartes restent ? @cards
+        [Oui] Le vainqueur entame le pli suivant --> @lead
+        [Non] --> @task
+  Vérifie les tâches @task
+    Chaque tâche a été gagnée par le bon joueur ? @complete
+      [Oui] La mission est accomplie --> @stop
+      [Non] La mission échoue et est retentée --> @start
+  Réessaie ou change de mission @start
+    [Nouvelle mission] --> @lead
+  Mission gagnée @stop

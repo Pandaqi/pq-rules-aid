@@ -1,0 +1,40 @@
+---
+title: "Hanabi"
+slug: hanabi-turn
+format: outline
+start: choice
+theme: pandaqi
+direction: down
+players: 2-5
+time: 25
+complexity: medium
+tags: karten, kooperativ
+source: https://boardgamegeek.com/boardgame/98778/hanabi
+---
+
+Wähle eine Aktion @choice
+  [Hinweis geben] Gib einen Hinweis-Marker aus --> @clue
+  [Abwerfen] Wirf eine Karte ab und erhalte einen Hinweis-Marker --> @discard
+  [Spielen] Spiele eine Karte --> @play
+  Gib einen Hinweis @clue
+    Zeige auf die Karten eines Spielers @point
+      Nenne eine Farbe oder eine Zahl und jede passende Karte @name
+        Ein Hinweis-Marker wird ausgegeben --> @end
+  Wirf eine Karte ab @discard
+    Jede Karte darf abgeworfen werden @safe {note: "Die letzte Kopie kann ein Feuerwerk unmöglich machen."}
+      Wirf sie ab und erhalte einen Hinweis --> @end
+  Spiele eine Karte @play
+    Ist es die nächste Karte in ihrer Farbe? @next
+      [Ja] Lege sie ins Feuerwerk --> @end
+      [Nein] Ein Zünd-Marker geht verloren --> @fuse
+  Prüfe die Zünd-Marker @fuse
+    Drei verloren? @over
+      [Ja] Das Spiel endet mit 0 Punkten --> @stop
+      [Nein] --> @end
+  Beende deinen Zug @end
+    Stapel leer? @empty
+      [Ja] Eine letzte Runde, dann wird gewertet --> @score
+      [Nein] Der nächste Spieler handelt --> @choice
+  Endpunktzahl @score
+    Fünf vollständige Feuerwerke geben 25 Punkte --> @stop
+  Spiel vorbei @stop

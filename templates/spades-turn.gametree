@@ -1,5 +1,5 @@
 ---
-title: "Spades: one trick"
+title: "Spades"
 slug: spades-turn
 format: outline
 start: bid
@@ -22,7 +22,9 @@ Look at your hand and bid @bid
       [No] Play any card, including a spade --> @play
   Trick ends @play
     Highest spade wins, or highest of the led suit @trick
-      The winner leads the next trick --> @lead
+      Cards left? @left
+        [Yes] The winner leads the next trick --> @lead
+        [No] Count the tricks --> @score
   Count the tricks @score
     Team made its bid? @made
       [Yes] Score 10 per bid, plus bags --> @nil

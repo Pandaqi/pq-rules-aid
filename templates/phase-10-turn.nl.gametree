@@ -1,0 +1,33 @@
+---
+title: "Phase 10"
+slug: phase-10-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: kaart, familie
+source: https://www.mattelgames.com/
+---
+
+Trek één kaart @draw
+  [Stapel] Pak de bovenste kaart van de stapel --> @phase
+  [Aflegstapel] Pak de bovenste kaart van de aflegstapel --> @phase
+  Kun je je fase afmaken? @phase
+    [Ja] Leg de kaarten open --> @hit
+    [Nee] Houd de kaarten in je hand --> @hit
+  Aanleggen of overslaan @hit
+    [Aanleggen] Voeg een kaart toe aan een open fase --> @discard
+    [Overslaan] Leg niets aan --> @discard
+  Leg één kaart af @discard
+    Ben je deze beurt uit? @out
+      [Ja] Tel de kaarten in de andere handen --> @next
+      [Nee] De volgende speler trekt --> @draw
+  Volgende ronde @next
+    Fase 10 gehaald? @win
+      [Ja] De laagste totaalscore wint --> @stop
+      [Nee] Ga door naar de volgende fase --> @draw
+  Spel voorbij @stop
+    [Nieuw spel] --> @draw

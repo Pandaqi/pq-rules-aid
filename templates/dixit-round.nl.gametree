@@ -1,0 +1,33 @@
+---
+title: "Dixit"
+slug: dixit-round
+format: outline
+start: teller
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: kaarten, feest
+source: https://www.libellud.com/
+---
+
+De verteller geeft een aanwijzing @teller
+  Zeg een woord, zin of geluid @clue
+    Elke andere speler voegt een passende kaart toe @others
+      Schud en onthul alle kaarten @reveal
+        Iedereen behalve de verteller stemt op de kaart van de verteller @vote --> @score
+  Scoor de stemmen @score
+    Kaart van de verteller door sommigen maar niet allen gevonden? @normal
+      [Ja] Verteller en juiste stemmers scoren 3 --> @bonus
+      [Nee] Alle anderen scoren 2 en de verteller scoort 0 --> @bonus
+    Wint de kaart van een speler stemmen? @bonus
+      [Ja] Die speler scoort 1 per stem --> @next
+      [Nee] --> @next
+  Start de volgende ronde @next
+    Nieuwe verteller, deel weer tot zes kaarten @deal
+      Deck leeg? @empty
+        [Ja] Hoogste score wint --> @end
+        [Nee] --> @teller
+  Einde spel @end
+    [Nieuw spel] --> @teller

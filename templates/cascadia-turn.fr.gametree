@@ -1,0 +1,26 @@
+---
+title: "Cascadia"
+slug: cascadia-turn
+format: outline
+start: pair
+theme: pandaqi
+direction: down
+players: 1-4
+time: 45
+complexity: medium
+tags: plateau, casse-tête, stratégie
+source: https://www.alderac.com/cascadia/
+---
+
+Prends une tuile d'habitat et un jeton animal @pair
+  Pose la tuile d'habitat @tile {note: "Elle doit toucher une autre tuile. Le terrain n'a pas besoin de correspondre."}
+    Pose le jeton animal @wildlife
+      Habitat légal pour cet animal ? @legal
+        [Oui] Ajoute-le à la tuile --> @end
+        [Non] Défausse le jeton ou dépense un jeton nature --> @end
+  Termine ton tour @end
+    Le sac est-il vide ? @empty
+      [Oui] Compte habitats, animaux et bonus --> @score
+      [Non] Le joueur suivant choisit --> @pair
+  Le score le plus élevé gagne @score
+    [Nouvelle partie] --> @pair

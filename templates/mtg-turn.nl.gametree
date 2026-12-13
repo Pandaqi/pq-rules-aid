@@ -1,0 +1,27 @@
+---
+title: "Magic"
+slug: mtg-turn
+format: outline
+start: untap
+theme: pandaqi
+direction: down
+players: 2-4
+time: 30
+complexity: heavy
+tags: kaarten, duel
+source: https://magic.wizards.com/
+---
+
+Maak je permanente kaarten weer klaar @untap
+  Trek een kaart @draw
+    Speel een land als je er een hebt @land
+      Tap het voor mana --> @cast
+  Spreek spreuken uit @cast
+    Betaal de manakosten @pay
+      Creature, instant of sorcery wordt opgelost --> @combat
+  Ga naar de gevechtsfase @combat
+    Wijs aanvallers aan @attack
+      Verdedigers blokkeren, daarna wordt schade toegebracht @damage
+        Een speler op 0 leven verliest --> @end
+  Beëindig je beurt @end
+    [Volgende speler] --> @untap

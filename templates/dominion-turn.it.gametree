@@ -1,0 +1,29 @@
+---
+title: "Dominion"
+slug: dominion-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 2-4
+time: 30
+complexity: medium
+tags: deckbuilding, carte, motore
+source: https://www.riograndegames.com/games/dominion/
+---
+
+Cosa vuoi fare in questo turno? @turn
+  Fase azione @actions {note: "Inizi con un'azione. Le carte possono dartene altre."}
+    Gioca una carta azione @action
+      [altre] Gioca un'altra azione --> @action
+      [fatto] Passa alla fase acquisti --> @buy
+Fase acquisti @buy
+  Gioca le tue carte tesoro @coins
+    Conta le tue monete @money
+      Compra una carta @pick
+        [compra] Paga il costo e scartala --> @cleanup
+        [salta] Tieni le tue monete --> @cleanup
+Pulizia @cleanup
+  Scarta la tua mano e pesca cinque --> @end
+Termina il tuo turno @end
+  [Giocatore successivo] --> @turn

@@ -1,0 +1,34 @@
+---
+title: "Bidding Blocks"
+slug: bidding-blocks-round
+format: outline
+start: deal
+theme: pandaqi
+direction: right
+players: 3-6
+time: 30
+complexity: medium
+tags: subastas, bazas, construcción
+source: https://pandaqi.com/bidding-blocks/rules/
+---
+
+Reparte ocho cartas @deal
+  Puja o pasa @bid {note: "Escribe PUJA / CARTAS: tu apuesta y cuántas cartas tenías."}
+    [pujar] Di cuántos desafíos vas a ganar --> @play
+    [pasar] El siguiente jugador puja --> @bid
+  Juega un desafío @play
+    [juntos] Todos juegan boca abajo a la vez --> @win
+    [en orden] Juega en orden sobre la última carta --> @win
+  ¿Quién gana el desafío? @win
+    [número más alto] Gana la carta más alta que coincida --> @next
+    [última carta] Gana la última carta jugada --> @next
+  Siguiente desafío @next
+    ¿Quedan cartas? @left
+      [sí] El ganador reparte --> @play
+      [no] Puntúa la ronda --> @score
+  Puntúa la ronda @score
+    ¿Aciertas tu puja? @match
+      [exacto] 100 puntos, divididos entre tus cartas --> @end
+      [por uno] 50 puntos, divididos entre tus cartas --> @end
+      [peor] Sin puntos --> @end
+  Termina la ronda @end

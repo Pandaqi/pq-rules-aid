@@ -1,0 +1,35 @@
+---
+title: "Betrayal"
+slug: betrayal-turn
+format: outline
+start: explore
+theme: pandaqi
+direction: down
+players: 3-6
+time: 60
+complexity: medium
+tags: brett, rpg
+source: https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill
+---
+
+Bewege dich bis zu deiner Geschwindigkeit @explore
+  Erkunde einen neuen Raum @room
+    Ziehe das Raumplättchen und lege es ab @place
+      Ereignis-, Gegenstands- oder Omenraum? @symbol
+        [Ereignis oder Gegenstand] Ziehe die Karte und führe sie aus --> @haunt
+        [Omen] Ziehe das Omen und mache einen Spukwurf --> @haunt
+  Mache einen Spukwurf @haunt
+    Sechs Würfel unter der Omenzahl? @trigger
+      [Ja] Der Spuk beginnt --> @hauntstart
+      [Nein] Der nächste Spieler erkundet --> @explore
+  Der Spuk beginnt @hauntstart
+    Der Verräter liest das Szenario vor @scenario
+      Alle nehmen ihre neue Rolle ein --> @play
+  Spielt das Szenario @play
+    Erfüllen die Helden ihr Ziel? @heroes
+      [Ja] Die Helden gewinnen --> @end
+      [Nein] Erfüllt der Verräter sein Ziel? @traitor
+        [Ja] Der Verräter gewinnt --> @end
+        [Nein] Spielt weiter --> @play
+  Spiel vorbei @end
+    [Neues Spiel] --> @explore

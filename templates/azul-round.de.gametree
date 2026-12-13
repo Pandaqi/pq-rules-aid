@@ -1,0 +1,29 @@
+---
+title: "Azul"
+slug: azul-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: drafting, plättchen, muster
+source: https://www.planbgames.com/en/azul
+---
+
+Nimm Plättchen @turn
+  Wähle eine Manufaktur oder die Mitte @pick
+    Nimm alle Plättchen einer Farbe @take {note: "Wer zuerst aus der Mitte nimmt, nimmt auch den Marker und verliert 1 Punkt."}
+      Lege sie auf eine Musterreihe @line
+        Ist die Reihe voll? @full
+          [Ja] Sie zählt am Ende der Runde --> @round
+          [Nein] Überzählige Plättchen kommen in den Deckel --> @round
+  Alle Manufakturen und die Mitte leer? @round
+    [Ja] Werte die Wand --> @score
+    [Nein] Der nächste Spieler nimmt --> @turn
+  Werte die Wand @score
+    Versetze ein Plättchen von jeder vollen Reihe an die Wand @wall
+      Werte jede vollständige Reihe, Spalte und Farbe --> @refill
+  Fülle die Manufakturen nach @refill
+    [Neue Runde] --> @turn

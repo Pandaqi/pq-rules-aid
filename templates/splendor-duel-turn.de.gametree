@@ -1,0 +1,37 @@
+---
+title: "Splendor Duell"
+slug: splendor-duel-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: karten, duell, engine
+source: https://boardgamegeek.com/boardgame/363641/splendor-duel
+---
+
+Führe eine Aktion aus @action
+  [Edelsteine nehmen] Nimm bis zu drei Edelsteine --> @tokens
+  [Karte kaufen] Bezahle ihre Kosten und nimm sie --> @card
+  [Reservieren] Halte eine Karte und nimm eine Goldmünze --> @reserve
+  Nimm Edelsteine @tokens
+    Das Brett wird aus dem Beutel aufgefüllt @refill
+      Beende deinen Zug --> @end
+  Kaufe eine Karte @card
+    Sie gibt Boni und Punkte @bonus
+      Eine Krone oder ein Bonus wird ausgelöst --> @end
+  Reserviere eine Karte @reserve
+    Der andere Spieler kann sie später kaufen --> @end
+  Beende deinen Zug @end
+    Zwanzig Punkte? @points
+      [Ja] Du gewinnst --> @stop
+    Zehn Kronen? @crowns
+      [Ja] Du gewinnst --> @stop
+    Zehn Punkte in einer Farbe? @colour
+      [Ja] Du gewinnst --> @stop
+    Noch kein Sieg? @next
+      [Nein] Der andere Spieler handelt --> @action
+  Spiel vorbei @stop
+    [Neues Spiel] --> @action

@@ -1,0 +1,33 @@
+---
+title: "Das Spiel der Dilemmata"
+slug: the-game-of-dilemmas-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: partyspiel, abstimmung, dilemmata
+source: https://pandaqi.com/the-game-of-dilemmas/rules/
+---
+
+Starte eine Runde @turn
+  Ziehe Karten @draw
+    Nimm eine positive und eine negative Karte @hand
+      Baue aus deiner Hand ein Dilemma --> @reveal
+  Decke die Dilemmata auf @reveal
+    Stimme mit Ja- und Nein-Markern ab @vote
+      Zähle die Stimmen @count
+        Gibt es einen Gleichstand um Platz eins? @tie
+          [ja] Gleichauf liegende Spieler teilen die Punkte --> @score
+          [nein] Der beste Spieler erhält die Punkte --> @score
+  Werte die Runde @score
+    Hat dein Dilemma die meisten Stimmen? @most
+      [ja] Du punktest in dieser Runde --> @next
+      [nein] Du punktest in dieser Runde nicht --> @next
+  Starte die nächste Runde @next
+    Fünf Runden gespielt? @rounds
+      [ja] Die höchste Punktzahl gewinnt --> @end
+      [nein] --> @turn
+  Beende das Spiel @end

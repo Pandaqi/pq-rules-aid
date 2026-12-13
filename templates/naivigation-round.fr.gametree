@@ -1,0 +1,30 @@
+---
+title: "Naivigation"
+slug: naivigation-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 2-10
+time: 60
+complexity: medium
+tags: coopératif, pandaqi, fête
+source: https://pandaqi.com/naivigation/
+---
+
+Joue dans le sens horaire @place
+  Pose une carte véhicule face cachée sous un jeton d'instruction vide @put
+    Chacun remplit un emplacement @fill
+      Révélez les instructions de gauche à droite @reveal
+        Déplace le véhicule comme indiqué --> @visit
+  Les cinq objets à récupérer sont-ils visités ? @visit
+    [Oui] L'équipe gagne --> @stop
+    [Non] Prenez des dégâts ou un handicap ? @damage
+      [Oui] Révélez la carte de santé suivante ; son handicap reste --> @next
+      [Non] --> @next
+  Le joueur qui a rempli le premier emplacement commence la manche suivante @next
+    Le paquet de santé est-il vide ? @lost
+      [Oui] Le véhicule est perdu --> @stop
+      [Non] --> @place
+  Fin de partie @stop
+    [Nouvelle partie] --> @place

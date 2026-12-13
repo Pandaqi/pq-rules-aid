@@ -1,0 +1,32 @@
+---
+title: "King of Tokyo"
+slug: king-of-tokyo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dados, festa
+source: https://www.ienjoygames.com/
+---
+
+Role seis dados @roll
+  Guarde os dados que quiser e role os outros @reroll
+    Rolar de novo? @again
+      [Sim] Role até mais duas vezes --> @reroll
+      [Não] Resolva os dados --> @resolve
+  Resolva os dados @resolve
+    Garras causam dano, corações curam @claw
+    Números dão pontos de vitória @points
+    Energia compra cartas @energy --> @tokyo
+  Está em Tóquio? @tokyo
+    [Sim] As garras atingem todos os outros jogadores; você não pode curar --> @end
+    [Não] As garras atingem apenas Tóquio; entrar em Tóquio encerra seu turno --> @end
+  Encerre seu turno @end
+    Vinte pontos ou o último monstro de pé? @win
+      [Sim] Você vence --> @stop
+      [Não] O próximo jogador rola --> @roll
+  Fim de jogo @stop
+    [Novo jogo] --> @roll

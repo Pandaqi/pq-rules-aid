@@ -1,0 +1,32 @@
+---
+title: "Hombres lobo"
+slug: werewolf-round
+format: outline
+start: night
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: light
+tags: deducción, fiesta
+source: https://en.wikipedia.org/wiki/Mafia_(party_game)
+---
+
+Cae la noche @night
+  Sigue el guion de la noche @script
+    Los hombres lobo se despiertan y eligen a una víctima @wolves
+    La vidente inspecciona a un jugador @seer
+      Todos se despiertan --> @day
+  Debate del día @day
+    Hablad durante el tiempo acordado @talk
+      Luego votad a un jugador @vote
+        El más votado queda fuera; los empates los decide el narrador --> @check
+  Comprueba el pueblo @check
+    ¿Todos los hombres lobo fuera? @good
+      [sí] Gana el pueblo --> @stop
+    ¿Los hombres lobo igualan a los aldeanos? @evil
+      [sí] Ganan los hombres lobo --> @stop
+    ¿Aún no hay ganador? @next
+      [sí] Cae la noche otra vez --> @night
+  Fin de la partida @stop
+    [Nueva partida] --> @night

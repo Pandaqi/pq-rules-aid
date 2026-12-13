@@ -1,0 +1,31 @@
+---
+title: "Codenames"
+slug: codenames-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-8
+time: 20
+complexity: light
+tags: feest, woorden
+source: https://boardgamegeek.com/boardgame/178900/codenames
+---
+
+De spionnenmeester geeft een aanwijzing @clue
+  Zeg één woord en één getal @say
+    Het team mag tot dat getal plus één raden @guess
+      Welk woord? @word
+        [Onze agent] Dek het af en raad nog eens of stop --> @again
+        [Omstander] Beëindig de beurt --> @end
+        [Hun agent] Beëindig de beurt, zij staan dichterbij --> @end
+        [Moordenaar] Het andere team wint --> @stop
+  Nog eens raden? @again
+    [Ja] --> @word
+    [Nee] Beëindig de beurt --> @end
+  Beëindig de beurt @end
+    Al onze agenten afgedekt? @win
+      [Ja] Wij winnen --> @stop
+      [Nee] De andere spionnenmeester geeft een aanwijzing --> @clue
+  Einde spel @stop
+    [Nieuw spel] --> @clue

@@ -1,0 +1,30 @@
+---
+title: "Patchwork"
+slug: patchwork-turn
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: rätsel, plättchen
+source: https://boardgamegeek.com/boardgame/163412/patchwork
+---
+
+Wähle einen Flicken oder passe @choose
+  [Flicken nehmen] Bezahle seine Knöpfe und lege ihn auf dein Brett --> @fit
+  [Passe] Nimm so viele Knöpfe, wie Felder vor dir liegen --> @advance
+  Prüfe die Platzierung @fit
+    Er darf keinen anderen Flicken überlappen @fitrule
+      Bedeckst du einen Knopf? Nimm so viele Knöpfe --> @advance
+  Gehe auf der Zeitleiste vor @advance
+    Über ein Knopf-Einkommen-Feld? @income
+      [Ja] Nimm so viele Knöpfe, wie du bedeckst --> @end
+      [Nein] --> @end
+  Beende deinen Zug @end
+    Haben beide nacheinander gepasst? @over
+      [Ja] Zähle Knöpfe minus leere Felder --> @score
+      [Nein] Der andere Spieler wählt --> @choose
+  Die höchste Punktzahl gewinnt @score
+    [Neues Spiel] --> @choose

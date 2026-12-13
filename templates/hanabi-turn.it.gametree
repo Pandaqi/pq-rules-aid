@@ -1,0 +1,40 @@
+---
+title: "Hanabi"
+slug: hanabi-turn
+format: outline
+start: choice
+theme: pandaqi
+direction: down
+players: 2-5
+time: 25
+complexity: medium
+tags: carte, cooperativo
+source: https://boardgamegeek.com/boardgame/98778/hanabi
+---
+
+Scegli un'azione @choice
+  [Dai un indizio] Spendi un segnalino indizio --> @clue
+  [Scarta] Scarta una carta e guadagna un segnalino indizio --> @discard
+  [Gioca] Gioca una carta --> @play
+  Dai un indizio @clue
+    Indica le carte di un giocatore @point
+      Nomina un colore o un numero e ogni carta corrispondente @name
+        Si spende un segnalino indizio --> @end
+  Scarta una carta @discard
+    Qualsiasi carta può essere scartata @safe {note: "L'ultima copia può rendere impossibile un fuoco d'artificio."}
+      Scartala e guadagna un indizio --> @end
+  Gioca una carta @play
+    È la carta successiva del suo colore? @next
+      [Sì] Aggiungila ai fuochi d'artificio --> @end
+      [No] Si perde un segnalino miccia --> @fuse
+  Controlla i segnalini miccia @fuse
+    Ne sono persi tre? @over
+      [Sì] La partita finisce con 0 punti --> @stop
+      [No] --> @end
+  Termina il tuo turno @end
+    Il mazzo è vuoto? @empty
+      [Sì] Un ultimo round, poi il punteggio --> @score
+      [No] Agisce il giocatore successivo --> @choice
+  Punteggio finale @score
+    Cinque fuochi d'artificio completi valgono 25 --> @stop
+  Fine partita @stop

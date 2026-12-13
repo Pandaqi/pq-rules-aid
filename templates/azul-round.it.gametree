@@ -1,0 +1,29 @@
+---
+title: "Azul"
+slug: azul-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: draft, tessere, schema
+source: https://www.planbgames.com/en/azul
+---
+
+Prendi le tessere @turn
+  Scegli una fabbrica o il centro @pick
+    Prendi tutte le tessere di un colore @take {note: "La prima presa dal centro prende anche il segnalino e perde 1 punto."}
+      Mettile su una linea del motivo @line
+        La linea è piena? @full
+          [Sì] Viene segnata alla fine del round --> @round
+          [No] Le tessere in eccesso vanno nel coperchio --> @round
+  Tutte le fabbriche e il centro sono vuoti? @round
+    [Sì] Segna la parete --> @score
+    [No] Il giocatore successivo prende --> @turn
+  Segna la parete @score
+    Sposta una tessera da ogni linea piena alla parete @wall
+      Segna ogni riga, colonna e colore completati --> @refill
+  Riempi le fabbriche @refill
+    [Nuovo round] --> @turn

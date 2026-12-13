@@ -1,0 +1,38 @@
+---
+title: "I Bid You Not"
+slug: i-bid-you-not-turn
+format: outline
+start: add
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: medium
+tags: enchères, cartes, pandaqi, casse-tête
+source: https://pandaqi.com/i-bid-you-not/
+---
+
+Ajoute une carte plus haute ou mets l'offre aux enchères @add
+  [Ajouter une carte] Pose un nombre plus haut sur l'offre --> @add
+  [Enchérir] Chacun choisit une carte en secret --> @bids
+  Révèle les enchères @bids
+    Trie de la plus haute à la plus basse @order
+      Chaque enchère est dans l'intervalle de l'offre ? @invert
+        [Oui] Inverse l'ordre --> @ask
+        [Non] Interroge dans l'ordre des enchères --> @ask
+  Demande : qui veut l'offre ? @ask
+    [La prendre] Ajoute toutes les cartes de l'offre à ta pile de score --> @next
+    [Passer] Défausse une carte marquée au hasard, ajoute une carte de ta main à l'offre @pass
+      Dernier joueur restant ? @last
+        [Oui] --> @must
+        [Non] Interroge le joueur suivant --> @ask
+  Le dernier joueur doit prendre l'offre @must
+    Ajoute toutes les cartes de l'offre à sa pile de score
+      Le plus petit enchérisseur commence l'offre suivante --> @next
+  Offre suivante @next
+    Toutes les autres enchères sont défaussées @discard
+      Tous les joueurs n'ont plus de cartes ? @end
+        [Oui] La plus haute pile de score gagne --> @stop
+        [Non] --> @add
+  Fin de partie @stop
+    [Nouvelle partie] --> @add

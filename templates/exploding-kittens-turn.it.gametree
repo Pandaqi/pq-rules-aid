@@ -1,0 +1,30 @@
+---
+title: "Exploding Kittens"
+slug: exploding-kittens-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2-5
+time: 15
+complexity: light
+tags: carte, festa
+source: https://boardgamegeek.com/boardgame/172225/exploding-kittens
+---
+
+Gioca carte o pesca @action
+  Gioca una carta @play
+    Qualcuno può dire No? @nope
+      [Sì] Il No la annulla --> @action
+      [No] Risolvi la carta --> @action
+  Pesca una carta @draw
+    È un Gattino Esplosivo? @kitten
+      [Sì] Hai una Disinnesca? --> @defuse
+      [No] Aggiungila alla tua mano --> @end
+  Disinnesca il gattino @defuse
+    [Sì] Rimettilo nel mazzo in un punto segreto --> @end
+    [No] Sei fuori dalla partita --> @end
+  Termina il tuo turno @end
+    [Giocatore successivo] --> @action
+    Resta un giocatore @win
+      [Nuova partita] --> @action

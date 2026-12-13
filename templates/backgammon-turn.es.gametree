@@ -1,0 +1,31 @@
+---
+title: "Backgammon"
+slug: backgammon-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: tablero, dados, duelo
+source: https://buddy.pandaqi.com/template/backgammon/
+---
+
+Tira dos dados @roll
+  ¿Dobles? @doubles
+    [Sí] Juega cada dado dos veces --> @move
+    [No] Juega cada dado una vez --> @move
+  Mueve una ficha @move {note: "Usa ambos dados cuando puedas. Si solo sirve uno, juega el más alto."}
+    [Punto libre] Muévela a ese punto --> @again
+    [Ficha sola] Cómetela y mándala a la barra --> @bar
+    [Todas en casa] Saca una ficha de casa --> @again
+    [Bloqueado] Mueve otra ficha o pasa --> @again
+  La ficha comida vuelve a entrar desde la barra @bar
+    Vuelve a entrar antes de cualquier otro movimiento @enter
+      Luego usa el resto de los dados --> @again
+  ¿Más movimientos? @again
+    [Sí] Usa el siguiente dado --> @move
+    [No] Termina el turno --> @end
+  Termina el turno @end
+    [Siguiente jugador] --> @roll

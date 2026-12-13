@@ -1,0 +1,30 @@
+---
+title: "Patchwork"
+slug: patchwork-turn
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: puzle, loseta
+source: https://boardgamegeek.com/boardgame/163412/patchwork
+---
+
+Elige un parche o pasa @choose
+  [Coger un parche] Paga sus botones y colócalo en tu tablero --> @fit
+  [Pasar] Coge tantos botones como casillas avances --> @advance
+  Comprueba la colocación @fit
+    No puede solaparse con otro parche @fitrule
+      ¿Cubres un botón? Coge esos botones --> @advance
+  Avanza el marcador de tiempo @advance
+    ¿Pasas por una casilla de ingresos? @income
+      [sí] Coge tantos botones como botones tengas cubiertos --> @end
+      [no] --> @end
+  Termina tu turno @end
+    ¿Han pasado los dos jugadores seguidos? @over
+      [sí] Puntúa botones menos espacios vacíos --> @score
+      [no] El otro jugador elige --> @choose
+  Gana la puntuación más alta @score
+    [Nueva partida] --> @choose

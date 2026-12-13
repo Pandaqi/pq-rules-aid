@@ -1,5 +1,5 @@
 ---
-title: "The Game of Happiness: one round"
+title: "The Game of Happiness"
 slug: the-game-of-happiness-round
 format: headings
 start: turn

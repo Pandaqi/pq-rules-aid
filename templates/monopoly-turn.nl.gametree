@@ -1,0 +1,37 @@
+---
+title: "Monopoly"
+slug: monopoly-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 120
+complexity: medium
+tags: bord, dobbelstenen, familie
+source: https://www.hasbro.com/en-us/product/monopoly
+---
+
+Gooi de dobbelstenen @roll
+  Verplaats dat aantal vakjes @move
+    Welk vakje? @space
+      [Eigendom] Koop het of laat het voor de veiling --> @end
+      [Huur] Betaal de eigenaar --> @pay
+      [Belasting] Betaal de bank --> @pay
+      [Kaart] Trek een Kans- of Algemeen Fonds-kaart --> @card
+      [Naar de gevangenis] Ga daarheen en beëindig de beurt --> @end
+  Los de kaart op @card
+    Volg de tekst van de kaart @follow
+      Beëindig de beurt --> @end
+  Betaal wat je schuldig bent @pay
+    Kun je betalen? @afford
+      [Ja] --> @end
+      [Nee] --> @bankrupt
+  Beëindig je beurt @end
+    Dubbel? @doubles {note: "Drie dubbels op rij sturen je naar de gevangenis."}
+      [Ja] Gooi en verplaats opnieuw --> @roll
+      [Nee] De volgende speler gooit --> @roll
+  Ga failliet @bankrupt
+    Je ligt eruit; je bezittingen gaan naar de bank of een schuldeiser --> @stop
+  Laatste speler over @stop
+    [Nieuw spel] --> @roll

@@ -33,7 +33,7 @@ export function briefDoc(doc: GraphDoc, options: BriefOptions = {}): GraphDoc {
   const byId = new Map<NodeId, GraphNode>(doc.nodes.map((node) => [node.id, node]));
   const children = new Map<NodeId, NodeId[]>();
   for (const edge of doc.edges) {
-    if (edge.role !== "child") continue;
+    if (edge.role !== "child" || edge.sequence) continue;
     const list = children.get(edge.from) ?? [];
     if (!list.includes(edge.to)) list.push(edge.to);
     children.set(edge.from, list);

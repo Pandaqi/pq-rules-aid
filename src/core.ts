@@ -21,8 +21,19 @@ export type {
   ToolbarButtonSpec,
 } from "./interact/controller";
 export { VERSION } from "./version";
-export { en, getMessages, messages, formatMessage } from "./i18n";
-export type { Messages } from "./i18n";
+export {
+  en,
+  getMessages,
+  isMessagesLoaded,
+  loadMessages,
+  localeInfo,
+  localeName,
+  LOCALES,
+  messages,
+  registerMessages,
+  formatMessage,
+} from "./i18n";
+export type { Messages, LocaleInfo } from "./i18n";
 
 export interface Preset extends DiagramPresetLike {
   /** Shape per kind. A kind that is not listed uses "rounded". */

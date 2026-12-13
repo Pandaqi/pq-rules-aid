@@ -1,0 +1,33 @@
+---
+title: "The Crew"
+slug: the-crew-mission
+format: outline
+start: lead
+theme: pandaqi
+direction: down
+players: 3-5
+time: 20
+complexity: medium
+tags: cartas, cooperativo, vazas
+source: https://www.kosmos.de/
+---
+
+O comandante lidera a primeira vaza @lead
+  Siga o naipe se puder @follow
+    [Sim] Jogue uma carta do naipe líder --> @trick
+    [Não] Jogue qualquer carta --> @trick
+  Uma comunicação por jogador @talk
+    Coloque uma carta e um marcador na mesa @signal
+      A carta diz qual das suas é --> @trick
+  A vaza termina @trick
+    O maior trunfo, ou o maior naipe líder, vence @winner
+      Ainda há cartas? @cards
+        [Sim] O vencedor lidera a próxima vaza --> @lead
+        [Não] --> @task
+  Confira as tarefas @task
+    Todas as tarefas foram ganhas pelo jogador certo? @complete
+      [Sim] A missão está completa --> @stop
+      [Não] A missão falha e é repetida --> @start
+  Repita ou troque de missão @start
+    [Nova missão] --> @lead
+  Missão vencida @stop

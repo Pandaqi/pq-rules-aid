@@ -1,0 +1,37 @@
+---
+title: "Hasty Accusations"
+slug: hasty-accusations-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-7
+time: 30
+complexity: medium
+tags: bluffen, kaarten, deductie, pandaqi
+source: https://pandaqi.com/hasty-accusations/
+---
+
+Speel kaarten onder levende verdachten @play
+  Open of omgekeerd? @side
+    [Open] Voer de actie uit en schuif de loep vooruit --> @end
+    [Omgekeerd] Schuif de loep terug --> @end
+  Speel niets @nothing
+    Leg je hand af en schuif de loep vooruit --> @end
+  Beëindig je beurt @end
+    Heeft elke speler een beurt gehad?
+      [Ja] De loepwrap bekijkt de grootste bewijsstapel --> @wrap
+      [Nee] De volgende speler doet een actie --> @play
+  Bekijk de grootste stapel @wrap
+    Onthul hem van boven naar beneden @reveal
+      Een vermoorde verdachte wordt omgekeerd --> @eliminate
+  Los de moord op @eliminate
+    Is je geheime verdachte dood? @out
+      [Ja] Je ligt eruit --> @check
+      [Nee] Vul je hand weer aan tot 4 --> @check
+  Controleer de spelers @check
+    Eén speler over? @win
+      [Ja] Die speler wint --> @stop
+      [Nee] --> @end
+  Einde spel @stop
+    [Nieuw spel] --> @play

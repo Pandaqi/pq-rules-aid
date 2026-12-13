@@ -1,5 +1,5 @@
 ---
-title: "D&D 5e: one turn"
+title: "D&D 5e"
 slug: dnd-5e-combat-turn
 format: outline
 start: turn
@@ -12,7 +12,7 @@ tags: combat, rpg
 source: https://dnd.wizards.com/
 ---
 
-Your turn starts @turn
+Your turn starts @turn {note: "A creature at 0 hit points makes death saving throws: three successes or failures."}
   Move up to your speed @move
     Take one action @action
       [Attack] Roll to hit --> @attack
@@ -29,7 +29,3 @@ Your turn starts @turn
   Take a bonus action, if you have one @bonus
     End your turn @end
       [Next in initiative] --> @turn
-  A creature drops to 0 hit points @down
-    Death saving throws: three successes or failures @death
-      [Three successes] Stable --> @end
-      [Three failures] Dead --> @end

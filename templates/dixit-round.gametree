@@ -1,5 +1,5 @@
 ---
-title: "Dixit: one round"
+title: "Dixit"
 slug: dixit-round
 format: outline
 start: teller
@@ -16,7 +16,7 @@ The storyteller gives a clue @teller
   Say a word, phrase or sound @clue
     Every other player adds a card that fits @others
       Shuffle and reveal all cards @reveal
-        Everyone else votes for the storyteller's card @vote
+        Everyone else votes for the storyteller's card @vote --> @score
   Score the votes @score
     Storyteller's card found by some but not all? @normal
       [Yes] Storyteller and correct voters score 3 --> @bonus

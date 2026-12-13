@@ -1,0 +1,35 @@
+---
+title: "Quacks of Quedlinburg"
+slug: quacks-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: construção de saco, risco
+source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
+---
+
+Compre um ingrediente do seu saco @draw
+  Adicione o valor ao seu caldeirão @cauldron
+    Valor total acima de sete? @boom
+      [Sim] Sua poção explode; pare de comprar --> @buy
+      [Não] Mantenha o ingrediente e escolha de novo --> @choice
+  Comprar de novo? @choice
+    [Sim] --> @draw
+    [Não] Pare e pontue --> @buy
+  Compre ingredientes @buy
+    Gaste moedas em novas peças @shop
+      Coloque-as no seu saco para a próxima rodada --> @end
+  Termine seu turno @end
+    Todos os jogadores já prepararam a poção? @round
+      [Sim] Pontue a rodada e revele a carta da cartomante --> @next
+      [Não] O próximo jogador compra --> @draw
+  Fim da rodada @next
+    Nona rodada concluída? @over
+      [Sim] Quem tiver mais pontos vence --> @stop
+      [Não] --> @draw
+  Fim de jogo @stop
+    [Novo jogo] --> @draw

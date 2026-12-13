@@ -1,0 +1,30 @@
+---
+title: "The Luck Legends"
+slug: luck-legends-round
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: dados, pandaqi, estratégia
+source: https://pandaqi.com/the-luck-legends/
+---
+
+Pegue a carta do topo do seu próprio baralho de dados @roll
+  Olhe-a em segredo, ou revele-a se o jogo mandar @result
+    Resolva o resultado do seu jogo @resolve
+      [Champions of Chance] Esvazie sua mão primeiro --> @check
+      [A Little White Die] Tenha mais cartas quando alguém ficar sem --> @check
+      [Lucky Lions] Chegue a 10 pontos --> @check
+      [Tossing Tiger] Tenha mais cartas quando alguém cair abaixo de 2 --> @check
+      [Folly & Fortune] Tenha mais vida quando todas as mãos estiverem vazias --> @check
+      [Chaos Contract] Chegue a 6 contratos --> @check
+      [Deceptidice] Tenha mais cartas quando alguém chegar a 3 --> @check
+  Verifique o fim @check
+    Fim de jogo? @over
+      [Sim] O vencedor daquele jogo é decidido --> @stop
+      [Não] O próximo jogador faz o turno dele --> @roll
+  Fim de jogo @stop
+    [Novo jogo] --> @roll

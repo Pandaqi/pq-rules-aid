@@ -1,0 +1,35 @@
+---
+title: "Jaipur"
+slug: jaipur-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: cartas, comercio
+source: https://boardgamegeek.com/boardgame/54043/jaipur
+---
+
+Realiza una acción @action
+  [Tomar] Toma una carta del mercado o del mazo --> @market
+  [Vender] Vende una o más cartas de una mercancía --> @sell
+  [Cambiar] Intercambia cartas con el mercado --> @market
+  Toma una carta @market
+    Añádela a tu mano @hand
+      El mercado se rellena con el mazo --> @end
+  Vende mercancías @sell
+    El valor de venta depende de cuántas se vendieron antes @value
+      ¿Tres cartas o más? @bonuscards
+        [Sí] Toma una ficha de bonificación --> @coins
+        [No] --> @coins
+    Los diamantes, el oro y la plata necesitan dos cartas para venderse @minimum
+  Suma las monedas a tu total @coins
+    Termina tu turno --> @end
+  Termina tu turno @end
+    ¿Tres tipos de mercancía vacíos o el mazo vacío? @over
+      [Sí] Cuenta los camellos y las fichas de bonificación --> @score
+      [No] El otro jugador realiza una acción --> @action
+  Gana la puntuación más alta @score
+    [Nueva ronda] --> @action

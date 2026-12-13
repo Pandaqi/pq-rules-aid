@@ -1,0 +1,34 @@
+---
+title: "Trivia Night"
+slug: trivia-night-round
+format: outline
+start: ask
+theme: pandaqi
+direction: down
+players: 2-20
+time: 60
+complexity: light
+tags: fête
+source: https://buddy.pandaqi.com/template/trivia-night/
+---
+
+Pose une question @ask
+  Les équipes discutent, puis buzzent ou répondent @buzz
+    Correct ? @correct
+      [Oui] Marque les points de la question --> @next
+      [Non] Les autres équipes peuvent voler --> @steal
+  Vol @steal
+    Une autre équipe répond @answer
+      Correct ? @right
+        [Oui] Elle marque la moitié --> @next
+        [Non] Personne ne marque --> @next
+  Question suivante @next
+    Une série de questions terminée ? @round
+      [Oui] Comptez la manche et changez de catégorie --> @score
+      [Non] --> @ask
+  Compte la manche @score
+    Dernière manche terminée ? @over
+      [Oui] Le meilleur score gagne --> @stop
+      [Non] --> @ask
+  Fin de partie @stop
+    [Nouvelle partie] --> @ask

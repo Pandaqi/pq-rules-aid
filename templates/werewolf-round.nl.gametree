@@ -1,0 +1,32 @@
+---
+title: "Werewolf"
+slug: werewolf-round
+format: outline
+start: night
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: light
+tags: deductie, feest
+source: https://en.wikipedia.org/wiki/Mafia_(party_game)
+---
+
+De nacht valt @night
+  Volg het nachtscript @script
+    Weerwolven worden wakker en kiezen een slachtoffer @wolves
+    De ziener onderzoekt één speler @seer
+      Iedereen wordt wakker --> @day
+  Discussie overdag @day
+    Praat de afgesproken tijd @talk
+      Stem daarna op één speler @vote
+        De meeste stemmen ligt eruit; bij gelijk beslist de spelleider --> @check
+  Controleer het dorp @check
+    Zijn alle weerwolven weg? @good
+      [Ja] Het dorp wint --> @stop
+    Zijn er evenveel weerwolven als dorpelingen? @evil
+      [Ja] De weerwolven winnen --> @stop
+    Nog geen winnaar? @next
+      [Ja] De nacht valt opnieuw --> @night
+  Spel voorbij @stop
+    [Nieuw spel] --> @night

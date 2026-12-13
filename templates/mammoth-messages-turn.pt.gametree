@@ -1,0 +1,30 @@
+---
+title: "Mammoth Messages"
+slug: mammoth-messages-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: cooperativo, desenho, pandaqi, festa
+source: https://pandaqi.com/mammoth-messages/
+---
+
+Compre a peça de escolha @draw
+  Anote o número e a cor @choice
+    Essas são suas duas palavras secretas @words
+      Revele até cinco desenhos na caverna @reveal
+        Inicie o cronômetro de 60 segundos @timer
+          A mesa adivinha @guess
+            Diga e toque nas duas palavras @answer
+              As duas estão certas? @correct
+                [Sim] Marque 10 menos os desenhos que você revelou --> @end
+                [Não] Marque 0 neste turno --> @end
+  Encerre o turno @end
+    Dez rodadas jogadas? @over
+      [Sim] Some os pontos da mesa --> @score
+      [Não] O próximo jogador compra uma peça --> @draw
+  Pontuação da mesa @score
+    [Novo jogo] --> @draw

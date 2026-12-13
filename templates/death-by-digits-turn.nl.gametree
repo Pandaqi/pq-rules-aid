@@ -1,0 +1,36 @@
+---
+title: "Death by Digits"
+slug: death-by-digits-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: kaarten, deductie, pandaqi
+source: https://pandaqi.com/death-by-digits/
+---
+
+Kies één actie @action
+  [Gok] Noem de hoogste of laagste kaart van een speler --> @guess
+  [Combo] Speel één, twee of drie kaarten naar het Bewijs --> @combo
+  Gok een kaart @guess
+    Goed? @right
+      [Ja] Pak de kaart --> @end
+      [Nee] Er gebeurt niets --> @end
+  Speel een combo @combo
+    Wat speelde je? @kind
+      [Eén kaart] Steel 3 willekeurige kaarten, tenzij iemand Stop roept --> @end
+      [Twee kaarten] Tel op of trek af bij het Middengetal en pak 2 van het Bewijs --> @end
+      [Drie dezelfde] Bekijk één Moordkaart --> @end
+  Beëindig je beurt @end
+    Noem de drie Moordgetallen? @optional
+      [Ja] Zeg ze hardop --> @solve
+      [Nee] De volgende speler doet een actie --> @action
+  Noem de Moord @solve
+    Klopt het? @correct
+      [Ja] Je wint meteen --> @stop
+      [Nee] Je ligt uit het spel --> @stop
+  Einde spel @stop
+    [Nieuw spel] --> @action

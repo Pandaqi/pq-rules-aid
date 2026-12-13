@@ -1,0 +1,34 @@
+---
+title: "Maybe Games"
+slug: maybe-games-round
+format: outline
+start: propose
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30-60
+complexity: light
+tags: pandaqi, feest, stemmen
+source: https://pandaqi.com/maybe-games/
+---
+
+Eén speler doet een voorstel @propose
+  [Maybe Movies] Pitch een film uit de markt --> @vote
+  [Maybe Missions] Bereid een missie voor --> @vote
+  [Maybe Minister] Stel 2 tot 5 wetskaarten voor --> @vote
+Iedereen stemt tegelijk @vote
+  Ja telt op, nee trekt af @tally
+    Maybe Movies: het budget bereiken lukt @movies
+      [Ja] Ja-stemmers pakken stemkaarten --> @end
+      [Nee] Geen uitbetaling --> @end
+    Maybe Missions: de meerderheid beslist @missions
+      [Ja] Ja-stemmers pakken groene kaarten --> @end
+      [Nee] Ja-stemmers pakken rode kaarten --> @end
+    Maybe Minister: aangenomen wetten worden blijvende regels @minister
+      Wie het eerst 25 punten haalt, wint --> @end
+  Beëindig de ronde @end
+    Stemmen op? @over
+      [Ja] Het hoogste totaal wint --> @stop
+      [Nee] De volgende speler doet een voorstel --> @propose
+  Einde spel @stop
+    [Nieuw spel] --> @propose

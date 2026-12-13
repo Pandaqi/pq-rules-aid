@@ -1,0 +1,35 @@
+---
+title: "Betrayal"
+slug: betrayal-turn
+format: outline
+start: explore
+theme: pandaqi
+direction: down
+players: 3-6
+time: 60
+complexity: medium
+tags: tabellone, rpg
+source: https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill
+---
+
+Muoviti fino alla tua velocità @explore
+  Esplora una nuova stanza @room
+    Pesca la tessera stanza e collocala @place
+      Stanza evento, oggetto o presagio? @symbol
+        [Evento o oggetto] Pesca e risolvi quella carta --> @haunt
+        [Presagio] Pesca il presagio e tira per la caccia --> @haunt
+  Tira per la caccia @haunt
+    Sei dadi sotto il numero dei presagi? @trigger
+      [Sì] Inizia la caccia --> @hauntstart
+      [No] Il giocatore successivo esplora --> @explore
+  Inizia la caccia @hauntstart
+    Il traditore legge lo scenario @scenario
+      Ognuno prende il suo nuovo ruolo --> @play
+  Gioca lo scenario @play
+    Gli eroi completano il loro obiettivo? @heroes
+      [Sì] Vincono gli eroi --> @end
+      [No] Il traditore completa il suo obiettivo? @traitor
+        [Sì] Vince il traditore --> @end
+        [No] Continuate a giocare --> @play
+  Fine partita @end
+    [Nuova partita] --> @explore

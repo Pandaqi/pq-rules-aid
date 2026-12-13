@@ -1,10 +1,10 @@
 ---
-title: "UNO: één beurt"
+title: "UNO"
 slug: uno-turn
 format: outline
 start: turn
 theme: pandaqi
-direction: down
+direction: right
 players: 2-10
 time: 30
 complexity: light
@@ -13,24 +13,24 @@ source: https://www.mattelgames.com/en-us/cards/uno
 ---
 
 Wat wil je spelen? @turn
-  Leg een kaart die past @match
+  Match de bovenste kaart @match
     [nummer] Speel hetzelfde nummer --> @action
     [kleur] Speel dezelfde kleur --> @action
-    [wildcard] Speel een wildcard --> @wild
-    [geen] Trek in plaats daarvan --> @draw
-  Speel een wildcard @wild
-    Noem een kleur --> @action
-  Speel de kaart @action
-    Heeft de kaart een effect? @power
-      [ja] Voer het effect uit --> @end
-      [nee] Volgende speler --> @end
-  Trek één kaart @draw
-    Is de kaart speelbaar? @playable
-      [ja] Speel hem nu --> @action
-      [nee] Houd hem en eindig je beurt --> @end
-  Eindig je beurt @end
-    Geen kaarten meer? @win
-      [Ja] Je wint de ronde --> @stop
-      [Nee] --> @turn
-  Spel voorbij @stop
-    [Nieuw spel] --> @turn
+    [wild] Speel een wild card --> @wild
+    [geen] Pak in plaats daarvan een kaart --> @draw
+Speel een wild card @wild
+  Noem een kleur --> @action
+Speel de kaart @action
+  Heeft de kaart een effect? @power
+    [ja] Voer het effect uit --> @end
+    [nee] Volgende speler --> @end
+Pak één kaart @draw
+  Kun je hem spelen? @playable
+    [ja] Speel hem nu --> @action
+    [nee] Houd hem en beëindig je beurt --> @end
+Beëindig je beurt @end
+  Geen kaarten meer? @win
+    [Ja] Je wint de ronde --> @stop
+    [Nee] --> @turn
+Spel voorbij @stop
+  [Nieuw spel] --> @turn

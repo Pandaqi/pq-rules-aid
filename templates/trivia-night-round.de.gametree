@@ -1,0 +1,34 @@
+---
+title: "Quizabend"
+slug: trivia-night-round
+format: outline
+start: ask
+theme: pandaqi
+direction: down
+players: 2-20
+time: 60
+complexity: light
+tags: partyspiel
+source: https://buddy.pandaqi.com/template/trivia-night/
+---
+
+Stelle eine Frage @ask
+  Die Teams beraten sich, dann buzzern oder antworten sie @buzz
+    Richtig? @correct
+      [Ja] Erhaltet die Punkte der Frage --> @next
+      [Nein] Die anderen Teams dürfen stehlen --> @steal
+  Stehlen @steal
+    Ein anderes Team antwortet @answer
+      Richtig? @right
+        [Ja] Es erhält die Hälfte --> @next
+        [Nein] Niemand punktet --> @next
+  Nächste Frage @next
+    Eine Fragerunde geschafft? @round
+      [Ja] Werte die Runde und wechsle die Kategorie --> @score
+      [Nein] --> @ask
+  Werte die Runde @score
+    Letzte Runde beendet? @over
+      [Ja] Die höchste Punktzahl gewinnt --> @stop
+      [Nein] --> @ask
+  Spiel vorbei @stop
+    [Neues Spiel] --> @ask

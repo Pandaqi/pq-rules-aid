@@ -1,0 +1,32 @@
+---
+title: "Poker"
+slug: poker-night-hand
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2-9
+time: 180
+complexity: medium
+tags: scommesse, carte
+source: https://buddy.pandaqi.com/template/poker-night/
+---
+
+Distribuisci due carte coperte @deal
+  Metti i bui @blinds
+    Le puntate iniziano a sinistra del buio grande @bet
+      [Passa] Lasci la mano --> @end
+      [Chiama] Pareggia la puntata --> @flop
+      [Rilancia] Aggiungi fiches --> @flop
+  Il flop: tre carte comuni @flop
+    Punta di nuovo, poi il turn @turn
+      Un'altra carta, punta di nuovo --> @river
+  Il river: l'ultima carta @river
+    Ultimo giro di puntate --> @showdown
+  Showdown @showdown
+    Vince la migliore mano di cinque carte @best
+      Dividi il piatto in caso di parità --> @win
+  Piatto assegnato @win
+    [Prossima mano] --> @deal
+  Mano finita @end
+    [Prossima mano] --> @deal

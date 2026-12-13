@@ -1,10 +1,10 @@
 ---
-title: "Dominion: one turn"
+title: "Dominion"
 slug: dominion-turn
 format: outline
 start: turn
 theme: pandaqi
-direction: down
+direction: right
 players: 2-4
 time: 30
 complexity: medium
@@ -17,13 +17,13 @@ What do you want to do this turn? @turn
     Play an action card @action
       [more] Play another action --> @action
       [done] Go to the buy phase --> @buy
-  Buy phase @buy
-    Play your treasure cards @coins
-      Count your coins @money
-        Buy one card @pick
-          [buy] Pay its cost and discard it --> @cleanup
-          [skip] Keep your coins --> @cleanup
-  Clean up @cleanup
-    Discard your hand and draw five --> @end
-  End your turn @end
-    [Next player] --> @turn
+Buy phase @buy
+  Play your treasure cards @coins
+    Count your coins @money
+      Buy one card @pick
+        [buy] Pay its cost and discard it --> @cleanup
+        [skip] Keep your coins --> @cleanup
+Clean up @cleanup
+  Discard your hand and draw five --> @end
+End your turn @end
+  [Next player] --> @turn

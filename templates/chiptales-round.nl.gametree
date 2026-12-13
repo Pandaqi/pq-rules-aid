@@ -1,0 +1,42 @@
+---
+title: "Chiptales"
+slug: chiptales-round
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2-9
+time: 30
+complexity: medium
+tags: wedden, kaarten, pandaqi
+source: https://pandaqi.com/chiptales/
+---
+
+Kies een spel @choose
+  [Six of Sparrows] Bied op een kaartpatroon --> @sparrows
+  [Noble Flood] Kies contracten en bouw de kaart --> @flood
+  [Pietenpoker] Wed op een kleur of een getal --> @pieten
+  Six of Sparrows @sparrows
+    Ontvang kaarten terwijl ze komen @arrive
+      Bied op het uiteindelijke patroon @bid
+        Precies? @exact
+          [Ja] Scoor de patroonwaarde gedeeld door je bod --> @check
+          [Nee] Verlies 10 punten --> @check
+  Noble Flood @flood
+    Kies een contract @contract
+      Bouw de gedeelde kaart tot 5 bij 5 @build
+        Contract gehaald? @met
+          [Ja] Scoor plus --> @check
+          [Nee] Scoor min --> @check
+  Pietenpoker @pieten
+    Wed op dezelfde kleur of hetzelfde getal @bet
+      Onthul en vergelijk @reveal
+        De beste hand pakt de pot --> @check
+  Controleer het einde @check
+    [Six of Sparrows] 500 punten bereikt? --> @end
+    [Noble Flood] Contractstapel leeg? --> @end
+    [Pietenpoker] Te weinig kaarten om te delen? --> @end
+    [Nee] Speel nog een ronde --> @choose
+  Einde spel @end
+    Hoogste totaal wint @stop
+      [Nieuw spel] --> @choose

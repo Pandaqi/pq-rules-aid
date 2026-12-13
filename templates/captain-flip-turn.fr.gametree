@@ -1,0 +1,32 @@
+---
+title: "Captain Flip"
+slug: captain-flip-turn
+format: outline
+start: flip
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: mémoire, pandaqi, tuile
+source: https://pandaqi.com/captain-flip/
+---
+
+Retourne une tuile @flip
+  Quel côté est visible ? @side
+    [Cœur] Applique l'action cœur --> @action
+    [Crâne] Applique l'action crâne --> @action
+  Résous l'action @action
+    Marquer une tuile face cachée ? @score
+      [Oui] Déplace-la dans ta pile de score --> @refill
+      [Non] Laisse-la sur le plateau --> @clear
+  Remplis le vide avec une tuile face visible @refill
+    Une ligne ou une colonne complète face visible ? @clear
+      [Oui] Vide-la et remplis avec des tuiles face cachée --> @end
+      [Non] --> @end
+  Termine ton tour @end
+    Le plateau est-il vide ? @empty
+      [Oui] Ajoute toutes les tuiles de ta pile de score --> @winner
+      [Non] Le joueur suivant retourne une tuile --> @flip
+  Le score le plus élevé gagne @winner
+    [Nouvelle partie] --> @flip

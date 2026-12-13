@@ -1,0 +1,32 @@
+---
+title: "Loups-garous de Thiercelieux"
+slug: werewolf-round
+format: outline
+start: night
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: light
+tags: déduction, fête
+source: https://en.wikipedia.org/wiki/Mafia_(party_game)
+---
+
+La nuit tombe @night
+  Suis le script de la nuit @script
+    Les loups-garous se réveillent et choisissent une victime @wolves
+    La voyante inspecte un joueur @seer
+      Tout le monde se réveille --> @day
+  Discussion du jour @day
+    Parlez pendant le temps convenu @talk
+      Puis votez pour un joueur @vote
+        Le plus de votes est éliminé, les égalités étant tranchées par l'hôte --> @check
+  Vérifie le village @check
+    Tous les loups-garous sont éliminés ? @good
+      [Oui] Le village gagne --> @stop
+    Les loups-garous égalent les villageois ? @evil
+      [Oui] Les loups-garous gagnent --> @stop
+    Pas encore de vainqueur ? @next
+      [Oui] La nuit tombe de nouveau --> @night
+  Fin de partie @stop
+    [Nouvelle partie] --> @night

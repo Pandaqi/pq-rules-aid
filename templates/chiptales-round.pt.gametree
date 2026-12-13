@@ -1,0 +1,42 @@
+---
+title: "Chiptales"
+slug: chiptales-round
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2-9
+time: 30
+complexity: medium
+tags: apostas, cartas, pandaqi
+source: https://pandaqi.com/chiptales/
+---
+
+Escolha um jogo @choose
+  [Seis de Pardais] Aposte em um padrão de cartas --> @sparrows
+  [Nobre Enchente] Escolha contratos e construa o mapa --> @flood
+  [Pietenpoker] Aposte em um naipe ou número --> @pieten
+  Seis de Pardais @sparrows
+    Receba cartas conforme chegam @arrive
+      Aposte no padrão final @bid
+        Exato? @exact
+          [Sim] Marque o valor do padrão dividido pela aposta --> @check
+          [Não] Perca 10 pontos --> @check
+  Nobre Enchente @flood
+    Escolha um contrato @contract
+      Construa o mapa compartilhado até 5 por 5 @build
+        Contrato cumprido? @met
+          [Sim] Pontue o valor positivo --> @check
+          [Não] Pontue o valor negativo --> @check
+  Pietenpoker @pieten
+    Aposte no mesmo naipe ou no mesmo número @bet
+      Revele e compare @reveal
+        A melhor mão leva o pote --> @check
+  Verifique o fim @check
+    [Seis de Pardais] Atingiu 500 pontos? --> @end
+    [Nobre Enchente] O baralho de contratos acabou? --> @end
+    [Pietenpoker] Não dá para distribuir cartas suficientes? --> @end
+    [Não] Jogue outra rodada --> @choose
+  Fim de jogo @end
+    O maior total vence @stop
+      [Novo jogo] --> @choose

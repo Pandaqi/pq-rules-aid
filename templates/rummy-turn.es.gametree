@@ -1,0 +1,30 @@
+---
+title: "Rummy"
+slug: rummy-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 40
+complexity: light
+tags: cartas, familia
+source: https://buddy.pandaqi.com/template/rummy/
+---
+
+Roba una carta @draw
+  [Mazo] Roba del mazo --> @meld
+  [Descarte] Coge el descarte superior --> @meld
+  Puedes combinar o añadir cartas @meld
+    Un grupo son tres o cuatro cartas del mismo rango @set
+    Una escalera son tres o más cartas del mismo palo @run
+      Añade a un grupo o escalera existente si encaja --> @discard
+  Descarta una carta @discard
+    ¿Te quedas sin cartas? @empty
+      [sí] Ganas la ronda --> @score
+      [no] El siguiente jugador roba --> @draw
+  Puntúa la ronda @score
+    Cada jugador suma el valor de sus cartas sueltas @points
+      El primero en llegar a 100 puntos pierde --> @over
+  Fin de la partida @over
+    [Nueva partida] --> @draw

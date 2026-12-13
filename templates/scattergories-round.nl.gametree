@@ -1,0 +1,29 @@
+---
+title: "Scattergories"
+slug: scattergories-round
+format: outline
+start: letter
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: woorden, timer, feest
+source: https://www.hasbro.com/en-us/product/scattergories
+---
+
+Gooi de letterdobbelsteen @letter
+  Start de timer @timer
+    Schrijf één antwoord per categorie @write
+      Elk antwoord moet met de letter beginnen @rule
+        Stop als de timer afloopt --> @compare
+  Vergelijk de lijsten @compare
+    Streep antwoorden weg die ook bij een andere speler staan @duplicate
+      [Dubbel] Geen punt voor dat antwoord --> @score
+      [Uniek] Eén punt als het antwoord wordt goedgekeurd --> @score
+  Tel de ronde @score
+    Eén punt per uniek antwoord @points
+      Speel drie rondes met dezelfde categorieën --> @end
+  Spel voorbij @end
+    De hoogste totaalscore wint @win
+      [Nieuw spel] --> @letter

@@ -1,0 +1,29 @@
+---
+title: "Wavelength"
+slug: wavelength-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 3-12
+time: 30
+complexity: light
+tags: bluff, indovinelli, festa
+source: https://www.wavelength.zone/
+---
+
+Il sensitivo pesca un bersaglio e uno spettro @clue
+  Dai un indizio @say
+    La tua squadra gira la manopola sul bersaglio @dial
+      Più vicino segna di più: quattro al centro, due al bordo @score
+        L'altra squadra può indovinare --> @guess
+  L'altra squadra può indovinare sinistra o destra @guess
+    Lato corretto? @side
+      [Sì] Segnano un punto bonus --> @check
+      [No] Nessun bonus --> @check
+  Controlla il punteggio @check
+    La prima squadra a dieci? @over
+      [Sì] Vincono --> @stop
+      [No] L'altra squadra fa un turno --> @clue
+  Fine della partita @stop
+    [Nuova partita] --> @clue

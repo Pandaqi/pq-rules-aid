@@ -1,0 +1,33 @@
+---
+title: "Warhammer 40,000"
+slug: warhammer-40k-turn
+format: outline
+start: command
+theme: pandaqi
+direction: down
+players: 2
+time: 180
+complexity: heavy
+tags: combat, stratégie
+source: https://www.warhammer.com/
+---
+
+Phase de commandement @command
+  Gagne des points de commandement et teste le choc de bataille @gain
+    Utilise un stratagème si tu veux --> @move
+  Phase de mouvement @move
+    Déplace, avance ou replie @maneuver
+      Place des réserves ou repositionne --> @shoot
+  Phase de tir @shoot
+    Choisis une unité, puis une cible @target
+      Lance pour toucher, blesser et sauvegarder @roll
+        Retire des figurines pour chaque sauvegarde ratée --> @charge
+  Phase de charge @charge
+    Déplace-toi au contact @dice
+      Lance deux dés et atteins la cible --> @fight
+  Phase de combat @fight
+    Les figurines au contact frappent, puis consolident @strike
+      Résolvez les attaques de mêlée dans les deux sens --> @end
+  Termine ton tour @end
+    Vérifie les points de mission et les objectifs @score
+      [Joueur suivant] --> @command

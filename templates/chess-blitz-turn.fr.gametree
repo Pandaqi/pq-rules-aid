@@ -1,0 +1,26 @@
+---
+title: "Échecs"
+slug: chess-blitz-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2
+time: 10-60
+complexity: heavy
+tags: plateau, duel
+source: https://www.fide.com/
+---
+
+Fais un coup légal @move
+  Déplace une pièce @piece
+    Est-ce un échec ? @check
+      [Oui] L'adversaire doit répondre à l'échec --> @answer
+      [Non] L'adversaire joue --> @move
+  Le roi est en échec @answer
+    Déplace le roi, bloque ou capture l'attaquant @out
+      Aucun coup légal ? @mate
+        [Oui] Échec et mat termine la partie --> @end
+        [Non] L'adversaire joue --> @move
+  Fin de partie @end {note: "Pat, répétition ou accord : match nul."}
+    [Nouvelle partie] --> @move

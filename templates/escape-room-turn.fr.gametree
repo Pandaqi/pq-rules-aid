@@ -1,0 +1,31 @@
+---
+title: "Escape Room"
+slug: escape-room-turn
+format: outline
+start: read
+theme: pandaqi
+direction: down
+players: 2-6
+time: 60
+complexity: medium
+tags: fête, temps réel
+source: https://buddy.pandaqi.com/template/escape-room/
+---
+
+Lis l'introduction et les règles @read
+  Lance le minuteur @timer
+    Fouille la pièce @search
+      Ouvre un cadenas ou un contenant @lock
+        Trouvé un code ou une clé ? @found
+          [Oui] Ouvre-le et prends ce qu'il contient --> @puzzle
+          [Non] Cherche ailleurs --> @search
+  Résous l'énigme principale @puzzle
+    Besoin d'un indice ? @hint
+      [Oui] Prends un indice et ajoute une pénalité de temps --> @solve
+      [Non] --> @solve
+  Entre la réponse finale @solve
+    Correcte ? @correct
+      [Oui] Échappe-toi avant la fin du minuteur --> @stop
+      [Non] Continue --> @search
+  Temps écoulé @stop
+    [Nouvelle pièce] --> @read

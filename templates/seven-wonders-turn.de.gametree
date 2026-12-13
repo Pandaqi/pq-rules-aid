@@ -1,0 +1,42 @@
+---
+title: "7 Wonders"
+slug: seven-wonders-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 3-7
+time: 45
+complexity: medium
+tags: drafting, karten, zivilisation
+source: https://www.rprod.com/en/games/7-wonders
+---
+
+Was willst du in diesem Zug tun? @turn
+  Sieh dir deine Hand an @look
+    Was willst du mit deiner Karte tun? @choose
+      [bauen] --> @build
+      [abwerfen] --> @coins
+      [Weltwunder] --> @wonder
+Baue die Karte @build
+  Zahle ihre Kosten an die Bank und an Nachbarn für ihre Rohstoffe @pay
+    [kann zahlen] Lege die Karte aus --> @pass
+    [kann nicht zahlen] Wähle eine andere Karte --> @choose
+Wirf sie für drei Münzen ab @coins
+  Nimm die Münzen --> @pass
+Baue eine Weltwunderstufe @wonder
+  Zahle die Stufenkosten --> @pass
+Gib die Hand weiter @pass
+  [Zeitalter 1] Nach links weitergeben --> @end
+  [Zeitalter 2] Nach rechts weitergeben --> @end
+  [Zeitalter 3] Nach links weitergeben --> @end
+Ende des Zuges @end
+  Sechste Karte in diesem Zeitalter gespielt? @age
+    [Ja] Löse den militärischen Konflikt aus --> @ageend
+    [Nein] Der nächste Spieler wählt --> @turn
+Zeitalter abschließen @ageend
+  Drittes Zeitalter? @last
+    [Ja] Werte Militär, Münzen, Weltwunder, Zivil, Wissenschaft und Gilden --> @score
+    [Nein] Teile das nächste Zeitalter aus --> @turn
+Endpunktzahl @score
+  [Neues Spiel] --> @turn

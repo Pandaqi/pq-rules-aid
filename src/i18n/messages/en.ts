@@ -1,8 +1,8 @@
 import type { Messages } from "../types";
-import { nl } from "./nl";
 
 export const en: Messages = {
   locale: "en",
+  name: "English",
   dir: "ltr",
   codes: {
     E_INDENT: "This indent does not match an earlier level. The line is attached to the nearest parent above it.",
@@ -66,6 +66,7 @@ export const en: Messages = {
     "settings.reset": "Reset",
     "settings.close": "Close settings",
     "settings.theme.pandaqi": "Pandaqi",
+    "settings.theme.playful": "Playful",
     "settings.theme.neutral": "Neutral",
     "direction.down": "Down",
     "direction.right": "Right",
@@ -136,8 +137,6 @@ export const en: Messages = {
     "brief.hint": "This is the short version. Open the full tree if you want every step.",
     "loopback.backTo": "Back to {text}",
     "loopback.short": "↩ {text}",
-    "language.en": "English",
-    "language.nl": "Nederlands",
     "share.loaded": "This tree came from a share link.",
     "share.download": "Download the tree",
     "editor.edit": "Edit",
@@ -259,20 +258,3 @@ export const en: Messages = {
     pngBlocked: "PNG blocked by a remote image; use SVG.",
   },
 };
-
-export const messages: Record<string, Messages> = { en, nl };
-
-/** Locales with a complete message table, in picker order. */
-export const LOCALES = ["en", "nl"] as const;
-
-const RTL = new Set(["ar", "fa", "he", "ur", "yi", "dv", "ku"]);
-
-export function directionForLocale(locale: string): "ltr" | "rtl" {
-  return RTL.has(locale.split("-")[0].toLowerCase()) ? "rtl" : "ltr";
-}
-
-/** Locale fallback: an unknown or regional locale uses English. */
-export function getMessages(locale?: string): Messages {
-  if (!locale) return en;
-  return messages[locale] ?? messages[locale.split("-")[0]] ?? en;
-}

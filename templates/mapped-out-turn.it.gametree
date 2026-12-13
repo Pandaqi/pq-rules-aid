@@ -1,0 +1,32 @@
+---
+title: "Mapped Out"
+slug: mapped-out-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-5
+time: 30
+complexity: medium
+tags: tabellone, pandaqi, tessera
+source: https://pandaqi.com/mapped-out/
+---
+
+Gioca una tessera mappa @play
+  Collocala sulla mappa comune @place
+    Risolvi l'azione di piazzamento della tessera @action
+      [Rivela] Rivela una carta movimento --> @draw
+      [Scambia] Scambia una carta movimento con un'altra --> @draw
+      [Studia] Guarda diverse carte movimento --> @draw
+  Pesca una nuova tessera @draw
+    Tutte e otto le carte movimento rivelate, o tessere esaurite? @over
+      [Sì] La fase mappa finisce --> @walk
+      [No] Il giocatore successivo colloca una tessera --> @play
+  Percorri la tua riga movimento da sinistra a destra @walk
+    Trova il tipo di pesce che hai visitato di più @fish
+      Le visite ripetute non contano --> @score
+  Segna quel tipo di pesce @score
+    Un punto per ogni pesce di quel tipo --> @winner
+      Vince il punteggio più alto --> @winner
+  Fine partita @winner
+    [Nuova partita] --> @play

@@ -1,0 +1,29 @@
+---
+title: "Tabú"
+slug: taboo-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 30
+complexity: light
+tags: temporizador, turnos, fiesta
+source: https://www.hasbro.com/en-us/product/taboo
+---
+
+Coge una carta y pon en marcha el temporizador @clue
+  Describe la palabra sin usar las palabras prohibidas @describe
+    Tu equipo adivina @guess
+      [Correcto] Suma un punto --> @next
+      [Pasar] Salta la carta, sin punto --> @next
+      [Pitado] Descarta la carta, sin punto --> @next
+  Siguiente carta @next
+    ¿Queda tiempo? @time
+      [sí] --> @clue
+      [no] El otro equipo juega su turno --> @other
+  Termina el turno @other
+    Puntúa las cartas @score
+      Gana el primero en llegar a la puntuación objetivo --> @stop
+  Fin de la partida @stop
+    [Nueva partida] --> @clue

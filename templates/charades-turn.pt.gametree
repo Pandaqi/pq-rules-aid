@@ -1,0 +1,28 @@
+---
+title: "Mímica"
+slug: charades-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-16
+time: 30
+complexity: light
+tags: desenho, adivinhação, festa, tempo real
+source: https://buddy.pandaqi.com/template/charades/
+---
+
+Pegue uma carta e inicie o cronômetro @clue
+  Represente sem falar @act
+    Sua equipe adivinha @guess
+      Acertou antes do tempo? @correct
+        [Sim] Marque um ponto --> @end
+        [Não] Nenhum ponto neste turno --> @end
+  Encerre o turno @end
+    Atingiu a pontuação-alvo? @target
+      [Sim] --> @win
+      [Não] Mesma equipe de novo ou trocar? @rotate
+        [Trocar] A outra equipe representa --> @clue
+        [Mesma equipe] Um novo ator representa --> @clue
+  A primeira equipe a atingir a meta vence @win
+    [Novo jogo] --> @clue

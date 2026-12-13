@@ -1,0 +1,32 @@
+---
+title: "King of Tokyo"
+slug: king-of-tokyo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dobbelstenen, feest
+source: https://www.ienjoygames.com/
+---
+
+Gooi zes dobbelstenen @roll
+  Houd dobbelstenen naar keuze en gooi de rest opnieuw @reroll
+    Opnieuw gooien? @again
+      [Ja] Gooi nog maximaal twee keer --> @reroll
+      [Nee] Los de dobbelstenen op --> @resolve
+  Los de dobbelstenen op @resolve
+    Klauwen doen schade, harten genezen @claw
+    Getallen geven overwinningspunten @points
+    Energie koopt kaarten @energy --> @tokyo
+  In Tokio? @tokyo
+    [Ja] Klauwen raken elke andere speler; je kunt niet genezen --> @end
+    [Nee] Klauwen raken alleen Tokio; Tokio binnengaan beëindigt je beurt --> @end
+  Beëindig je beurt @end
+    Twintig punten of laatste monster over? @win
+      [Ja] Je wint --> @stop
+      [Nee] De volgende speler gooit --> @roll
+  Einde spel @stop
+    [Nieuw spel] --> @roll

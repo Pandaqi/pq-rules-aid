@@ -1,0 +1,40 @@
+---
+title: "Hanabi"
+slug: hanabi-turn
+format: outline
+start: choice
+theme: pandaqi
+direction: down
+players: 2-5
+time: 25
+complexity: medium
+tags: cartes, coopératif
+source: https://boardgamegeek.com/boardgame/98778/hanabi
+---
+
+Choisis une action @choice
+  [Donner un indice] Dépense un jeton d'indice --> @clue
+  [Défausser] Défausse une carte et gagne un jeton d'indice --> @discard
+  [Jouer] Joue une carte --> @play
+  Donne un indice @clue
+    Désigne les cartes d'un joueur @point
+      Nomme une couleur ou un nombre, et toutes les cartes correspondantes @name
+        Un jeton d'indice est dépensé --> @end
+  Défausse une carte @discard
+    N'importe quelle carte peut être défaussée @safe {note: "La dernière copie peut rendre un feu d'artifice impossible."}
+      Défausse-la et gagne un indice --> @end
+  Joue une carte @play
+    Est-ce la prochaine carte de sa couleur ? @next
+      [Oui] Ajoute-la aux feux d'artifice --> @end
+      [Non] Un jeton de mèche est perdu --> @fuse
+  Vérifie les jetons de mèche @fuse
+    Trois perdus ? @over
+      [Oui] La partie se termine avec 0 point --> @stop
+      [Non] --> @end
+  Termine ton tour @end
+    Pioche vide ? @empty
+      [Oui] Une dernière manche, puis le score --> @score
+      [Non] Le joueur suivant agit --> @choice
+  Score final @score
+    Cinq feux d'artifice complets valent 25 --> @stop
+  Fin de partie @stop

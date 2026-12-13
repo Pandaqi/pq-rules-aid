@@ -1,0 +1,34 @@
+---
+title: "Trivia Night"
+slug: trivia-night-round
+format: outline
+start: ask
+theme: pandaqi
+direction: down
+players: 2-20
+time: 60
+complexity: light
+tags: feest
+source: https://buddy.pandaqi.com/template/trivia-night/
+---
+
+Stel een vraag @ask
+  Teams overleggen en drukken of antwoorden @buzz
+    Goed? @correct
+      [Ja] Scoor de punten van de vraag --> @next
+      [Nee] De andere teams mogen stelen --> @steal
+  Stelen @steal
+    Eén ander team antwoordt @answer
+      Goed? @right
+        [Ja] Zij scoren de helft --> @next
+        [Nee] Niemand scoort --> @next
+  Volgende vraag @next
+    Een ronde vragen gedaan? @round
+      [Ja] Tel de ronde en wissel van categorie --> @score
+      [Nee] --> @ask
+  Tel de ronde @score
+    Laatste ronde klaar? @over
+      [Ja] De hoogste score wint --> @stop
+      [Nee] --> @ask
+  Spel voorbij @stop
+    [Nieuw spel] --> @ask

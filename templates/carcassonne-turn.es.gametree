@@ -1,0 +1,25 @@
+---
+title: "Carcassonne"
+slug: carcassonne-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-5
+time: 45
+complexity: light
+tags: losetas, colocación, caminos
+source: https://www.zmangames.com/en/games/carcassonne/
+---
+
+Roba una loseta @draw
+  Colócala de modo que todos los bordes coincidan @place {note: "Si no se puede colocar, descártala y roba otra."}
+    ¿Colocas un meeple? @meeple
+      [Sí] Reclama un camino, ciudad, claustro o campo --> @score
+      [No] Deja el meeple en la reserva --> @score
+  Puntúa las zonas completadas @score
+    ¿Has completado una zona? @complete
+      [Sí] Puntúala y recupera el meeple --> @end
+      [No] Deja el meeple donde está --> @end
+  Termina tu turno @end
+    [Siguiente jugador] --> @draw

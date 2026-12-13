@@ -1,5 +1,5 @@
 ---
-title: "Slippery Slopes: one turn"
+title: "Slippery Slopes"
 slug: slippery-slopes-turn
 format: outline
 start: word
@@ -15,7 +15,7 @@ source: https://pandaqi.com/slippery-slopes/
 Draw a secret word @word
   Replace one or more sliders, never all @sliders
     Mark where your word ranks with a sideways card @mark
-      Start the timer @timer
+      Start the timer @timer --> @show
   Communicate with sliders only @show
     Anyone may guess or ask questions @guess
       Correct? @correct

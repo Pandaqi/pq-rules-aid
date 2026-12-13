@@ -1,0 +1,38 @@
+---
+title: "Cribbage"
+slug: cribbage-round
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: cartas, familia
+source: https://buddy.pandaqi.com/template/cribbage/
+---
+
+Reparte seis cartas a cada uno @deal
+  Cada jugador descarta dos a la cuna @crib
+    Corta el mazo para la carta inicial @cut
+      ¿Sale una jota? @heels
+        [Jota] El repartidor suma 2 --> @play
+        [Otra] --> @play
+  Juega la ronda de pegging @play
+    Pon una carta que mantenga la cuenta en 31 o menos @card
+      Anota los puntos @count
+        [15] 2 puntos
+        [31] 2 puntos y reinicia
+        [Pareja] 2 puntos por pareja, 6 por terceto
+        [Escalera] Anota la escalera al momento
+      ¿Los dos jugadores se han quedado sin cartas? @out
+        [Sí] --> @hands
+        [No] El siguiente jugador pone una carta --> @card
+  Cuenta las manos @hands
+    Mano del no repartidor, luego la del repartidor y luego la cuna @score
+      Las combinaciones de 15, parejas, escaleras y el color puntúan @points
+        ¿Alguien llega a 121? @win
+          [Sí] --> @end
+          [No] Empieza el siguiente reparto --> @deal
+  Fin de la partida @end
+    [Nueva partida] --> @deal

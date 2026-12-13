@@ -50,6 +50,23 @@ export function outgoing(doc: GraphDoc, id: NodeId): GraphEdge[] {
   return doc.edges.filter((edge) => edge.from === id);
 }
 
+/** Child nodes a reader can see. Sequence shortcuts are not choices. */
+export function visibleChildrenOf(doc: GraphDoc, id: NodeId): GraphNode[] {
+  const ids: NodeId[] = [];
+  for (const edge of doc.edges) {
+    if (edge.role !== "child" || edge.from !== id || edge.sequence) continue;
+    if (!ids.includes(edge.to)) ids.push(edge.to);
+  }
+  return ids
+    .map((childId) => nodeById(doc, childId))
+    .filter((node): node is GraphNode => !!node);
+}
+
+/** Outgoing edges a reader can take. Sequence shortcuts are not choices. */
+export function visibleOutgoing(doc: GraphDoc, id: NodeId): GraphEdge[] {
+  return outgoing(doc, id).filter((edge) => !edge.sequence);
+}
+
 export function incoming(doc: GraphDoc, id: NodeId): GraphEdge[] {
   return doc.edges.filter((edge) => edge.to === id);
 }

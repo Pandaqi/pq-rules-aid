@@ -1,0 +1,30 @@
+---
+title: "Naivigation"
+slug: naivigation-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 2-10
+time: 60
+complexity: medium
+tags: coöperatief, pandaqi, feest
+source: https://pandaqi.com/naivigation/
+---
+
+Neem een beurt met de klok mee @place
+  Leg een voertuigkaart gedekt onder een lege opdrachtfiche @put
+    Iedereen vult één vakje @fill
+      Draai de opdrachten van links naar rechts om @reveal
+        Verplaats het voertuig zoals aangegeven --> @visit
+  Alle vijf verzamelobjecten bezocht? @visit
+    [Ja] Het team wint --> @stop
+    [Nee] Schade of een handicap nemen? @damage
+      [Ja] Draai de volgende gezondheidskaart om; de handicap blijft --> @next
+      [Nee] --> @next
+  De speler die het eerste vakje vulde, begint de volgende ronde @next
+    Gezondheidsstapel leeg? @lost
+      [Ja] Het voertuig is verloren --> @stop
+      [Nee] --> @place
+  Spel voorbij @stop
+    [Nieuw spel] --> @place

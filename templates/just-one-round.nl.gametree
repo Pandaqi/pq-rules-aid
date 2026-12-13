@@ -1,0 +1,33 @@
+---
+title: "Just One"
+slug: just-one-round
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 3-7
+time: 20
+complexity: light
+tags: feest, woorden
+source: https://boardgamegeek.com/boardgame/254640/just-one
+---
+
+De rader sluit de ogen @word
+  Toon de anderen een mysterieus woord @show
+    Iedereen schrijft één aanwijzingswoord @write
+      Vergelijk de aanwijzingen hardop @compare
+        Zijn twee aanwijzingen hetzelfde? @same
+          [Ja] Schrap ze allebei --> @guess
+          [Nee] Houd de aanwijzing --> @guess
+  De rader opent de ogen @guess
+    Raad het mysterieuze woord één keer @answer
+      Goed? @correct
+        [Ja] Scoor één punt --> @end
+        [Nee] Geen punt deze ronde --> @end
+  Beëindig de ronde @end
+    Geef de rader door met de klok mee @rotate
+      Dertien rondes gespeeld? @over
+        [Ja] De eindscore is je puntenaantal --> @win
+        [Nee] [Nieuw woord] --> @word
+  Eindscore @win
+    [Nieuw spel] --> @word

@@ -1,0 +1,43 @@
+---
+title: "Throneless Games"
+slug: throneless-games-round
+format: outline
+start: game
+theme: pandaqi
+direction: down
+players: 4-10
+time: 20-30
+complexity: medium
+tags: carte, deduzione, pandaqi, festa
+source: https://pandaqi.com/throneless-games/
+---
+
+Scegli un gioco @game
+  [Kingseat] Dai una carta al vicino, poi vota --> @kingseat
+  [Smallseat] Il Narratore chiama un Animale --> @smallseat
+  [Queenseat] Tieni il Queenseat quando finiscono i voti --> @queenseat
+  [Kaizerseat] Il Cercatore con più voti vince --> @kaizerseat
+  Kingseat: dai una carta @kingseat {note: "Il Principe vincitore segna con ogni Lealtà corrispondente."}
+    La direzione cambia ogni round @give
+      Ognuno vota in segreto @vote
+        Il Principe con più voti vince --> @actions
+  Kingseat: azioni @actions
+    Le carte vincenti vanno al Racconto @tell
+      Gli altri usano la loro azione o scambiano posto e una carta in mano --> @end
+  Smallseat @smallseat
+    Il Narratore parte senza carte e chiama un Animale @call
+      Conta solo le carte segrete in mano al Narratore @count
+        Vince l'Animale più comune @common
+          Se è l'Animale chiamato, il Narratore vince da solo @alone
+  Queenseat @queenseat
+    Chi siede sul Queenseat quando nessuno può votare vince @seatwin
+      La vittoria richiede anche la Lealtà giusta --> @end
+  Kaizerseat @kaizerseat
+    Il Cercatore con più voti vince, e anche le Lealtà corrispondenti vincono @seekerwin
+      La vittoria richiede anche la Lealtà giusta --> @end
+  Round finito @end
+    Mani vuote? @over
+      [Sì] Controlla la condizione di vittoria di quel gioco --> @stop
+      [No] Il prossimo giocatore vota o agisce --> @vote
+  Fine della partita @stop
+    [Nuova partita] --> @game

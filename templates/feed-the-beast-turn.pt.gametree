@@ -1,0 +1,27 @@
+---
+title: "Feed the Beast"
+slug: feed-the-beast-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: tabuleiro, família, pandaqi
+source: https://pandaqi.com/feed-the-beast/
+---
+
+Coloque uma ficha de comida na fera @place {note: "Um nível mais alto pode substituir um mais baixo. Confira o menu antes de colocar."}
+  Está no menu? @menu
+    [Sim] Pegue a recompensa ou melhore uma ficha de comida --> @reset
+    [Não] Rebaixe uma comida e compre uma comida de Nível 1 --> @reset
+  A fera chega a 10 comidas? @reset
+    [Sim] Troque por um novo menu, limpe a comida e reabasteça o mercado --> @end
+    [Não] --> @end
+  Encerre seu turno @end
+    Seu estoque de comida está vazio? @win
+      [Sim] Você vence na hora --> @stop
+      [Não] O próximo jogador coloca --> @place
+  Fim de jogo @stop
+    [Novo jogo] --> @place

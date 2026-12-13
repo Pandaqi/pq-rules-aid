@@ -1,0 +1,34 @@
+---
+title: "Kitchen Rush"
+slug: kitchen-rush-timers-turn
+format: outline
+start: shift
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: timer, fiches
+source: https://buddy.pandaqi.com/template/kitchen-rush-timers/
+---
+
+Start een dienst @shift
+  Draai je zandlopers @timers
+    Plaats een arbeider en doe een actie @worker
+      Kook, was of vul aan @action
+        Betaal de timer en ingrediënten van de actie --> @order
+  Voltooi een bestelling @order
+    Lever het gerecht en pak de munten @deliver
+      Duurt een bestelling te lang? @late
+        [Ja] Verlies de bestelling en de munten --> @end
+        [Nee] --> @end
+  Beëindig de dienst @end
+    Lopen de timers af voordat de bestellingen klaar zijn? @fail
+      [Ja] De dienst mislukt --> @next
+      [Nee] Betaal loon en scoor --> @next
+  Volgende dienst @next
+    Laatste dienst klaar? @final
+      [Ja] De hoogste score wint --> @stop
+      [Nee] --> @shift
+  Einde spel @stop
+    [Nieuw spel] --> @shift

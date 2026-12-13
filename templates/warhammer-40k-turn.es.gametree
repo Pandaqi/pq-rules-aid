@@ -1,0 +1,33 @@
+---
+title: "Warhammer 40.000"
+slug: warhammer-40k-turn
+format: outline
+start: command
+theme: pandaqi
+direction: down
+players: 2
+time: 180
+complexity: heavy
+tags: combate, estrategia
+source: https://www.warhammer.com/
+---
+
+Fase de mando @command
+  Gana puntos de mando y prueba el shock de batalla @gain
+    Usa una estratagema si quieres --> @move
+  Fase de movimiento @move
+    Muévete, avanza o retrocede @maneuver
+      Prepara reservas o reposiciona --> @shoot
+  Fase de disparo @shoot
+    Elige una unidad y luego un objetivo @target
+      Tira para impactar, herir y salvar @roll
+        Retira miniaturas por cada salvación fallida --> @charge
+  Fase de carga @charge
+    Muévete al rango de enfrentamiento @dice
+      Tira dos dados y alcanza el objetivo --> @fight
+  Fase de combate @fight
+    Las miniaturas en alcance atacan y luego se consolidan @strike
+      Resuelve los ataques cuerpo a cuerpo en ambos sentidos --> @end
+  Termina tu turno @end
+    Comprueba los puntos de misión y los objetivos @score
+      [Siguiente jugador] --> @command

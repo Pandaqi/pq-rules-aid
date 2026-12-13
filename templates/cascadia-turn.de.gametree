@@ -1,0 +1,26 @@
+---
+title: "Cascadia"
+slug: cascadia-turn
+format: outline
+start: pair
+theme: pandaqi
+direction: down
+players: 1-4
+time: 45
+complexity: medium
+tags: brett, rätsel, strategie
+source: https://www.alderac.com/cascadia/
+---
+
+Nimm ein Lebensraumplättchen und ein Tierplättchen @pair
+  Lege das Lebensraumplättchen @tile {note: "Es muss an ein anderes Plättchen angrenzen. Das Gelände muss nicht passen."}
+    Lege das Tierplättchen @wildlife
+      Passender Lebensraum für das Tier? @legal
+        [Ja] Lege es auf das Plättchen --> @end
+        [Nein] Wirf das Plättchen ab oder gib einen Natur-Token aus --> @end
+  Beende deinen Zug @end
+    Beutel leer? @empty
+      [Ja] Werte Lebensräume, Tiere und Boni --> @score
+      [Nein] Der nächste Spieler wählt --> @pair
+  Die höchste Punktzahl gewinnt @score
+    [Neues Spiel] --> @pair

@@ -1,0 +1,33 @@
+---
+title: "The Crew"
+slug: the-crew-mission
+format: outline
+start: lead
+theme: pandaqi
+direction: down
+players: 3-5
+time: 20
+complexity: medium
+tags: carte, cooperativo, prese
+source: https://www.kosmos.de/
+---
+
+Il comandante apre la prima presa @lead
+  Rispondi al seme se puoi @follow
+    [Sì] Gioca una carta del seme giocato --> @trick
+    [No] Gioca qualsiasi carta --> @trick
+  Una comunicazione per giocatore @talk
+    Metti una carta e un gettone sul tavolo @signal
+      La carta dice quale delle tue è --> @trick
+  La presa finisce @trick
+    Vince la briscola più alta, o la più alta del seme giocato @winner
+      Carte rimaste? @cards
+        [Sì] Il vincitore apre la prossima presa --> @lead
+        [No] --> @task
+  Controlla i compiti @task
+    Ogni compito è vinto dal giocatore giusto? @complete
+      [Sì] La missione è completa --> @stop
+      [No] La missione fallisce e si riprova --> @start
+  Riprova o cambia missione @start
+    [Nuova missione] --> @lead
+  Missione vinta @stop

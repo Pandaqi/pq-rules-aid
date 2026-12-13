@@ -88,27 +88,35 @@ Both forms make the same graph.
 - One-page print, SVG export and PNG export.
 - Edit mode with drag, resize, inline text, undo, drafts and share links.
 - Friendly `pandaqi` and `neutral` themes, custom themes in CSS and dark mode.
-- English and Dutch interface, plus one tree file per language.
+- Seven interface languages (English, Dutch, German, French, Spanish, Italian, Portuguese), plus one tree file per language.
 - A generic core for org charts, process flows and lore maps.
 
 ## Languages
 
-The interface ships in English and Dutch.
-Set `locale: "nl"` to use Dutch.
+The interface ships in English, Dutch, German, French, Spanish, Italian and Portuguese.
+Set `locale: "de"` to use German.
+
+English is in the main bundle.
+Every other table is a lazy chunk: a page loads only the language it uses.
 
 A tree file can have one variant per language:
 
 ```text
 turn.gametree
-turn.nl.gametree
+turn.de.gametree
+turn.fr.gametree
 ```
 
 The base file is the fallback.
-The loader picks `turn.nl.gametree` when the locale is Dutch.
-The [language guide](https://pandaqi.github.io/pq-gametrees/guide/i18n) covers inline texts, the custom element and new languages.
+The loader picks `turn.de.gametree` when the locale is German.
+Every gallery tree has a file for all seven languages.
 
-The gallery switches the interface with `?lang=nl`.
-It shows a tree's Dutch file when one exists and a note when it does not.
+The gallery switches the interface with `?lang=de`.
+It shows a tree's German file when one exists and a note when it does not.
+
+A new language is data: add `src/i18n/messages/<code>.ts` and `site/app/locales/<code>.ts`, then run `bun run locales`.
+No code or list changes.
+The [language guide](https://pandaqi.github.io/pq-gametrees/guide/i18n) covers inline texts, the custom element and the lazy build.
 
 ## Use it with pq-rulebook
 

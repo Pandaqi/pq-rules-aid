@@ -75,5 +75,6 @@ jobs:
           --title "v${{ steps.version.outputs.version }}"
           --generate-notes
           dist/pq-gametrees.global.js
+          dist/pq-gametrees.*.global.js
         env:
           GH_TOKEN: ${{ github.token }}

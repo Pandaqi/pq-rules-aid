@@ -1,0 +1,43 @@
+---
+title: "Throneless Games"
+slug: throneless-games-round
+format: outline
+start: game
+theme: pandaqi
+direction: down
+players: 4-10
+time: 20-30
+complexity: medium
+tags: cartas, dedução, pandaqi, festa
+source: https://pandaqi.com/throneless-games/
+---
+
+Escolha um jogo @game
+  [Trono do Rei] Dê uma carta ao seu vizinho, depois vote --> @kingseat
+  [Trono Menor] O Narrador chama um Animal --> @smallseat
+  [Trono da Rainha] Fique no Trono da Rainha quando a votação terminar --> @queenseat
+  [Trono do Kaiser] O Buscador com mais votos vence --> @kaizerseat
+  Trono do Rei: dê uma carta @kingseat {note: "O Príncipe vencedor pontua com cada Lealdade correspondente."}
+    A direção alterna a cada rodada @give
+      Todos votam em segredo @vote
+        O Príncipe com mais votos vence --> @actions
+  Trono do Rei: ações @actions
+    As cartas vencedoras vão para o Conto @tell
+      Os outros jogadores usam sua ação ou trocam de lugar e uma carta da mão --> @end
+  Trono Menor @smallseat
+    O Narrador começa sem cartas e chama um Animal @call
+      Conte apenas as cartas secretas na mão do Narrador @count
+        O Animal mais comum vence @common
+          Se for o Animal chamado, o Narrador vence sozinho @alone
+  Trono da Rainha @queenseat
+    Quem estiver no Trono da Rainha quando ninguém puder votar vence @seatwin
+      A vitória também exige a Lealdade certa --> @end
+  Trono do Kaiser @kaizerseat
+    O Buscador com mais votos vence, e Lealdades correspondentes também vencem @seekerwin
+      A vitória também exige a Lealdade certa --> @end
+  Fim da rodada @end
+    Mãos vazias? @over
+      [Sim] Confira a condição de vitória desse jogo --> @stop
+      [Não] O próximo jogador vota ou age --> @vote
+  Fim de jogo @stop
+    [Novo jogo] --> @game

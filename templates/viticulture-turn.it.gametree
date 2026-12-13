@@ -1,0 +1,35 @@
+---
+title: "Viticulture"
+slug: viticulture-turn
+format: outline
+start: worker
+theme: pandaqi
+direction: down
+players: 1-6
+time: 90
+complexity: medium
+tags: tabellone, agricoltura, piazzamento lavoratori
+source: https://boardgamegeek.com/boardgame/128621/viticulture
+---
+
+Metti un lavoratore su uno spazio vuoto @worker
+  [Estate] Pianta viti, costruisci o prendi un visitatore estivo --> @summer
+  [Inverno] Raccogli, fai vino o completa un ordine --> @winter
+  Azione estiva @summer
+    Ottieni carte, soldi o pianta una vite @effect
+      Tutti hanno passato in estate? @winterStart
+        [No] Il prossimo giocatore mette un lavoratore --> @worker
+        [Sì] Inizia l'inverno --> @winter
+  Azione invernale @winter
+    Raccogli un campo o completa un ordine di vino @harvest
+      Aggiungi punti vittoria --> @yearEnd
+  Termina l'anno @yearEnd
+    Tutti hanno passato in inverno? @round
+      [Sì] Raccogli, avanza sul tracciato del risveglio e inizia il prossimo anno --> @next
+      [No] Il prossimo giocatore mette un lavoratore --> @worker
+  Nuovo anno @next
+    Venticinque punti o più? @over
+      [Sì] Vince il punteggio più alto --> @stop
+      [No] --> @worker
+  Fine della partita @stop
+    [Nuova partita] --> @worker

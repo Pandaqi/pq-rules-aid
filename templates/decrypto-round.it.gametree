@@ -1,0 +1,36 @@
+---
+title: "Decrypto"
+slug: decrypto-round
+format: outline
+start: code
+theme: pandaqi
+direction: down
+players: 3-8
+time: 30
+complexity: medium
+tags: deduzione, festa
+source: https://www.scorpionmasque.com/
+---
+
+Il suggeritore scrive un codice di tre numeri @code
+  Di' tre indizi per quelle parole chiave @clues
+    La tua squadra indovina il codice @teamguess
+      Ordine giusto? @right
+        [Sì] Nessun segnalino --> @intercept
+        [No] Prendi un segnalino incomprensione --> @intercept
+  L'altra squadra può intercettare @intercept
+    Ci provano? @try
+      [Sì] Dicono la loro ipotesi @theirs
+        Corretto? @caught
+          [Sì] Prendono un segnalino intercettazione --> @check
+          [No] Non succede nulla --> @check
+      [No] --> @check
+  Controlla i segnalini @check
+    Due segnalini intercettazione? @win
+      [Sì] Quella squadra vince --> @stop
+    Due segnalini incomprensione? @lose
+      [Sì] Quella squadra perde --> @stop
+    Nessuna fine? @next
+      [Sì] Passa il suggeritore --> @code
+  Fine partita @stop
+    [Nuova partita] --> @code

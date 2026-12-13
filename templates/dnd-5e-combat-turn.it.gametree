@@ -1,0 +1,31 @@
+---
+title: "D&D 5e"
+slug: dnd-5e-combat-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-7
+time: 60
+complexity: heavy
+tags: combattimento, rpg
+source: https://dnd.wizards.com/
+---
+
+Inizia il tuo turno @turn {note: "Una creatura a 0 punti ferita fa tiri salvezza contro morte: tre successi o fallimenti."}
+  Muoviti fino alla tua velocità @move
+    Fai un'azione @action
+      [Attacco] Tira per colpire --> @attack
+      [Lancia un incantesimo] Risolvi l'incantesimo --> @spell
+      [Scatto, Disimpegno, Nascondersi, Aiuto o Prepararsi] Usa l'azione --> @bonus
+  Attacca @attack
+    Superi la classe armatura del bersaglio? @hit
+      [Sì] Tira i danni --> @bonus
+      [No] L'attacco manca --> @bonus
+  Lancia un incantesimo @spell
+    L'incantesimo richiede un tiro salvezza? @save
+      [Sì] Il bersaglio salva per metà o nessun effetto --> @bonus
+      [No] Risolvi l'effetto completo --> @bonus
+  Fai un'azione bonus, se ne hai una @bonus
+    Termina il tuo turno @end
+      [Prossimo nell'iniziativa] --> @turn

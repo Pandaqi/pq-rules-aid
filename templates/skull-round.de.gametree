@@ -1,0 +1,35 @@
+---
+title: "Skull"
+slug: skull-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 3-6
+time: 20
+complexity: light
+tags: bluffen, partyspiel
+source: https://boardgamegeek.com/boardgame/92415/skull
+---
+
+Lege eine Scheibe verdeckt ab @place
+  Alle anderen legen auch eine Scheibe ab @others
+    Das Eröffnungsgebot beginnt @bid
+      Das höchste Gebot darf zuerst aufdecken @flip
+        Decke so viele Scheiben auf, beginnend mit deinem eigenen Stapel @attempt
+          Ein Totenkopf? @skull
+            [Ja] Du verlierst eine Scheibe --> @lose
+            [Nein] Alle Scheiben aufgedeckt? @done
+              [Ja] Du gewinnst die Runde --> @win
+              [Nein] Decke eine weitere Scheibe auf --> @attempt
+  Gewinne die Runde @win
+    Zwei gewonnene Runden? @over
+      [Ja] Du gewinnst das Spiel --> @stop
+      [Nein] Starte die nächste Runde --> @place
+  Verliere eine Scheibe @lose
+    Wähle eine deiner Scheiben zum Abwerfen @discard
+      Keine Scheiben mehr? @out
+        [Ja] Du bist raus --> @stop
+        [Nein] Starte die nächste Runde --> @place
+  Spiel vorbei @stop
+    [Neues Spiel] --> @place

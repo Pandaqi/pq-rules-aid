@@ -1,0 +1,41 @@
+---
+title: "Spades"
+slug: spades-turn
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 4
+time: 45
+complexity: medium
+tags: karten, stichspiel
+source: https://buddy.pandaqi.com/template/spades/
+---
+
+Sieh dir deine Hand an und biete @bid
+  Biete mindestens einen Stich @number
+    Dein Partner bietet auch @partner
+      Zusammen ergibt das das Teamziel --> @lead
+  Führe den ersten Stich an @lead
+    Bediene die Farbe, wenn du kannst @follow
+      [Ja] Spiele diese Farbe --> @play
+      [Nein] Spiele eine beliebige Karte, auch Pik --> @play
+  Stich endet @play
+    Höchste Pik gewinnt, sonst die höchste Karte der angespielten Farbe @trick
+      Karten übrig? @left
+        [Ja] Der Gewinner führt den nächsten Stich an --> @lead
+        [Nein] Zähle die Stiche --> @score
+  Zähle die Stiche @score
+    Hat das Team sein Gebot erfüllt? @made
+      [Ja] 10 Punkte pro Gebot, plus Beutel --> @nil
+      [Nein] 10 Punkte pro Gebot abziehen --> @nil
+  Prüfe das Nullgebot @nil
+    Hat der Nullbieter keinen Stich gemacht? @nils
+      [Ja] Addiere 100 Punkte --> @end
+      [Nein] Ziehe 100 Punkte ab --> @end
+  Runde vorbei @end
+    Hat jemand 500 erreicht? @over
+      [Ja] Dieses Team gewinnt --> @stop
+      [Nein] Teile eine neue Runde aus --> @bid
+  Spiel vorbei @stop
+    [Neues Spiel] --> @bid

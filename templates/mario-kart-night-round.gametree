@@ -1,5 +1,5 @@
 ---
-title: "Mario Kart Night: one race"
+title: "Mario Kart Night"
 slug: mario-kart-night-round
 format: outline
 start: pick
@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/mario-kart-night/
 Pick the engine and track @pick
   Set the CC class and items @setup
     Everyone picks a character and kart @choose
-      Start the race
+      Start the race --> @race
   Race @race
     Complete each lap @lap
       Use items and take shortcuts @item

@@ -1,0 +1,37 @@
+---
+title: "Monopoly"
+slug: monopoly-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 120
+complexity: medium
+tags: tabellone, dadi, famiglia
+source: https://www.hasbro.com/en-us/product/monopoly
+---
+
+Tira i dadi @roll
+  Muoviti di tante caselle @move
+    Quale casella? @space
+      [Proprietà] Compra o lasciala all'asta --> @end
+      [Affitto] Paga al proprietario --> @pay
+      [Tassa] Paga alla banca --> @pay
+      [Carta] Pesca Imprevisti o Probabilità --> @card
+      [In prigione] Vai lì e termina il turno --> @end
+  Risolvi la carta @card
+    Segui il testo della carta @follow
+      Termina il turno --> @end
+  Paga ciò che devi @pay
+    Puoi pagare? @afford
+      [Sì] --> @end
+      [No] --> @bankrupt
+  Termina il tuo turno @end
+    Doppio? @doubles {note: "Tre doppi di fila ti mandano in prigione."}
+      [Sì] Tira e muoviti di nuovo --> @roll
+      [No] Tira il giocatore successivo --> @roll
+  Vai in bancarotta @bankrupt
+    Sei fuori; le tue proprietà vanno alla banca o a un creditore --> @stop
+  Ultimo giocatore rimasto @stop
+    [Nuova partita] --> @roll

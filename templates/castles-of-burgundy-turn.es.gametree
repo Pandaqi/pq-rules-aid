@@ -1,0 +1,41 @@
+---
+title: "Los castillos de Borgoña"
+slug: castles-of-burgundy-turn
+format: outline
+start: die
+theme: pandaqi
+direction: down
+players: 2-4
+time: 90
+complexity: heavy
+tags: tablero, dados, estrategia
+source: https://boardgamegeek.com/boardgame/84876/castles-of-burgundy
+---
+
+Usa uno de tus dos dados @die
+  [Tomar una loseta] Toma una loseta de un depósito que coincida con el dado --> @tile
+  [Colocar una loseta] Coloca una loseta que tengas en un hexágono compatible --> @place
+  [Vender mercancías] Vende todas las mercancías de un tipo --> @ship
+  Toma una loseta @tile
+    Añádela a tu feudo @estate
+      Colócala ahora o guárdala para después --> @after
+  Coloca una loseta @place
+    El hexágono debe coincidir con la loseta @match
+      Resuelve su efecto --> @after
+  Vende mercancías @ship
+    Toma 1 de plata y 2 a 4 puntos por loseta @bonus
+      Suma los puntos a tu total --> @after
+  Después de tu acción @after
+    ¿Queda el segundo dado? @second
+      [Sí] Úsalo --> @die
+      [No] El siguiente jugador tira --> @next
+  El siguiente jugador @next
+    ¿Todos los jugadores han usado sus dos dados? @round
+      [Sí] Limpia las mercancías y rellena los depósitos --> @roundend
+      [No] --> @die
+  Fin de la ronda @roundend
+    ¿Ha terminado la última ronda? @over
+      [Sí] Gana la puntuación más alta --> @stop
+      [No] --> @die
+  Fin de la partida @stop
+    [Nueva partida] --> @die

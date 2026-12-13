@@ -1,0 +1,32 @@
+---
+title: "King of Tokyo"
+slug: king-of-tokyo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dés, fête
+source: https://www.ienjoygames.com/
+---
+
+Lance six dés @roll
+  Garde les dés que tu veux et relance les autres @reroll
+    Relancer ? @again
+      [Oui] Relance jusqu'à deux fois de plus --> @reroll
+      [Non] Résous les dés --> @resolve
+  Résous les dés @resolve
+    Les griffes blessent, les cœurs soignent @claw
+    Les nombres donnent des points de victoire @points
+    L'énergie achète des cartes @energy --> @tokyo
+  À Tokyo ? @tokyo
+    [Oui] Les griffes touchent tous les autres joueurs ; tu ne peux pas te soigner --> @end
+    [Non] Les griffes ne touchent que Tokyo ; entrer à Tokyo termine ton tour --> @end
+  Termine ton tour @end
+    Vingt points ou dernier monstre debout ? @win
+      [Oui] Tu gagnes --> @stop
+      [Non] Le joueur suivant lance --> @roll
+  Fin de partie @stop
+    [Nouvelle partie] --> @roll

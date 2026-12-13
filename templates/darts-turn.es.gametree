@@ -1,0 +1,35 @@
+---
+title: "Dardos"
+slug: darts-turn
+format: outline
+start: throw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: apuestas, fiesta
+source: https://buddy.pandaqi.com/template/darts/
+---
+
+Lanza tres dardos @throw
+  Puntúa cada dardo @score
+    ¿Dónde ha caído? @land
+      [Triple] Tres veces el segmento --> @total
+      [Doble] Dos veces el segmento --> @total
+      [Simple] Valor nominal --> @total
+      [Diana] 25, o 50 en la diana interior --> @total
+  Suma el total de la tanda @total
+    ¿Juegas a 501? @count
+      [Sí] Resta de tu puntuación --> @bust
+      [No] Suma a tu puntuación --> @end
+  Comprueba la puntuación @bust
+    ¿Ha bajado de cero o ha dejado 1? @reset
+      [Sí] La tanda no puntúa --> @end
+      [No] ¿Cero con un doble? @win
+        [Sí] Ganas la manga --> @stop
+        [No] El siguiente jugador lanza --> @throw
+  Termina la tanda @end
+    [Siguiente jugador] --> @throw
+  Fin de la partida @stop
+    [Nueva manga] --> @throw

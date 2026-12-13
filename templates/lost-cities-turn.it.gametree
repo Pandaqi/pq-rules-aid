@@ -1,0 +1,32 @@
+---
+title: "Le Città Perdute"
+slug: lost-cities-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: carte, duello
+source: https://boardgamegeek.com/boardgame/50/lost-cities
+---
+
+Gioca o scarta una carta @play
+  [Gioca] Aggiungi una carta a una spedizione --> @expedition
+  [Scarta] Metti una carta nella sua pila degli scarti --> @draw
+  Aggiungi a una spedizione @expedition
+    Le carte devono salire in quel colore @ascend
+      Una carta puntata deve venire prima --> @draw
+  Pesca una carta @draw {note: "Non la carta che hai appena scartato."}
+    [Mazzo] Pesca dal mazzo a faccia in giù --> @end
+    [Scarti] Prendi la carta in cima a una pila degli scarti --> @end
+  Termina il tuo turno @end
+    Il mazzo è vuoto? @over
+      [Sì] Segna ogni spedizione --> @score
+      [No] Gioca l'altro giocatore --> @play
+  Segna le spedizioni @score
+    Somma le carte, sottrai 20, aggiungi 20 per otto carte, moltiplica per le puntate più uno @points
+      Vince il totale più alto --> @winner
+  Fine partita @winner
+    [Nuovo round] --> @play

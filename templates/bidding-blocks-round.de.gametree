@@ -1,0 +1,34 @@
+---
+title: "Bidding Blocks"
+slug: bidding-blocks-round
+format: outline
+start: deal
+theme: pandaqi
+direction: right
+players: 3-6
+time: 30
+complexity: medium
+tags: bieten, stiche, bauen
+source: https://pandaqi.com/bidding-blocks/rules/
+---
+
+Teile acht Karten aus @deal
+  Biete oder passe @bid {note: "Schreibe BIETEN / KARTEN: deine Schätzung und wie viele Karten du hattest."}
+    [bieten] Sage, wie viele Herausforderungen du gewinnst --> @play
+    [passen] Der nächste Spieler bietet --> @bid
+  Spiele eine Herausforderung @play
+    [zusammen] Alle spielen gleichzeitig verdeckt --> @win
+    [der Reihe nach] Spielt der Reihe nach auf die letzte Karte --> @win
+  Wer gewinnt die Herausforderung? @win
+    [höchste Zahl] Die höchste passende Karte gewinnt --> @next
+    [letzte Karte] Die zuletzt gespielte Karte gewinnt --> @next
+  Nächste Herausforderung @next
+    Noch Karten übrig? @left
+      [ja] Der Gewinner gibt die nächsten Karten aus --> @play
+      [nein] Werte die Runde --> @score
+  Werte die Runde @score
+    Dein Gebot getroffen? @match
+      [genau] 100 Punkte, geteilt durch deine Karten --> @end
+      [um eins daneben] 50 Punkte, geteilt durch deine Karten --> @end
+      [schlechter] Keine Punkte --> @end
+  Beende die Runde @end

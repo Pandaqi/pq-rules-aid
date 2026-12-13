@@ -1,0 +1,32 @@
+---
+title: "Lost Cities"
+slug: lost-cities-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: karten, duell
+source: https://boardgamegeek.com/boardgame/50/lost-cities
+---
+
+Spiele oder wirf eine Karte ab @play
+  [Spielen] Lege eine Karte an eine Expedition --> @expedition
+  [Abwerfen] Lege eine Karte auf ihren Ablagestapel --> @draw
+  Lege an eine Expedition an @expedition
+    Die Karten müssen in dieser Farbe aufsteigen @ascend
+      Eine Wette muss zuerst kommen --> @draw
+  Ziehe eine Karte @draw {note: "Nicht die Karte, die du gerade abgeworfen hast."}
+    [Stapel] Ziehe vom verdeckten Stapel --> @end
+    [Ablage] Nimm die oberste Karte eines Ablagestapels --> @end
+  Beende deinen Zug @end
+    Stapel leer? @over
+      [Ja] Werte jede Expedition --> @score
+      [Nein] Der andere Spieler spielt --> @play
+  Werte die Expeditionen @score
+    Addiere die Karten, ziehe 20 ab, addiere 20 für acht Karten, multipliziere mit Wetten plus eins @points
+      Die höchste Summe gewinnt --> @winner
+  Spiel vorbei @winner
+    [Neue Runde] --> @play

@@ -1,0 +1,38 @@
+---
+title: "Hearts"
+slug: hearts-turn
+format: outline
+start: pass
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: light
+tags: kaarten, slagen
+source: https://buddy.pandaqi.com/template/hearts/
+---
+
+Geef drie kaarten door @pass
+  De speler met klaveren twee begint @lead
+    Volg de kleur als je kunt @follow
+      [Ja] Speel een klaveren --> @trick
+      [Nee] Speel een willekeurige kaart --> @trick
+    De slag eindigt @trick
+      De hoogste kaart van de gevraagde kleur wint @win
+        Laatste slag? @last
+          [Ja] Tel de ronde --> @points
+          [Nee] --> @broken
+        Zijn harten gebroken? @broken
+          [Ja] Harten en de schoppenvrouw mogen worden gestart --> @lead
+          [Nee] Start met een kaart die geen harten is --> @lead
+  Tel de ronde @points
+    Elke harten scoort 1, de schoppenvrouw 13 @score
+      Schoot je de maan? @moon
+        [Ja] Je scoort 0, alle anderen 26 --> @next
+        [Nee] Tel de punten van je kaarten op --> @next
+  Ronde voorbij @next
+    Iemand 100 bereikt? @end
+      [Ja] De laagste score wint --> @stop
+      [Nee] Deel een nieuwe ronde --> @pass
+  Einde spel @stop
+    [Nieuw spel] --> @pass

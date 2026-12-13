@@ -1,0 +1,34 @@
+---
+title: "Scrabble"
+slug: scrabble-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: medium
+tags: mots, famille
+source: https://en.wikipedia.org/wiki/Scrabble
+---
+
+Joue un mot avec tes lettres @play
+  Il doit toucher un mot déjà posé @connect
+    Un autre joueur le conteste ? @challenge
+      [Oui] Vérifiez le dictionnaire --> @check
+      [Non] Compte le mot --> @score
+  Vérifie le dictionnaire @check
+    Le mot est valide ? @valid
+      [Oui] Celui qui conteste passe un tour --> @score
+      [Non] Tu passes un tour et reprends tes lettres --> @end
+  Compte le mot @score
+    Additionne les valeurs des lettres et les cases bonus @points
+      Tu utilises tes sept lettres ? Ajoute 50 --> @end
+  Termine ton tour @end
+    Pioche jusqu'à sept lettres @draw
+      Sac vide et un joueur a posé toutes ses lettres ? @bag
+        [Oui] La partie se termine --> @final
+        [Non] Le joueur suivant joue --> @play
+  Scores finaux @final
+    Soustrais les lettres restant en main @win
+      Le meilleur score gagne --> @win

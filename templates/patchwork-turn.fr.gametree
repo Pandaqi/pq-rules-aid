@@ -1,0 +1,30 @@
+---
+title: "Patchwork"
+slug: patchwork-turn
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: casse-tête, tuile
+source: https://boardgamegeek.com/boardgame/163412/patchwork
+---
+
+Choisis un patch ou passe @choose
+  [Prendre un patch] Paie ses boutons et pose-le sur ton plateau --> @fit
+  [Passer] Prends des boutons égaux aux cases devant toi --> @advance
+  Vérifie la pose @fit
+    Le patch ne doit pas chevaucher un autre patch @fitrule
+      Tu couvres un bouton ? Prends autant de boutons --> @advance
+  Avance le pion sur la piste de temps @advance
+    Tu passes une case de revenu ? @income
+      [Oui] Prends des boutons égaux à tes boutons couverts --> @end
+      [Non] --> @end
+  Termine ton tour @end
+    Les deux joueurs ont passé d'affilée ? @over
+      [Oui] Compte les boutons moins les cases vides --> @score
+      [Non] L'autre joueur choisit --> @choose
+  Le meilleur score gagne @score
+    [Nouvelle partie] --> @choose

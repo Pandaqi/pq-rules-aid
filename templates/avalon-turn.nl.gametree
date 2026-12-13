@@ -1,0 +1,38 @@
+---
+title: "Avalon"
+slug: avalon-turn
+format: outline
+start: leader
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: medium
+tags: deductie, feest, stemmen
+source: https://www.indieboardsandcards.com/
+---
+
+De leider stelt een team voor @leader
+  Bespreek het team @discuss
+    Stem goed of af @vote
+      [Goedgekeurd] Het team gaat op missie --> @mission
+      [Afgekeurd] De volgende leider stelt voor --> @leader
+  De missie verloopt in het geheim @mission
+    Hoeveel faalkaarten? @fails
+      [Geen] Goed wint de missie --> @good
+      [Eén] Kwaad wint, tenzij missie vier er twee nodig heeft --> @evil
+      [Twee of meer] Kwaad wint --> @evil
+  Tel de missies @good
+    Drie goede missies? @goodwin
+      [Ja] Kwaad mag Merlijn vermoorden --> @assassin
+      [Nee] De volgende leider stelt voor --> @leader
+  Tel de missies @evil
+    Drie kwade missies? @evilwin
+      [Ja] Kwaad wint meteen --> @end
+      [Nee] De volgende leider stelt voor --> @leader
+  De moordenaar noemt een speler @assassin
+    Was het Merlijn? @merlin
+      [Ja] Kwaad wint --> @end
+      [Nee] Goed wint --> @end
+  Einde spel @end
+    [Nieuw spel] --> @leader

@@ -1,0 +1,37 @@
+---
+title: "Hasty Accusations"
+slug: hasty-accusations-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-7
+time: 30
+complexity: medium
+tags: bluff, carte, deduzione, pandaqi
+source: https://pandaqi.com/hasty-accusations/
+---
+
+Gioca carte sotto i sospettati vivi @play
+  A faccia in su o in giù? @side
+    [A faccia in su] Esegui l'azione e sposta la lente avanti --> @end
+    [A faccia in giù] Sposta la lente indietro --> @end
+  Non giocare nulla @nothing
+    Scarta la tua mano e sposta la lente avanti --> @end
+  Termina il tuo turno @end
+    Ogni giocatore ha fatto un turno?
+      [Sì] Il giro della lente esamina il mucchio di prove più grande --> @wrap
+      [No] Agisce il giocatore successivo --> @play
+  Esamina il mucchio più grande @wrap
+    Rivalo dall'alto in basso @reveal
+      Un sospettato assassinato viene girato a faccia in giù --> @eliminate
+  Risolvi l'omicidio @eliminate
+    Il tuo sospettato segreto è morto? @out
+      [Sì] Sei fuori --> @check
+      [No] Riporta la mano a 4 carte --> @check
+  Controlla i giocatori @check
+    Resta un giocatore? @win
+      [Sì] Quel giocatore vince --> @stop
+      [No] --> @end
+  Fine partita @stop
+    [Nuova partita] --> @play

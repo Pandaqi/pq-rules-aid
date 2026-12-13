@@ -1,0 +1,29 @@
+---
+title: "Azul"
+slug: azul-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: draft, tuiles, motif
+source: https://www.planbgames.com/en/azul
+---
+
+Prends des tuiles @turn
+  Choisis une fabrique ou le centre @pick
+    Prends toutes les tuiles d'une couleur @take {note: "La première prise au centre prend aussi le jeton et perd 1 point."}
+      Place-les sur une ligne de motif @line
+        La ligne est-elle pleine ? @full
+          [Oui] Elle marque à la fin de la manche --> @round
+          [Non] Les tuiles en trop vont au couvercle --> @round
+  Toutes les fabriques et le centre sont vides ? @round
+    [Oui] Compte le mur --> @score
+    [Non] Le joueur suivant choisit --> @turn
+  Compte le mur @score
+    Déplace une tuile de chaque ligne pleine vers le mur @wall
+      Compte chaque ligne, colonne et couleur complétée --> @refill
+  Remplis les fabriques @refill
+    [Nouvelle manche] --> @turn

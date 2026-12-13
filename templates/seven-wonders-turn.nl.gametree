@@ -1,0 +1,42 @@
+---
+title: "7 Wonders"
+slug: seven-wonders-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 3-7
+time: 45
+complexity: medium
+tags: draften, kaarten, beschaving
+source: https://www.rprod.com/en/games/7-wonders
+---
+
+Wat wil je deze beurt doen? @turn
+  Bekijk je hand @look
+    Wat wil je met je kaart doen? @choose
+      [bouwen] --> @build
+      [afleggen] --> @coins
+      [wonder] --> @wonder
+Bouw de kaart @build
+  Betaal de kosten aan de bank, en aan je buren voor hun grondstoffen @pay
+    [kan betalen] Leg de kaart neer --> @pass
+    [kan niet betalen] Kies een andere kaart --> @choose
+Leg af voor drie munten @coins
+  Pak de munten --> @pass
+Bouw een wonderfase @wonder
+  Betaal de kosten van de fase --> @pass
+Geef je hand door @pass
+  [Tijdperk 1] Geef naar links --> @end
+  [Tijdperk 2] Geef naar rechts --> @end
+  [Tijdperk 3] Geef naar links --> @end
+Einde van de beurt @end
+  Zesde kaart in dit tijdperk gespeeld? @age
+    [Ja] Los het militaire conflict op --> @ageend
+    [Nee] De volgende speler kiest --> @turn
+Los het tijdperk op @ageend
+  Derde tijdperk? @last
+    [Ja] Tel militair, munten, wonderen, burgerlijk, wetenschap en gilden --> @score
+    [Nee] Deel het volgende tijdperk --> @turn
+Eindscore @score
+  [Nieuw spel] --> @turn

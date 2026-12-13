@@ -1,0 +1,38 @@
+---
+title: "Cribbage"
+slug: cribbage-round
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: cartes, famille
+source: https://buddy.pandaqi.com/template/cribbage/
+---
+
+Distribue six cartes à chacun @deal
+  Chaque joueur défausse deux cartes dans le berceau @crib
+    Coupe le paquet pour la carte de départ @cut
+      Valet aux talons ? @heels
+        [Valet] Le donneur marque 2 --> @play
+        [Autre] --> @play
+  Joue la manche de pose @play
+    Pose une carte qui garde le compte à 31 ou moins @card
+      Marque les points éventuels @count
+        [15] Marque 2
+        [31] Marque 2 et remets à zéro
+        [Paire] Marque 2 pour une paire, 6 pour trois
+        [Suite] Marque la suite tout de suite
+      Les deux joueurs n'ont plus de cartes ? @out
+        [Oui] --> @hands
+        [Non] Le joueur suivant pose une carte --> @card
+  Compte les mains @hands
+    Main du non-donneur, puis du donneur, puis le berceau @score
+      Les quinze, paires, suites et la couleur marquent @points
+        Quelqu'un a 121 ? @win
+          [Oui] --> @end
+          [Non] La donne suivante commence --> @deal
+  Fin de partie @end
+    [Nouvelle partie] --> @deal

@@ -1,0 +1,30 @@
+---
+title: "Patchwork"
+slug: patchwork-turn
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: rompicapo, tessera
+source: https://boardgamegeek.com/boardgame/163412/patchwork
+---
+
+Scegli una toppa o passa @choose
+  [Prendi una toppa] Paga i suoi bottoni e mettila sul tuo tabellone --> @fit
+  [Passa] Prendi bottoni pari agli spazi davanti --> @advance
+  Controlla il piazzamento @fit
+    Non deve sovrapporsi a un'altra toppa @fitrule
+      Copri un bottone? Prendi altrettanti bottoni --> @advance
+  Avanza sul tracciato del tempo @advance
+    Passi uno spazio di reddito? @income
+      [Sì] Prendi bottoni pari ai tuoi bottoni coperti --> @end
+      [No] --> @end
+  Termina il tuo turno @end
+    Entrambi i giocatori hanno passato di fila? @over
+      [Sì] Punteggia i bottoni meno gli spazi vuoti --> @score
+      [No] L'altro giocatore sceglie --> @choose
+  Vince il punteggio più alto @score
+    [Nuova partita] --> @choose

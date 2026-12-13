@@ -1,0 +1,25 @@
+---
+title: "Carcassonne"
+slug: carcassonne-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-5
+time: 45
+complexity: light
+tags: tessere, piazzamento, strade
+source: https://www.zmangames.com/en/games/carcassonne/
+---
+
+Pesca una tessera @draw
+  Collocala in modo che ogni bordo combaci @place {note: "Se non può essere collocata, scartala e pescane un'altra."}
+    Collochi un meeple? @meeple
+      [Sì] Rivendica una strada, città, chiostro o fattoria --> @score
+      [No] Lascia il meeple nella riserva --> @score
+  Segna le strutture completate @score
+    Hai completato una struttura? @complete
+      [Sì] Segnala e riprendi il meeple --> @end
+      [No] Lascia il meeple dov'è --> @end
+  Termina il tuo turno @end
+    [Giocatore successivo] --> @draw

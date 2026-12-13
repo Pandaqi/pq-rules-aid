@@ -1,5 +1,5 @@
 ---
-title: "Splendor: one turn"
+title: "Splendor"
 slug: splendor-turn
 format: headings
 start: turn

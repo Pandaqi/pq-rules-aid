@@ -1,0 +1,32 @@
+---
+title: "Mapped Out"
+slug: mapped-out-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-5
+time: 30
+complexity: medium
+tags: brett, pandaqi, plättchen
+source: https://pandaqi.com/mapped-out/
+---
+
+Spiele ein Kartenplättchen @play
+  Lege es auf die gemeinsame Karte @place
+    Führe die Platzierungsaktion des Plättchens aus @action
+      [Aufdecken] Decke eine Bewegungskarte auf --> @draw
+      [Tauschen] Tausche eine Bewegungskarte gegen eine andere --> @draw
+      [Studieren] Sieh dir mehrere Bewegungskarten an --> @draw
+  Ziehe ein neues Plättchen @draw
+    Sind alle acht Bewegungskarten aufgedeckt oder die Plättchen aufgebraucht? @over
+      [Ja] Die Kartenphase endet --> @walk
+      [Nein] Der nächste Spieler legt ein Plättchen --> @play
+  Gehe deine Bewegungsreihe von links nach rechts @walk
+    Finde die Fischart, die du am häufigsten besucht hast @fish
+      Wiederholte Besuche zählen nicht --> @score
+  Werte diese Fischart @score
+    Ein Punkt pro Fisch dieser Art --> @winner
+      Die höchste Punktzahl gewinnt --> @winner
+  Spiel vorbei @winner
+    [Neues Spiel] --> @play

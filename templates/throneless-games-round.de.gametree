@@ -1,0 +1,43 @@
+---
+title: "Throneless Games"
+slug: throneless-games-round
+format: outline
+start: game
+theme: pandaqi
+direction: down
+players: 4-10
+time: 20-30
+complexity: medium
+tags: karten, deduktion, pandaqi, partyspiel
+source: https://pandaqi.com/throneless-games/
+---
+
+Wähle ein Spiel @game
+  [Kingseat] Gib deinem Nachbarn eine Karte, dann stimmt ab --> @kingseat
+  [Smallseat] Der Teller ruft ein Tier --> @smallseat
+  [Queenseat] Halte den Queenseat, wenn die Abstimmung endet --> @queenseat
+  [Kaizerseat] Der Sucher mit den meisten Stimmen gewinnt --> @kaizerseat
+  Kingseat: Gib eine Karte @kingseat {note: "Der siegreiche Prinz punktet mit jeder passenden Loyalität."}
+    Die Richtung wechselt jede Runde @give
+      Alle stimmen geheim ab @vote
+        Der Prinz mit den meisten Stimmen gewinnt --> @actions
+  Kingseat: Aktionen @actions
+    Gewinnende Karten gehen an den Teller @tell
+      Andere Spieler nutzen ihre Aktion oder tauschen Platz und eine Handkarte --> @end
+  Smallseat @smallseat
+    Der Teller beginnt ohne Karten und ruft ein Tier @call
+      Zähle nur die geheimen Karten in der Hand des Tellers @count
+        Das häufigste Tier gewinnt @common
+          Ist es das gerufene Tier, gewinnt der Teller allein @alone
+  Queenseat @queenseat
+    Wer auf dem Queenseat sitzt, wenn niemand mehr abstimmen kann, gewinnt @seatwin
+      Der Sieg braucht auch die richtige Loyalität --> @end
+  Kaizerseat @kaizerseat
+    Der Sucher mit den meisten Stimmen gewinnt, passende Loyalitäten gewinnen mit @seekerwin
+      Der Sieg braucht auch die richtige Loyalität --> @end
+  Runde vorbei @end
+    Hände leer? @over
+      [Ja] Prüfe die Siegbedingung dieses Spiels --> @stop
+      [Nein] Der nächste Spieler stimmt ab oder handelt --> @vote
+  Spiel vorbei @stop
+    [Neues Spiel] --> @game

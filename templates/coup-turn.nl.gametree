@@ -1,0 +1,42 @@
+---
+title: "Coup"
+slug: coup-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20
+complexity: light
+tags: bluffen, deductie, kaarten
+source: https://indieboardsandcards.com/our-games/coup/
+---
+
+Doe een actie @turn
+  Kies één actie @choose {note: "Je mag elke karakteractie claimen, ook zonder die kaart."}
+    [inkomen] Pak één munt --> @end
+    [buitenlandse hulp] Pak twee munten --> @aid
+    [staatsgreep] Betaal zeven munten en verwijder een kaart --> @end
+    [karakter] Claim een karakteractie --> @claim
+  Pak buitenlandse hulp @aid
+    Blokkeert iemand met de Hertog? @block
+      [Ja] Geen munten deze beurt --> @end
+      [Nee] Pak twee munten --> @end
+  Claim een karakter @claim
+    Daagt iemand je uit? @challenge
+      [Ja] Onthul de kaart @reveal
+        Was de claim waar? @truth
+          [Ja] De uitdager verliest een kaart --> @resolve
+          [Nee] Jij verliest een kaart --> @end
+      [Nee] Los de actie op --> @resolve
+  Los de actie op @resolve
+    Kan hij geblokkeerd worden? @canblock {note: "Hertog blokkeert buitenlandse hulp, Contessa blokkeert moord, Kapitein of Ambassadeur blokkeert stelen."}
+      [Ja] Blokkeert iemand? @blockit
+        [Ja] De blokkeerder onthult de kaart @counter
+          Was de blokkade waar? @blocktrue
+            [Ja] De actie mislukt --> @end
+            [Nee] De blokkeerder verliest een kaart, de actie gaat door --> @end
+        [Nee] De actie gaat door --> @end
+      [Nee] De actie gaat door --> @end
+  Beëindig je beurt @end
+    [Volgende speler] --> @turn

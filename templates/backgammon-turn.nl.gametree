@@ -1,0 +1,31 @@
+---
+title: "Backgammon"
+slug: backgammon-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: bord, dobbelstenen, duel
+source: https://buddy.pandaqi.com/template/backgammon/
+---
+
+Gooi twee dobbelstenen @roll
+  Dubbel? @doubles
+    [Ja] Speel elke steen twee keer --> @move
+    [Nee] Speel elke steen één keer --> @move
+  Verplaats een schijf @move {note: "Gebruik beide dobbelstenen als het kan. Als er maar één werkt, speel de hoogste."}
+    [Open punt] Verplaats erheen --> @again
+    [Blot] Sla hem en stuur hem naar de bar --> @bar
+    [Alles thuis] Haal een schijf eraf --> @again
+    [Geblokkeerd] Speel een andere schijf of pas --> @again
+  De geslagen schijf komt terug via de bar @bar
+    Kom terug vóór elke andere zet @enter
+      Gebruik daarna de rest van de dobbelstenen --> @again
+  Meer zetten? @again
+    [Ja] Gebruik de volgende dobbelsteen --> @move
+    [Nee] Beëindig de beurt --> @end
+  Beëindig de beurt @end
+    [Volgende speler] --> @roll

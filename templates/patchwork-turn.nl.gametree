@@ -1,0 +1,30 @@
+---
+title: "Patchwork"
+slug: patchwork-turn
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: puzzel, tegel
+source: https://boardgamegeek.com/boardgame/163412/patchwork
+---
+
+Kies een lap of sla je beurt over @choose
+  [Neem een lap] Betaal de knopen en leg de lap op je bord --> @fit
+  [Sla over] Pak knopen gelijk aan de lege vakjes voor je --> @advance
+  Controleer de plaatsing @fit
+    De lap mag niet over een andere lap vallen @fitrule
+      Bedek je een knoop? Pak dan zoveel knopen --> @advance
+  Zet de tijdlijn vooruit @advance
+    Kom je langs een inkomensvakje? @income
+      [Ja] Pak knopen gelijk aan je bedekte knopen --> @end
+      [Nee] --> @end
+  Beëindig je beurt @end
+    Hebben beide spelers na elkaar gepast? @over
+      [Ja] Tel knopen min lege vakjes --> @score
+      [Nee] De andere speler kiest --> @choose
+  De hoogste score wint @score
+    [Nieuw spel] --> @choose

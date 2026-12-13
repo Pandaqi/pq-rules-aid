@@ -1,0 +1,37 @@
+---
+title: "Monopoly"
+slug: monopoly-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 120
+complexity: medium
+tags: brett, würfel, familie
+source: https://www.hasbro.com/en-us/product/monopoly
+---
+
+Würfle die Würfel @roll
+  Ziehe so viele Felder @move
+    Welches Feld? @space
+      [Grundstück] Kaufe es oder lass es versteigern --> @end
+      [Miete] Zahle dem Besitzer --> @pay
+      [Steuer] Zahle der Bank --> @pay
+      [Karte] Ziehe Ereignis- oder Gemeinschaftskarte --> @card
+      [Ins Gefängnis] Ziehe dorthin und beende den Zug --> @end
+  Führe die Karte aus @card
+    Folge dem Kartentext @follow
+      Beende den Zug --> @end
+  Zahle, was du schuldest @pay
+    Kannst du zahlen? @afford
+      [Ja] --> @end
+      [Nein] --> @bankrupt
+  Beende deinen Zug @end
+    Pasch? @doubles {note: "Drei Pasche hintereinander schicken dich ins Gefängnis."}
+      [Ja] Würfle und ziehe erneut --> @roll
+      [Nein] Der nächste Spieler würfelt --> @roll
+  Gehe bankrott @bankrupt
+    Du scheidest aus; dein Besitz geht an die Bank oder einen Gläubiger --> @stop
+  Letzter verbliebener Spieler @stop
+    [Neues Spiel] --> @roll

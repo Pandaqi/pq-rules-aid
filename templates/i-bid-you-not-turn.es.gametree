@@ -1,0 +1,38 @@
+---
+title: "I Bid You Not"
+slug: i-bid-you-not-turn
+format: outline
+start: add
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: medium
+tags: subastas, cartas, pandaqi, puzle
+source: https://pandaqi.com/i-bid-you-not/
+---
+
+Añade una carta más alta o subasta la oferta @add
+  [Añadir una carta] Coloca un número más alto en la oferta --> @add
+  [Subastar] Todos eligen una carta en secreto --> @bids
+  Revela las pujas @bids
+    Ordénalas de mayor a menor @order
+      ¿Todas las pujas están dentro del rango de la oferta? @invert
+        [Sí] Invierte el orden --> @ask
+        [No] Pregunta en orden de puja --> @ask
+  Pregunta: ¿quién quiere la oferta? @ask
+    [Tomarla] Añade todas las cartas de la oferta a tu pila de puntos --> @next
+    [Pasar] Descarta una carta puntuada al azar y añade una carta de la mano a la oferta @pass
+      ¿Queda el último jugador? @last
+        [Sí] --> @must
+        [No] Pregunta al siguiente jugador --> @ask
+  El último jugador debe tomar la oferta @must
+    Añade todas las cartas de la oferta a su pila de puntos
+      El que pujó menos empieza la siguiente oferta --> @next
+  Siguiente oferta @next
+    Las demás pujas se descartan @discard
+      ¿Todos los jugadores se han quedado sin cartas? @end
+        [Sí] Gana la pila de puntos de mayor valor --> @stop
+        [No] --> @add
+  Fin de la partida @stop
+    [Nueva partida] --> @add

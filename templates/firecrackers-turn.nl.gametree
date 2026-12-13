@@ -1,0 +1,33 @@
+---
+title: "Firecrackers"
+slug: firecrackers-turn
+format: outline
+start: reveal
+theme: pandaqi
+direction: down
+players: 2-10
+time: 60
+complexity: medium
+tags: kaarten, deckbuilding, pandaqi, geluk beproeven
+source: https://pandaqi.com/firecrackers/
+---
+
+Onthul de bovenste kaart of stop @reveal
+  Onthul een kaart @card
+    Los de actie op en tel daarna de getallen van dezelfde kleur op @sum
+      Bereikt een kleurtotaal 10? @boom
+        [Ja] Je ontploft en verlaat de ronde --> @end
+        [Nee] Onthul opnieuw of stop --> @reveal
+  Stop en pak munten @stop
+    Elke onthulde kaart is 1 munt waard @coins
+      Koop kaarten uit de winkel voor je aflegstapel --> @end
+  Beëindig je beurt @end
+    Heeft iedereen gestopt of is er ontploft? @round
+      [Ja] De laatste speler wordt Vuurmeester --> @next
+      [Nee] De volgende speler onthult --> @reveal
+  Ronde voorbij @next
+    Is de winkel leeg? @shop
+      [Ja] Maak de ronde af en tel daarna alle deckgetallen op --> @score
+      [Nee] Een nieuwe ronde begint --> @reveal
+  Hoogste score wint @score
+    [Nieuw spel] --> @reveal

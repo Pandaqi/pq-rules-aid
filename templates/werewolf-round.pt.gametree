@@ -1,0 +1,32 @@
+---
+title: "Werewolf"
+slug: werewolf-round
+format: outline
+start: night
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: light
+tags: dedução, festa
+source: https://en.wikipedia.org/wiki/Mafia_(party_game)
+---
+
+A noite cai @night
+  Siga o roteiro da noite @script
+    Os lobisomens acordam e escolhem uma vítima @wolves
+    A vidente inspeciona um jogador @seer
+      Todos acordam --> @day
+  Discussão do dia @day
+    Conversem pelo tempo combinado @talk
+      Depois votem em um jogador @vote
+        Quem tiver mais votos sai; empates são decididos pelo narrador --> @check
+  Confira a vila @check
+    Todos os lobisomens foram eliminados? @good
+      [Sim] A vila vence --> @stop
+    Os lobisomens igualam os aldeões? @evil
+      [Sim] Os lobisomens vencem --> @stop
+    Ainda sem vencedor? @next
+      [Sim] A noite cai de novo --> @night
+  Fim de jogo @stop
+    [Novo jogo] --> @night

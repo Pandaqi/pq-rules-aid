@@ -51,7 +51,7 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 | `toolbar` | boolean | `true` |
 | `settings` | boolean | `true` |
 | `locale` | string | `en` |
-| `locales` | string[] | `en` and `nl` |
+| `locales` | string[] | every shipped locale |
 | `messages` | `Partial<Messages>` | `{}` |
 | `brief` | boolean | `false` |
 | `loopbacks` | `auto`, `full` | `auto` in a game tree, `full` in a plain diagram |
@@ -92,7 +92,7 @@ The display panel writes the same values into `ViewSettings`.
 | `setTheme(name)`, `setDirection(dir)`, `setEdgeStyle(style)` | Change one display setting |
 | `setMode("read" or "walk" or "edit")` | Switch mode. The editor calls this |
 | `setView("tree" or "list")` | Show the canvas or the outline |
-| `setLocale(locale, messages?)`, `setMessages(patch)` | Change chrome text |
+| `setLocale(locale, messages?)`, `setMessages(patch)` | Change chrome text. A lazy table loads with it |
 | `setBrief(brief)` | Show or hide the short view |
 | `setLayoutOptions(patch)` | Change layout metrics |
 | `setSettings(patch)`, `resetSettings()` | Change display settings. They persist |
@@ -107,6 +107,22 @@ The display panel writes the same values into `ViewSettings`.
 | `addToolbarButton({ id, label, onClick })` | Add one button. Returns a handle |
 | `on(name, listener)` | Subscribe. Returns an unsubscribe function |
 | `destroy()` | Remove listeners and chrome |
+
+## Languages
+
+`loadMessages(locale)` loads one lazy table.
+`getMessages(locale)` returns a loaded table or English.
+`registerMessages(table)` adds a table the host already has.
+`LOCALES`, `localeInfo` and `localeName(code)` describe the shipped set without loading it.
+
+```ts
+import { loadMessages, LOCALES, localeName } from "@pandaqi/pq-gametrees"
+
+await loadMessages("de")
+```
+
+English is in the main bundle. Each other language is a separate chunk.
+The [language guide](/guide/i18n) covers the data files and the script-tag build.
 
 ## Events
 
@@ -180,7 +196,7 @@ It skips `pre`, `code`, `[data-gametree-skip]` and, unless `force` is true,
 `GraphDoc`, `GraphNode`, `GraphEdge`, `NodeId`, `Direction`, `EdgeStyle`, `EdgeDash`,
 `Arrow`, `Port`, `Shape`, `Media`, `Diagnostic`, `LayoutEngine`, `LayoutResult`, `NodeBox`,
 `Preset`, `PresetDefaults`, `DiagramOptions`, `GameTreeOptions`, `Messages`, `EditorOptions`,
-`EditorHandle`, `ViewSettings`, `DetailLevel`, `LoopbackStyle`, `RulebookOptions`.
+`EditorHandle`, `ViewSettings`, `DetailLevel`, `LoopbackStyle`, `RulebookOptions`, `LocaleInfo`.
 
 `VERSION` is exported from `./core`.
 

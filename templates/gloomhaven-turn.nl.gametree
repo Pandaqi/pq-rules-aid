@@ -1,0 +1,36 @@
+---
+title: "Gloomhaven"
+slug: gloomhaven-turn
+format: outline
+start: cards
+theme: pandaqi
+direction: down
+players: 1-4
+time: 90
+complexity: heavy
+tags: campagne, rpg
+source: https://cephalofair.com/
+---
+
+Kies twee kaarten en bepaal de initiatiefwaarde @cards
+  Het laagste initiatief handelt eerst @order
+    Speel de bovenste actie van één kaart @top {note: "Speel de bovenkant van één kaart en de onderkant van de andere, in willekeurige volgorde."}
+      Beweeg, val aan of gebruik de actie @act
+        Aanval: trek een modifier en vergelijk @attack
+          Breng schade toe, of mis bij een null --> @bottom
+  Speel de onderste actie van de andere kaart @bottom
+    Of gebruik het alternatief van de bovenste actie
+      Monsters handelen daarna --> @monsters
+  Monsters handelen op hun initiatief @monsters
+    Beweeg naar het focusdoel en val aan @monster
+      Neem schade of verlies een kaart om het te voorkomen --> @end
+  Beëindig je beurt @end
+    Rusten om kaarten terug te krijgen? @rest
+      [Ja] Korte rust kost één kaart, lange rust geneest 2 --> @next
+      [Nee] --> @next
+  Ronde voorbij @next
+    Scenariodoel gehaald? @goal
+      [Ja] Win het scenario --> @stop
+      [Nee] Kies weer twee kaarten --> @cards
+  Scenario voorbij @stop
+    [Volgend scenario] --> @cards

@@ -1,0 +1,44 @@
+---
+title: "Puerto Rico"
+slug: puerto-rico-turn
+format: outline
+start: role
+theme: pandaqi
+direction: down
+players: 3-5
+time: 90
+complexity: heavy
+tags: tablero, economía, estrategia
+source: https://boardgamegeek.com/boardgame/3076/puerto-rico
+---
+
+El jugador actual elige un rol @role
+  Todos pueden realizar la acción del rol @choose
+    [Colono] Coge una loseta de plantación --> @place
+    [Alcalde] Coloca colonos en los edificios --> @place
+    [Constructor] El que eligió compra con descuento; los demás pagan el precio completo --> @place
+    [Artesano] Produce mercancías --> @produce
+    [Comerciante] Vende una mercancía --> @sell
+    [Capitán] Embarca mercancías por puntos --> @ship
+    [Prospector] Coge un doblón --> @end
+  Realiza la acción del rol @place
+    Resuélvela en el sentido de las agujas del reloj @resolve
+      El que eligió el rol recibe el privilegio --> @end
+  Produce o vende @produce
+    Añade mercancías a tus plantaciones @goods
+      Las mercancías esperan al capitán o al comerciante --> @end
+  Vende una mercancía @sell
+    Coge el precio del comerciante en doblones --> @end
+  Embarca mercancías @ship
+    Carga mercancías en los barcos @load
+      Gana puntos de victoria por las mercancías embarcadas --> @end
+  Termina la ronda @end
+    ¿Todos los jugadores han elegido un rol? @next
+      [sí] Pasa el gobernador --> @governor
+      [no] El siguiente jugador elige un rol --> @role
+  Nuevo gobernador @governor
+    ¿El ayuntamiento está vacío o se han agotado los puntos de victoria? @over
+      [sí] Suma los puntos de edificios y bonificaciones --> @score
+      [no] --> @role
+  Gana la puntuación más alta @score
+    [Nueva partida] --> @role

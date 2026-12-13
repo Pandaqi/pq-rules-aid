@@ -1,0 +1,28 @@
+---
+title: "Root"
+slug: root-turn
+format: outline
+start: phase
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: heavy
+tags: asymmetrisch, brett, strategie
+source: https://boardgamegeek.com/boardgame/237182/root
+---
+
+Folge der Zugreihenfolge deiner Fraktion @phase
+  Vogelgesang @birdsong
+    Erhalte Ressourcen oder setze Figuren --> @daylight
+  Tageslicht @daylight
+    Führe Aktionen aus und bastle @act
+      Jede Aktion hat ihre eigene Regel --> @evening
+  Abend @evening
+    Ziehe eine Karte, wirf auf fünf ab und werte --> @end
+  Beende deinen Zug @end
+    Hat eine andere Fraktion 30 Punkte erreicht? @over
+      [Ja] Diese Fraktion gewinnt --> @stop
+      [Nein] Die nächste Fraktion ist am Zug --> @phase
+  Spiel vorbei @stop
+    [Neues Spiel] --> @phase

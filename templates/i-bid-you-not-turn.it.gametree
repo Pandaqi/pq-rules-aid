@@ -1,0 +1,38 @@
+---
+title: "I Bid You Not"
+slug: i-bid-you-not-turn
+format: outline
+start: add
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: medium
+tags: aste, carte, pandaqi, rompicapo
+source: https://pandaqi.com/i-bid-you-not/
+---
+
+Aggiungi una carta più alta o metti all'asta l'offerta @add
+  [Aggiungi una carta] Metti un numero più alto sull'offerta --> @add
+  [Asta] Ognuno sceglie in segreto una carta --> @bids
+  Rivela le puntate @bids
+    Ordina dalla più alta alla più bassa @order
+      Ogni puntata è dentro l'intervallo dell'offerta? @invert
+        [Sì] Inverti l'ordine --> @ask
+        [No] Chiedi in ordine di puntata --> @ask
+  Chiedi: chi vuole l'offerta? @ask
+    [Prendila] Aggiungi ogni carta dell'offerta alla tua pila dei punti --> @next
+    [Passa] Scarta una carta a caso segnata, aggiungi una carta della mano all'offerta @pass
+      Resta l'ultimo giocatore? @last
+        [Sì] --> @must
+        [No] Chiedi al giocatore successivo --> @ask
+  L'ultimo giocatore deve prendere l'offerta @must
+    Aggiungi ogni carta dell'offerta alla sua pila dei punti
+      Chi ha puntato meno inizia l'offerta successiva --> @next
+  Offerta successiva @next
+    Ogni altra puntata viene scartata @discard
+      Tutti i giocatori sono senza carte? @end
+        [Sì] Vince il valore più alto della pila dei punti --> @stop
+        [No] --> @add
+  Fine partita @stop
+    [Nuova partita] --> @add

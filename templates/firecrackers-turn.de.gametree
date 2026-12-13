@@ -1,0 +1,33 @@
+---
+title: "Firecrackers"
+slug: firecrackers-turn
+format: outline
+start: reveal
+theme: pandaqi
+direction: down
+players: 2-10
+time: 60
+complexity: medium
+tags: karten, deckbuilding, pandaqi, glücksspiel
+source: https://pandaqi.com/firecrackers/
+---
+
+Decke die oberste Karte auf oder höre auf @reveal
+  Decke eine Karte auf @card
+    Führe ihre Aktion aus und addiere dann die Zahlen derselben Farbe @sum
+      Erreicht eine Farbe 10? @boom
+        [Ja] Du explodierst und scheidest aus der Runde aus --> @end
+        [Nein] Decke erneut auf oder höre auf --> @reveal
+  Höre auf und nimm Münzen @stop
+    Jede aufgedeckte Karte ist 1 Münze wert @coins
+      Kaufe Karten aus dem Laden in deinen Ablagestapel --> @end
+  Beende deinen Zug @end
+    Haben alle gestoppt oder sind explodiert? @round
+      [Ja] Der letzte verbliebene Spieler wird Feuerwerksmeister --> @next
+      [Nein] Der nächste Spieler deckt auf --> @reveal
+  Runde vorbei @next
+    Laden leer? @shop
+      [Ja] Beende die Runde und addiere dann alle Stapelzahlen --> @score
+      [Nein] Eine neue Runde beginnt --> @reveal
+  Die höchste Punktzahl gewinnt @score
+    [Neues Spiel] --> @reveal

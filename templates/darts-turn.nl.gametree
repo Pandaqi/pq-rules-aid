@@ -1,0 +1,35 @@
+---
+title: "Darts"
+slug: darts-turn
+format: outline
+start: throw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: wedden, feest
+source: https://buddy.pandaqi.com/template/darts/
+---
+
+Gooi drie pijlen @throw
+  Scoor elke pijl @score
+    Waar landde hij? @land
+      [Triple] Drie keer het segment --> @total
+      [Dubbel] Twee keer het segment --> @total
+      [Enkel] De face value --> @total
+      [Bull] 25, of 50 voor de binnenbull --> @total
+  Tel het totaal van de beurt @total
+    Speel je 501? @count
+      [Ja] Trek af van je score --> @bust
+      [Nee] Tel bij je score op --> @end
+  Controleer de score @bust
+    Onder nul of 1 over? @reset
+      [Ja] De beurt scoort niets --> @end
+      [Nee] Nul met een dubbel? @win
+        [Ja] Je wint de leg --> @stop
+        [Nee] De volgende speler gooit --> @throw
+  Beëindig de beurt @end
+    [Volgende speler] --> @throw
+  Einde spel @stop
+    [Nieuwe leg] --> @throw

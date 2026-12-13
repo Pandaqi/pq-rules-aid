@@ -1,0 +1,26 @@
+---
+title: "Cascadia"
+slug: cascadia-turn
+format: outline
+start: pair
+theme: pandaqi
+direction: down
+players: 1-4
+time: 45
+complexity: medium
+tags: tablero, puzle, estrategia
+source: https://www.alderac.com/cascadia/
+---
+
+Toma una loseta de hábitat y una ficha de fauna @pair
+  Coloca la loseta de hábitat @tile {note: "Debe tocar otra loseta. No es necesario que el terreno coincida."}
+    Coloca la ficha de fauna @wildlife
+      ¿Es un hábitat válido para ese animal? @legal
+        [Sí] Añádela a la loseta --> @end
+        [No] Descarta la ficha o gasta una ficha de naturaleza --> @end
+  Termina tu turno @end
+    ¿La bolsa está vacía? @empty
+      [Sí] Puntúa hábitats, fauna y bonificaciones --> @score
+      [No] El siguiente jugador elige --> @pair
+  Gana la puntuación más alta @score
+    [Nueva partida] --> @pair

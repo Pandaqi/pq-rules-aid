@@ -1,0 +1,26 @@
+---
+title: "Cascadia"
+slug: cascadia-turn
+format: outline
+start: pair
+theme: pandaqi
+direction: down
+players: 1-4
+time: 45
+complexity: medium
+tags: tabuleiro, quebra-cabeça, estratégia
+source: https://www.alderac.com/cascadia/
+---
+
+Pegue uma peça de habitat e um marcador de vida selvagem @pair
+  Coloque a peça de habitat @tile {note: "Ela precisa tocar outra peça. O terreno não precisa combinar."}
+    Coloque o marcador de vida selvagem @wildlife
+      Habitat válido para esse animal? @legal
+        [Sim] Adicione-o à peça --> @end
+        [Não] Descarte o marcador ou gaste um marcador de natureza --> @end
+  Encerre seu turno @end
+    O saco está vazio? @empty
+      [Sim] Pontue habitats, vida selvagem e bônus --> @score
+      [Não] O próximo jogador escolhe --> @pair
+  Quem tem mais pontos vence @score
+    [Novo jogo] --> @pair

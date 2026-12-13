@@ -1,0 +1,30 @@
+---
+title: "Dominoes"
+slug: dominoes-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: familie, tegel
+source: https://buddy.pandaqi.com/template/dominoes/
+---
+
+Speel een passende steen @play
+  Past een steen aan een open uiteinde? @match
+    [Ja] Leg hem aan dat uiteinde --> @end
+    [Nee] Trek uit de pot --> @draw
+  Trek een steen @draw
+    Past hij? @drawn
+      [Ja] Speel hem --> @end
+      [Nee] Trek opnieuw of pas als de pot leeg is --> @draw
+  Beëindig je beurt @end
+    Hand leeg? @empty
+      [Ja] Je wint de ronde --> @stop
+      [Nee] De volgende speler speelt --> @play
+    Geblokkeerd spel? @blocked
+      [Ja] Wie de minste ogen heeft, wint --> @stop
+  Einde spel @stop
+    [Nieuwe ronde] --> @play

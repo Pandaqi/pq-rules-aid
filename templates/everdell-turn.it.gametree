@@ -1,0 +1,35 @@
+---
+title: "Everdell"
+slug: everdell-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 1-4
+time: 60
+complexity: medium
+tags: tabellone, motore, strategia
+source: https://boardgamegeek.com/boardgame/199792/everdell
+---
+
+Fai un'azione @action
+  [Colloca un lavoratore] Manda una creatura in una località --> @worker
+  [Gioca una carta] Paga il costo e aggiungila alla tua città --> @card
+  [Preparati per la stagione] Passa alla stagione successiva --> @season
+  Colloca un lavoratore @worker
+    Ottieni risorse o pesca carte @gain
+      Le località possono essere occupate --> @end
+  Gioca una carta @card
+    Può attivare una produzione o una destinazione @trigger
+      La tua città ha spazio? @room
+        [Sì] Tienila --> @end
+        [No] Scegli un'altra azione --> @action
+  Preparati per la stagione @season
+    Recupera i tuoi lavoratori e ottieni un bonus @bonus
+      Tieni la tua città e le carte --> @end
+  Termina il tuo turno @end
+    Tutti i giocatori sono pronti per l'inverno? @over
+      [Sì] Segna città, eventi e viaggio --> @score
+      [No] Agisce il giocatore successivo --> @action
+  Vince il punteggio più alto @score
+    [Nuova partita] --> @action

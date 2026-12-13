@@ -1,0 +1,28 @@
+---
+title: "Catan"
+slug: catan-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 3-4
+time: 60-90
+complexity: medium
+tags: handeln, würfel, bauen
+source: https://www.catan.com/board-games
+---
+
+Was möchtest du zuerst tun? @turn
+  Würfle die Würfel @roll
+    Eine 7 gewürfelt? @seven
+      [ja] Abwerfen, Räuber versetzen, stehlen --> @actions
+      [nein] Rohstoffe produzieren --> @actions
+Was möchtest du jetzt tun? @actions {note: "Beliebig viele Aktionen, in beliebiger Reihenfolge. Eine Entwicklungskarte pro Zug."}
+  Bauen @build
+    Zahle die Kosten und platziere --> @actions
+  Handeln @trade
+    Tausche Karten mit Spielern oder der Bank --> @actions
+  Spiele eine Entwicklungskarte @card
+    Führe die Karte aus --> @actions
+  Beende den Zug @end
+    [Nächster Spieler] --> @turn

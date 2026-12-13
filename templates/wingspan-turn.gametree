@@ -1,10 +1,10 @@
 ---
-title: "Wingspan: one turn"
+title: "Wingspan"
 slug: wingspan-turn
 format: outline
 start: turn
 theme: pandaqi
-direction: down
+direction: right
 players: 1-5
 time: 40-70
 complexity: medium
@@ -21,5 +21,5 @@ What do you want to do this turn? @turn
     Resolve the brown powers in that row --> @end
   Draw cards @draw {note: "Take one of three face-up cards, or two from the deck."}
     Resolve the brown powers in that row --> @end
-  End your turn @end
-    [Next player] --> @turn
+End your turn @end
+  [Next player] --> @turn

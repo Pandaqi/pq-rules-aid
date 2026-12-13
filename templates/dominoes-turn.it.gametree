@@ -1,0 +1,30 @@
+---
+title: "Domino"
+slug: dominoes-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: famiglia, tessera
+source: https://buddy.pandaqi.com/template/dominoes/
+---
+
+Gioca una tessera corrispondente @play
+  Una tessera corrisponde a un'estremità aperta? @match
+    [Sì] Collocala su quell'estremità --> @end
+    [No] Pesca dal mucchio --> @draw
+  Pesca una tessera @draw
+    Corrisponde? @drawn
+      [Sì] Giocala --> @end
+      [No] Pesca ancora o passa se il mucchio è vuoto --> @draw
+  Termina il tuo turno @end
+    Mano vuota? @empty
+      [Sì] Vinci il round --> @stop
+      [No] Gioca il giocatore successivo --> @play
+    Partita bloccata? @blocked
+      [Sì] Vince il minor numero di punti --> @stop
+  Fine partita @stop
+    [Nuovo round] --> @play

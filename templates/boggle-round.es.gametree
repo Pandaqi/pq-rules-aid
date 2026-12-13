@@ -1,0 +1,28 @@
+---
+title: "Boggle"
+slug: boggle-round
+format: outline
+start: shake
+theme: pandaqi
+direction: down
+players: 2-8
+time: 15
+complexity: light
+tags: fiesta, palabras
+source: https://en.wikipedia.org/wiki/Boggle
+---
+
+Agita la bandeja de cubos @shake
+  Pon el temporizador de tres minutos @timer
+    Escribe palabras con letras adyacentes @find
+      Las letras deben tocarse en orden @rule
+        Ningún cubo de letras dos veces en una palabra @once --> @stop
+Se acabó el tiempo @stop
+  Compara las listas @compare
+    ¿Una palabra está en dos listas? @duplicate
+      [Sí] Táchala en ambas --> @score
+      [No] Mantén la palabra --> @score
+Puntúa las palabras @score {note: "Tres o cuatro letras valen 1. Cinco valen 2, seis valen 3. Siete valen 5, ocho o más valen 11."}
+  --> @next
+Fin de la ronda @next
+  [Siguiente ronda] --> @shake

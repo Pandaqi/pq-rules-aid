@@ -1,0 +1,34 @@
+---
+title: "Kitchen Rush"
+slug: kitchen-rush-timers-turn
+format: outline
+start: shift
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: cronômetro, marcadores
+source: https://buddy.pandaqi.com/template/kitchen-rush-timers/
+---
+
+Comece um expediente @shift
+  Vire suas ampulhetas @timers
+    Coloque um trabalhador e faça uma ação @worker
+      Cozinhe, lave ou abasteça @action
+        Pague o cronômetro e os ingredientes da ação --> @order
+  Complete um pedido @order
+    Entregue o prato e pegue as moedas @deliver
+      Um pedido demorou demais? @late
+        [Sim] Perca o pedido e as moedas dele --> @end
+        [Não] --> @end
+  Encerre o expediente @end
+    As ampulhetas acabam antes dos pedidos? @fail
+      [Sim] O expediente falha --> @next
+      [Não] Pague os salários e pontue --> @next
+  Próximo expediente @next
+    O último expediente terminou? @final
+      [Sim] Quem tem mais pontos vence --> @stop
+      [Não] --> @shift
+  Fim de jogo @stop
+    [Novo jogo] --> @shift

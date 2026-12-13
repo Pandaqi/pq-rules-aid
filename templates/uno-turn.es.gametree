@@ -1,0 +1,36 @@
+---
+title: "UNO"
+slug: uno-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 2-10
+time: 30
+complexity: light
+tags: familia, cartas, emparejar
+source: https://www.mattelgames.com/en-us/cards/uno
+---
+
+¿Qué quieres jugar? @turn
+  Iguala la carta superior @match
+    [número] Juega el mismo número --> @action
+    [color] Juega el mismo color --> @action
+    [comodín] Juega un comodín --> @wild
+    [ninguna] Roba en su lugar --> @draw
+Juega un comodín @wild
+  Nombra un color --> @action
+Juega la carta @action
+  ¿Tiene un poder? @power
+    [sí] Aplica el efecto --> @end
+    [no] Siguiente jugador --> @end
+Roba una carta @draw
+  ¿Se puede jugar? @playable
+    [sí] Juégala ahora --> @action
+    [no] Quédatela y termina tu turno --> @end
+Termina tu turno @end
+  ¿No te quedan cartas? @win
+    [sí] Ganas la ronda --> @stop
+    [no] --> @turn
+Fin de la partida @stop
+  [Nueva partida] --> @turn

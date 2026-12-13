@@ -1,0 +1,35 @@
+---
+title: "Fléchettes"
+slug: darts-turn
+format: outline
+start: throw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: pari, fête
+source: https://buddy.pandaqi.com/template/darts/
+---
+
+Lance trois fléchettes @throw
+  Marque chaque fléchette @score
+    Où a-t-elle atterri ? @land
+      [Triple] Trois fois la zone --> @total
+      [Double] Deux fois la zone --> @total
+      [Simple] Valeur faciale --> @total
+      [Bull] 25, ou 50 pour le centre --> @total
+  Ajoute le total de la volée @total
+    Tu joues en 501 ? @count
+      [Oui] Soustrais de ton score --> @bust
+      [Non] Ajoute à ton score --> @end
+  Vérifie le score @bust
+    Descendu sous zéro ou resté à 1 ? @reset
+      [Oui] La volée ne marque rien --> @end
+      [Non] Zéro avec un double ? @win
+        [Oui] Tu gagnes la manche --> @stop
+        [Non] Le joueur suivant lance --> @throw
+  Fin de la volée @end
+    [Joueur suivant] --> @throw
+  Fin de partie @stop
+    [Nouvelle manche] --> @throw

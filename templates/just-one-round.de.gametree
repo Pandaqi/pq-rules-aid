@@ -1,0 +1,33 @@
+---
+title: "Just One"
+slug: just-one-round
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 3-7
+time: 20
+complexity: light
+tags: partyspiel, wörter
+source: https://boardgamegeek.com/boardgame/254640/just-one
+---
+
+Der Rater schließt die Augen @word
+  Zeige den anderen ein Geheimwort @show
+    Alle schreiben ein Hinweiswort @write
+      Vergleicht die Hinweise laut @compare
+        Sind zwei Hinweise gleich? @same
+          [Ja] Streicht beide --> @guess
+          [Nein] Behaltet den Hinweis --> @guess
+  Der Rater öffnet die Augen @guess
+    Rate das Geheimwort einmal @answer
+      Richtig? @correct
+        [Ja] Ein Punkt --> @end
+        [Nein] Kein Punkt in dieser Runde --> @end
+  Beende die Runde @end
+    Gib den Rater im Uhrzeigersinn weiter @rotate
+      Dreizehn Runden gespielt? @over
+        [Ja] Die Endpunktzahl sind deine Punkte --> @win
+        [Nein] [Neues Wort] --> @word
+  Endpunktzahl @win
+    [Neues Spiel] --> @word

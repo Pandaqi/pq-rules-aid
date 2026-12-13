@@ -1,10 +1,10 @@
 ---
-title: "UNO: one turn"
+title: "UNO"
 slug: uno-turn
 format: outline
 start: turn
 theme: pandaqi
-direction: down
+direction: right
 players: 2-10
 time: 30
 complexity: light
@@ -18,19 +18,19 @@ What do you want to play? @turn
     [colour] Play the same colour --> @action
     [wild] Play a wild card --> @wild
     [none] Draw instead --> @draw
-  Play a wild card @wild
-    Name a colour --> @action
-  Play the card @action
-    Does it have a power? @power
-      [yes] Apply the effect --> @end
-      [no] Next player --> @end
-  Draw one card @draw
-    Is it playable? @playable
-      [yes] Play it now --> @action
-      [no] Keep it and end your turn --> @end
-  End your turn @end
-    No cards left? @win
-      [Yes] You win the round --> @stop
-      [No] --> @turn
-  Game over @stop
-    [New game] --> @turn
+Play a wild card @wild
+  Name a colour --> @action
+Play the card @action
+  Does it have a power? @power
+    [yes] Apply the effect --> @end
+    [no] Next player --> @end
+Draw one card @draw
+  Is it playable? @playable
+    [yes] Play it now --> @action
+    [no] Keep it and end your turn --> @end
+End your turn @end
+  No cards left? @win
+    [Yes] You win the round --> @stop
+    [No] --> @turn
+Game over @stop
+  [New game] --> @turn

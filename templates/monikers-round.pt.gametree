@@ -1,0 +1,32 @@
+---
+title: "Monikers"
+slug: monikers-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 45
+complexity: light
+tags: festa, palavras
+source: https://www.monikersgame.com/
+---
+
+Sua equipe adivinha o nome @clue {note: "A rodada dura 60 segundos."}
+  Dê dicas sem dizer o nome @give
+    Sua equipe acertou? @right
+      [Sim] Mantenha a carta e adivinhe outra --> @next
+      [Não] Passe; a carta vai para o descarte --> @next
+  Próxima carta @next
+    Ainda há tempo? @repeat
+      [Sim] --> @clue
+      [Não] Conte suas cartas --> @tally
+  Some a rodada @tally
+    Um ponto por carta mantida @score
+      Jogue três rodadas: dicas livres, uma palavra, mímica --> @end
+  Encerre a rodada @end
+    As três rodadas terminaram? @over
+      [Sim] O maior total vence --> @stop
+      [Não] A próxima equipe começa --> @clue
+  Fim de jogo @stop
+    [Novo jogo] --> @clue

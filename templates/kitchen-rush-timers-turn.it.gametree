@@ -1,0 +1,34 @@
+---
+title: "Kitchen Rush"
+slug: kitchen-rush-timers-turn
+format: outline
+start: shift
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: timer, segnalini
+source: https://buddy.pandaqi.com/template/kitchen-rush-timers/
+---
+
+Inizia un turno di lavoro @shift
+  Gira le tue clessidre @timers
+    Colloca un lavoratore e fai un'azione @worker
+      Cucina, lava o rifornisci @action
+        Paga il timer e gli ingredienti dell'azione --> @order
+  Completa un ordine @order
+    Consegna il piatto e prendi le monete @deliver
+      Un ordine è troppo lento? @late
+        [Sì] Perdi l'ordine e le sue monete --> @end
+        [No] --> @end
+  Termina il turno di lavoro @end
+    I timer finiscono prima che gli ordini siano pronti? @fail
+      [Sì] Il turno fallisce --> @next
+      [No] Paga i salari e segna --> @next
+  Turno di lavoro successivo @next
+    L'ultimo turno è finito? @final
+      [Sì] Vince il punteggio più alto --> @stop
+      [No] --> @shift
+  Fine partita @stop
+    [Nuova partita] --> @shift

@@ -1,0 +1,34 @@
+---
+title: "Bidding Blocks"
+slug: bidding-blocks-round
+format: outline
+start: deal
+theme: pandaqi
+direction: right
+players: 3-6
+time: 30
+complexity: medium
+tags: enchères, plis, construction
+source: https://pandaqi.com/bidding-blocks/rules/
+---
+
+Distribue huit cartes @deal
+  Enchéris ou passe @bid {note: "Écris ENCHÈRE / CARTES : ton estimation et le nombre de cartes en main."}
+    [enchéris] Annonce combien de défis tu vas remporter --> @play
+    [passe] Le joueur suivant enchérit --> @bid
+  Joue un défi @play
+    [ensemble] Chacun joue face cachée en même temps --> @win
+    [à tour de rôle] Joue dans l'ordre sur la dernière carte --> @win
+  Qui remporte le défi ? @win
+    [nombre le plus élevé] La carte correspondante la plus haute gagne --> @next
+    [dernière carte] La dernière carte jouée gagne --> @next
+  Défi suivant @next
+    Des cartes restent ? @left
+      [oui] Le gagnant devient le donneur --> @play
+      [non] Compte la manche --> @score
+  Compte la manche @score
+    Ton enchère est-elle juste ? @match
+      [exacte] 100 points, divisés par tes cartes --> @end
+      [écart d'un] 50 points, divisés par tes cartes --> @end
+      [pire] Aucun point --> @end
+  Fin de la manche @end

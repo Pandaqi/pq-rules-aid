@@ -1,0 +1,42 @@
+---
+title: "Coup"
+slug: coup-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20
+complexity: light
+tags: engaño, deducción, cartas
+source: https://indieboardsandcards.com/our-games/coup/
+---
+
+Realiza una acción @turn
+  Elige una acción @choose {note: "Puedes reclamar la acción de cualquier personaje, aunque no tengas esa carta."}
+    [renta] Toma una moneda --> @end
+    [ayuda exterior] Toma dos monedas --> @aid
+    [golpe] Paga siete monedas y elimina una carta --> @end
+    [personaje] Reclama la acción de un personaje --> @claim
+  Toma ayuda exterior @aid
+    ¿Alguien la bloquea con el Duque? @block
+      [Sí] Sin monedas este turno --> @end
+      [No] Toma dos monedas --> @end
+  Reclama un personaje @claim
+    ¿Alguien lo impugna? @challenge
+      [Sí] Revela la carta @reveal
+        ¿Era verdadera la reclamación? @truth
+          [Sí] El impugnador pierde una carta --> @resolve
+          [No] Tú pierdes una carta --> @end
+      [No] Resuelve la acción --> @resolve
+  Resuelve la acción @resolve
+    ¿Se puede bloquear? @canblock {note: "El Duque bloquea la ayuda exterior, la Condesa bloquea el asesinato, el Capitán o el Embajador bloquean el robo."}
+      [Sí] ¿Alguien la bloquea? @blockit
+        [Sí] El bloqueador revela la carta @counter
+          ¿Era verdadero el bloqueo? @blocktrue
+            [Sí] La acción falla --> @end
+            [No] El bloqueador pierde una carta; la acción se resuelve --> @end
+        [No] La acción se resuelve --> @end
+      [No] La acción se resuelve --> @end
+  Termina tu turno @end
+    [Siguiente jugador] --> @turn

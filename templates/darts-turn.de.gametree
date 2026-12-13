@@ -1,0 +1,35 @@
+---
+title: "Darts"
+slug: darts-turn
+format: outline
+start: throw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: wetten, partyspiel
+source: https://buddy.pandaqi.com/template/darts/
+---
+
+Wirf drei Darts @throw
+  Werte jeden Dart @score
+    Wo ist er gelandet? @land
+      [Triple] Dreimal das Segment --> @total
+      [Doppel] Zweimal das Segment --> @total
+      [Single] Nennwert --> @total
+      [Bull] 25, oder 50 für den inneren Bull --> @total
+  Addiere die Summe des Wurfs @total
+    Spielt ihr 501? @count
+      [Ja] Ziehe von deinem Ergebnis ab --> @bust
+      [Nein] Addiere zu deinem Ergebnis --> @end
+  Prüfe das Ergebnis @bust
+    Unter null gefallen oder 1 übrig? @reset
+      [Ja] Der Wurf zählt nicht --> @end
+      [Nein] Null mit einem Doppel? @win
+        [Ja] Du gewinnst das Leg --> @stop
+        [Nein] Der nächste Spieler wirft --> @throw
+  Beende den Wurf @end
+    [Nächster Spieler] --> @throw
+  Spiel vorbei @stop
+    [Neues Leg] --> @throw

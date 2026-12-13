@@ -1,0 +1,31 @@
+---
+title: "Waterfall"
+slug: waterfall-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, risco, peça
+source: https://pandaqi.com/waterfall/
+---
+
+Jogue qualquer número de cartas da mão @play
+  Os números somam sua distância de queda @sum
+    Para cada espaço, escolha baixo-esquerda ou baixo-direita @fall
+      Execute a peça onde cair --> @tile
+  Execute a peça @tile
+    [Vazio] Saia da cachoeira e volte ao topo --> @end
+    [Gema] Você pode guardá-la para depois --> @score
+    [Ocupado] Você não pode entrar, a menos que as duas escolhas estejam bloqueadas --> @fall
+  Pontue com sua mão @score
+    Guarde até 2 peças da mão que combinem com uma gema visitada @bank
+      Os valores delas pontuam no final --> @end
+  Termine seu turno @end
+    Baralho vazio ou 20 peças colocadas? @over
+      [Sim] Some os valores das peças pontuadas --> @final
+      [Não] O próximo jogador joga cartas --> @play
+  Quem tiver mais pontos vence @final
+    [Novo jogo] --> @play

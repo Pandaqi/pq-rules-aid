@@ -1,0 +1,27 @@
+---
+title: "Magic"
+slug: mtg-turn
+format: outline
+start: untap
+theme: pandaqi
+direction: down
+players: 2-4
+time: 30
+complexity: heavy
+tags: cartes, duel
+source: https://magic.wizards.com/
+---
+
+Dégage tes permanents @untap
+  Pioche une carte @draw
+    Joue un terrain si tu en as un @land
+      Engage-le pour du mana --> @cast
+  Lance des sorts @cast
+    Paie leur coût en mana @pay
+      Créature, éphémère ou rituel se résout --> @combat
+  Passe au combat @combat
+    Déclare les attaquants @attack
+      Les défenseurs bloquent, puis les blessures sont infligées @damage
+        Un joueur à 0 point de vie perd --> @end
+  Termine ton tour @end
+    [Joueur suivant] --> @untap

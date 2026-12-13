@@ -1,0 +1,42 @@
+---
+title: "Coup"
+slug: coup-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20
+complexity: light
+tags: bluffen, deduktion, karten
+source: https://indieboardsandcards.com/our-games/coup/
+---
+
+Führe eine Aktion aus @turn
+  Wähle eine Aktion @choose {note: "Du darfst jede Charakteraktion behaupten, auch ohne diese Karte."}
+    [Einkommen] Nimm eine Münze --> @end
+    [Auslandshilfe] Nimm zwei Münzen --> @aid
+    [Putsch] Zahle sieben Münzen und entferne eine Karte --> @end
+    [Charakter] Behaupte eine Charakteraktion --> @claim
+  Nimm Auslandshilfe @aid
+    Blockt jemand mit dem Herzog? @block
+      [Ja] Keine Münzen in diesem Zug --> @end
+      [Nein] Nimm zwei Münzen --> @end
+  Behaupte einen Charakter @claim
+    Fordert jemand heraus? @challenge
+      [Ja] Decke die Karte auf @reveal
+        War die Behauptung wahr? @truth
+          [Ja] Der Herausforderer verliert eine Karte --> @resolve
+          [Nein] Du verlierst eine Karte --> @end
+      [Nein] Führe die Aktion aus --> @resolve
+  Führe die Aktion aus @resolve
+    Kann sie geblockt werden? @canblock {note: "Der Herzog blockt Auslandshilfe, die Contessa blockt Attentat, der Kapitän oder der Botschafter blockt Stehlen."}
+      [Ja] Blockt jemand? @blockit
+        [Ja] Der Blockende deckt die Karte auf @counter
+          War der Block wahr? @blocktrue
+            [Ja] Die Aktion schlägt fehl --> @end
+            [Nein] Der Blockende verliert eine Karte, die Aktion wird ausgeführt --> @end
+        [Nein] Die Aktion wird ausgeführt --> @end
+      [Nein] Die Aktion wird ausgeführt --> @end
+  Beende deinen Zug @end
+    [Nächster Spieler] --> @turn

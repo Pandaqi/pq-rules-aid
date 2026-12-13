@@ -1,0 +1,35 @@
+---
+title: "Viticulture"
+slug: viticulture-turn
+format: outline
+start: worker
+theme: pandaqi
+direction: down
+players: 1-6
+time: 90
+complexity: medium
+tags: bord, boeren, werkplaatsing
+source: https://boardgamegeek.com/boardgame/128621/viticulture
+---
+
+Plaats één arbeider op een leeg vakje @worker
+  [Zomer] Plant wijnstokken, bouw of neem een zomerbezoeker --> @summer
+  [Winter] Oogst, maak wijn of vul een order --> @winter
+  Zomeractie @summer
+    Pak kaarten of geld, of plant een wijnstok @effect
+      Heeft iedereen in de zomer gepast? @winterStart
+        [Nee] De volgende speler plaatst een arbeider --> @worker
+        [Ja] De winter begint --> @winter
+  Winteractie @winter
+    Oogst een veld of vul een wijnorder @harvest
+      Voeg overwinningspunten toe --> @yearEnd
+  Beëindig het jaar @yearEnd
+    Heeft iedereen in de winter gepast? @round
+      [Ja] Oogst, zet de wekkerbaan vooruit en begin het volgende jaar --> @next
+      [Nee] De volgende speler plaatst een arbeider --> @worker
+  Nieuw jaar @next
+    Vijfentwintig punten of meer? @over
+      [Ja] De hoogste score wint --> @stop
+      [Nee] --> @worker
+  Spel voorbij @stop
+    [Nieuw spel] --> @worker

@@ -29,7 +29,7 @@ describe("public element classes", () => {
     expect(result.doc.format).toBe("outline");
     expect(tree.doc.nodes).toHaveLength(3);
     expect(host.getAttribute("data-start")).toBe("start");
-    expect(host.getAttribute("data-direction")).toBe("down");
+    expect(host.getAttribute("data-direction")).toBe("right");
     expect(events).toHaveLength(1);
     expect(tree.errors).toEqual([]);
     expect(tree.toText()).toContain("Start @start");

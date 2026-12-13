@@ -1,0 +1,35 @@
+---
+title: "Jaipur"
+slug: jaipur-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: kaarten, handel
+source: https://boardgamegeek.com/boardgame/54043/jaipur
+---
+
+Doe één actie @action
+  [Pakken] Pak één kaart van de markt of het deck --> @market
+  [Verkopen] Verkoop één of meer kaarten van één goed --> @sell
+  [Ruilen] Ruil kaarten met de markt --> @market
+  Pak een kaart @market
+    Voeg hem toe aan je hand @hand
+      De markt wordt aangevuld uit het deck --> @end
+  Verkoop goederen @sell
+    De verkoopwaarde hangt af van hoeveel er eerder zijn verkocht @value
+      Drie of meer kaarten? @bonuscards
+        [Ja] Pak een bonustoken --> @coins
+        [Nee] --> @coins
+    Diamanten, goud en zilver hebben twee kaarten nodig om te verkopen @minimum
+  Tel de munten bij je totaal op @coins
+    Beëindig je beurt --> @end
+  Beëindig je beurt @end
+    Drie goederensoorten leeg, of deck leeg? @over
+      [Ja] Tel de kamelen en bonustokens --> @score
+      [Nee] De andere speler doet een actie --> @action
+  Hoogste score wint @score
+    [Nieuwe ronde] --> @action

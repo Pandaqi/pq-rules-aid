@@ -1,0 +1,38 @@
+---
+title: "I Bid You Not"
+slug: i-bid-you-not-turn
+format: outline
+start: add
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: medium
+tags: bieten, karten, pandaqi, rätsel
+source: https://pandaqi.com/i-bid-you-not/
+---
+
+Lege eine höhere Karte dazu oder versteigere das Angebot @add
+  [Karte hinzufügen] Lege eine höhere Zahl auf das Angebot --> @add
+  [Versteigern] Alle wählen heimlich eine Karte --> @bids
+  Decke die Gebote auf @bids
+    Sortiere von höchster zu niedrigster @order
+      Liegt jedes Gebot im Bereich des Angebots? @invert
+        [Ja] Drehe die Reihenfolge um --> @ask
+        [Nein] Frage in Gebotsreihenfolge --> @ask
+  Frage: Wer möchte das Angebot? @ask
+    [Nehmen] Lege alle Angebotskarten auf deinen Punktehaufen --> @next
+    [Passen] Wirf eine zufällige gewertete Karte ab und lege eine Handkarte zum Angebot @pass
+      Letzter Spieler übrig? @last
+        [Ja] --> @must
+        [Nein] Frage den nächsten Spieler --> @ask
+  Der letzte Spieler muss das Angebot nehmen @must
+    Lege alle Angebotskarten auf seinen Punktehaufen
+      Der niedrigste Bieter beginnt das nächste Angebot --> @next
+  Nächstes Angebot @next
+    Jedes andere Gebot wird abgeworfen @discard
+      Haben alle Spieler keine Karten mehr? @end
+        [Ja] Der höchste Punktehaufen gewinnt --> @stop
+        [Nein] --> @add
+  Spiel vorbei @stop
+    [Neues Spiel] --> @add

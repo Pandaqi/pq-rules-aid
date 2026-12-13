@@ -145,6 +145,130 @@
   --pq-tree-ease: var(--pq-ease, cubic-bezier(0.2, 0.7, 0.3, 1));
 }
 
+/* Playful: bold, warm and child-friendly. A second theme that ships by default. */
+.pq-tree[data-theme="playful"] {
+  --pq-tree-surface: #fff7e8;
+  --pq-tree-surface-2: #ffe9c7;
+  --pq-tree-overlay: rgb(43 33 64 / 0.55);
+  --pq-tree-ink: #2b2140;
+  --pq-tree-muted: #6b5a7a;
+  --pq-tree-inverse: #fff7e8;
+  --pq-tree-accent: #ff5c8a;
+  --pq-tree-accent-strong: #d63a6a;
+  --pq-tree-accent-soft: #ffe0ea;
+  --pq-tree-on-accent: #ffffff;
+  --pq-tree-success: #2f9e44;
+  --pq-tree-warning: #b35c00;
+  --pq-tree-danger: #c92a2a;
+  --pq-tree-focus: #5f3dc4;
+  --pq-tree-node-bg: #fffdf5;
+  --pq-tree-node-border: #ffb703;
+  --pq-tree-node-border-strong: #f08c00;
+  --pq-tree-node-shadow: 0 3px 0 #ffd166, 0 12px 22px -14px rgb(95 61 196 / 0.45);
+  --pq-tree-decision-bg: #ffe066;
+  --pq-tree-decision-border: #f59f00;
+  --pq-tree-end-bg: #b2f2bb;
+  --pq-tree-end-border: #2f9e44;
+  --pq-tree-media-bg: #ffe9c7;
+  --pq-tree-edge: #5f3dc4;
+  --pq-tree-edge-muted: #9775fa;
+  --pq-tree-edge-width: 2.5;
+  --pq-tree-label-bg: #ffffff;
+  --pq-tree-label-border: #ffb703;
+  --pq-tree-group-bg: #fff3d6;
+  --pq-tree-group-border: #ffb703;
+  --pq-tree-group-ink: #6b5a7a;
+  --pq-tree-font: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --pq-tree-font-heading: "Dosis", "Trebuchet MS", system-ui, sans-serif;
+  --pq-tree-font-weight: 650;
+  --pq-tree-node-pad-x: 18px;
+  --pq-tree-node-pad-y: 14px;
+  --pq-tree-radius: 22px;
+  --pq-tree-radius-sm: 14px;
+  --pq-tree-rank-gap: 68px;
+  --pq-tree-sibling-gap: 36px;
+  --pq-tree-padding: 30px;
+  --pq-tree-toolbar-bg: #fff7e8;
+  --pq-tree-toolbar-ink: #2b2140;
+  --pq-tree-button-bg: #ffe9c7;
+  --pq-tree-button-hover: #ffd8a8;
+  --pq-tree-panel-bg: #fff7e8;
+  --pq-tree-panel-border: #ffb703;
+  --pq-tree-panel-ink: #2b2140;
+}
+
+:root[data-display-mode="dark"] .pq-tree[data-theme="playful"] {
+  --pq-tree-surface: #241b33;
+  --pq-tree-surface-2: #332447;
+  --pq-tree-ink: #fff4e6;
+  --pq-tree-muted: #d0bde8;
+  --pq-tree-inverse: #241b33;
+  --pq-tree-accent: #ff8fab;
+  --pq-tree-accent-strong: #ffb3c6;
+  --pq-tree-accent-soft: #4a2a44;
+  --pq-tree-focus: #ffd166;
+  --pq-tree-node-bg: #2f2342;
+  --pq-tree-node-border: #ffb703;
+  --pq-tree-node-border-strong: #ffd166;
+  --pq-tree-node-shadow: 0 3px 0 #7a4b00, 0 12px 22px -14px rgb(0 0 0 / 0.8);
+  --pq-tree-decision-bg: #5c4310;
+  --pq-tree-decision-border: #ffd166;
+  --pq-tree-end-bg: #1f3d2a;
+  --pq-tree-end-border: #8ce99a;
+  --pq-tree-media-bg: #3a2a50;
+  --pq-tree-edge: #d0bfff;
+  --pq-tree-edge-muted: #9775fa;
+  --pq-tree-label-bg: #332447;
+  --pq-tree-label-border: #ffb703;
+  --pq-tree-group-bg: #2b1f3d;
+  --pq-tree-group-border: #ffb703;
+  --pq-tree-group-ink: #d0bde8;
+  --pq-tree-toolbar-bg: #2b1f3d;
+  --pq-tree-toolbar-ink: #fff4e6;
+  --pq-tree-button-bg: #3a2a50;
+  --pq-tree-button-hover: #4a3565;
+  --pq-tree-panel-bg: #2b1f3d;
+  --pq-tree-panel-border: #ffb703;
+  --pq-tree-panel-ink: #fff4e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-display-mode="light"]) .pq-tree[data-theme="playful"] {
+    --pq-tree-surface: #241b33;
+    --pq-tree-surface-2: #332447;
+    --pq-tree-ink: #fff4e6;
+    --pq-tree-muted: #d0bde8;
+    --pq-tree-inverse: #241b33;
+    --pq-tree-accent: #ff8fab;
+    --pq-tree-accent-strong: #ffb3c6;
+    --pq-tree-accent-soft: #4a2a44;
+    --pq-tree-focus: #ffd166;
+    --pq-tree-node-bg: #2f2342;
+    --pq-tree-node-border: #ffb703;
+    --pq-tree-node-border-strong: #ffd166;
+    --pq-tree-node-shadow: 0 3px 0 #7a4b00, 0 12px 22px -14px rgb(0 0 0 / 0.8);
+    --pq-tree-decision-bg: #5c4310;
+    --pq-tree-decision-border: #ffd166;
+    --pq-tree-end-bg: #1f3d2a;
+    --pq-tree-end-border: #8ce99a;
+    --pq-tree-media-bg: #3a2a50;
+    --pq-tree-edge: #d0bfff;
+    --pq-tree-edge-muted: #9775fa;
+    --pq-tree-label-bg: #332447;
+    --pq-tree-label-border: #ffb703;
+    --pq-tree-group-bg: #2b1f3d;
+    --pq-tree-group-border: #ffb703;
+    --pq-tree-group-ink: #d0bde8;
+    --pq-tree-toolbar-bg: #2b1f3d;
+    --pq-tree-toolbar-ink: #fff4e6;
+    --pq-tree-button-bg: #3a2a50;
+    --pq-tree-button-hover: #4a3565;
+    --pq-tree-panel-bg: #2b1f3d;
+    --pq-tree-panel-border: #ffb703;
+    --pq-tree-panel-ink: #fff4e6;
+  }
+}
+
 /* Explicit neutral theme, for a host that wants the safe fallback. */
 .pq-tree[data-theme="neutral"] {
   --pq-tree-surface: #fffaf1;
@@ -1605,8 +1729,21 @@
     white-space: nowrap;
   }
 
+  .pq-toolbar .pq-button--primary .pq-control-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
   .pq-toolbar button {
     padding: 0.4rem;
+  }
+
+  .pq-toolbar button.pq-button--primary {
+    padding: 0.45rem 0.8rem;
   }
 }
 

@@ -1,0 +1,33 @@
+---
+title: "Just One"
+slug: just-one-round
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 3-7
+time: 20
+complexity: light
+tags: fête, mots
+source: https://boardgamegeek.com/boardgame/254640/just-one
+---
+
+Le devineur ferme les yeux @word
+  Montre un mot mystère aux autres @show
+    Chacun écrit un mot indice @write
+      Comparez les indices à voix haute @compare
+        Deux indices identiques ? @same
+          [Oui] Annule-les tous les deux --> @guess
+          [Non] Garde l'indice --> @guess
+  Le devineur ouvre les yeux @guess
+    Devine le mot mystère une fois @answer
+      Correct ? @correct
+        [Oui] Marque un point --> @end
+        [Non] Aucun point cette manche --> @end
+  Termine la manche @end
+    Passe le devineur dans le sens horaire @rotate
+      Treize manches jouées ? @over
+        [Oui] Le score final est ton total --> @win
+        [Non] [Nouveau mot] --> @word
+  Score final @win
+    [Nouvelle partie] --> @word

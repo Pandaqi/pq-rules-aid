@@ -1,0 +1,35 @@
+---
+title: "Bétrayal"
+slug: betrayal-turn
+format: outline
+start: explore
+theme: pandaqi
+direction: down
+players: 3-6
+time: 60
+complexity: medium
+tags: plateau, rpg
+source: https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill
+---
+
+Déplace-toi jusqu'à ta vitesse @explore
+  Explore une nouvelle pièce @room
+    Pioche la tuile de pièce et pose-la @place
+      Pièce Événement, Objet ou Ombre ? @symbol
+        [Événement ou objet] Pioche et résous cette carte --> @haunt
+        [Ombre] Pioche l'ombre et lance le dé de hantise --> @haunt
+  Lance le dé de hantise @haunt
+    Six dés sous le nombre d'ombres ? @trigger
+      [Oui] La hantise commence --> @hauntstart
+      [Non] Le joueur suivant explore --> @explore
+  La hantise commence @hauntstart
+    Le traître lit le scénario @scenario
+      Chacun prend son nouveau rôle --> @play
+  Joue le scénario @play
+    Les héros terminent leur objectif ? @heroes
+      [Oui] Les héros gagnent --> @end
+      [Non] Le traître termine son objectif ? @traitor
+        [Oui] Le traître gagne --> @end
+        [Non] Continue à jouer --> @play
+  Fin de partie @end
+    [Nouvelle partie] --> @explore

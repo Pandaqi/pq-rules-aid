@@ -1,0 +1,32 @@
+---
+title: "Perudo"
+slug: perudo-round
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: würfel, bluffen
+source: https://boardgamegeek.com/boardgame/45/perudo
+---
+
+Gib ein Gebot ab oder zweifle @bid
+  [Bieten] Nenne eine Anzahl und einen Wert --> @raise
+  [Zweifeln] Bezweifle das letzte Gebot --> @reveal
+  Erhöhe das Gebot @raise
+    Höhere Anzahl oder gleiche Anzahl und höherer Wert @rule
+      Einsen sind Joker, bis jemand sie bietet @aces
+        Der nächste Spieler bietet oder zweifelt --> @bid
+  Decke alle Würfel auf @reveal
+    Zähle den Wert, plus Einsen als Joker @count
+      Gebot wahr? @true
+        [Ja] Der Zweifler verliert einen Würfel --> @end
+        [Nein] Der Bieter verliert einen Würfel --> @end
+  Beende die Runde @end
+    Hat nur noch ein Spieler Würfel? @over
+      [Ja] Dieser Spieler gewinnt --> @stop
+      [Nein] Eine neue Runde beginnt --> @bid
+  Spiel vorbei @stop
+    [Neues Spiel] --> @bid

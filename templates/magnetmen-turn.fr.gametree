@@ -1,0 +1,29 @@
+---
+title: "Magnetmen"
+slug: magnetmen-turn
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, paper, casse-tête
+source: https://pandaqi.com/magnetmen/
+---
+
+Choisis une case inutilisée @pick
+  Barre-la et dessine son icône @collect
+    Vérifie les icônes que tu as déjà @block
+      Une copie bloque les voisins horizontaux
+      Deux copies bloquent les voisins horizontaux et verticaux
+      Trois copies ou plus bloquent les huit voisins --> @full
+  Ton inventaire est plein ? @full
+    [Oui] Tu ne joues plus --> @end
+    [Non] Le joueur suivant choisit --> @pick
+  Termine ton tour @end
+    Personne ne peut jouer ? @over
+      [Oui] Additionne les valeurs de tes Magnetmen collectés --> @score
+      [Non] Le joueur suivant choisit --> @pick
+  Le score le plus élevé gagne @score
+    [Nouvelle partie] --> @pick

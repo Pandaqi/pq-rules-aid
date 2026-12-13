@@ -1,0 +1,36 @@
+---
+title: "Decrypto"
+slug: decrypto-round
+format: outline
+start: code
+theme: pandaqi
+direction: down
+players: 3-8
+time: 30
+complexity: medium
+tags: deduktion, partyspiel
+source: https://www.scorpionmasque.com/
+---
+
+Der Hinweisgeber schreibt einen dreistelligen Code @code
+  Sage drei Hinweise für diese Schlüsselwörter @clues
+    Dein Team errät den Code @teamguess
+      Richtige Reihenfolge? @right
+        [Ja] Kein Marker --> @intercept
+        [Nein] Nimm einen Missverständnis-Marker --> @intercept
+  Das andere Team darf abfangen @intercept
+    Versuchen sie es? @try
+      [Ja] Sie nennen ihre Vermutung @theirs
+        Richtig? @caught
+          [Ja] Sie nehmen einen Abfang-Marker --> @check
+          [Nein] Nichts passiert --> @check
+      [Nein] --> @check
+  Prüfe die Marker @check
+    Zwei Abfang-Marker? @win
+      [Ja] Dieses Team gewinnt --> @stop
+    Zwei Missverständnis-Marker? @lose
+      [Ja] Dieses Team verliert --> @stop
+    Noch kein Ende? @next
+      [Ja] Gib den Hinweisgeber weiter --> @code
+  Spiel vorbei @stop
+    [Neues Spiel] --> @code

@@ -1,0 +1,33 @@
+---
+title: "Phase 10"
+slug: phase-10-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: karten, familie
+source: https://www.mattelgames.com/
+---
+
+Ziehe eine Karte @draw
+  [Stapel] Nimm die oberste Karte des Nachziehstapels --> @phase
+  [Ablage] Nimm die oberste Karte des Ablagestapels --> @phase
+  Kannst du deine Phase abschließen? @phase
+    [Ja] Lege die Karten aus --> @hit
+    [Nein] Behalte die Karten auf der Hand --> @hit
+  Anlegen oder aussetzen @hit
+    [Anlegen] Lege eine Karte an eine ausgelegte Phase --> @discard
+    [Aussetzen] Lege nichts an --> @discard
+  Wirf eine Karte ab @discard
+    In diesem Zug alles ausgelegt? @out
+      [Ja] Zähle die Karten in den anderen Händen --> @next
+      [Nein] Der nächste Spieler zieht --> @draw
+  Nächste Runde @next
+    Phase 10 geschafft? @win
+      [Ja] Die niedrigste Gesamtpunktzahl gewinnt --> @stop
+      [Nein] Gehe zur nächsten Phase --> @draw
+  Spiel vorbei @stop
+    [Neues Spiel] --> @draw

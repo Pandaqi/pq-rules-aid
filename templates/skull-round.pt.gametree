@@ -1,0 +1,35 @@
+---
+title: "Skull"
+slug: skull-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 3-6
+time: 20
+complexity: light
+tags: blefe, festa
+source: https://boardgamegeek.com/boardgame/92415/skull
+---
+
+Coloque um disco virado para baixo @place
+  Todos colocam um disco também @others
+    O lance inicial começa @bid
+      O maior lance ganha o direito de virar @flip
+        Vire essa quantidade de discos, começando pela sua pilha @attempt
+          Uma caveira? @skull
+            [Sim] Você perde um disco --> @lose
+            [Não] Todos os discos virados? @done
+              [Sim] Você vence a rodada --> @win
+              [Não] Vire outro disco --> @attempt
+  Vença a rodada @win
+    Duas rodadas ganhas? @over
+      [Sim] Você vence o jogo --> @stop
+      [Não] Comece a próxima rodada --> @place
+  Perca um disco @lose
+    Escolha um dos seus discos para descartar @discard
+      Acabaram os discos? @out
+        [Sim] Você está fora --> @stop
+        [Não] Comece a próxima rodada --> @place
+  Fim de jogo @stop
+    [Novo jogo] --> @place

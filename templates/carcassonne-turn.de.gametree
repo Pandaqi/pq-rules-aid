@@ -1,0 +1,25 @@
+---
+title: "Carcassonne"
+slug: carcassonne-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-5
+time: 45
+complexity: light
+tags: plättchen, platzierung, straßen
+source: https://www.zmangames.com/en/games/carcassonne/
+---
+
+Ziehe ein Plättchen @draw
+  Lege es so, dass jede Kante passt @place {note: "Kannst du es nicht anlegen, wirf es ab und ziehe ein neues."}
+    Meepl setzen? @meeple
+      [Ja] Beanspruche eine Straße, Stadt, ein Kloster oder eine Wiese --> @score
+      [Nein] Lass den Meepl im Vorrat --> @score
+  Werte fertige Gebiete @score
+    Hast du ein Gebiet vollendet? @complete
+      [Ja] Werte es und nimm den Meepl zurück --> @end
+      [Nein] Lass den Meepl liegen --> @end
+  Beende deinen Zug @end
+    [Nächster Spieler] --> @draw

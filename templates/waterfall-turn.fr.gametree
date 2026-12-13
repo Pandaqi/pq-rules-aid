@@ -1,0 +1,31 @@
+---
+title: "Waterfall"
+slug: waterfall-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, risque, tuile
+source: https://pandaqi.com/waterfall/
+---
+
+Joue autant de cartes de ta main que tu veux @play
+  Leur somme donne ta distance de chute @sum
+    Pour chaque case, choisis en bas à gauche ou en bas à droite @fall
+      Exécute la tuile sur laquelle tu atterris --> @tile
+  Exécute la tuile @tile
+    [Vide] Sors de la cascade et remonte au sommet --> @end
+    [Gemme] Tu peux l'encaisser plus tard --> @score
+    [Occupée] Tu ne peux pas entrer sauf si les deux choix sont bloqués --> @fall
+  Marque avec ta main @score
+    Encaisse jusqu'à 2 tuiles de ta main qui correspondent à une gemme visitée @bank
+      Leur valeur compte à la fin --> @end
+  Termine ton tour @end
+    Pioche vide ou 20 tuiles posées ? @over
+      [Oui] Ajoute la valeur de tes tuiles marquées --> @final
+      [Non] Le joueur suivant joue des cartes --> @play
+  Le meilleur score gagne @final
+    [Nouvelle partie] --> @play

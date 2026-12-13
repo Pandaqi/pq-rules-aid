@@ -1,0 +1,32 @@
+---
+title: "Perudo"
+slug: perudo-round
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dadi, bluff
+source: https://boardgamegeek.com/boardgame/45/perudo
+---
+
+Fai un'offerta o dubita @bid
+  [Offri] Dichiara una quantità e un valore --> @raise
+  [Dubita] Metti in dubbio l'ultima offerta --> @reveal
+  Rilancia l'offerta @raise
+    Quantità maggiore, o stessa quantità con valore maggiore @rule
+      Gli assi sono jolly finché qualcuno non li offre @aces
+        Il prossimo giocatore offre o dubita --> @bid
+  Rivela tutti i dadi @reveal
+    Conta il valore, più gli assi se jolly @count
+      L'offerta è vera? @true
+        [Sì] Chi ha dubitato perde un dado --> @end
+        [No] Chi ha offerto perde un dado --> @end
+  Termina il round @end
+    Resta un solo giocatore con dadi? @over
+      [Sì] Quel giocatore vince --> @stop
+      [No] Inizia un nuovo round --> @bid
+  Fine della partita @stop
+    [Nuova partita] --> @bid

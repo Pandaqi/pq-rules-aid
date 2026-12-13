@@ -1,0 +1,31 @@
+---
+title: "D&D 5e"
+slug: dnd-5e-combat-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-7
+time: 60
+complexity: heavy
+tags: kampf, rpg
+source: https://dnd.wizards.com/
+---
+
+Dein Zug beginnt @turn {note: "Eine Kreatur mit 0 Trefferpunkten macht Todesrettungswürfe: drei Erfolge oder Fehlschläge."}
+  Bewege dich bis zu deiner Bewegungsrate @move
+    Führe eine Aktion aus @action
+      [Angriff] Würfle auf Treffer --> @attack
+      [Zaubern] Führe den Zauber aus --> @spell
+      [Spurten, Lösen, Verstecken, Helfen oder Vorbereiten] Nutze die Aktion --> @bonus
+  Angriff @attack
+    Übertriffst du die Rüstungsklasse des Ziels? @hit
+      [Ja] Würfle den Schaden --> @bonus
+      [Nein] Der Angriff verfehlt --> @bonus
+  Wirke einen Zauber @spell
+    Verlangt der Zauber einen Rettungswurf? @save
+      [Ja] Das Ziel rettet für halben oder keinen Effekt --> @bonus
+      [Nein] Führe den vollen Effekt aus --> @bonus
+  Führe eine Bonusaktion aus, wenn du eine hast @bonus
+    Beende deinen Zug @end
+      [Nächster in der Initiative] --> @turn

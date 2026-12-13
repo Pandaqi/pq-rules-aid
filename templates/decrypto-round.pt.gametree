@@ -1,0 +1,36 @@
+---
+title: "Decrypto"
+slug: decrypto-round
+format: outline
+start: code
+theme: pandaqi
+direction: down
+players: 3-8
+time: 30
+complexity: medium
+tags: dedução, festa
+source: https://www.scorpionmasque.com/
+---
+
+O líder de dicas escreve um código de três números @code
+  Diga três dicas para essas palavras-chave @clues
+    Sua equipe adivinha o código @teamguess
+      Ordem certa? @right
+        [Sim] Sem marcador --> @intercept
+        [Não] Pegue um marcador de falha de comunicação --> @intercept
+  A outra equipe pode interceptar @intercept
+    Eles tentam? @try
+      [Sim] Eles dizem o palpite deles @theirs
+        Acertou? @caught
+          [Sim] Eles pegam um marcador de interceptação --> @check
+          [Não] Nada acontece --> @check
+      [Não] --> @check
+  Verifique os marcadores @check
+    Dois marcadores de interceptação? @win
+      [Sim] Essa equipe vence --> @stop
+    Dois marcadores de falha de comunicação? @lose
+      [Sim] Essa equipe perde --> @stop
+    Ainda não acabou? @next
+      [Sim] Passe o líder de dicas --> @code
+  Fim de jogo @stop
+    [Novo jogo] --> @code

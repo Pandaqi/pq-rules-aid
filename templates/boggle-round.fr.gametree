@@ -1,0 +1,28 @@
+---
+title: "Boggle"
+slug: boggle-round
+format: outline
+start: shake
+theme: pandaqi
+direction: down
+players: 2-8
+time: 15
+complexity: light
+tags: fête, mots
+source: https://en.wikipedia.org/wiki/Boggle
+---
+
+Secoue le plateau de dés @shake
+  Lance le minuteur de trois minutes @timer
+    Écris des mots avec des lettres adjacentes @find
+      Les lettres doivent se toucher dans l'ordre @rule
+        Pas deux fois le même dé dans un mot @once --> @stop
+Temps écoulé @stop
+  Compare les listes @compare
+    Un mot sur deux listes ? @duplicate
+      [Oui] Barre-le sur les deux --> @score
+      [Non] Garde le mot --> @score
+Compte les mots @score {note: "Trois ou quatre lettres valent 1. Cinq valent 2, six valent 3. Sept valent 5, huit ou plus valent 11."}
+  --> @next
+Manche terminée @next
+  [Manche suivante] --> @shake

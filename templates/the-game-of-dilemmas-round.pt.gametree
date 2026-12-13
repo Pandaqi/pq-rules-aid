@@ -1,0 +1,33 @@
+---
+title: "The Game of Dilemmas"
+slug: the-game-of-dilemmas-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: festa, votação, dilemas
+source: https://pandaqi.com/the-game-of-dilemmas/rules/
+---
+
+Comece uma rodada @turn
+  Compre cartas @draw
+    Pegue uma carta positiva e uma negativa @hand
+      Monte um dilema com sua mão --> @reveal
+  Revele os dilemas @reveal
+    Vote com marcadores de sim e não @vote
+      Some os votos @count
+        Há empate no primeiro lugar? @tie
+          [sim] Os jogadores empatados dividem os pontos --> @score
+          [não] O primeiro jogador recebe os pontos --> @score
+  Pontue a rodada @score
+    Seu dilema recebeu mais votos? @most
+      [sim] Você pontua a rodada --> @next
+      [não] Você não pontua nesta rodada --> @next
+  Comece a próxima rodada @next
+    Cinco rodadas jogadas? @rounds
+      [sim] Quem tiver mais pontos vence --> @end
+      [não] --> @turn
+  Fim do jogo @end

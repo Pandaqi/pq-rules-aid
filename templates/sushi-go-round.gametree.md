@@ -1,5 +1,5 @@
 ---
-title: "Sushi Go: one round"
+title: "Sushi Go"
 slug: sushi-go-round
 format: headings
 start: turn
@@ -12,19 +12,18 @@ tags: drafting, family, cards
 source: https://www.gamewright.com/sushi-go/
 ---
 
-# turn: Pass and pick
-## pick: Pick one card
-### [keep] keep: Keep it
-#### Place it face up --> @pass
+# turn: Pick one card
+## keep: Keep it
+### Place it face up --> @pass
 ## pass: Pass the hand
 ### round: Was that the last card?
 #### [yes] Score the round --> @score
-#### [no] Pick from the new hand --> @pick
+#### [no] Pick from the new hand --> @turn
 ## score: Score the round
 note => Every card scores now. Nigiri, maki, tempura, sashimi and dumplings all count.
 ### sets: Count your sets
 #### Add up nigiri, maki, tempura, sashimi and dumplings --> @ending
 ### ending: Is this the third round?
 #### [yes] Also count the pudding --> @end
-#### [no] Deal a new round --> @pick
+#### [no] Deal a new round --> @turn
 ## end: Game over

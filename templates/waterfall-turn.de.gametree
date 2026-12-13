@@ -1,0 +1,31 @@
+---
+title: "Waterfall"
+slug: waterfall-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, glücksspiel, plättchen
+source: https://pandaqi.com/waterfall/
+---
+
+Spiele beliebig viele Handkarten @play
+  Ihre Zahlen ergeben deine Fallhöhe @sum
+    Wähle pro Feld nach links unten oder rechts unten @fall
+      Führe das Plättchen aus, auf dem du landest --> @tile
+  Führe das Plättchen aus @tile
+    [Leer] Verlasse den Wasserfall und starte wieder oben --> @end
+    [Edelstein] Du darfst ihn später sichern --> @score
+    [Besetzt] Du darfst nicht eintreten, außer beide Wege sind blockiert --> @fall
+  Werte aus deiner Hand @score
+    Sichere bis zu 2 Handplättchen, die zu einem besuchten Edelstein passen @bank
+      Ihre Werte zählen am Ende --> @end
+  Beende deinen Zug @end
+    Stapel leer oder 20 Plättchen gelegt? @over
+      [Ja] Addiere die Werte deiner gewerteten Plättchen --> @final
+      [Nein] Der nächste Spieler spielt Karten --> @play
+  Die höchste Punktzahl gewinnt @final
+    [Neues Spiel] --> @play

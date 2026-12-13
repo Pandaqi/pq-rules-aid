@@ -167,9 +167,12 @@ test("the process flow parses custom kinds, a tag shape, a dashed exception and 
     }).__flow;
     const edge = api?.result.doc.edges.find((entry) => entry.from === "review" && entry.to === "ship");
     const element = edge ? document.querySelector(`.pq-edge[data-edge-id="${edge.id}"]`) : null;
+    const label = edge
+      ? document.querySelector(`.pq-edge-label[data-edge-label-to="${edge.to}"]`)
+      : null;
     return {
       dash: element?.getAttribute("data-dash") ?? null,
-      icon: !!element?.querySelector(".pq-edge-icon"),
+      icon: !!label?.querySelector(".pq-edge-icon"),
     };
   });
   expect(hotfix.dash).toBe("dashed");

@@ -1,0 +1,28 @@
+---
+title: "Charades"
+slug: charades-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-16
+time: 30
+complexity: light
+tags: zeichnen, raten, partyspiel, echtzeit
+source: https://buddy.pandaqi.com/template/charades/
+---
+
+Nimm eine Karte und starte den Timer @clue
+  Stelle es ohne Worte dar @act
+    Dein Team rät @guess
+      Vor Ablauf richtig? @correct
+        [Ja] Ein Punkt --> @end
+        [Nein] Kein Punkt in diesem Zug --> @end
+  Beende den Zug @end
+    Zielpunktzahl erreicht? @target
+      [Ja] --> @win
+      [Nein] Gleiches Team nochmal oder wechseln? @rotate
+        [Wechseln] Das andere Team stellt dar --> @clue
+        [Gleiches Team] Ein neuer Darsteller stellt dar --> @clue
+  Das erste Team am Ziel gewinnt @win
+    [Neues Spiel] --> @clue

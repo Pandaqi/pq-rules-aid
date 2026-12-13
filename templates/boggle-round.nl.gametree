@@ -1,0 +1,28 @@
+---
+title: "Boggle"
+slug: boggle-round
+format: outline
+start: shake
+theme: pandaqi
+direction: down
+players: 2-8
+time: 15
+complexity: light
+tags: feest, woorden
+source: https://en.wikipedia.org/wiki/Boggle
+---
+
+Schud het dobbelstenenbakje @shake
+  Start de timer van drie minuten @timer
+    Schrijf woorden van aangrenzende letters @find
+      Letters moeten in volgorde raken @rule
+        Geen letterblokje twee keer in één woord @once --> @stop
+De tijd is om @stop
+  Vergelijk de lijsten @compare
+    Staat een woord op twee lijsten? @duplicate
+      [Ja] Streep het op beide weg --> @score
+      [Nee] Houd het woord --> @score
+Scoor de woorden @score {note: "Drie of vier letters scoren 1. Vijf scoren 2, zes scoren 3. Zeven scoren 5, acht of meer scoren 11."}
+  --> @next
+Ronde voorbij @next
+  [Nieuwe ronde] --> @shake

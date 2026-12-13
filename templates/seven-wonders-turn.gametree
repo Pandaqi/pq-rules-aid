@@ -1,5 +1,5 @@
 ---
-title: "7 Wonders: one turn"
+title: "7 Wonders"
 slug: seven-wonders-turn
 format: outline
 start: turn
@@ -12,31 +12,31 @@ tags: drafting, cards, civilization
 source: https://www.rprod.com/en/games/7-wonders
 ---
 
-It is your turn. @turn
+What do you want to do this turn? @turn
   Look at your hand @look
     What do you want to do with your card? @choose
-      [build] Build it --> @build
-      [discard] Discard it for three coins --> @coins
-      [wonder] Build a wonder stage --> @wonder
-  Build the card @build
-    Pay its cost to the bank, and to neighbours for their resources @pay
-      [can pay] Place the card --> @pass
-      [cannot pay] Choose another card --> @choose
-  Discard for three coins @coins
-    Take the coins --> @pass
-  Build a wonder stage @wonder
-    Pay the stage cost --> @pass
-  Pass the hand @pass
-    [Age 1] Pass left --> @end
-    [Age 2] Pass right --> @end
-    [Age 3] Pass left --> @end
-  End of the turn @end
-    Sixth card played in this age? @age
-      [Yes] Resolve military conflict --> @ageend
-      [No] The next player chooses --> @turn
-  Resolve the age @ageend
-    Third age? @last
-      [Yes] Score military, coins, wonders, civilian, science and guilds --> @score
-      [No] Deal the next age --> @turn
-  Final score @score
-    [New game] --> @turn
+      [build] --> @build
+      [discard] --> @coins
+      [wonder] --> @wonder
+Build the card @build
+  Pay its cost to the bank, and to neighbours for their resources @pay
+    [can pay] Place the card --> @pass
+    [cannot pay] Choose another card --> @choose
+Discard for three coins @coins
+  Take the coins --> @pass
+Build a wonder stage @wonder
+  Pay the stage cost --> @pass
+Pass the hand @pass
+  [Age 1] Pass left --> @end
+  [Age 2] Pass right --> @end
+  [Age 3] Pass left --> @end
+End of the turn @end
+  Sixth card played in this age? @age
+    [Yes] Resolve military conflict --> @ageend
+    [No] The next player chooses --> @turn
+Resolve the age @ageend
+  Third age? @last
+    [Yes] Score military, coins, wonders, civilian, science and guilds --> @score
+    [No] Deal the next age --> @turn
+Final score @score
+  [New game] --> @turn

@@ -1,0 +1,30 @@
+---
+title: "Exploding Kittens"
+slug: exploding-kittens-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2-5
+time: 15
+complexity: light
+tags: cartes, fête
+source: https://boardgamegeek.com/boardgame/172225/exploding-kittens
+---
+
+Joue des cartes ou pioche @action
+  Joue une carte @play
+    Quelqu'un peut la contrer avec un Nope ? @nope
+      [Oui] Le Nope l'annule --> @action
+      [Non] Résous la carte --> @action
+  Pioche une carte @draw
+    Est-ce un Exploding Kitten ? @kitten
+      [Oui] As-tu un Désamorçage ? --> @defuse
+      [Non] Ajoute-la à ta main --> @end
+  Désamorce le chaton @defuse
+    [Oui] Remets-le dans la pioche à un endroit secret --> @end
+    [Non] Tu quittes la partie --> @end
+  Termine ton tour @end
+    [Joueur suivant] --> @action
+    Un seul joueur reste @win
+      [Nouvelle partie] --> @action

@@ -1,0 +1,26 @@
+---
+title: "Ajedrez"
+slug: chess-blitz-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2
+time: 10-60
+complexity: heavy
+tags: tablero, duelo
+source: https://www.fide.com/
+---
+
+Haz un movimiento legal @move
+  Mueve una pieza @piece
+    ¿Da jaque? @check
+      [Sí] El rival debe responder al jaque --> @answer
+      [No] El rival mueve --> @move
+  El rey está en jaque @answer
+    Mueve el rey, bloquea o captura al atacante @out
+      ¿No hay movimiento legal? @mate
+        [Sí] El jaque mate acaba la partida --> @end
+        [No] El rival mueve --> @move
+  Fin de la partida @end {note: "El ahogado, la repetición o el acuerdo son tablas."}
+    [Nueva partida] --> @move

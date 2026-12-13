@@ -61,7 +61,7 @@ The tree fills its container and reacts to size changes.
 - One-page print, SVG and PNG export.
 - Edit mode with drag, resize, inline text, undo, drafts and share links.
 - Friendly Pandaqi and neutral themes, custom themes in CSS, and light or dark tokens.
-- English and Dutch interface, plus one tree file per language.
+- Seven interface languages (English, Dutch, German, French, Spanish, Italian, Portuguese), plus one tree file per language.
 - A generic core for diagrams that are not game trees.
 
 ## Where to go next

@@ -1,0 +1,38 @@
+---
+title: "Avalon"
+slug: avalon-turn
+format: outline
+start: leader
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: medium
+tags: deduktion, partyspiel, abstimmung
+source: https://www.indieboardsandcards.com/
+---
+
+Der Anführer schlägt ein Team vor @leader
+  Besprecht das Team @discuss
+    Stimmt ab: annehmen oder ablehnen @vote
+      [Angenommen] Das Team geht auf die Mission --> @mission
+      [Abgelehnt] Der nächste Anführer schlägt vor --> @leader
+  Die Mission läuft geheim ab @mission
+    Wie viele Fehlkarten? @fails
+      [Keine] Das Gute gewinnt die Mission --> @good
+      [Eine] Das Böse gewinnt, außer Mission vier braucht zwei --> @evil
+      [Zwei oder mehr] Das Böse gewinnt --> @evil
+  Zählt die Missionen @good
+    Drei gute Missionen? @goodwin
+      [Ja] Das Böse darf Merlin ermorden --> @assassin
+      [Nein] Der nächste Anführer schlägt vor --> @leader
+  Zählt die Missionen @evil
+    Drei böse Missionen? @evilwin
+      [Ja] Das Böse gewinnt sofort --> @end
+      [Nein] Der nächste Anführer schlägt vor --> @leader
+  Der Meuchelmörder nennt einen Spieler @assassin
+    War es Merlin? @merlin
+      [Ja] Das Böse gewinnt --> @end
+      [Nein] Das Gute gewinnt --> @end
+  Spiel vorbei @end
+    [Neues Spiel] --> @leader

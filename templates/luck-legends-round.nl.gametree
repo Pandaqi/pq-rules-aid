@@ -1,0 +1,30 @@
+---
+title: "The Luck Legends"
+slug: luck-legends-round
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: dobbelstenen, pandaqi, strategie
+source: https://pandaqi.com/the-luck-legends/
+---
+
+Pak de bovenste kaart van je eigen dobbeldeck @roll
+  Bekijk hem in het geheim, of onthul hem als het spel dat zegt @result
+    Los het resultaat op voor jouw spel @resolve
+      [Champions of Chance] Leeg als eerste je hand --> @check
+      [A Little White Die] Houd de meeste kaarten als iemand leeg is --> @check
+      [Lucky Lions] Bereik 10 punten --> @check
+      [Tossing Tiger] De meeste kaarten als iemand onder 2 zakt --> @check
+      [Folly & Fortune] De meeste gezondheid als elke hand leeg is --> @check
+      [Chaos Contract] Bereik 6 contracten --> @check
+      [Deceptidice] De meeste kaarten als iemand op 3 staat --> @check
+  Controleer het einde @check
+    Spel voorbij? @over
+      [Ja] De winnaar van dat spel staat vast --> @stop
+      [Nee] De volgende speler neemt zijn beurt --> @roll
+  Einde spel @stop
+    [Nieuw spel] --> @roll

@@ -1,0 +1,40 @@
+---
+title: "Hanabi"
+slug: hanabi-turn
+format: outline
+start: choice
+theme: pandaqi
+direction: down
+players: 2-5
+time: 25
+complexity: medium
+tags: kaarten, coöperatief
+source: https://boardgamegeek.com/boardgame/98778/hanabi
+---
+
+Kies één actie @choice
+  [Geef een aanwijzing] Geef een aanwijzingstoken uit --> @clue
+  [Leg af] Leg een kaart af en pak een aanwijzingstoken --> @discard
+  [Speel] Speel een kaart --> @play
+  Geef een aanwijzing @clue
+    Wijs naar de kaarten van één speler @point
+      Noem een kleur of een getal, en elke passende kaart @name
+        Een aanwijzingstoken wordt uitgegeven --> @end
+  Leg een kaart af @discard
+    Elke kaart mag worden afgelegd @safe {note: "Het laatste exemplaar kan een vuurwerk onmogelijk maken."}
+      Leg hem af en pak een aanwijzing --> @end
+  Speel een kaart @play
+    Is het de volgende kaart in zijn kleur? @next
+      [Ja] Voeg hem toe aan het vuurwerk --> @end
+      [Nee] Een lonttoken gaat verloren --> @fuse
+  Controleer de lonttokens @fuse
+    Drie verloren? @over
+      [Ja] Het spel eindigt met 0 punten --> @stop
+      [Nee] --> @end
+  Beëindig je beurt @end
+    Deck leeg? @empty
+      [Ja] Nog één laatste ronde, dan scoren --> @score
+      [Nee] De volgende speler doet een actie --> @choice
+  Eindscore @score
+    Vijf complete vuurwerken scoren 25 --> @stop
+  Einde spel @stop

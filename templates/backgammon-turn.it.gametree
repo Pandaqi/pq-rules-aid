@@ -1,0 +1,31 @@
+---
+title: "Backgammon"
+slug: backgammon-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: tabellone, dadi, duello
+source: https://buddy.pandaqi.com/template/backgammon/
+---
+
+Tira due dadi @roll
+  Doppio? @doubles
+    [Sì] Gioca ogni dado due volte --> @move
+    [No] Gioca ogni dado una volta --> @move
+  Muovi una pedina @move {note: "Usa entrambi i dadi quando puoi. Se funziona un solo dado, gioca quello più alto."}
+    [Casa libera] Muovi lì --> @again
+    [Blot] Colpiscila e mandala alla barra --> @bar
+    [Tutte in casa] Togli una pedina --> @again
+    [Bloccata] Muovi un'altra pedina o passa --> @again
+  La pedina colpita rientra dalla barra @bar
+    Rientra prima di qualsiasi altra mossa @enter
+      Poi usa il resto dei dadi --> @again
+  Altre mosse? @again
+    [Sì] Usa il dado successivo --> @move
+    [No] Termina il turno --> @end
+  Termina il turno @end
+    [Giocatore successivo] --> @roll

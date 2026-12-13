@@ -31,7 +31,6 @@ interface Item {
   dummy: boolean;
   node?: GraphNode;
   box?: NodeBox;
-  groupRank: number;
   rank: number;
   component: number;
   sortKey: number;
@@ -253,7 +252,6 @@ function sweep(
     });
     keyed.sort(
       (a, b) =>
-        a.item.groupRank - b.item.groupRank ||
         a.average - b.average ||
         a.index - b.index ||
         a.item.id.localeCompare(b.item.id),
@@ -283,7 +281,6 @@ function align(
     });
     keyed.sort(
       (a, b) =>
-        a.item.groupRank - b.item.groupRank ||
         a.desired - b.desired ||
         a.index - b.index ||
         a.item.id.localeCompare(b.item.id),
@@ -410,6 +407,7 @@ class LayeredEngine implements LayoutEngine {
     const pairs: Pair[] = [];
     const pairByKey = new Map<string, Pair>();
     for (const edge of doc.edges) {
+      if (edge.sequence) continue;
       if (!byId.has(edge.from) || !byId.has(edge.to) || edge.from === edge.to) continue;
       const key = keyOf(edge.from, edge.to);
       if (pairByKey.has(key)) continue;
@@ -426,13 +424,8 @@ class LayeredEngine implements LayoutEngine {
     const rank = new Map<string, number>();
     const itemOf = new Map<string, Item>();
     const boxes = new Map<NodeId, NodeBox>();
-    // A group is a visual band: nodes of one group stay together in every
-    // rank, so their boxes do not overlap. Ranks do not change.
-    const groupRanks = new Map<string, number>();
-    for (const node of doc.nodes) {
-      if (!node.group || groupRanks.has(node.group)) continue;
-      groupRanks.set(node.group, groupRanks.size);
-    }
+    // Groups are boxes around their members. They do not change the node
+    // order, so a grouped chart lays out like the same chart without groups.
 
     const componentBounds = new Map<number, { x: number; y: number; w: number; h: number }>();
     const rankBands = new Map<number, Map<number, Band>>();
@@ -458,7 +451,6 @@ class LayeredEngine implements LayoutEngine {
           rank: ranks.get(id) ?? 0,
           component: componentIndex,
           sortKey: preorder.get(id) ?? 0,
-          groupRank: groupRanks.get(node.group ?? "") ?? -1,
           rankSize: 0,
           crossSize: 0,
           crossCenter: 0,
@@ -490,7 +482,6 @@ class LayeredEngine implements LayoutEngine {
             dummy: true,
             rank: step,
             component: componentIndex,
-            groupRank: source.groupRank,
             sortKey: source.sortKey + 0.01 + (step - from) * 0.001,
             rankSize: 0,
             crossSize: 0,
@@ -518,7 +509,6 @@ class LayeredEngine implements LayoutEngine {
       for (const list of rankMap.values()) {
         list.sort(
           (a, b) =>
-            a.groupRank - b.groupRank ||
             a.sortKey - b.sortKey ||
             Number(a.dummy) - Number(b.dummy) ||
             a.id.localeCompare(b.id),
@@ -544,22 +534,130 @@ class LayeredEngine implements LayoutEngine {
         }
       }
 
-      // Ordering: DFS preorder, then four barycenter sweeps.
-      for (const list of rankMap.values()) {
-        const total = list.reduce((sum, item) => sum + item.crossSize, 0) + options.siblingGap * Math.max(0, list.length - 1);
-        let cursor = -total / 2;
-        for (const item of list) {
-          item.crossCenter = cursor + item.crossSize / 2;
-          cursor += item.crossSize + options.siblingGap;
+      // Ordering: try a few cheap arrangements and keep the one with the
+      // shortest edges, the most even spacing and the fewest inversions.
+      const resetCross = (order: Map<number, Item[]>): void => {
+        for (const list of order.values()) {
+          const total =
+            list.reduce((sum, item) => sum + item.crossSize, 0) +
+            options.siblingGap * Math.max(0, list.length - 1);
+          let cursor = -total / 2;
+          for (const item of list) {
+            item.crossCenter = cursor + item.crossSize / 2;
+            cursor += item.crossSize + options.siblingGap;
+          }
         }
+      };
+      const cloneOrder = (order: Map<number, Item[]>): Map<number, Item[]> =>
+        new Map([...order].map(([rank, list]) => [rank, [...list]]));
+      const scoreOrder = (order: Map<number, Item[]>): number => {
+        let score = 0;
+        for (const pair of pairs) {
+          if (pair.back) continue;
+          const source = itemOf.get(pair.from);
+          const target = itemOf.get(pair.to);
+          if (!source || !target) continue;
+          score +=
+            Math.abs(source.crossCenter - target.crossCenter) +
+            Math.abs(source.rank - target.rank) * 2;
+        }
+        // A crossing line is worse than a slightly longer one.
+        const forward = pairs.filter((pair) => !pair.back);
+        for (let left = 0; left < forward.length; left++) {
+          for (let right = left + 1; right < forward.length; right++) {
+            const aFrom = itemOf.get(forward[left].from);
+            const aTo = itemOf.get(forward[left].to);
+            const bFrom = itemOf.get(forward[right].from);
+            const bTo = itemOf.get(forward[right].to);
+            if (!aFrom || !aTo || !bFrom || !bTo) continue;
+            if (
+              (aFrom.crossCenter - bFrom.crossCenter) *
+                (aTo.crossCenter - bTo.crossCenter) <
+              0
+            ) {
+              score += 100;
+            }
+          }
+        }
+        for (const list of order.values()) {
+          const sorted = [...list].sort((a, b) => a.crossCenter - b.crossCenter);
+          for (let index = 1; index < sorted.length; index++) {
+            const gap =
+              sorted[index].crossCenter -
+              sorted[index - 1].crossCenter -
+              (sorted[index].crossSize + sorted[index - 1].crossSize) / 2;
+            score += Math.abs(gap - options.siblingGap) * 0.35;
+          }
+          for (let left = 0; left < list.length; left++) {
+            for (let right = left + 1; right < list.length; right++) {
+              if (list[left].sortKey > list[right].sortKey) score += 0.5;
+            }
+          }
+        }
+        return score;
+      };
+
+      // Large or grouped charts keep the stable source order. The search is
+      // for small game trees, where a few pixels decide whether a turn reads
+      // cleanly. It also keeps the line-separation guarantee for big charts.
+      const searchOrders = doc.nodes.length <= 24;
+      if (searchOrders) {
+        const baseOrder = new Map(
+          [...rankMap.entries()]
+            .sort((a, b) => a[0] - b[0])
+            .map(([rank, list]): [number, Item[]] => [rank, [...list]]),
+        );
+        const candidates: Map<number, Item[]>[] = [baseOrder];
+        candidates.push(
+          new Map([...baseOrder].map(([rank, list]) => [rank, [...list].reverse()])),
+        );
+        for (const downward of [true, false]) {
+          const order = cloneOrder(baseOrder);
+          resetCross(order);
+          sweep(order, downward);
+          sweep(order, !downward);
+          sweep(order, downward);
+          sweep(order, !downward);
+          candidates.push(order);
+        }
+        candidates.push(
+          new Map(
+            [...baseOrder].map(([rank, list]) => [
+              rank,
+              [...list].sort(
+                (a, b) =>
+                  a.sortKey - b.sortKey ||
+                  Number(a.dummy) - Number(b.dummy) ||
+                  a.id.localeCompare(b.id),
+              ),
+            ]),
+          ),
+        );
+
+        let bestScore = Infinity;
+        let bestCenters = new Map<string, number>();
+        for (const candidate of candidates) {
+          resetCross(candidate);
+          align(candidate, true, options.siblingGap);
+          align(candidate, false, options.siblingGap);
+          const score = scoreOrder(candidate);
+          if (score < bestScore) {
+            bestScore = score;
+            bestCenters = new Map(items.map((item) => [item.id, item.crossCenter]));
+          }
+        }
+        for (const item of items) item.crossCenter = bestCenters.get(item.id) ?? item.crossCenter;
+      } else {
+        const stableRanks = new Map([...rankMap.entries()].sort((a, b) => a[0] - b[0]));
+        resetCross(stableRanks);
+        sweep(stableRanks, true);
+        sweep(stableRanks, false);
+        sweep(stableRanks, true);
+        sweep(stableRanks, false);
+        align(stableRanks, true, options.siblingGap);
+        align(stableRanks, false, options.siblingGap);
       }
       const sortedRanks = new Map([...rankMap.entries()].sort((a, b) => a[0] - b[0]));
-      sweep(sortedRanks, true);
-      sweep(sortedRanks, false);
-      sweep(sortedRanks, true);
-      sweep(sortedRanks, false);
-      align(sortedRanks, true, options.siblingGap);
-      align(sortedRanks, false, options.siblingGap);
 
       const rankStart = new Map<number, number>();
       let offset = 0;
@@ -795,6 +893,7 @@ class LayeredEngine implements LayoutEngine {
       return (value % LANE_SLOTS) * LANE_STEP;
     };
     doc.edges.forEach((edge, index) => {
+      if (edge.sequence) return;
       const from = boxes.get(edge.from);
       const to = boxes.get(edge.to);
       if (!from || !to) return;
@@ -1014,6 +1113,11 @@ class LayeredEngine implements LayoutEngine {
         const position = labelPoint(points, edge.labelPos ?? 0.5, options.labelGap);
         route.label = position;
         routeLabels.push({ text: edge.label, x: position.x, y: position.y, icon: !!edge.icon });
+      } else if (edge.icon !== undefined) {
+        // An icon-only edge still needs a label spot, or the icon disappears.
+        const position = labelPoint(points, edge.labelPos ?? 0.5, options.labelGap);
+        route.label = position;
+        routeLabels.push({ text: "", x: position.x, y: position.y, icon: true });
       }
       routes.push(route);
     });

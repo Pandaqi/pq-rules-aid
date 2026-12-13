@@ -1,0 +1,28 @@
+---
+title: "Charades"
+slug: charades-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-16
+time: 30
+complexity: light
+tags: dibujo, adivinanzas, fiesta, tiempo real
+source: https://buddy.pandaqi.com/template/charades/
+---
+
+Toma una carta y pon el temporizador @clue
+  Represéntalo sin palabras @act
+    Tu equipo adivina @guess
+      ¿Aciertan antes de que acabe el tiempo? @correct
+        [Sí] Suma un punto --> @end
+        [No] Sin punto este turno --> @end
+  Termina el turno @end
+    ¿Se ha alcanzado la puntuación objetivo? @target
+      [Sí] --> @win
+      [No] ¿Sigue el mismo equipo o se rota? @rotate
+        [Rotar] El otro equipo actúa --> @clue
+        [Mismo equipo] Un nuevo actor actúa --> @clue
+  Gana el primer equipo que alcanza el objetivo @win
+    [Nueva partida] --> @clue

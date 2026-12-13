@@ -1,0 +1,36 @@
+---
+title: "Death by Digits"
+slug: death-by-digits-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: carte, deduzione, pandaqi
+source: https://pandaqi.com/death-by-digits/
+---
+
+Scegli un'azione @action
+  [Indovina] Nomina la carta più alta o più bassa di un giocatore --> @guess
+  [Combo] Gioca una, due o tre carte sulle Prove --> @combo
+  Indovina una carta @guess
+    Giusto? @right
+      [Sì] Prendi la carta --> @end
+      [No] Non succede nulla --> @end
+  Gioca un combo @combo
+    Cosa hai giocato? @kind
+      [Una carta] Ruba 3 carte a caso, a meno che qualcuno dica Stop --> @end
+      [Due carte] Aggiungi o sottrai al Numero Centrale e prendi 2 dalle Prove --> @end
+      [Tris] Guarda una carta Omicidio --> @end
+  Termina il tuo turno @end
+    Nomini i tre numeri dell'Omicidio? @optional
+      [Sì] Dilli ad alta voce --> @solve
+      [No] Agisce il giocatore successivo --> @action
+  Nomina l'Omicidio @solve
+    Corretto? @correct
+      [Sì] Vinci subito --> @stop
+      [No] Sei fuori dalla partita --> @stop
+  Fine partita @stop
+    [Nuova partita] --> @action

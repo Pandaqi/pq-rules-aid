@@ -1,0 +1,32 @@
+---
+title: "Detetive"
+slug: cluedo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: tabuleiro, dedução, família
+source: https://www.hasbro.com/en-us/product/clue
+---
+
+Role e mova @roll
+  Entrar em um cômodo? @room
+    [Sim] Faça uma sugestão naquele cômodo --> @suggest
+    [Não] Encerre seu turno --> @end
+  Faça uma sugestão @suggest
+    Nomeie um suspeito e uma arma naquele cômodo @name
+      Pergunte a cada jogador, na ordem @ask
+        O primeiro jogador que puder mostrar uma carta mostra uma @show
+          Marque aquela carta na sua folha --> @end
+  Ou faça uma acusação @accuse {note: "Você pode acusar em vez de mover. Uma acusação falsa encerra seu jogo."}
+    Nomeie o verdadeiro suspeito, arma e cômodo @truth
+      Acertou? @correct
+        [Sim] Você vence --> @stop
+        [Não] Você está fora do jogo --> @stop
+  Encerre seu turno @end
+    [Próximo jogador] --> @roll
+  Fim de jogo @stop
+    [Novo jogo] --> @roll

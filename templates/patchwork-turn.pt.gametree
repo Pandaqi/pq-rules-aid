@@ -1,0 +1,30 @@
+---
+title: "Patchwork"
+slug: patchwork-turn
+format: outline
+start: choose
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: quebra-cabeça, peça
+source: https://boardgamegeek.com/boardgame/163412/patchwork
+---
+
+Escolha um retalho ou passe @choose
+  [Pegar um retalho] Pague seus botões e coloque-o no seu tabuleiro --> @fit
+  [Passar] Ganhe botões iguais aos espaços à frente --> @advance
+  Confira a colocação @fit
+    Ele não pode sobrepor outro retalho @fitrule
+      Cobriu um botão? Ganhe essa quantidade de botões --> @advance
+  Avance na trilha de tempo @advance
+    Passou por um espaço de renda de botões? @income
+      [Sim] Ganhe botões iguais aos seus botões cobertos --> @end
+      [Não] --> @end
+  Termine seu turno @end
+    Os dois jogadores passaram seguidos? @over
+      [Sim] Some os botões menos os espaços vazios --> @score
+      [Não] O outro jogador escolhe --> @choose
+  Quem tiver mais pontos vence @score
+    [Novo jogo] --> @choose

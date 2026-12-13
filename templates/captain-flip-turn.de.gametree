@@ -1,0 +1,32 @@
+---
+title: "Captain Flip"
+slug: captain-flip-turn
+format: outline
+start: flip
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: gedächtnis, pandaqi, plättchen
+source: https://pandaqi.com/captain-flip/
+---
+
+Drehe ein Plättchen um @flip
+  Welche Seite liegt oben? @side
+    [Herz] Führe die Herz-Aktion aus --> @action
+    [Totenkopf] Führe die Totenkopf-Aktion aus --> @action
+  Führe die Aktion aus @action
+    Ein verdecktes Plättchen werten? @score
+      [Ja] Lege es auf deinen Punktehaufen --> @refill
+      [Nein] Lass es auf der Karte liegen --> @clear
+  Fülle die Lücke mit einem offenen Plättchen @refill
+    Eine volle offene Reihe oder Spalte? @clear
+      [Ja] Räume sie ab und fülle mit verdeckten Plättchen auf --> @end
+      [Nein] --> @end
+  Beende deinen Zug @end
+    Ist die Karte leer? @empty
+      [Ja] Addiere alle Plättchen aus deinem Punktehaufen --> @winner
+      [Nein] Der nächste Spieler dreht --> @flip
+  Die höchste Punktzahl gewinnt @winner
+    [Neues Spiel] --> @flip

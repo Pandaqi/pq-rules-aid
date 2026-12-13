@@ -30,6 +30,55 @@ describe("tree file localization", () => {
     expect(localizedSource("trees/turn.json", "nl")).toBeUndefined();
   });
 
+  test("a texts entry wins over a source file", async () => {
+    const window = new Window();
+    const calls: string[] = [];
+    (window as unknown as { fetch: typeof fetch }).fetch = (async (url: string) => {
+      calls.push(url);
+      return { ok: false, status: 404, statusText: "Not Found", text: async () => "" };
+    }) as unknown as typeof fetch;
+    const host = window.document.createElement("div");
+    window.document.body.append(host);
+    const tree = new GameTree(host as unknown as HTMLElement, {
+      texts: { de: "Deutscher Text @start\n  Weiter @next\n" },
+      src: "turn.gametree",
+      locale: "de",
+    });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(tree.doc.nodes[0]?.text).toBe("Deutscher Text");
+    expect(calls).toEqual([]);
+  });
+
+  test("a table direction reaches the host without a code list", () => {
+    const window = new Window();
+    const host = window.document.createElement("div");
+    window.document.body.append(host);
+    new GameTree(host as unknown as HTMLElement, {
+      text: "Start @start\n  Next @next\n",
+      locale: "he",
+      messages: { locale: "he", name: "עברית", dir: "rtl" },
+    });
+
+    expect(host.getAttribute("dir")).toBe("rtl");
+  });
+
+  test("a lazy interface table reaches the tree and its chrome", async () => {
+    const window = new Window();
+    const host = window.document.createElement("div");
+    window.document.body.append(host);
+    const tree = new GameTree(host as unknown as HTMLElement, {
+      text: "Start @start\n  Next @next\n",
+      locale: "de",
+    });
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    expect(tree.messages.locale).toBe("de");
+    expect(tree.messages.name).toBe("Deutsch");
+    expect(host.getAttribute("lang")).toBe("de");
+    expect(host.querySelector(".pq-settings-title")?.textContent).toBe("Anzeigeeinstellungen");
+  });
+
   test("GameTree loads the language variant once", async () => {
     const window = new Window();
     const calls: string[] = [];

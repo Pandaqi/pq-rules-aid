@@ -1,0 +1,33 @@
+---
+title: "Slippery Slopes"
+slug: slippery-slopes-turn
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 2-10
+time: 20
+complexity: light
+tags: raden, pandaqi, feest
+source: https://pandaqi.com/slippery-slopes/
+---
+
+Trek een geheim woord @word
+  Vervang één of meer schuivers, nooit alle @sliders
+    Markeer waar jouw woord staat met een kaart op zijn kant @mark
+      Start de timer @timer --> @show
+  Praat alleen met de schuivers @show
+    Iedereen mag raden of vragen stellen @guess
+      Goed? @correct
+        [Ja] Scoor 5 punten --> @end
+        [Nee] Blijf raden tot de timer afloopt --> @guess
+  Beëindig de beurt @end
+    Goed geraden? @scored
+      [Ja] Scoor 5 punten --> @next
+      [Nee] Scoor 0 punten --> @next
+  Volgende beurt @next
+    Tien rondes gespeeld? @score
+      [Ja] Tel de punten van de tafel --> @stop
+      [Nee] De volgende speler trekt een woord --> @word
+  Spel voorbij @stop
+    [Nieuw spel] --> @word

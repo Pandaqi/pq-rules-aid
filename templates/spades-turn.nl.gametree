@@ -1,0 +1,41 @@
+---
+title: "Spades"
+slug: spades-turn
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 4
+time: 45
+complexity: medium
+tags: kaart, slagen
+source: https://buddy.pandaqi.com/template/spades/
+---
+
+Bekijk je hand en bied @bid
+  Bied minstens één slag @number
+    Je partner biedt ook @partner
+      Het gecombineerde bod is het doel van het team --> @lead
+  Begin de eerste slag @lead
+    Volg de kleur als je kunt @follow
+      [Ja] Speel die kleur --> @play
+      [Nee] Speel een kaart naar keuze, ook schoppen --> @play
+  De slag eindigt @play
+    De hoogste schoppen wint, of de hoogste kaart van de beginkleur @trick
+      Nog kaarten? @left
+        [Ja] De winnaar begint de volgende slag --> @lead
+        [Nee] Tel de slagen --> @score
+  Tel de slagen @score
+    Haalt het team zijn bod? @made
+      [Ja] Scoor 10 per bod, plus zakken --> @nil
+      [Nee] Verlies 10 per bod --> @nil
+  Controleer het nulbod @nil
+    Heeft de nulbidder geen slagen? @nils
+      [Ja] Tel 100 punten erbij --> @end
+      [Nee] Trek 100 punten af --> @end
+  Ronde voorbij @end
+    Heeft iemand 500 gehaald? @over
+      [Ja] Dat team wint --> @stop
+      [Nee] Deel een nieuwe ronde --> @bid
+  Spel voorbij @stop
+    [Nieuw spel] --> @bid

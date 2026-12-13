@@ -1,10 +1,10 @@
 ---
-title: "Catan: one turn"
+title: "Catan"
 slug: catan-turn
 format: outline
 start: turn
 theme: pandaqi
-direction: down
+direction: right
 players: 3-4
 time: 60-90
 complexity: medium
@@ -12,19 +12,17 @@ tags: trade, dice, build
 source: https://www.catan.com/board-games
 ---
 
-What do you want to do on your turn? @turn
+What do you want to do first? @turn
   Roll the dice @roll
     Rolled a 7? @seven
       [yes] Discard, move the robber, steal --> @actions
       [no] Produce resources --> @actions
-  What do you want to do now? @actions {note: "Any number of actions, in any order. One development card per turn."}
-    Build @build
-      Pay the cost and place --> @actions
-    Trade @trade
-      Swap cards with players or the bank --> @actions
-    Play a development card @card
-      Resolve the card --> @actions
-    Stop acting @stop
-      [Done] --> @end
+What do you want to do now? @actions {note: "Any number of actions, in any order. One development card per turn."}
+  Build @build
+    Pay the cost and place --> @actions
+  Trade @trade
+    Swap cards with players or the bank --> @actions
+  Play a development card @card
+    Resolve the card --> @actions
   End the turn @end
     [Next player] --> @turn

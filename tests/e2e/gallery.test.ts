@@ -113,7 +113,7 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
   const problems = watch(page);
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-node");
-  expect(await page.locator(".pq-node").count()).toBe(4);
+  expect(await page.locator(".pq-node").count()).toBe(2);
   expect(await page.locator("h1").first().textContent()).toContain("Catan");
 
   await page.click("#detail-tree");
@@ -122,7 +122,7 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
   await page.click(".source-block summary");
   const source = await page.locator("#pq-source-text").textContent();
   expect(source).toContain("---");
-  expect(source).toContain("What do you want to do on your turn?");
+  expect(source).toContain("What do you want to do first?");
 
   await page.evaluate(() => {
     window.print = () => undefined;
@@ -161,7 +161,11 @@ test("clicking a line inspects the link in read mode", { timeout: 30_000 }, asyn
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
   await page.goto(url("/catan-turn/"));
-  await page.waitForSelector(".pq-edge-hit");
+  await page.waitForSelector(".pq-edge-hit", { state: "attached" });
+  // The web font loads after the first draw and re-fits the tree. Measure the
+  // line only after that, or the click can land where the old line was.
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.waitForTimeout(80);
   // A real mouse click: a synthetic event skips pointer capture and pan.
   const point = await page.evaluate(() => {
     for (const hit of document.querySelectorAll<SVGPathElement>("#pq-game .pq-edge-hit")) {
@@ -218,12 +222,10 @@ test("the dark mode toggle flips the shell and the tree and survives a reload", 
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
 
   const before = await page.getAttribute("html", "data-display-mode");
-  await page.click("#theme-toggle");
+  const target = before === "dark" ? "light" : "dark";
+  await page.selectOption("#theme-toggle", target);
   const after = await page.getAttribute("html", "data-display-mode");
-  expect(after).not.toBe(before);
-  expect(await page.locator("#theme-toggle").getAttribute("aria-pressed")).toBe(
-    String(after === "dark"),
-  );
+  expect(after).toBe(target);
 
   const stored = await page.evaluate(() => localStorage.getItem("pq-gallery:display"));
   expect(stored).toBe(after);
@@ -237,6 +239,37 @@ test("the dark mode toggle flips the shell and the tree and survives a reload", 
     return host ? getComputedStyle(host.closest(".hero") ?? document.body).backgroundColor : "";
   });
   expect(treeBackground.length).toBeGreaterThan(0);
+
+  expect(problems).toEqual([]);
+  await page.close();
+});
+
+test("the language switch loads one language and survives a reload", { timeout: 30_000 }, async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const problems = watch(page);
+  await page.goto(url("/catan-turn/"));
+  await page.waitForSelector(".pq-node");
+
+  await page.selectOption("#lang-toggle", "de");
+  await page.waitForFunction(() => document.documentElement.lang === "de");
+  expect(new URL(page.url()).searchParams.get("lang")).toBe("de");
+  await page.waitForFunction(() =>
+    document.querySelector("#pq-game .pq-node-text")?.textContent?.includes("Was möchtest du"),
+  );
+  expect(await page.locator("#print-tree").textContent()).toContain("Drucken");
+  expect(await page.locator("#pq-tree-lang-note").getAttribute("hidden")).not.toBeNull();
+
+  await page.reload();
+  await page.waitForSelector(".pq-node");
+  await page.waitForFunction(() => document.documentElement.lang === "de");
+  await page.waitForFunction(() =>
+    document.querySelector("#pq-game .pq-node-text")?.textContent?.includes("Was möchtest du"),
+  );
+
+  await page.goto(url("/"));
+  await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
+  const titles = await page.locator(".card-title").allTextContents();
+  expect(titles.some((text) => text.includes("Catan"))).toBe(true);
 
   expect(problems).toEqual([]);
   await page.close();
@@ -273,7 +306,7 @@ test("axe finds no serious or critical problems on the index and a game page", {
   await page.waitForSelector(".pq-node");
   await run("game");
 
-  await page.click("#theme-toggle");
+  await page.selectOption("#theme-toggle", "dark");
   await page.waitForTimeout(250);
   await run("game-dark");
 

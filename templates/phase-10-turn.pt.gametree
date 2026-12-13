@@ -1,0 +1,33 @@
+---
+title: "Phase 10"
+slug: phase-10-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: cartas, família
+source: https://www.mattelgames.com/
+---
+
+Compre uma carta @draw
+  [Baralho] Pegue a carta de cima do baralho --> @phase
+  [Descarte] Pegue a carta de cima da pilha de descarte --> @phase
+  Você consegue completar sua fase? @phase
+    [Sim] Baixe as cartas --> @hit
+    [Não] Mantenha as cartas na mão --> @hit
+  Bata ou passe @hit
+    [Bater] Adicione uma carta a uma fase baixada --> @discard
+    [Passar] Não bata --> @discard
+  Descarte uma carta @discard
+    Baixou todas as cartas neste turno? @out
+      [Sim] Some os pontos das cartas restantes nas outras mãos --> @next
+      [Não] O próximo jogador compra --> @draw
+  Próxima rodada @next
+    Completou a fase 10? @win
+      [Sim] A menor pontuação total vence --> @stop
+      [Não] Avance para a próxima fase --> @draw
+  Fim de jogo @stop
+    [Novo jogo] --> @draw

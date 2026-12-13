@@ -1,0 +1,38 @@
+---
+title: "Copas"
+slug: hearts-turn
+format: outline
+start: pass
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: light
+tags: cartas, vazas
+source: https://buddy.pandaqi.com/template/hearts/
+---
+
+Passe três cartas @pass
+  O jogador com o dois de paus começa @lead
+    Siga o naipe se puder @follow
+      [Sim] Jogue um paus --> @trick
+      [Não] Jogue qualquer carta --> @trick
+    A vaza termina @trick
+      A carta mais alta do naipe inicial vence @win
+        Última vaza? @last
+          [Sim] Conte a rodada --> @points
+          [Não] --> @broken
+        As copas já foram quebradas? @broken
+          [Sim] Copas e a dama de espadas podem ser jogadas --> @lead
+          [Não] Jogue uma carta que não seja copas --> @lead
+  Conte a rodada @points
+    Cada copa vale 1, a dama de espadas vale 13 @score
+      Fez a lua? @moon
+        [Sim] Você marca 0, todos os outros marcam 26 --> @next
+        [Não] Some os pontos das suas cartas --> @next
+  Rodada encerrada @next
+    Alguém chegou a 100? @end
+      [Sim] Quem tem menos pontos vence --> @stop
+      [Não] Distribua uma nova rodada --> @pass
+  Fim de jogo @stop
+    [Novo jogo] --> @pass

@@ -1,0 +1,30 @@
+---
+title: "Jackbox Night"
+slug: jackbox-night-round
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-8
+time: 45
+complexity: light
+tags: partyspiel, videospiel
+source: https://buddy.pandaqi.com/template/jackbox-night/
+---
+
+Wähle ein Jackbox-Spiel @pick
+  Öffne den Raum auf dem Hauptbildschirm @room
+    Alle treten mit dem Raumcode bei @join
+      Starte das Spiel, wenn alle Spieler da sind @start --> @round
+  Spielt die Runden @round
+    Folge den Anweisungen auf deinem Handy @prompt
+      Gib eine Antwort, Zeichnung oder Stimme vor Ablauf des Timers ab @submit
+        Der Hauptbildschirm zeigt das Ergebnis --> @score
+  Werte die Runde @score
+    Punkte gehen an die besten Antworten und Stimmen @points
+      Noch eine Runde? @more
+        [Ja] --> @round
+        [Nein] --> @final
+  Endergebnis @final
+    Die höchste Punktzahl gewinnt den Abend @stop
+    [Neues Spiel] --> @pick

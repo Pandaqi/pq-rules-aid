@@ -1,0 +1,38 @@
+---
+title: "I Bid You Not"
+slug: i-bid-you-not-turn
+format: outline
+start: add
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: medium
+tags: bieden, kaarten, pandaqi, puzzel
+source: https://pandaqi.com/i-bid-you-not/
+---
+
+Voeg een hogere kaart toe of veiling het aanbod @add
+  [Voeg een kaart toe] Leg een hoger getal op het aanbod --> @add
+  [Veiling] Iedereen kiest in het geheim één kaart --> @bids
+  Onthul de biedingen @bids
+    Sorteer van hoog naar laag @order
+      Ligt elk bod binnen het bereik van het aanbod? @invert
+        [Ja] Draai de volgorde om --> @ask
+        [Nee] Vraag in bodvolgorde --> @ask
+  Vraag: wie wil het aanbod? @ask
+    [Neem het] Voeg elke kaart van het aanbod toe aan je scorestapel --> @next
+    [Pas] Leg een willekeurige gescoorde kaart af, voeg een handkaart toe aan het aanbod @pass
+      Laatste speler over? @last
+        [Ja] --> @must
+        [Nee] Vraag de volgende speler --> @ask
+  De laatste speler moet het aanbod nemen @must
+    Voeg elke kaart van het aanbod toe aan zijn scorestapel
+      De laagste bieder begint het volgende aanbod --> @next
+  Volgend aanbod @next
+    Elk ander bod wordt afgelegd @discard
+      Alle spelers zonder kaarten? @end
+        [Ja] De hoogste scorestapel wint --> @stop
+        [Nee] --> @add
+  Einde spel @stop
+    [Nieuw spel] --> @add

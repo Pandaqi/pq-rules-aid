@@ -1,0 +1,38 @@
+---
+title: "Cuori"
+slug: hearts-turn
+format: outline
+start: pass
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: light
+tags: carte, prese
+source: https://buddy.pandaqi.com/template/hearts/
+---
+
+Passa tre carte @pass
+  Inizia il giocatore con il due di fiori @lead
+    Segui il seme se puoi @follow
+      [Sì] Gioca un fiori --> @trick
+      [No] Gioca qualsiasi carta --> @trick
+    La presa finisce @trick
+      Vince la carta più alta del seme giocato @win
+        Ultima presa? @last
+          [Sì] Conta il round --> @points
+          [No] --> @broken
+        I cuori sono stati rotti? @broken
+          [Sì] Si possono giocare cuori e la regina di picche --> @lead
+          [No] Gioca una carta che non sia un cuore --> @lead
+  Conta il round @points
+    Ogni cuore vale 1, la regina di picche 13 @score
+      Hai fatto la luna? @moon
+        [Sì] Segni 0, tutti gli altri 26 --> @next
+        [No] Aggiungi i punti delle tue carte --> @next
+  Round finito @next
+    Qualcuno ha raggiunto 100? @end
+      [Sì] Vince il punteggio più basso --> @stop
+      [No] Distribuisci un nuovo round --> @pass
+  Fine partita @stop
+    [Nuova partita] --> @pass

@@ -1,0 +1,33 @@
+---
+title: "Phase 10"
+slug: phase-10-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: cartes, famille
+source: https://www.mattelgames.com/
+---
+
+Pioche une carte @draw
+  [Pioche] Prends la carte du dessus de la pioche --> @phase
+  [Défausse] Prends la carte du dessus de la défausse --> @phase
+  Peux-tu terminer ta phase ? @phase
+    [Oui] Pose les cartes devant toi --> @hit
+    [Non] Garde les cartes en main --> @hit
+  Pose ou passe @hit
+    [Poser] Ajoute une carte à une phase posée --> @discard
+    [Passer] Ne pose rien --> @discard
+  Défausse une carte @discard
+    Tu as posé ta dernière carte ce tour ? @out
+      [Oui] Compte les cartes restant dans les autres mains --> @next
+      [Non] Le joueur suivant pioche --> @draw
+  Manche suivante @next
+    Phase 10 terminée ? @win
+      [Oui] Le plus petit total gagne --> @stop
+      [Non] Passe à la phase suivante --> @draw
+  Fin de partie @stop
+    [Nouvelle partie] --> @draw

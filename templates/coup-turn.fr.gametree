@@ -1,0 +1,42 @@
+---
+title: "Coup"
+slug: coup-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-6
+time: 20
+complexity: light
+tags: bluff, déduction, cartes
+source: https://indieboardsandcards.com/our-games/coup/
+---
+
+Fais une action @turn
+  Choisis une action @choose {note: "Tu peux annoncer n'importe quelle action de personnage, même sans cette carte."}
+    [revenu] Prends une pièce --> @end
+    [aide extérieure] Prends deux pièces --> @aid
+    [coup d'État] Paie sept pièces et retire une carte --> @end
+    [personnage] Annonce une action de personnage --> @claim
+  Prends une aide extérieure @aid
+    Quelqu'un bloque avec le Duc ? @block
+      [Oui] Aucune pièce ce tour --> @end
+      [Non] Prends deux pièces --> @end
+  Annonce un personnage @claim
+    Quelqu'un conteste ? @challenge
+      [Oui] Révèle la carte @reveal
+        L'annonce était-elle vraie ? @truth
+          [Oui] Le contestataire perd une carte --> @resolve
+          [Non] Tu perds une carte --> @end
+      [Non] Résous l'action --> @resolve
+  Résous l'action @resolve
+    Peut-elle être bloquée ? @canblock {note: "Le Duc bloque l'aide extérieure, la Comtesse bloque l'assassinat, le Capitaine ou l'Ambassadeur bloque le vol."}
+      [Oui] Quelqu'un bloque ? @blockit
+        [Oui] Le bloqueur révèle la carte @counter
+          Le blocage était-il vrai ? @blocktrue
+            [Oui] L'action échoue --> @end
+            [Non] Le bloqueur perd une carte, l'action se résout --> @end
+        [Non] L'action se résout --> @end
+      [Non] L'action se résout --> @end
+  Termine ton tour @end
+    [Joueur suivant] --> @turn

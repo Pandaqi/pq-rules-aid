@@ -1,0 +1,30 @@
+---
+title: "Mammoth Messages"
+slug: mammoth-messages-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: coöperatief, tekenen, pandaqi, feest
+source: https://pandaqi.com/mammoth-messages/
+---
+
+Trek de keuzetegel @draw
+  Noteer het getal en de kleur @choice
+    Dat zijn je twee geheime woorden @words
+      Onthul maximaal vijf grotschilderingen @reveal
+        Start de timer van 60 seconden @timer
+          De tafel raadt @guess
+            Zeg en tik beide woorden aan @answer
+              Beide goed? @correct
+                [Ja] Scoor 10 min de schilderingen die je onthulde --> @end
+                [Nee] Scoor 0 voor deze beurt --> @end
+  Beëindig de beurt @end
+    Tien rondes gespeeld? @over
+      [Ja] Tel de punten van de tafel op --> @score
+      [Nee] De volgende speler trekt een tegel --> @draw
+  Tafelscore @score
+    [Nieuw spel] --> @draw

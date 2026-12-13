@@ -1,0 +1,36 @@
+---
+title: "Decrypto"
+slug: decrypto-round
+format: outline
+start: code
+theme: pandaqi
+direction: down
+players: 3-8
+time: 30
+complexity: medium
+tags: deducción, fiesta
+source: https://www.scorpionmasque.com/
+---
+
+El que da las pistas escribe un código de tres números @code
+  Di tres pistas para esas palabras clave @clues
+    Tu equipo adivina el código @teamguess
+      ¿En el orden correcto? @right
+        [Sí] Sin ficha --> @intercept
+        [No] Toma una ficha de mala comunicación --> @intercept
+  El otro equipo puede interceptar @intercept
+    ¿Lo intentan? @try
+      [Sí] Dicen su intento @theirs
+        ¿Correcto? @caught
+          [Sí] Reciben una ficha de intercepción --> @check
+          [No] No pasa nada --> @check
+      [No] --> @check
+  Comprueba las fichas @check
+    ¿Dos fichas de intercepción? @win
+      [Sí] Ese equipo gana --> @stop
+    ¿Dos fichas de mala comunicación? @lose
+      [Sí] Ese equipo pierde --> @stop
+    ¿Nadie ha ganado aún? @next
+      [Sí] Pasa el turno del que da pistas --> @code
+  Fin de la partida @stop
+    [Nueva partida] --> @code

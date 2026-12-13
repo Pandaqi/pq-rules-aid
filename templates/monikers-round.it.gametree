@@ -1,0 +1,32 @@
+---
+title: "Monikers"
+slug: monikers-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 45
+complexity: light
+tags: festa, parole
+source: https://www.monikersgame.com/
+---
+
+La tua squadra indovina il nome @clue {note: "Il round dura 60 secondi."}
+  Dai indizi senza dire il nome @give
+    La tua squadra indovina? @right
+      [Sì] Tieni la carta e indovina un'altra --> @next
+      [No] Passa; la carta va negli scarti --> @next
+  Carta successiva @next
+    Tempo rimasto? @repeat
+      [Sì] --> @clue
+      [No] Conta le tue carte --> @tally
+  Calcola il round @tally
+    Un punto per ogni carta tenuta @score
+      Gioca tre round: indizi liberi, una parola, sciarade --> @end
+  Termina il round @end
+    Tutti e tre i round finiti? @over
+      [Sì] Vince il totale più alto --> @stop
+      [No] Inizia la squadra successiva --> @clue
+  Fine partita @stop
+    [Nuova partita] --> @clue

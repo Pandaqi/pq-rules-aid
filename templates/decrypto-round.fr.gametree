@@ -1,0 +1,36 @@
+---
+title: "Decrypto"
+slug: decrypto-round
+format: outline
+start: code
+theme: pandaqi
+direction: down
+players: 3-8
+time: 30
+complexity: medium
+tags: déduction, fête
+source: https://www.scorpionmasque.com/
+---
+
+Le donneur d'indices écrit un code à trois nombres @code
+  Dis trois indices pour ces mots-clés @clues
+    Ton équipe devine le code @teamguess
+      Bon ordre ? @right
+        [Oui] Aucun jeton --> @intercept
+        [Non] Prends un jeton de malentendu --> @intercept
+  L'autre équipe peut intercepter @intercept
+    Essaie-t-elle ? @try
+      [Oui] Elle annonce sa proposition @theirs
+        Correct ? @caught
+          [Oui] Elle prend un jeton d'interception --> @check
+          [Non] Rien ne se passe --> @check
+      [Non] --> @check
+  Vérifie les jetons @check
+    Deux jetons d'interception ? @win
+      [Oui] Cette équipe gagne --> @stop
+    Deux jetons de malentendu ? @lose
+      [Oui] Cette équipe perd --> @stop
+    Pas encore de fin ? @next
+      [Oui] Passe le donneur d'indices --> @code
+  Fin de partie @stop
+    [Nouvelle partie] --> @code

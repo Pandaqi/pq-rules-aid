@@ -1,5 +1,5 @@
 ---
-title: "Werewolf: one round"
+title: "Werewolf"
 slug: werewolf-round
 format: outline
 start: night
@@ -16,7 +16,7 @@ Night falls @night
   Follow the night script @script
     Werewolves wake and choose a victim @wolves
     The seer inspects one player @seer
-      Everyone wakes
+      Everyone wakes --> @day
   Day discussion @day
     Talk for the agreed time @talk
       Then vote for one player @vote

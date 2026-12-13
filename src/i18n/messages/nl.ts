@@ -2,6 +2,7 @@ import type { Messages } from "../types";
 
 export const nl: Messages = {
   locale: "nl",
+  name: "Nederlands",
   dir: "ltr",
   codes: {
     E_INDENT: "Deze inspringing hoort niet bij een eerdere laag. De regel hangt aan de dichtstbijzijnde ouder erboven.",
@@ -65,6 +66,7 @@ export const nl: Messages = {
     "settings.reset": "Herstel",
     "settings.close": "Sluit instellingen",
     "settings.theme.pandaqi": "Pandaqi",
+    "settings.theme.playful": "Speels",
     "settings.theme.neutral": "Rustig",
     "direction.down": "Omlaag",
     "direction.right": "Rechts",
@@ -135,8 +137,6 @@ export const nl: Messages = {
     "brief.hint": "Dit is de korte versie. Open de volledige boom als je alle stappen wilt zien.",
     "loopback.backTo": "Terug naar {text}",
     "loopback.short": "↩ {text}",
-    "language.en": "English",
-    "language.nl": "Nederlands",
     "share.loaded": "Deze boom kwam uit een deel-link.",
     "share.download": "Download de boom",
     "editor.edit": "Bewerk",

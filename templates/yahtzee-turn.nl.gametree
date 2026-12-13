@@ -1,0 +1,33 @@
+---
+title: "Yahtzee"
+slug: yahtzee-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dobbelstenen, familie
+source: https://www.hasbro.com/en-us/product/yahtzee
+---
+
+Gooi alle vijf dobbelstenen @roll
+  Houd dobbelstenen vast en gooi opnieuw @reroll
+    Opnieuw gooien? @again
+      [Ja] Nog maximaal twee worpen --> @reroll
+      [Nee] Kies een categorie --> @score
+  Kies een categorie @score
+    Scoor nu of streep door @pick
+      [Scoor] Schrijf de waarde in een open vakje --> @end
+      [Doorstrepen] Schrijf nul en blokkeer het vakje --> @end
+  Beëindig je beurt @end
+    Elk vakje gevuld? @over
+      [Ja] Tel de totalen op --> @final
+      [Nee] De volgende speler gooit --> @roll
+  Eindscore @final
+    Bovenste deel 63 of meer? @bonus
+      [Ja] Tel de bonus van 35 punten erbij --> @winner
+      [Nee] --> @winner
+  De hoogste score wint @winner
+    [Nieuw spel] --> @roll

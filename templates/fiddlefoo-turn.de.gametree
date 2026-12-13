@@ -1,0 +1,32 @@
+---
+title: "Fiddlefoo"
+slug: fiddlefoo-turn
+format: outline
+start: card
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: medium
+tags: karten, familie, pandaqi
+source: https://pandaqi.com/fiddlefoo/
+---
+
+Lege eine Karte an die Karte @card
+  Sie muss an eine andere Karte anschließen @connect
+    Teilt sie eine Reihe mit einer Karte ihrer Farbe? @row
+      [Ja] Sie darf nicht neben dieser Farbe liegen --> @pair
+      [Nein] Versuche eine andere Karte oder einen anderen Platz --> @card
+  Das neue Paar legt einen Bereich und einen Notenabstand fest @pair
+    Alle dürfen dir Karten geben @give
+      Eine Karte dieser Farbe im Bereich
+      Oder eine Karte mit diesem Notenabstand
+        Die Karten kommen auf deine Hand --> @end
+  Beende deinen Zug @end
+    Hand leer? @win
+      [Ja] Das Spiel endet und du gewinnst --> @score
+      [Nein] Der nächste Spieler legt eine Karte --> @card
+  Zähle die übrigen Noten @score
+    Die wenigsten Noten gewinnen über mehrere Spiele --> @stop
+  Spiel vorbei @stop
+    [Neues Spiel] --> @card

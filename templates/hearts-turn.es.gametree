@@ -1,0 +1,38 @@
+---
+title: "Corazones"
+slug: hearts-turn
+format: outline
+start: pass
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: light
+tags: cartas, bazas
+source: https://buddy.pandaqi.com/template/hearts/
+---
+
+Pasa tres cartas @pass
+  Empieza el jugador con el dos de tréboles @lead
+    Sigue el palo si puedes @follow
+      [Sí] Juega un trébol --> @trick
+      [No] Juega cualquier carta --> @trick
+    Termina la baza @trick
+      Gana la carta más alta del palo de salida @win
+        ¿Es la última baza? @last
+          [Sí] Cuenta la ronda --> @points
+          [No] --> @broken
+        ¿Se han roto los corazones? @broken
+          [Sí] Se pueden jugar corazones y la reina de picas --> @lead
+          [No] Juega una carta que no sea un corazón --> @lead
+  Cuenta la ronda @points
+    Cada corazón vale 1; la reina de picas, 13 @score
+      ¿Te has llevado todas las cartas de puntos? @moon
+        [Sí] Sumas 0 y los demás suman 26 --> @next
+        [No] Suma los puntos de tus cartas --> @next
+  Fin de la ronda @next
+    ¿Alguien ha llegado a 100? @end
+      [Sí] Gana la puntuación más baja --> @stop
+      [No] Reparte una nueva ronda --> @pass
+  Fin de la partida @stop
+    [Nueva partida] --> @pass

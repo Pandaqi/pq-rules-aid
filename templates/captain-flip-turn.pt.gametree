@@ -1,0 +1,32 @@
+---
+title: "Captain Flip"
+slug: captain-flip-turn
+format: outline
+start: flip
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: memória, pandaqi, peça
+source: https://pandaqi.com/captain-flip/
+---
+
+Vire uma peça @flip
+  Qual lado está para cima? @side
+    [Coração] Execute a ação de coração --> @action
+    [Caveira] Execute a ação de caveira --> @action
+  Resolva a ação @action
+    Pontuar uma peça virada para baixo? @score
+      [Sim] Mova-a para sua pilha de pontos --> @refill
+      [Não] Deixe-a no mapa --> @clear
+  Preencha o espaço com uma peça virada para cima @refill
+    Uma linha ou coluna inteira virada para cima? @clear
+      [Sim] Limpe-a e preencha com peças viradas para baixo --> @end
+      [Não] --> @end
+  Encerre seu turno @end
+    O mapa está vazio? @empty
+      [Sim] Some todas as peças da sua pilha de pontos --> @winner
+      [Não] O próximo jogador vira uma peça --> @flip
+  Quem tem mais pontos vence @winner
+    [Novo jogo] --> @flip

@@ -1,0 +1,34 @@
+---
+title: "Farkle"
+slug: farkle-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dados, festa, risco
+source: https://buddy.pandaqi.com/template/farkle/
+---
+
+Role os dados @roll
+  Separe pelo menos um dado que pontua @set
+    Um e cinco pontuam, três iguais pontuam @score
+      Quais dados pontuam? @pick
+        [Um um] 100 pontos --> @bank
+        [Um cinco] 50 pontos --> @bank
+        [Três iguais] 1000 para uns, valor da face x100 para os outros --> @bank
+        [Uma sequência] 1500 pontos --> @bank
+    Guardar ou rolar de novo? @bank
+      [Rolar] Role os dados restantes @reroll
+        Nenhum dado que pontua? @bust
+          [Sim] Você perde os pontos deste turno --> @end
+          [Não] --> @set
+      [Guardar] Mantenha os pontos --> @end
+  Encerre seu turno @end
+    Chegou a 10.000? @win
+      [Sim] Você vence --> @stop
+      [Não] O próximo jogador rola --> @roll
+  Fim de jogo @stop
+    [Novo jogo] --> @roll

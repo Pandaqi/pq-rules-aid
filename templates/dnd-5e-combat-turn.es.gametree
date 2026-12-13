@@ -1,0 +1,31 @@
+---
+title: "D&D 5e"
+slug: dnd-5e-combat-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-7
+time: 60
+complexity: heavy
+tags: combate, rpg
+source: https://dnd.wizards.com/
+---
+
+Empieza tu turno @turn {note: "Una criatura con 0 puntos de golpe hace salvaciones contra muerte: tres éxitos o tres fallos."}
+  Muévete hasta tu velocidad @move
+    Realiza una acción @action
+      [Atacar] Tira para impactar --> @attack
+      [Lanzar un conjuro] Resuelve el conjuro --> @spell
+      [Correr, Desengancharse, Esconderse, Ayudar o Prepararse] Usa la acción --> @bonus
+  Ataca @attack
+    ¿Superas la clase de armadura del objetivo? @hit
+      [Sí] Tira el daño --> @bonus
+      [No] El ataque falla --> @bonus
+  Lanza un conjuro @spell
+    ¿El conjuro pide una salvación? @save
+      [Sí] El objetivo salva para la mitad o para evitar el efecto --> @bonus
+      [No] Resuelve el efecto completo --> @bonus
+  Realiza una acción adicional, si tienes una @bonus
+    Termina tu turno @end
+      [Siguiente en iniciativa] --> @turn

@@ -1,0 +1,33 @@
+---
+title: "Dixit"
+slug: dixit-round
+format: outline
+start: teller
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: carte, festa
+source: https://www.libellud.com/
+---
+
+Il narratore dà un indizio @teller
+  Di' una parola, una frase o un suono @clue
+    Ogni altro giocatore aggiunge una carta adatta @others
+      Mescola e rivela tutte le carte @reveal
+        Tutti gli altri votano la carta del narratore @vote --> @score
+  Segna i voti @score
+    La carta del narratore è stata trovata da alcuni ma non da tutti? @normal
+      [Sì] Il narratore e chi ha votato bene segnano 3 --> @bonus
+      [No] Tutti gli altri segnano 2 e il narratore segna 0 --> @bonus
+    La carta di un giocatore riceve voti? @bonus
+      [Sì] Quel giocatore segna 1 per ogni voto --> @next
+      [No] --> @next
+  Inizia il round successivo @next
+    Nuovo narratore, distribuisci fino a sei carte @deal
+      Il mazzo è vuoto? @empty
+        [Sì] Vince il punteggio più alto --> @end
+        [No] --> @teller
+  Fine partita @end
+    [Nuova partita] --> @teller

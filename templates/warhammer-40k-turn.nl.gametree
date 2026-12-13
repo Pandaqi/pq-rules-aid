@@ -1,0 +1,33 @@
+---
+title: "Warhammer 40,000"
+slug: warhammer-40k-turn
+format: outline
+start: command
+theme: pandaqi
+direction: down
+players: 2
+time: 180
+complexity: heavy
+tags: gevecht, strategie
+source: https://www.warhammer.com/
+---
+
+Commandofase @command
+  Krijg commandopunten en test de gevechtsschok @gain
+    Gebruik een strategie als je wilt --> @move
+  Bewegingsfase @move
+    Beweeg, ruk op of trek je terug @maneuver
+      Zet reserves neer of herpositioneer --> @shoot
+  Schietfase @shoot
+    Kies een eenheid en dan een doelwit @target
+      Gooi om te raken, te verwonden en op te slaan @roll
+        Verwijder modellen voor elke mislukte save --> @charge
+  Aanvalsfase @charge
+    Kom in gevechtsbereik @dice
+      Gooi twee dobbelstenen en bereik het doelwit --> @fight
+  Gevechtsfase @fight
+    Modellen in bereik slaan, daarna consolideren @strike
+      Los nabijheidsaanvallen in beide richtingen op --> @end
+  Beëindig je beurt @end
+    Controleer missiepunten en doelen @score
+      [Volgende speler] --> @command

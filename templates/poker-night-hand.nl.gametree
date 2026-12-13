@@ -1,0 +1,32 @@
+---
+title: "Poker"
+slug: poker-night-hand
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2-9
+time: 180
+complexity: medium
+tags: wedden, kaart
+source: https://buddy.pandaqi.com/template/poker-night/
+---
+
+Deel twee hole-kaarten @deal
+  Plaats de blinds @blinds
+    Het bieden begint links van de big blind @bet
+      [Fold] Je verlaat de hand --> @end
+      [Call] Evenaar het huidige bod --> @flop
+      [Raise] Zet meer fiches in --> @flop
+  De flop: drie gemeenschappelijke kaarten @flop
+    Bied opnieuw, dan de turn @turn
+      Nog één kaart, bied opnieuw --> @river
+  De river: de laatste kaart @river
+    Laatste biedronde --> @showdown
+  Showdown @showdown
+    De beste hand van vijf kaarten wint @best
+      Verdeel de pot bij een gelijkspel --> @win
+  Pot uitbetaald @win
+    [Volgende hand] --> @deal
+  Hand voorbij @end
+    [Volgende hand] --> @deal

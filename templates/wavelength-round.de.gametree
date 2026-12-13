@@ -1,0 +1,29 @@
+---
+title: "Wavelength"
+slug: wavelength-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 3-12
+time: 30
+complexity: light
+tags: bluffen, raten, partyspiel
+source: https://www.wavelength.zone/
+---
+
+Der Hellseher zieht ein Ziel und ein Spektrum @clue
+  Gib einen Hinweis @say
+    Dein Team dreht den Zeiger zum Ziel @dial
+      Näher dran gibt mehr: vier in der Mitte, zwei am Rand @score
+        Das andere Team darf raten --> @guess
+  Das andere Team darf links oder rechts raten @guess
+    Richtige Seite? @side
+      [Ja] Es erhält einen Bonapunkt --> @check
+      [Nein] Kein Bonus --> @check
+  Prüfe die Punktzahl @check
+    Erstes Team bei zehn? @over
+      [Ja] Es gewinnt --> @stop
+      [Nein] Das andere Team ist am Zug --> @clue
+  Spiel vorbei @stop
+    [Neues Spiel] --> @clue

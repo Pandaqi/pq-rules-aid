@@ -1,0 +1,32 @@
+---
+title: "Cluedo"
+slug: cluedo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: brett, deduktion, familie
+source: https://www.hasbro.com/en-us/product/clue
+---
+
+Würfle und ziehe @roll
+  Betrittst du einen Raum? @room
+    [Ja] Mache in diesem Raum eine Vermutung --> @suggest
+    [Nein] Beende deinen Zug --> @end
+  Mache eine Vermutung @suggest
+    Nenne einen Verdächtigen und eine Waffe in diesem Raum @name
+      Frage jeden Spieler der Reihe nach @ask
+        Der erste Spieler, der eine Karte zeigen kann, zeigt eine @show
+          Markiere diese Karte auf deinem Blatt --> @end
+  Oder beschuldige jemanden @accuse {note: "Du darfst statt zu ziehen beschuldigen. Eine falsche Beschuldigung beendet dein Spiel."}
+    Nenne den wahren Verdächtigen, die Waffe und den Raum @truth
+      Richtig? @correct
+        [Ja] Du gewinnst --> @stop
+        [Nein] Du scheidest aus --> @stop
+  Beende deinen Zug @end
+    [Nächster Spieler] --> @roll
+  Spiel vorbei @stop
+    [Neues Spiel] --> @roll

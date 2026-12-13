@@ -1,0 +1,31 @@
+---
+title: "Backgammon"
+slug: backgammon-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: plateau, dés, duel
+source: https://buddy.pandaqi.com/template/backgammon/
+---
+
+Lance deux dés @roll
+  Un double ? @doubles
+    [Oui] Joue chaque dé deux fois --> @move
+    [Non] Joue chaque dé une fois --> @move
+  Déplace un pion @move {note: "Utilise les deux dés quand tu peux. Si un seul dé est jouable, joue le plus haut."}
+    [Case libre] Déplace-toi dessus --> @again
+    [Pion isolé] Frappe-le et envoie-le à la barre --> @bar
+    [Tout à la maison] Sors un pion --> @again
+    [Bloqué] Joue un autre pion ou passe --> @again
+  Le pion touché rentre depuis la barre @bar
+    Rentre-le avant tout autre coup @enter
+      Puis utilise le reste des dés --> @again
+  D'autres coups ? @again
+    [Oui] Utilise le dé suivant --> @move
+    [Non] Termine le tour --> @end
+  Termine le tour @end
+    [Joueur suivant] --> @roll

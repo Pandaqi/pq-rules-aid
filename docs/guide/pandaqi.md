@@ -175,7 +175,7 @@ For the heading syntax, set `format: headings` in the file:
 
 ```text
 ---
-title: Catan: one turn
+title: Catan
 format: headings
 start: turn
 theme: pandaqi

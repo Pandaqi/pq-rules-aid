@@ -361,16 +361,17 @@ test("a real click selects a line and Delete severs it", async () => {
   expect(await page.locator('.pq-node[data-node-id="turn"] .pq-link-handle').count()).toBe(1);
   const before = await edges(page);
   const point = await page.evaluate(() => {
-    for (const hit of document.querySelectorAll<SVGPathElement>(".pq-edge-hit")) {
-      const length = hit.getTotalLength();
-      for (let t = 0.2; t <= 0.8; t += 0.1) {
-        const local = hit.getPointAtLength(length * t);
-        const matrix = hit.getScreenCTM();
-        if (!matrix) continue;
-        const x = local.x * matrix.a + local.y * matrix.c + matrix.e;
-        const y = local.x * matrix.b + local.y * matrix.d + matrix.f;
-        if (document.elementFromPoint(x, y) === hit) return { x, y };
-      }
+    const edge = document.querySelector('.pq-edge[data-edge-from="actions"][data-edge-to="build"]');
+    const hit = edge?.querySelector<SVGPathElement>(".pq-edge-hit");
+    if (!hit) return null;
+    const length = hit.getTotalLength();
+    for (let t = 0.2; t <= 0.8; t += 0.1) {
+      const local = hit.getPointAtLength(length * t);
+      const matrix = hit.getScreenCTM();
+      if (!matrix) continue;
+      const x = local.x * matrix.a + local.y * matrix.c + matrix.e;
+      const y = local.x * matrix.b + local.y * matrix.d + matrix.f;
+      if (document.elementFromPoint(x, y) === hit) return { x, y };
     }
     return null;
   });
@@ -494,16 +495,17 @@ test("pull a line away to sever it", async () => {
   page.setDefaultTimeout(8000);
   const before = await edges(page);
   const point = await page.evaluate(() => {
-    for (const hit of document.querySelectorAll<SVGPathElement>(".pq-edge-hit")) {
-      const length = hit.getTotalLength();
-      for (let t = 0.3; t <= 0.7; t += 0.1) {
-        const local = hit.getPointAtLength(length * t);
-        const matrix = hit.getScreenCTM();
-        if (!matrix) continue;
-        const x = local.x * matrix.a + local.y * matrix.c + matrix.e;
-        const y = local.x * matrix.b + local.y * matrix.d + matrix.f;
-        if (document.elementFromPoint(x, y) === hit) return { x, y };
-      }
+    const edge = document.querySelector('.pq-edge[data-edge-from="actions"][data-edge-to="build"]');
+    const hit = edge?.querySelector<SVGPathElement>(".pq-edge-hit");
+    if (!hit) return null;
+    const length = hit.getTotalLength();
+    for (let t = 0.3; t <= 0.7; t += 0.1) {
+      const local = hit.getPointAtLength(length * t);
+      const matrix = hit.getScreenCTM();
+      if (!matrix) continue;
+      const x = local.x * matrix.a + local.y * matrix.c + matrix.e;
+      const y = local.x * matrix.b + local.y * matrix.d + matrix.f;
+      if (document.elementFromPoint(x, y) === hit) return { x, y };
     }
     return null;
   });

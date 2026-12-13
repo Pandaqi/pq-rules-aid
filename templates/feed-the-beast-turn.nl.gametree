@@ -1,0 +1,27 @@
+---
+title: "Feed the Beast"
+slug: feed-the-beast-turn
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: bord, familie, pandaqi
+source: https://pandaqi.com/feed-the-beast/
+---
+
+Plaats één voedseltoken op het beest @place {note: "Een hogere rang mag een lagere vervangen. Controleer het menu voordat je plaatst."}
+  Staat het op het menu? @menu
+    [Ja] Pak de beloning of waardeer een voedseltoken op --> @reset
+    [Nee] Waardeer één voedsel af en trek een voedsel van rang 1 --> @reset
+  Beest bereikt 10 voedsel? @reset
+    [Ja] Wissel een nieuw menu in, wis het voedsel en vul de markt --> @end
+    [Nee] --> @end
+  Beëindig je beurt @end
+    Je voedselvoorraad leeg? @win
+      [Ja] Je wint meteen --> @stop
+      [Nee] De volgende speler plaatst --> @place
+  Einde spel @stop
+    [Nieuw spel] --> @place

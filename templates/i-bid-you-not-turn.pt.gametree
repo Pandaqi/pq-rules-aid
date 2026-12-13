@@ -1,0 +1,38 @@
+---
+title: "I Bid You Not"
+slug: i-bid-you-not-turn
+format: outline
+start: add
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: medium
+tags: leilões, cartas, pandaqi, quebra-cabeça
+source: https://pandaqi.com/i-bid-you-not/
+---
+
+Adicione uma carta mais alta ou leiloe a oferta @add
+  [Adicionar uma carta] Coloque um número mais alto na oferta --> @add
+  [Leilão] Todos escolhem uma carta em segredo --> @bids
+  Revele os lances @bids
+    Ordene do maior para o menor @order
+      Todos os lances estão dentro do intervalo da oferta? @invert
+        [Sim] Inverta a ordem --> @ask
+        [Não] Pergunte na ordem dos lances --> @ask
+  Pergunte: quem quer a oferta? @ask
+    [Aceitar] Adicione todas as cartas da oferta à sua pilha de pontos --> @next
+    [Passar] Descarte uma carta pontuada aleatória e adicione uma carta da mão à oferta @pass
+      Último jogador restante? @last
+        [Sim] --> @must
+        [Não] Pergunte ao próximo jogador --> @ask
+  O último jogador precisa aceitar a oferta @must
+    Adicione todas as cartas da oferta à pilha de pontos dele
+      O menor lance começa a próxima oferta --> @next
+  Próxima oferta @next
+    Todos os outros lances são descartados @discard
+      Todos os jogadores ficaram sem cartas? @end
+        [Sim] A maior pilha de pontos vence --> @stop
+        [Não] --> @add
+  Fim de jogo @stop
+    [Novo jogo] --> @add

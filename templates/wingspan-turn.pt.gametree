@@ -1,0 +1,25 @@
+---
+title: "Wingspan"
+slug: wingspan-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 1-5
+time: 40-70
+complexity: medium
+tags: pássaros, motor, dados
+source: https://stonemaiergames.com/games/wingspan/
+---
+
+O que você quer fazer neste turno? @turn
+  Jogue um pássaro @played {note: "Pague seu custo e coloque-o em um habitat."}
+    Resolva seu poder marrom --> @end
+  Ganhe comida @food {note: "Pegue um dado do comedouro."}
+    Resolva os poderes marrons naquela fileira de habitat --> @end
+  Ponha ovos @eggs {note: "Pegue ovos de uma fileira de habitat."}
+    Resolva os poderes marrons naquela fileira --> @end
+  Compre cartas @draw {note: "Pegue uma das três cartas abertas, ou duas do baralho."}
+    Resolva os poderes marrons naquela fileira --> @end
+Termine seu turno @end
+  [Próximo jogador] --> @turn

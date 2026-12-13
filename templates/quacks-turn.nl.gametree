@@ -1,0 +1,35 @@
+---
+title: "De Kwakzalvers van Kakelenburg"
+slug: quacks-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: zakken bouwen, geluk beproeven
+source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
+---
+
+Trek één ingrediënt uit je zak @draw
+  Voeg de waarde toe aan je ketel @cauldron
+    Totaal boven zeven? @boom
+      [Ja] Je brouwsel ontploft; stop met trekken --> @buy
+      [Nee] Houd het ingrediënt en kies opnieuw --> @choice
+  Nog een keer trekken? @choice
+    [Ja] --> @draw
+    [Nee] Stop en tel je punten --> @buy
+  Koop ingrediënten @buy
+    Geef munten uit aan nieuwe plaatjes @shop
+      Stop ze in je zak voor de volgende ronde --> @end
+  Beëindig je beurt @end
+    Heeft iedereen gebrouwen? @round
+      [Ja] Tel de ronde en draai de kaart van de waarzegger om --> @next
+      [Nee] De volgende speler trekt --> @draw
+  Ronde voorbij @next
+    Negen rondes gedaan? @over
+      [Ja] De hoogste score wint --> @stop
+      [Nee] --> @draw
+  Spel voorbij @stop
+    [Nieuw spel] --> @draw

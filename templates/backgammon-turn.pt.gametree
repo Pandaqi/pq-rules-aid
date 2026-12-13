@@ -1,0 +1,31 @@
+---
+title: "Gamão"
+slug: backgammon-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: tabuleiro, dados, duelo
+source: https://buddy.pandaqi.com/template/backgammon/
+---
+
+Role dois dados @roll
+  Números iguais? @doubles
+    [Sim] Jogue cada dado duas vezes --> @move
+    [Não] Jogue cada dado uma vez --> @move
+  Mova uma peça @move {note: "Use os dois dados quando puder. Se só um dado servir, jogue o maior."}
+    [Ponto livre] Mova para lá --> @again
+    [Peça isolada] Bata nela e mande-a para a barra --> @bar
+    [Todas em casa] Retire uma peça --> @again
+    [Bloqueado] Jogue outra peça ou passe --> @again
+  A peça atingida volta da barra @bar
+    Volte antes de qualquer outro movimento @enter
+      Depois use o resto dos dados --> @again
+  Mais movimentos? @again
+    [Sim] Use o próximo dado --> @move
+    [Não] Encerre o turno --> @end
+  Encerre o turno @end
+    [Próximo jogador] --> @roll

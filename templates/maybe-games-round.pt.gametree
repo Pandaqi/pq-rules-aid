@@ -1,0 +1,34 @@
+---
+title: "Maybe Games"
+slug: maybe-games-round
+format: outline
+start: propose
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30-60
+complexity: light
+tags: pandaqi, festa, votação
+source: https://pandaqi.com/maybe-games/
+---
+
+Um jogador faz uma proposta @propose
+  [Maybe Movies] Apresente um filme do mercado --> @vote
+  [Maybe Missions] Prepare uma missão --> @vote
+  [Maybe Minister] Proponha de 2 a 5 cartas de lei --> @vote
+Todos votam ao mesmo tempo @vote
+  Sim soma, não subtrai @tally
+    Maybe Movies: atingir o orçamento dá certo @movies
+      [Sim] Quem votou sim pega cartas de voto --> @end
+      [Não] Nenhum pagamento --> @end
+    Maybe Missions: a maioria decide @missions
+      [Sim] Quem votou sim pega cartas verdes --> @end
+      [Não] Quem votou sim pega cartas vermelhas --> @end
+    Maybe Minister: as leis aceitas viram regras permanentes @minister
+      O primeiro a chegar a 25 pontos vence --> @end
+  Encerre a rodada @end
+    Os votos acabaram? @over
+      [Sim] O maior total vence --> @stop
+      [Não] O próximo jogador faz uma proposta --> @propose
+  Fim de jogo @stop
+    [Novo jogo] --> @propose

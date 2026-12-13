@@ -1,0 +1,32 @@
+---
+title: "Werwolf"
+slug: werewolf-round
+format: outline
+start: night
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: light
+tags: deduktion, partyspiel
+source: https://en.wikipedia.org/wiki/Mafia_(party_game)
+---
+
+Die Nacht bricht an @night
+  Folge dem Nachtplan @script
+    Werwölfe erwachen und wählen ein Opfer @wolves
+    Die Seherin prüft einen Spieler @seer
+      Alle erwachen --> @day
+  Tagesdiskussion @day
+    Sprecht für die vereinbarte Zeit @talk
+      Dann stimmt über einen Spieler ab @vote
+        Wer die meisten Stimmen hat, scheidet aus; bei Gleichstand entscheidet die Spielleitung --> @check
+  Prüfe das Dorf @check
+    Sind alle Werwölfe draußen? @good
+      [Ja] Das Dorf gewinnt --> @stop
+    Sind die Werwölfe so viele wie die Dorfbewohner? @evil
+      [Ja] Die Werwölfe gewinnen --> @stop
+    Noch kein Sieger? @next
+      [Ja] Die Nacht bricht wieder an --> @night
+  Spiel vorbei @stop
+    [Neues Spiel] --> @night

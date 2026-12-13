@@ -1,0 +1,34 @@
+---
+title: "Farkle"
+slug: farkle-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dobbelstenen, feest, geluk beproeven
+source: https://buddy.pandaqi.com/template/farkle/
+---
+
+Gooi de dobbelstenen @roll
+  Leg minstens één scoringsdobbelsteen apart @set
+    Eén en vijf scoren, drie dezelfde scoren @score
+      Welke dobbelstenen scoren? @pick
+        [Een één] 100 punten --> @bank
+        [Een vijf] 50 punten --> @bank
+        [Drie dezelfde] 1000 voor enen, anders face value x100 --> @bank
+        [Een straat] 1500 punten --> @bank
+    Banken of opnieuw gooien? @bank
+      [Gooien] Gooi de overige dobbelstenen @reroll
+        Geen scoringsdobbelstenen? @bust
+          [Ja] Je verliest de punten van deze beurt --> @end
+          [Nee] --> @set
+      [Banken] Houd de punten --> @end
+  Beëindig je beurt @end
+    10.000 bereikt? @win
+      [Ja] Je wint --> @stop
+      [Nee] De volgende speler gooit --> @roll
+  Einde spel @stop
+    [Nieuw spel] --> @roll

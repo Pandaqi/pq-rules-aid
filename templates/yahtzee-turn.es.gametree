@@ -1,0 +1,33 @@
+---
+title: "Yahtzee"
+slug: yahtzee-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dados, familia
+source: https://www.hasbro.com/en-us/product/yahtzee
+---
+
+Tira los cinco dados @roll
+  Guarda los dados que quieras y vuelve a tirar @reroll
+    ¿Tiras otra vez? @again
+      [sí] Hasta dos tiradas más --> @reroll
+      [no] Elige una categoría --> @score
+  Elige una categoría @score
+    Puntúa ahora o tacha @pick
+      [Puntuar] Escribe el valor en una casilla libre --> @end
+      [Tachar] Escribe cero y bloquea la casilla --> @end
+  Termina tu turno @end
+    ¿Todas las casillas están llenas? @over
+      [sí] Suma los totales --> @final
+      [no] El siguiente jugador tira --> @roll
+  Puntuación final @final
+    ¿Sección superior de 63 o más? @bonus
+      [sí] Suma la bonificación de 35 puntos --> @winner
+      [no] --> @winner
+  Gana la puntuación más alta @winner
+    [Nueva partida] --> @roll

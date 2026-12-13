@@ -1,5 +1,5 @@
 ---
-title: "Exploding Kittens: one turn"
+title: "Exploding Kittens"
 slug: exploding-kittens-turn
 format: outline
 start: action
@@ -26,5 +26,5 @@ Play cards or draw @action
     [No] You are out of the game --> @end
   End your turn @end
     [Next player] --> @action
-  One player left @win
-    [New game] --> @action
+    One player left @win
+      [New game] --> @action

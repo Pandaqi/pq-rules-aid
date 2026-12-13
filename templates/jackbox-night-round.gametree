@@ -1,5 +1,5 @@
 ---
-title: "Jackbox Night: one game"
+title: "Jackbox Night"
 slug: jackbox-night-round
 format: outline
 start: pick
@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/jackbox-night/
 Pick a Jackbox game @pick
   Open the room on the main screen @room
     Everyone joins with the room code @join
-      Start the game when all players are in @start
+      Start the game when all players are in @start --> @round
   Play the rounds @round
     Follow the prompts on your phone @prompt
       Submit an answer, drawing or vote before the timer @submit

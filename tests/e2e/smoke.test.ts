@@ -61,7 +61,7 @@ test("the renderer page switches, prints and exports without errors", async () =
   await page.goto(`http://127.0.0.1:${server.port}/examples/render.html`);
   await page.waitForFunction(() => document.querySelectorAll(".pq-node").length > 5);
   expect(await page.locator(".pq-node").count()).toBe(11);
-  expect(await page.locator(".pq-edge").count()).toBe(14);
+  expect(await page.locator(".pq-edge").count()).toBe(13);
 
   await page.selectOption("#theme", "neutral");
   await page.waitForTimeout(150);

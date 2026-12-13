@@ -1,0 +1,26 @@
+---
+title: "Scacchi"
+slug: chess-blitz-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2
+time: 10-60
+complexity: heavy
+tags: tabellone, duello
+source: https://www.fide.com/
+---
+
+Fai una mossa legale @move
+  Muovi un pezzo @piece
+    Dà scacco? @check
+      [Sì] L'avversario deve rispondere allo scacco --> @answer
+      [No] Muove l'avversario --> @move
+  Il re è sotto scacco @answer
+    Muovi il re, blocca o cattura l'attaccante @out
+      Nessuna mossa legale? @mate
+        [Sì] Lo scacco matto termina la partita --> @end
+        [No] Muove l'avversario --> @move
+  Fine partita @end {note: "Stallo, ripetizione o accordo: patta."}
+    [Nuova partita] --> @move

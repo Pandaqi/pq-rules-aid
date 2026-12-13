@@ -1,0 +1,38 @@
+---
+title: "Cribbage"
+slug: cribbage-round
+format: outline
+start: deal
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: kaarten, familie
+source: https://buddy.pandaqi.com/template/cribbage/
+---
+
+Deel ieder zes kaarten @deal
+  Elke speler legt twee kaarten in de krib @crib
+    Snijd het deck voor de startkaart @cut
+      His heels? @heels
+        [Boer] De deler scoort 2 --> @play
+        [Anders] --> @play
+  Speel de pegging-ronde @play
+    Leg een kaart die de telling op 31 of minder houdt @card
+      Scoor eventuele punten @count
+        [15] Scoor 2
+        [31] Scoor 2 en begin opnieuw
+        [Paar] Scoor 2 voor een paar, 6 voor drie
+        [Rij] Scoor de rij meteen
+      Beide spelers zonder kaarten? @out
+        [Ja] --> @hands
+        [Nee] De volgende speler legt een kaart --> @card
+  Tel de handen @hands
+    Eerst de niet-deler, dan de deler, dan de krib @score
+      Vijftienen, paren, rijen en de flush scoren @points
+        Iemand op 121? @win
+          [Ja] --> @end
+          [Nee] De volgende deal begint --> @deal
+  Einde spel @end
+    [Nieuw spel] --> @deal

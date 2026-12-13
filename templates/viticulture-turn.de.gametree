@@ -1,0 +1,35 @@
+---
+title: "Viticulture"
+slug: viticulture-turn
+format: outline
+start: worker
+theme: pandaqi
+direction: down
+players: 1-6
+time: 90
+complexity: medium
+tags: brett, landwirtschaft, arbeiterplatzierung
+source: https://boardgamegeek.com/boardgame/128621/viticulture
+---
+
+Setze einen Arbeiter auf ein freies Feld @worker
+  [Sommer] Pflanze Reben, baue oder nimm einen Sommerbesucher --> @summer
+  [Winter] Ernte, keltere Wein oder erfülle einen Auftrag --> @winter
+  Sommeraktion @summer
+    Erhalte Karten, Geld oder pflanze eine Rebe @effect
+      Haben alle im Sommer gepasst? @winterStart
+        [Nein] Der nächste Spieler setzt einen Arbeiter --> @worker
+        [Ja] Der Winter beginnt --> @winter
+  Winteraktion @winter
+    Ernte ein Feld oder erfülle einen Weinauftrag @harvest
+      Addiere Siegpunkte --> @yearEnd
+  Beende das Jahr @yearEnd
+    Haben alle im Winter gepasst? @round
+      [Ja] Ernte, rücke auf der Aufwachleiste vor und starte das nächste Jahr --> @next
+      [Nein] Der nächste Spieler setzt einen Arbeiter --> @worker
+  Neues Jahr @next
+    Fünfundzwanzig Punkte oder mehr? @over
+      [Ja] Die höchste Punktzahl gewinnt --> @stop
+      [Nein] --> @worker
+  Spiel vorbei @stop
+    [Neues Spiel] --> @worker

@@ -1,0 +1,28 @@
+---
+title: "Boggle"
+slug: boggle-round
+format: outline
+start: shake
+theme: pandaqi
+direction: down
+players: 2-8
+time: 15
+complexity: light
+tags: partyspiel, wörter
+source: https://en.wikipedia.org/wiki/Boggle
+---
+
+Schüttle den Würfelbecher @shake
+  Starte den Drei-Minuten-Timer @timer
+    Schreibe Wörter aus benachbarten Buchstaben @find
+      Die Buchstaben müssen in Reihenfolge aneinanderliegen @rule
+        Kein Buchstabenwürfel zweimal in einem Wort @once --> @stop
+Die Zeit ist um @stop
+  Vergleicht die Listen @compare
+    Ein Wort auf zwei Listen? @duplicate
+      [Ja] Streicht es auf beiden --> @score
+      [Nein] Behaltet das Wort --> @score
+Werte die Wörter @score {note: "Drei oder vier Buchstaben geben 1. Fünf geben 2, sechs geben 3. Sieben geben 5, acht oder mehr geben 11."}
+  --> @next
+Runde vorbei @next
+  [Nächste Runde] --> @shake

@@ -1,5 +1,5 @@
 ---
-title: "Farkle: one turn"
+title: "Farkle"
 slug: farkle-turn
 format: outline
 start: roll
@@ -20,12 +20,12 @@ Roll the dice @roll
         [A five] 50 points --> @bank
         [Three of a kind] 1000 for ones, face value x100 otherwise --> @bank
         [A straight] 1500 points --> @bank
-  Bank or roll again? @bank
-    [Roll] Roll the remaining dice @reroll
-      No scoring dice? @bust
-        [Yes] You lose this turn's points --> @end
-        [No] --> @set
-    [Bank] Keep the points --> @end
+    Bank or roll again? @bank
+      [Roll] Roll the remaining dice @reroll
+        No scoring dice? @bust
+          [Yes] You lose this turn's points --> @end
+          [No] --> @set
+      [Bank] Keep the points --> @end
   End your turn @end
     Reached 10,000? @win
       [Yes] You win --> @stop

@@ -1,0 +1,29 @@
+---
+title: "Magnetmen"
+slug: magnetmen-turn
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, papel, quebra-cabeça
+source: https://pandaqi.com/magnetmen/
+---
+
+Escolha um quadrado não usado @pick
+  Risque-o e desenhe o ícone dele @collect
+    Verifique os ícones que você já tem @block
+      Uma cópia bloqueia vizinhos horizontais
+      Duas cópias bloqueiam vizinhos horizontais e verticais
+      Três ou mais bloqueiam todos os oito vizinhos --> @full
+  Seu inventário está cheio? @full
+    [Sim] Você não tem mais turnos --> @end
+    [Não] O próximo jogador escolhe --> @pick
+  Encerre seu turno @end
+    Ninguém pode se mover? @over
+      [Sim] Some os valores dos Magnetmen que você coletou --> @score
+      [Não] O próximo jogador escolhe --> @pick
+  Quem tem mais pontos vence @score
+    [Novo jogo] --> @pick

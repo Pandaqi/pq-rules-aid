@@ -1,0 +1,33 @@
+---
+title: "Dixit"
+slug: dixit-round
+format: outline
+start: teller
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: cartes, fête
+source: https://www.libellud.com/
+---
+
+Le conteur donne un indice @teller
+  Dis un mot, une phrase ou un son @clue
+    Chaque autre joueur ajoute une carte qui correspond @others
+      Mélange et révèle toutes les cartes @reveal
+        Les autres votent pour la carte du conteur @vote --> @score
+  Compte les votes @score
+    Carte du conteur trouvée par certains mais pas tous ? @normal
+      [Oui] Le conteur et les bons votants marquent 3 --> @bonus
+      [Non] Tous les autres marquent 2 et le conteur 0 --> @bonus
+    La carte d'un joueur reçoit des votes ? @bonus
+      [Oui] Ce joueur marque 1 par vote --> @next
+      [Non] --> @next
+  Commence la manche suivante @next
+    Nouveau conteur, redistribue jusqu'à six cartes @deal
+      Pioche vide ? @empty
+        [Oui] Le score le plus élevé gagne --> @end
+        [Non] --> @teller
+  Fin de partie @end
+    [Nouvelle partie] --> @teller

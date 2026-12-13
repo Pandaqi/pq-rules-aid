@@ -1,0 +1,32 @@
+---
+title: "Perudo"
+slug: perudo-round
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dobbelstenen, bluffen
+source: https://boardgamegeek.com/boardgame/45/perudo
+---
+
+Doe een bod of twijfel @bid
+  [Bod] Noem een aantal en een waarde --> @raise
+  [Twijfel] Betwist het laatste bod --> @reveal
+  Verhoog het bod @raise
+    Hoger aantal, of hetzelfde aantal en een hogere waarde @rule
+      Azen zijn wild tot iemand erop biedt @aces
+        De volgende speler biedt of twijfelt --> @bid
+  Draai alle dobbelstenen om @reveal
+    Tel de waarde, plus azen als ze wild zijn @count
+      Bod juist? @true
+        [Ja] De twijfelaar verliest een dobbelsteen --> @end
+        [Nee] De bieder verliest een dobbelsteen --> @end
+  Beëindig de ronde @end
+    Heeft nog maar één speler dobbelstenen? @over
+      [Ja] Die speler wint --> @stop
+      [Nee] Een nieuwe ronde begint --> @bid
+  Spel voorbij @stop
+    [Nieuw spel] --> @bid

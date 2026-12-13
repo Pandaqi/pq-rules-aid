@@ -209,9 +209,17 @@ export class Editor implements EditorHandle {
     return this.doc;
   }
 
+  private setTreeEditing(editing: boolean): void {
+    const tree = this.tree as unknown as { setEditing?: (value: boolean) => void };
+    tree.setEditing?.(editing);
+  }
+
   enable(): void {
     if (this.enabled || this.destroyed) return;
     this.enabled = true;
+    this.setTreeEditing(true);
+    const rawEdges = this.doc.edges.map((edge) => ({ ...edge, sequence: false }));
+    this.tree.setDoc({ ...this.doc, edges: rawEdges }, this.diagnostics);
     const draft = this.storage ? readDraft(storageOf(this.document), this.storageKey) : undefined;
     this.draftText = draft && draft.text.trim() && draft.text !== this.text ? draft.text : null;
     if (draft) this.savedAt = this.timeLabel(draft.savedAt);
@@ -233,6 +241,7 @@ export class Editor implements EditorHandle {
   disable(): void {
     if (!this.enabled) return;
     this.enabled = false;
+    this.setTreeEditing(false);
     this.cancelInline();
     this.cancelLink();
     this.edgePull = undefined;

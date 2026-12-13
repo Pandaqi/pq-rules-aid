@@ -1,0 +1,32 @@
+---
+title: "Werewolf"
+slug: werewolf-round
+format: outline
+start: night
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: light
+tags: deduzione, festa
+source: https://en.wikipedia.org/wiki/Mafia_(party_game)
+---
+
+Scende la notte @night
+  Segui il copione della notte @script
+    I lupi mannari si svegliano e scelgono una vittima @wolves
+    La veggente ispeziona un giocatore @seer
+      Tutti si svegliano --> @day
+  Discussione del giorno @day
+    Parlate per il tempo concordato @talk
+      Poi votate un giocatore @vote
+        Chi ha più voti è eliminato; in parità decide il narratore --> @check
+  Controlla il villaggio @check
+    Tutti i lupi mannari eliminati? @good
+      [Sì] Il villaggio vince --> @stop
+    I lupi mannari pari ai paesani? @evil
+      [Sì] I lupi mannari vincono --> @stop
+    Nessun vincitore? @next
+      [Sì] Scende di nuovo la notte --> @night
+  Fine della partita @stop
+    [Nuova partita] --> @night

@@ -1,0 +1,32 @@
+---
+title: "Cluedo"
+slug: cluedo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 45
+complexity: light
+tags: bord, deductie, familie
+source: https://www.hasbro.com/en-us/product/clue
+---
+
+Gooi en verplaats @roll
+  Een kamer binnen? @room
+    [Ja] Doe een suggestie in die kamer --> @suggest
+    [Nee] Beëindig je beurt --> @end
+  Doe een suggestie @suggest
+    Noem een verdachte en een wapen in deze kamer @name
+      Vraag elke speler om de beurt @ask
+        De eerste speler die een kaart kan tonen, toont er één @show
+          Streep die kaart af op je blad --> @end
+  Of doe een beschuldiging @accuse {note: "Je mag beschuldigen in plaats van te verplaatsen. Een valse beschuldiging beëindigt je spel."}
+    Noem de echte verdachte, het wapen en de kamer @truth
+      Klopt het? @correct
+        [Ja] Je wint --> @stop
+        [Nee] Je ligt uit het spel --> @stop
+  Beëindig je beurt @end
+    [Volgende speler] --> @roll
+  Einde spel @stop
+    [Nieuw spel] --> @roll

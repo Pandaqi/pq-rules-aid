@@ -1,0 +1,35 @@
+---
+title: "Skull"
+slug: skull-round
+format: outline
+start: place
+theme: pandaqi
+direction: down
+players: 3-6
+time: 20
+complexity: light
+tags: bluffen, feest
+source: https://boardgamegeek.com/boardgame/92415/skull
+---
+
+Leg één schijf gedekt neer @place
+  Iedereen legt ook één schijf neer @others
+    Het openingsbod begint @bid
+      Het hoogste bod wint het recht om om te draaien @flip
+        Draai zoveel schijven om, te beginnen bij je eigen stapel @attempt
+          Een schedel? @skull
+            [Ja] Je verliest een schijf --> @lose
+            [Nee] Alle schijven omgedraaid? @done
+              [Ja] Je wint de ronde --> @win
+              [Nee] Draai nog een schijf om --> @attempt
+  Win de ronde @win
+    Twee rondes gewonnen? @over
+      [Ja] Je wint het spel --> @stop
+      [Nee] Begin de volgende ronde --> @place
+  Verlies een schijf @lose
+    Kies een van je eigen schijven om weg te leggen @discard
+      Geen schijven meer? @out
+        [Ja] Je ligt eruit --> @stop
+        [Nee] Begin de volgende ronde --> @place
+  Spel voorbij @stop
+    [Nieuw spel] --> @place

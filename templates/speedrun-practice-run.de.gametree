@@ -1,0 +1,34 @@
+---
+title: "Speedrun-Training"
+slug: speedrun-practice-run
+format: outline
+start: route
+theme: pandaqi
+direction: down
+players: 1
+time: 30
+complexity: light
+tags: partyspiel, videospiel
+source: https://buddy.pandaqi.com/template/speedrun-practice/
+---
+
+Wähle eine Route und einen Split-Satz @route
+  Starte die Zeit @start
+    Spiele den ersten Abschnitt @section
+      Erreiche den Split @split
+        Vergleiche mit deinem besten Split --> @next
+  Nächster Abschnitt @next
+    Weitere Abschnitte? @more
+      [Ja] --> @section
+      [Nein] Stoppe die Zeit --> @finish
+  Lauf beendet @finish
+    Neue Bestzeit? @pb
+      [Ja] Speichere die Zeit --> @review
+      [Nein] Prüfe die langsamen Abschnitte --> @review
+  Analysiere den Lauf @review
+    Notiere die Verluste und setze zurück @reset
+      Noch ein Versuch? @again
+        [Ja] --> @route
+        [Nein] Höre für heute auf --> @stop
+  Session vorbei @stop
+    [Neue Session] --> @route

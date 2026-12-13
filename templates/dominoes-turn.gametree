@@ -1,5 +1,5 @@
 ---
-title: "Dominoes: one turn"
+title: "Dominoes"
 slug: dominoes-turn
 format: outline
 start: play
@@ -24,7 +24,7 @@ Play a matching tile @play
     Hand empty? @empty
       [Yes] You win the round --> @stop
       [No] The next player plays --> @play
-  Blocked game? @blocked
-    [Yes] Lowest pip count wins --> @stop
+    Blocked game? @blocked
+      [Yes] Lowest pip count wins --> @stop
   Game over @stop
     [New round] --> @play

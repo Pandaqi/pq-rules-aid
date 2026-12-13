@@ -1,0 +1,41 @@
+---
+title: "I Castelli della Borgogna"
+slug: castles-of-burgundy-turn
+format: outline
+start: die
+theme: pandaqi
+direction: down
+players: 2-4
+time: 90
+complexity: heavy
+tags: tabellone, dadi, strategia
+source: https://boardgamegeek.com/boardgame/84876/castles-of-burgundy
+---
+
+Usa uno dei tuoi due dadi @die
+  [Prendi una tessera] Prendi una tessera del deposito che corrisponde al dado --> @tile
+  [Colloca una tessera in mano] Collocala su un esagono corrispondente --> @place
+  [Vendi merci] Vendi tutte le merci di un tipo --> @ship
+  Prendi una tessera @tile
+    Aggiungila alla tua tenuta @estate
+      Collocala ora o tienila per dopo --> @after
+  Colloca una tessera @place
+    L'esagono deve corrispondere alla tessera @match
+      Risolvi il suo effetto --> @after
+  Vendi merci @ship
+    Prendi 1 argento e da 2 a 4 punti per tessera @bonus
+      Aggiungi i punti al tuo totale --> @after
+  Dopo la tua azione @after
+    Resta il secondo dado? @second
+      [Sì] Usalo --> @die
+      [No] Il giocatore successivo tira --> @next
+  Il giocatore successivo @next
+    Tutti i giocatori hanno usato entrambi i dadi? @round
+      [Sì] Svuota le merci e riempi i depositi --> @roundend
+      [No] --> @die
+  Fine del round @roundend
+    Ultimo round finito? @over
+      [Sì] Vince il punteggio più alto --> @stop
+      [No] --> @die
+  Fine partita @stop
+    [Nuova partita] --> @die

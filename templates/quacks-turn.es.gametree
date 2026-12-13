@@ -1,0 +1,35 @@
+---
+title: "Los charlatanes de Quedlinburg"
+slug: quacks-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: construcción de bolsa, riesgo
+source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
+---
+
+Roba un ingrediente de tu bolsa @draw
+  Suma su valor a tu caldero @cauldron
+    ¿El valor total supera siete? @boom
+      [sí] Tu poción explota; deja de robar --> @buy
+      [no] Guarda el ingrediente y elige otra vez --> @choice
+  ¿Robas otra vez? @choice
+    [sí] --> @draw
+    [no] Para y puntúa --> @buy
+  Compra ingredientes @buy
+    Gasta monedas en nuevas losetas @shop
+      Ponlas en tu bolsa para la siguiente ronda --> @end
+  Termina tu turno @end
+    ¿Todos los jugadores han preparado su poción? @round
+      [sí] Puntúa la ronda y revela la carta de la adivina --> @next
+      [no] El siguiente jugador roba --> @draw
+  Ronda terminada @next
+    ¿Habéis jugado la novena ronda? @over
+      [sí] Gana la puntuación más alta --> @stop
+      [no] --> @draw
+  Fin de la partida @stop
+    [Nueva partida] --> @draw

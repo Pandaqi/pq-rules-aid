@@ -1,5 +1,5 @@
 ---
-title: "Gloomhaven: one turn"
+title: "Gloomhaven"
 slug: gloomhaven-turn
 format: outline
 start: cards
@@ -20,7 +20,7 @@ Choose two cards and set initiative @cards
           Damage the target, or miss on a null --> @bottom
   Play the bottom action of the other card @bottom
     Or use the top action's alternative
-      End your turn --> @end
+      Monsters act next --> @monsters
   Monsters act on their initiative @monsters
     Move toward focus and attack @monster
       Take damage or lose a card to negate it --> @end

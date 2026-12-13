@@ -1,0 +1,41 @@
+---
+title: "Castles of Burgundy"
+slug: castles-of-burgundy-turn
+format: outline
+start: die
+theme: pandaqi
+direction: down
+players: 2-4
+time: 90
+complexity: heavy
+tags: bord, dobbelstenen, strategie
+source: https://boardgamegeek.com/boardgame/84876/castles-of-burgundy
+---
+
+Gebruik een van je twee dobbelstenen @die
+  [Pak een tegel] Pak een tegel uit het depot die bij de dobbelsteen past --> @tile
+  [Plaats een bewaarde tegel] Plaats hem op een passend hex --> @place
+  [Verkoop goederen] Verkoop alle goederen van één soort --> @ship
+  Pak een tegel @tile
+    Voeg hem toe aan je landgoed @estate
+      Plaats hem nu of bewaar hem voor later --> @after
+  Plaats een tegel @place
+    Het hex moet bij de tegel passen @match
+      Los het effect op --> @after
+  Verkoop goederen @ship
+    Pak 1 zilver en 2 tot 4 punten per tegel @bonus
+      Tel de punten bij je totaal op --> @after
+  Na je actie @after
+    Nog een dobbelsteen over? @second
+      [Ja] Gebruik hem --> @die
+      [Nee] De volgende speler gooit --> @next
+  De volgende speler @next
+    Hebben alle spelers beide dobbelstenen gebruikt? @round
+      [Ja] Wis de goederen en vul de depots --> @roundend
+      [Nee] --> @die
+  Einde van de ronde @roundend
+    Laatste ronde klaar? @over
+      [Ja] Hoogste score wint --> @stop
+      [Nee] --> @die
+  Einde spel @stop
+    [Nieuw spel] --> @die

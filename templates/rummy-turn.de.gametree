@@ -1,0 +1,30 @@
+---
+title: "Rummy"
+slug: rummy-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 40
+complexity: light
+tags: karten, familie
+source: https://buddy.pandaqi.com/template/rummy/
+---
+
+Ziehe eine Karte @draw
+  [Stapel] Ziehe vom Nachziehstapel --> @meld
+  [Ablage] Nimm die oberste Ablagekarte --> @meld
+  Du darfst Karten auslegen oder anlegen @meld
+    Ein Satz sind drei oder vier Karten gleichen Rangs @set
+    Eine Folge sind drei oder mehr Karten einer Farbe @run
+      Lege an eine bestehende Auslage an, wenn es passt --> @discard
+  Wirf eine Karte ab @discard
+    Hand leer? @empty
+      [Ja] Du gewinnst die Runde --> @score
+      [Nein] Der nächste Spieler zieht --> @draw
+  Werte die Runde @score
+    Alle addieren den Wert ihrer toten Karten @points
+      Wer zuerst 100 Punkte erreicht, verliert --> @over
+  Spiel vorbei @over
+    [Neues Spiel] --> @draw

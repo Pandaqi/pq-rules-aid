@@ -1,0 +1,28 @@
+---
+title: "Catan"
+slug: catan-turn
+format: outline
+start: turn
+theme: pandaqi
+direction: right
+players: 3-4
+time: 60-90
+complexity: medium
+tags: scambio, dadi, costruzione
+source: https://www.catan.com/board-games
+---
+
+Cosa vuoi fare per prima cosa? @turn
+  Tira i dadi @roll
+    Hai tirato un 7? @seven
+      [sì] Scarta, muovi il ladro, ruba --> @actions
+      [no] Produci risorse --> @actions
+Cosa vuoi fare ora? @actions {note: "Qualsiasi numero di azioni, in qualsiasi ordine. Una carta sviluppo per turno."}
+  Costruisci @build
+    Paga il costo e colloca --> @actions
+  Scambia @trade
+    Scambia carte con i giocatori o la banca --> @actions
+  Gioca una carta sviluppo @card
+    Risolvi la carta --> @actions
+  Termina il turno @end
+    [Giocatore successivo] --> @turn

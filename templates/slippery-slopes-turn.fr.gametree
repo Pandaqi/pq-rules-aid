@@ -1,0 +1,33 @@
+---
+title: "Slippery Slopes"
+slug: slippery-slopes-turn
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 2-10
+time: 20
+complexity: light
+tags: devinettes, pandaqi, fête
+source: https://pandaqi.com/slippery-slopes/
+---
+
+Pioche un mot secret @word
+  Remplace un ou plusieurs curseurs, jamais tous @sliders
+    Marque le rang de ton mot avec une carte placée sur le côté @mark
+      Démarre le minuteur @timer --> @show
+  Communique uniquement avec les curseurs @show
+    Chacun peut deviner ou poser des questions @guess
+      Correct ? @correct
+        [Oui] Marque 5 points --> @end
+        [Non] Continuez à deviner jusqu'à la fin du minuteur --> @guess
+  Termine le tour @end
+    Bonne réponse ? @scored
+      [Oui] Marque 5 points --> @next
+      [Non] Marque 0 point --> @next
+  Tour suivant @next
+    Dix manches jouées ? @score
+      [Oui] Additionnez les points de la table --> @stop
+      [Non] Le joueur suivant pioche un mot --> @word
+  Fin de partie @stop
+    [Nouvelle partie] --> @word

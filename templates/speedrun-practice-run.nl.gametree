@@ -1,0 +1,34 @@
+---
+title: "Speedrun Practice"
+slug: speedrun-practice-run
+format: outline
+start: route
+theme: pandaqi
+direction: down
+players: 1
+time: 30
+complexity: light
+tags: feest, videospel
+source: https://buddy.pandaqi.com/template/speedrun-practice/
+---
+
+Kies een route en een set splits @route
+  Start de timer @start
+    Speel het eerste deel @section
+      Bereik de split @split
+        Vergelijk met je beste split --> @next
+  Volgend deel @next
+    Meer delen? @more
+      [Ja] --> @section
+      [Nee] Stop de timer --> @finish
+  Run klaar @finish
+    Nieuw persoonlijk record? @pb
+      [Ja] Bewaar de tijd --> @review
+      [Nee] Bekijk de trage delen --> @review
+  Bespreek de run @review
+    Noteer de verliezen en reset @reset
+      Nog een poging? @again
+        [Ja] --> @route
+        [Nee] Stop voor vandaag --> @stop
+  Sessie voorbij @stop
+    [Nieuwe sessie] --> @route

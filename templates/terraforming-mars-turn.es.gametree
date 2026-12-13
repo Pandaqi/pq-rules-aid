@@ -1,0 +1,37 @@
+---
+title: "Terraforming Mars"
+slug: terraforming-mars-turn
+format: outline
+start: actions
+theme: pandaqi
+direction: down
+players: 1-5
+time: 120
+complexity: heavy
+tags: tablero, motor, estrategia
+source: https://fryxgames.se/product/terraforming-mars/
+---
+
+Realiza una o dos acciones @actions
+  [Jugar una carta] Paga y resuelve un proyecto --> @card
+  [Usar una carta azul] Ejecuta su acción --> @effect
+  [Reclamar un hito o un premio] Gasta recursos --> @end
+  [Pasar] Has terminado por esta generación --> @end
+  Resuelve el proyecto @card
+    Sube un parámetro global o construye en Marte @raise
+      La temperatura, el oxígeno o los océanos avanzan --> @end
+  Usa una carta azul @effect
+    Resuelve su acción, luego actúa otra vez o pasa --> @end
+  Termina tus acciones @end
+    ¿Todos los jugadores han pasado? @allpassed
+      [no] El siguiente jugador actúa --> @actions
+      [sí] --> @production
+  Fase de producción @production
+    Recolecta energía, plantas, acero, titanio y calor @produce
+      Convierte calor y plantas si puedes --> @over
+  Comprueba el planeta @over
+    ¿Los tres parámetros están al máximo? @win
+      [sí] Suma tu valor de terraformación y puntúa --> @score
+      [no] Empieza la siguiente generación --> @actions
+  Gana la puntuación más alta @score
+    [Nueva partida] --> @actions

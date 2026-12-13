@@ -1,0 +1,34 @@
+---
+title: "Bidding Blocks"
+slug: bidding-blocks-round
+format: outline
+start: deal
+theme: pandaqi
+direction: right
+players: 3-6
+time: 30
+complexity: medium
+tags: aste, prese, costruzione
+source: https://pandaqi.com/bidding-blocks/rules/
+---
+
+Distribuisci otto carte @deal
+  Dichiara o passa @bid {note: "Scrivi PUNTATA / CARTE: la tua previsione e quante carte avevi."}
+    [puntata] Di' quante sfide vincerai --> @play
+    [passa] Il giocatore successivo dichiara --> @bid
+  Gioca una sfida @play
+    [insieme] Tutti giocano a faccia in giù insieme --> @win
+    [in ordine] Gioca in ordine sopra l'ultima carta --> @win
+  Chi vince la sfida? @win
+    [numero più alto] Vince la carta corrispondente più alta --> @next
+    [ultima carta] Vince l'ultima carta giocata --> @next
+  Sfida successiva @next
+    Carte rimaste? @left
+      [sì] Il vincitore diventa il mazziere --> @play
+      [no] Segna il round --> @score
+  Segna il round @score
+    Hai indovinato la puntata? @match
+      [esatto] 100 punti, divisi per le tue carte --> @end
+      [fuori di uno] 50 punti, divisi per le tue carte --> @end
+      [peggio] Nessun punto --> @end
+  Termina il round @end

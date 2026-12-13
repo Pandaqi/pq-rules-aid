@@ -1,0 +1,35 @@
+---
+title: "Betrayal"
+slug: betrayal-turn
+format: outline
+start: explore
+theme: pandaqi
+direction: down
+players: 3-6
+time: 60
+complexity: medium
+tags: bord, rpg
+source: https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill
+---
+
+Beweeg tot je snelheid @explore
+  Verken een nieuwe kamer @room
+    Trek de kamertegel en leg hem neer @place
+      Gebeurtenis-, voorwerp- of voortekenkamer? @symbol
+        [Gebeurtenis of voorwerp] Trek die kaart en los hem op --> @haunt
+        [Voorteken] Trek het voorteken en doe een haunt-worp --> @haunt
+  Doe een haunt-worp @haunt
+    Zes dobbelstenen onder het aantal voortekens? @trigger
+      [Ja] De haunt begint --> @hauntstart
+      [Nee] De volgende speler verkent --> @explore
+  De haunt begint @hauntstart
+    De verrader leest het scenario voor @scenario
+      Iedereen neemt zijn nieuwe rol --> @play
+  Speel het scenario @play
+    Voltooien de helden hun doel? @heroes
+      [Ja] De helden winnen --> @end
+      [Nee] Voltooit de verrader zijn doel? @traitor
+        [Ja] De verrader wint --> @end
+        [Nee] Speel verder --> @play
+  Einde spel @end
+    [Nieuw spel] --> @explore

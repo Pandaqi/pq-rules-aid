@@ -1,0 +1,37 @@
+---
+title: "Monopoly"
+slug: monopoly-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 120
+complexity: medium
+tags: tabuleiro, dados, família
+source: https://www.hasbro.com/en-us/product/monopoly
+---
+
+Role os dados @roll
+  Mova essa quantidade de casas @move
+    Qual casa? @space
+      [Propriedade] Compre ou deixe para leilão --> @end
+      [Aluguel] Pague ao dono --> @pay
+      [Imposto] Pague ao banco --> @pay
+      [Carta] Compre Sorte ou Revés --> @card
+      [Vá para a prisão] Vá para lá e encerre o turno --> @end
+  Resolva a carta @card
+    Siga o texto da carta @follow
+      Encerre o turno --> @end
+  Pague o que deve @pay
+    Você pode pagar? @afford
+      [Sim] --> @end
+      [Não] --> @bankrupt
+  Encerre seu turno @end
+    Números iguais? @doubles {note: "Três números iguais seguidos mandam você para a prisão."}
+      [Sim] Role e mova de novo --> @roll
+      [Não] O próximo jogador rola --> @roll
+  Vá à falência @bankrupt
+    Você está fora; sua propriedade vai para o banco ou para um credor --> @stop
+  Último jogador de pé @stop
+    [Novo jogo] --> @roll

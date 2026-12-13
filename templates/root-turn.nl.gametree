@@ -1,0 +1,28 @@
+---
+title: "Root"
+slug: root-turn
+format: outline
+start: phase
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: heavy
+tags: asymmetrisch, bord, strategie
+source: https://boardgamegeek.com/boardgame/237182/root
+---
+
+Volg de beurtvolgorde van jouw factie @phase
+  Ochtendzang @birdsong
+    Verzamel grondstoffen of plaats stukken --> @daylight
+  Daglicht @daylight
+    Voer acties uit en maak voorwerpen @act
+      Elke actie heeft een eigen regel --> @evening
+  Avond @evening
+    Trek een kaart, leg af tot vijf en scoor --> @end
+  Beëindig je beurt @end
+    Heeft een andere factie 30 punten gehaald? @over
+      [Ja] Die factie wint --> @stop
+      [Nee] De volgende factie is aan de beurt --> @phase
+  Spel voorbij @stop
+    [Nieuw spel] --> @phase

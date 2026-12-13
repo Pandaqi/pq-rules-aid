@@ -1,0 +1,33 @@
+---
+title: "Just One"
+slug: just-one-round
+format: outline
+start: word
+theme: pandaqi
+direction: down
+players: 3-7
+time: 20
+complexity: light
+tags: festa, palavras
+source: https://boardgamegeek.com/boardgame/254640/just-one
+---
+
+O adivinhador fecha os olhos @word
+  Mostre uma palavra misteriosa aos outros @show
+    Todos escrevem uma palavra de dica @write
+      Compare as dicas em voz alta @compare
+        Duas dicas são iguais? @same
+          [Sim] Cancele as duas --> @guess
+          [Não] Mantenha a dica --> @guess
+  O adivinhador abre os olhos @guess
+    Adivinhe a palavra misteriosa uma vez @answer
+      Acertou? @correct
+        [Sim] Marque um ponto --> @end
+        [Não] Nenhum ponto nesta rodada --> @end
+  Encerre a rodada @end
+    Passe o adivinhador no sentido horário @rotate
+      Treze rodadas jogadas? @over
+        [Sim] A pontuação final são seus pontos --> @win
+        [Não] [Nova palavra] --> @word
+  Pontuação final @win
+    [Novo jogo] --> @word

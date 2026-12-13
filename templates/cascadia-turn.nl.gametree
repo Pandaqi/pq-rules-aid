@@ -1,0 +1,26 @@
+---
+title: "Cascadia"
+slug: cascadia-turn
+format: outline
+start: pair
+theme: pandaqi
+direction: down
+players: 1-4
+time: 45
+complexity: medium
+tags: bord, puzzel, strategie
+source: https://www.alderac.com/cascadia/
+---
+
+Pak een leefgebiedtegel en een wildteken @pair
+  Plaats de leefgebiedtegel @tile {note: "Hij moet een andere tegel raken. Het terrein hoeft niet te passen."}
+    Plaats het wildteken @wildlife
+      Geldig leefgebied voor dat dier? @legal
+        [Ja] Voeg het toe aan de tegel --> @end
+        [Nee] Leg het teken weg, of geef een natuurtoken uit --> @end
+  Beëindig je beurt @end
+    Is de zak leeg? @empty
+      [Ja] Scoor leefgebieden, dieren en bonussen --> @score
+      [Nee] De volgende speler kiest --> @pair
+  Hoogste score wint @score
+    [Nieuw spel] --> @pair

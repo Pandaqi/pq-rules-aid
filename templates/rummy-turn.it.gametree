@@ -1,0 +1,30 @@
+---
+title: "Rummy"
+slug: rummy-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 40
+complexity: light
+tags: carte, famiglia
+source: https://buddy.pandaqi.com/template/rummy/
+---
+
+Pesca una carta @draw
+  [Mazzo] Pesca dal mazzo --> @meld
+  [Scarti] Prendi l'ultimo scarto --> @meld
+  Puoi calare o aggiungere carte @meld
+    Un tris è di tre o quattro carte dello stesso valore @set
+    Una scala è di tre o più carte dello stesso seme @run
+      Aggiungi a una combinazione esistente se entra --> @discard
+  Scarta una carta @discard
+    Mano vuota? @empty
+      [Sì] Vinci il round --> @score
+      [No] Il prossimo giocatore pesca --> @draw
+  Punteggia il round @score
+    Ognuno somma il valore delle carte rimaste @points
+      Il primo giocatore a 100 punti perde --> @over
+  Fine della partita @over
+    [Nuova partita] --> @draw

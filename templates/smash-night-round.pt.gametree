@@ -1,0 +1,29 @@
+---
+title: "Smash Night"
+slug: smash-night-round
+format: outline
+start: setup
+theme: pandaqi
+direction: down
+players: 2-8
+time: 60
+complexity: light
+tags: festa, videogame
+source: https://buddy.pandaqi.com/template/smash-night/
+---
+
+Defina as regras e o palco @setup
+  [Stock] Todos recebem as vidas combinadas --> @match
+  [Tempo] Joguem os minutos combinados --> @match
+  [Chave] Defina a primeira dupla --> @match
+  Jogue a partida @match
+    Lute até acabarem as vidas ou o tempo @fight
+      Nocauteie os oponentes e mantenha suas vidas --> @result
+  Registre o resultado @result
+    O vencedor avança ou marca um ponto @points
+      Próxima partida? @next
+        [Sim] --> @setup
+        [Não] --> @final
+  Final @final
+    Quem tiver mais pontos ou vencer a chave leva a noite @stop
+    [Nova noite] --> @setup

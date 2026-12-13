@@ -1,0 +1,31 @@
+---
+title: "Backgammon"
+slug: backgammon-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: brett, würfel, duell
+source: https://buddy.pandaqi.com/template/backgammon/
+---
+
+Würfle zwei Würfel @roll
+  Pasch? @doubles
+    [Ja] Spiele jeden Würfel zweimal --> @move
+    [Nein] Spiele jeden Würfel einmal --> @move
+  Bewege einen Stein @move {note: "Nutze beide Würfel, wenn du kannst. Passt nur einer, spiele den höheren."}
+    [Freier Punkt] Ziehe dorthin --> @again
+    [Einzelstein] Schlage ihn und schicke ihn auf die Bar --> @bar
+    [Alle zu Hause] Trage einen Stein ab --> @again
+    [Blockiert] Spiele einen anderen Stein oder passe --> @again
+  Der geschlagene Stein kommt von der Bar zurück @bar
+    Ziehe ihn vor jedem anderen Zug zurück @enter
+      Nutze dann den Rest der Würfel --> @again
+  Weitere Züge? @again
+    [Ja] Nutze den nächsten Würfel --> @move
+    [Nein] Beende den Zug --> @end
+  Beende den Zug @end
+    [Nächster Spieler] --> @roll

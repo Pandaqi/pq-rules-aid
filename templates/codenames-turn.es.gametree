@@ -1,0 +1,31 @@
+---
+title: "Codenames"
+slug: codenames-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-8
+time: 20
+complexity: light
+tags: fiesta, palabras
+source: https://boardgamegeek.com/boardgame/178900/codenames
+---
+
+El jefe de espías da una pista @clue
+  Di una palabra y un número @say
+    El equipo puede adivinar hasta ese número más uno @guess
+      ¿Qué palabra? @word
+        [Nuestro agente] Cúbrela y adivina otra vez o para --> @again
+        [Transeúnte] Termina el turno --> @end
+        [Su agente] Termina el turno, se acercan a la victoria --> @end
+        [Asesino] El otro equipo gana --> @stop
+  ¿Seguir adivinando? @again
+    [Sí] --> @word
+    [No] Termina el turno --> @end
+  Termina el turno @end
+    ¿Están cubiertos todos nuestros agentes? @win
+      [Sí] Ganamos --> @stop
+      [No] El otro jefe de espías da una pista --> @clue
+  Fin de la partida @stop
+    [Nueva partida] --> @clue

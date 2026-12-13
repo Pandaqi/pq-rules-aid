@@ -1,0 +1,29 @@
+---
+title: "Smash Night"
+slug: smash-night-round
+format: outline
+start: setup
+theme: pandaqi
+direction: down
+players: 2-8
+time: 60
+complexity: light
+tags: feest, videospel
+source: https://buddy.pandaqi.com/template/smash-night/
+---
+
+Stel de regels en het podium in @setup
+  [Stock] Iedereen krijgt de afgesproken levens --> @match
+  [Tijd] Speel de afgesproken minuten --> @match
+  [Bracket] Zet het eerste paar klaar --> @match
+  Speel de wedstrijd @match
+    Vecht tot de levens of de tijd op zijn @fight
+      Maak je tegenstanders af en houd je eigen levens --> @result
+  Noteer de uitslag @result
+    De winnaar gaat door of scoort een punt @points
+      Volgende wedstrijd? @next
+        [Ja] --> @setup
+        [Nee] --> @final
+  Finale @final
+    De meeste punten of de bracketwinnaar pakt de avond @stop
+    [Nieuwe avond] --> @setup

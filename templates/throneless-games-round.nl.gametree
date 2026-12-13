@@ -1,0 +1,43 @@
+---
+title: "Throneless Games"
+slug: throneless-games-round
+format: outline
+start: game
+theme: pandaqi
+direction: down
+players: 4-10
+time: 20-30
+complexity: medium
+tags: kaart, deductie, pandaqi, feest
+source: https://pandaqi.com/throneless-games/
+---
+
+Kies een spel @game
+  [Kingseat] Geef een kaart aan je buur en stem --> @kingseat
+  [Smallseat] De Teller noemt één Dier --> @smallseat
+  [Queenseat] Houd de Queenseat als het stemmen eindigt --> @queenseat
+  [Kaizerseat] De Zoeker met de meeste stemmen wint --> @kaizerseat
+  Kingseat: geef één kaart @kingseat {note: "De winnende Prins scoort met elke passende Loyaliteit."}
+    De richting wisselt elke ronde @give
+      Iedereen stemt in het geheim @vote
+        De Prins met de meeste stemmen wint --> @actions
+  Kingseat: acties @actions
+    Winnende kaarten gaan naar de Teller @tell
+      Andere spelers gebruiken hun actie of wisselen van stoel en een handkaart --> @end
+  Smallseat @smallseat
+    De Teller begint zonder kaarten en noemt één Dier @call
+      Tel alleen de geheime kaarten in de hand van de Teller @count
+        Het meest voorkomende Dier wint @common
+          Is het het genoemde Dier, dan wint de Teller alleen @alone
+  Queenseat @queenseat
+    Wie op de Queenseat zit wanneer niemand kan stemmen, wint @seatwin
+      De winst vereist ook de juiste Loyaliteit --> @end
+  Kaizerseat @kaizerseat
+    De Zoeker met de meeste stemmen wint, en passende Loyaliteiten winnen ook @seekerwin
+      De winst vereist ook de juiste Loyaliteit --> @end
+  Ronde voorbij @end
+    Handen leeg? @over
+      [Ja] Controleer de winvoorwaarde van dat spel --> @stop
+      [Nee] De volgende speler stemt of handelt --> @vote
+  Spel voorbij @stop
+    [Nieuw spel] --> @game

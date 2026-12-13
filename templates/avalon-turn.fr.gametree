@@ -1,0 +1,38 @@
+---
+title: "Avalon"
+slug: avalon-turn
+format: outline
+start: leader
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: medium
+tags: déduction, fête, vote
+source: https://www.indieboardsandcards.com/
+---
+
+Le chef propose une équipe @leader
+  Discute de l'équipe @discuss
+    Vote pour approuver ou rejeter @vote
+      [Approuvée] L'équipe part en mission --> @mission
+      [Rejetée] Le chef suivant propose --> @leader
+  La mission se déroule en secret @mission
+    Combien de cartes Échec ? @fails
+      [Aucune] Le camp du Bien remporte la mission --> @good
+      [Un] Le camp du Mal gagne, sauf si la quatrième mission en exige deux --> @evil
+      [Deux ou plus] Le camp du Mal gagne --> @evil
+  Compte les missions @good
+    Trois missions du Bien ? @goodwin
+      [Oui] Le camp du Mal peut assassiner Merlin --> @assassin
+      [Non] Le chef suivant propose --> @leader
+  Compte les missions @evil
+    Trois missions du Mal ? @evilwin
+      [Oui] Le camp du Mal gagne immédiatement --> @end
+      [Non] Le chef suivant propose --> @leader
+  L'assassin nomme un joueur @assassin
+    Était-ce Merlin ? @merlin
+      [Oui] Le camp du Mal gagne --> @end
+      [Non] Le camp du Bien gagne --> @end
+  Fin de partie @end
+    [Nouvelle partie] --> @leader

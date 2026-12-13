@@ -1,0 +1,34 @@
+---
+title: "Scrabble"
+slug: scrabble-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: medium
+tags: palavras, família
+source: https://en.wikipedia.org/wiki/Scrabble
+---
+
+Jogue uma palavra com suas peças @play
+  Ela deve se conectar a uma palavra no tabuleiro @connect
+    Outro jogador a contesta? @challenge
+      [Sim] Confira o dicionário --> @check
+      [Não] Pontue a palavra --> @score
+  Confira o dicionário @check
+    A palavra é válida? @valid
+      [Sim] Quem contestou perde um turno --> @score
+      [Não] Você perde um turno e pega as peças de volta --> @end
+  Pontue a palavra @score
+    Some os valores das letras e os espaços bônus @points
+      Usou todas as sete peças? Some 50 --> @end
+  Termine seu turno @end
+    Compre até ter sete peças @draw
+      Saco vazio e um jogador usou todas as peças? @bag
+        [Sim] O jogo termina --> @final
+        [Não] O próximo jogador joga --> @play
+  Pontuações finais @final
+    Subtraia as peças que sobraram na mão @win
+      Quem tiver mais pontos vence --> @win

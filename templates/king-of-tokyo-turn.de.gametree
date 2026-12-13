@@ -1,0 +1,32 @@
+---
+title: "King of Tokyo"
+slug: king-of-tokyo-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: würfel, partyspiel
+source: https://www.ienjoygames.com/
+---
+
+Würfle sechs Würfel @roll
+  Behalte beliebige Würfel und würfle den Rest neu @reroll
+    Noch einmal würfeln? @again
+      [Ja] Würfle bis zu zweimal neu --> @reroll
+      [Nein] Führe die Würfel aus --> @resolve
+  Führe die Würfel aus @resolve
+    Krallen verursachen Schaden, Herzen heilen @claw
+    Zahlen geben Siegpunkte @points
+    Energie kauft Karten @energy --> @tokyo
+  In Tokio? @tokyo
+    [Ja] Krallen treffen alle anderen Spieler; du kannst nicht heilen --> @end
+    [Nein] Krallen treffen nur Tokyo; das Betreten von Tokyo beendet deinen Zug --> @end
+  Beende deinen Zug @end
+    Zwanzig Punkte oder letztes Monster? @win
+      [Ja] Du gewinnst --> @stop
+      [Nein] Der nächste Spieler würfelt --> @roll
+  Spiel vorbei @stop
+    [Neues Spiel] --> @roll

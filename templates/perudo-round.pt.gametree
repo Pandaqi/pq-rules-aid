@@ -1,0 +1,32 @@
+---
+title: "Perudo"
+slug: perudo-round
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dados, blefe
+source: https://boardgamegeek.com/boardgame/45/perudo
+---
+
+Faça um lance ou duvide @bid
+  [Lance] Diga uma quantidade e um valor de face --> @raise
+  [Dúvida] Conteste o último lance --> @reveal
+  Aumente o lance @raise
+    Quantidade maior, ou a mesma quantidade e um valor de face maior @rule
+      Os ases são curinga até alguém apostar neles @aces
+        O próximo jogador faz um lance ou duvida --> @bid
+  Revele todos os dados @reveal
+    Conte o valor de face, mais os ases se forem curinga @count
+      O lance era verdadeiro? @true
+        [Sim] Quem duvidou perde um dado --> @end
+        [Não] Quem apostou perde um dado --> @end
+  Termine a rodada @end
+    Só um jogador ainda tem dados? @over
+      [Sim] Esse jogador vence --> @stop
+      [Não] Começa uma nova rodada --> @bid
+  Fim de jogo @stop
+    [Novo jogo] --> @bid

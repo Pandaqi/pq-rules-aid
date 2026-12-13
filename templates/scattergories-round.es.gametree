@@ -1,0 +1,29 @@
+---
+title: "Scattergories"
+slug: scattergories-round
+format: outline
+start: letter
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: palabras, temporizador, fiesta
+source: https://www.hasbro.com/en-us/product/scattergories
+---
+
+Tira el dado de letras @letter
+  Pon en marcha el temporizador @timer
+    Escribe una respuesta por categoría @write
+      Todas las respuestas deben empezar por la letra @rule
+        Para cuando acabe el tiempo --> @compare
+  Compara las listas @compare
+    Tacha las respuestas que coincidan con otro jugador @duplicate
+      [Repetida] Esa respuesta no da puntos --> @score
+      [Única] Un punto si se acepta la respuesta --> @score
+  Puntúa la ronda @score
+    Un punto por respuesta única @points
+      Jugad tres rondas con las mismas categorías --> @end
+  Fin de la partida @end
+    Gana la puntuación total más alta @win
+      [Nueva partida] --> @letter

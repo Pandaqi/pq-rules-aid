@@ -101,6 +101,8 @@ export interface GraphEdge {
   labelPos?: number;
   /** Draw a short marker instead of the full path. The label names the target. */
   stub?: boolean;
+  /** A shortcut to a later step. The tree and walk mode hide it. */
+  sequence?: boolean;
   attrs?: Record<string, string>;
   line?: number;
 }

@@ -1,0 +1,33 @@
+---
+title: "The Game of Dilemmas"
+slug: the-game-of-dilemmas-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 3-6
+time: 30
+complexity: light
+tags: feest, stemmen, dilemma's
+source: https://pandaqi.com/the-game-of-dilemmas/rules/
+---
+
+Start een ronde @turn
+  Trek kaarten @draw
+    Pak een positieve en een negatieve kaart @hand
+      Bouw één dilemma uit je hand --> @reveal
+  Onthul de dilemma's @reveal
+    Stem met ja- en nee-fiches @vote
+      Tel de stemmen op @count
+        Is er een gelijkspel om de eerste plaats? @tie
+          [ja] De gelijke spelers delen de punten --> @score
+          [nee] De hoogste speler pakt de punten --> @score
+  Tel de ronde @score
+    Kreeg jouw dilemma de meeste stemmen? @most
+      [ja] Je scoort de ronde --> @next
+      [nee] Je scoort niets deze ronde --> @next
+  Start de volgende ronde @next
+    Vijf rondes gespeeld? @rounds
+      [ja] De hoogste score wint --> @end
+      [nee] --> @turn
+  Einde van het spel @end

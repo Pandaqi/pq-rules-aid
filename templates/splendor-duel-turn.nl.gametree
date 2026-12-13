@@ -1,0 +1,37 @@
+---
+title: "Splendor Duel"
+slug: splendor-duel-turn
+format: outline
+start: action
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: medium
+tags: kaart, duel, engine
+source: https://boardgamegeek.com/boardgame/363641/splendor-duel
+---
+
+Neem één actie @action
+  [Pak fiches] Pak maximaal drie fiches --> @tokens
+  [Koop een kaart] Betaal de kosten en neem de kaart --> @card
+  [Reserveer] Houd een kaart vast en pak een goud --> @reserve
+  Pak fiches @tokens
+    Het bord vult aan uit de zak @refill
+      Beëindig je beurt --> @end
+  Koop een kaart @card
+    De kaart geeft bonussen en punten @bonus
+      Een kroon of bonuskracht treedt in werking --> @end
+  Reserveer een kaart @reserve
+    De andere speler mag hem later kopen --> @end
+  Beëindig je beurt @end
+    Twintig punten? @points
+      [Ja] Je wint --> @stop
+    Tien kronen? @crowns
+      [Ja] Je wint --> @stop
+    Tien punten in één kleur? @colour
+      [Ja] Je wint --> @stop
+    Nog geen winnaar? @next
+      [Nee] De andere speler doet een actie --> @action
+  Spel voorbij @stop
+    [Nieuw spel] --> @action

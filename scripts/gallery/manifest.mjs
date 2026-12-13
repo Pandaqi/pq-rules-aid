@@ -203,12 +203,9 @@ export function buildManifest(directory = GALLERY_DIR) {
           title: variant.entry.title,
           description: variant.entry.description,
           tags: variant.entry.tags,
-          text: variant.text,
         };
       }
-      const entry = { ...record.entry, variants };
-      if (Object.keys(variants).length) entry.locales = ["en", ...Object.keys(variants)];
-      return entry;
+      return { ...record.entry, variants };
     })
     .sort((a, b) => a.title.localeCompare(b.title));
   return { records, entries, problems };

@@ -1,0 +1,31 @@
+---
+title: "Mario Kart Night"
+slug: mario-kart-night-round
+format: outline
+start: pick
+theme: pandaqi
+direction: down
+players: 2-8
+time: 60
+complexity: light
+tags: partyspiel, videospiel
+source: https://buddy.pandaqi.com/template/mario-kart-night/
+---
+
+Wähle die Engine und die Strecke @pick
+  Stelle die CC-Klasse und die Items ein @setup
+    Alle wählen einen Charakter und ein Kart @choose
+      Starte das Rennen --> @race
+  Rennen @race
+    Fahre jede Runde @lap
+      Nutze Items und nimm Abkürzungen @item
+        Überquere die Ziellinie --> @tally
+  Zähle die Ergebnisse @tally
+    Punkte gehen an die besten Platzierungen @points
+      Schreibe die Punkte auf den Zettel --> @next
+  Nächstes Rennen @next
+    Vier Rennen gefahren? @cup
+      [Ja] Addiere alle Rennpunkte --> @winner
+      [Nein] Wähle die nächste Strecke --> @pick
+  Pokalsieger @winner
+    [Neuer Pokal] --> @pick

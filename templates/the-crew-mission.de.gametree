@@ -1,0 +1,33 @@
+---
+title: "The Crew"
+slug: the-crew-mission
+format: outline
+start: lead
+theme: pandaqi
+direction: down
+players: 3-5
+time: 20
+complexity: medium
+tags: karten, kooperativ, stichspiel
+source: https://www.kosmos.de/
+---
+
+Der Kommandant führt den ersten Stich an @lead
+  Bediene die Farbe, wenn du kannst @follow
+    [Ja] Spiele eine Karte der angespielten Farbe --> @trick
+    [Nein] Spiele eine beliebige Karte --> @trick
+  Eine Kommunikation pro Spieler @talk
+    Lege eine Karte und einen Marker auf den Tisch @signal
+      Die Karte sagt, welche deiner Karten es ist --> @trick
+  Der Stich endet @trick
+    Höchster Trumpf oder höchste angespielte Farbe gewinnt @winner
+      Karten übrig? @cards
+        [Ja] Der Gewinner führt den nächsten Stich an --> @lead
+        [Nein] --> @task
+  Prüfe die Aufgaben @task
+    Hat der richtige Spieler jede Aufgabe gewonnen? @complete
+      [Ja] Die Mission ist geschafft --> @stop
+      [Nein] Die Mission scheitert und wird wiederholt --> @start
+  Wiederholen oder Mission wechseln @start
+    [Neue Mission] --> @lead
+  Mission gewonnen @stop

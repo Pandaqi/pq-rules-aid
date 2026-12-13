@@ -1,0 +1,30 @@
+---
+title: "The Luck Legends"
+slug: luck-legends-round
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-8
+time: 30
+complexity: light
+tags: würfel, pandaqi, strategie
+source: https://pandaqi.com/the-luck-legends/
+---
+
+Nimm die oberste Karte deines eigenen Würfelstapels @roll
+  Sieh sie heimlich an oder decke sie auf, wenn das Spiel es sagt @result
+    Führe das Ergebnis für dein Spiel aus @resolve
+      [Champions of Chance] Leere zuerst deine Hand --> @check
+      [A Little White Die] Halte die meisten Karten, wenn jemand keine mehr hat --> @check
+      [Lucky Lions] Erreiche 10 Punkte --> @check
+      [Tossing Tiger] Die meisten Karten, wenn jemand unter 2 fällt --> @check
+      [Folly & Fortune] Die meiste Gesundheit, wenn jede Hand leer ist --> @check
+      [Chaos Contract] Erreiche 6 Aufträge --> @check
+      [Deceptidice] Die meisten Karten, wenn jemand nur noch 3 hat --> @check
+  Prüfe das Ende @check
+    Spiel vorbei? @over
+      [Ja] Der Gewinner dieses Spiels steht fest --> @stop
+      [Nein] Der nächste Spieler ist am Zug --> @roll
+  Spiel vorbei @stop
+    [Neues Spiel] --> @roll

@@ -1,0 +1,29 @@
+---
+title: "Wavelength"
+slug: wavelength-round
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 3-12
+time: 30
+complexity: light
+tags: bluff, devinettes, fête
+source: https://www.wavelength.zone/
+---
+
+Le médium pioche une cible et un spectre @clue
+  Donne un indice @say
+    Ton équipe tourne le cadran vers la cible @dial
+      Plus c'est proche, plus ça marque : quatre au centre, deux au bord @score
+        L'autre équipe peut deviner --> @guess
+  L'autre équipe peut deviner à gauche ou à droite @guess
+    Le bon côté ? @side
+      [Oui] Elle marque un point bonus --> @check
+      [Non] Pas de bonus --> @check
+  Vérifie le score @check
+    La première équipe à dix ? @over
+      [Oui] Elle gagne --> @stop
+      [Non] L'autre équipe joue son tour --> @clue
+  Fin de partie @stop
+    [Nouvelle partie] --> @clue

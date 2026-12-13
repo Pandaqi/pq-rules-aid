@@ -1,5 +1,5 @@
 ---
-title: "King of Tokyo: one turn"
+title: "King of Tokyo"
 slug: king-of-tokyo-turn
 format: outline
 start: roll
@@ -20,7 +20,7 @@ Roll six dice @roll
   Resolve the dice @resolve
     Claws deal damage, hearts heal @claw
     Numbers score victory points @points
-    Energy buys cards @energy
+    Energy buys cards @energy --> @tokyo
   In Tokyo? @tokyo
     [Yes] Claws hit every other player; you cannot heal --> @end
     [No] Claws hit Tokyo only; entering Tokyo ends your turn --> @end

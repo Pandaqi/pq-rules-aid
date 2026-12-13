@@ -1,0 +1,41 @@
+---
+title: "Os Castelos da Borgonha"
+slug: castles-of-burgundy-turn
+format: outline
+start: die
+theme: pandaqi
+direction: down
+players: 2-4
+time: 90
+complexity: heavy
+tags: tabuleiro, dados, estratégia
+source: https://boardgamegeek.com/boardgame/84876/castles-of-burgundy
+---
+
+Use um dos seus dois dados @die
+  [Pegar uma peça] Pegue uma peça do depósito que combine com o dado --> @tile
+  [Colocar uma peça guardada] Coloque-a em um hexágono correspondente --> @place
+  [Vender mercadorias] Venda todas as mercadorias de um tipo --> @ship
+  Pegue uma peça @tile
+    Adicione-a à sua propriedade @estate
+      Coloque-a agora ou guarde-a para depois --> @after
+  Coloque uma peça @place
+    O hexágono precisa combinar com a peça @match
+      Resolva o efeito --> @after
+  Venda mercadorias @ship
+    Receba 1 prata e 2 a 4 pontos por peça @bonus
+      Some os pontos ao seu total --> @after
+  Depois da sua ação @after
+    Ainda resta o segundo dado? @second
+      [Sim] Use-o --> @die
+      [Não] O próximo jogador rola os dados --> @next
+  O próximo jogador @next
+    Todos os jogadores usaram os dois dados? @round
+      [Sim] Limpe as mercadorias e reabasteça os depósitos --> @roundend
+      [Não] --> @die
+  Fim da rodada @roundend
+    Última rodada concluída? @over
+      [Sim] Quem tem mais pontos vence --> @stop
+      [Não] --> @die
+  Fim de jogo @stop
+    [Novo jogo] --> @die

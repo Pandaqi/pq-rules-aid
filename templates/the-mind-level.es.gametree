@@ -1,0 +1,34 @@
+---
+title: "The Mind"
+slug: the-mind-level
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 20
+complexity: light
+tags: cartas, cooperativo
+source: https://www.pandasaurusgames.com/
+---
+
+Juega una carta o espera @play
+  No puedes hablar de tus cartas @rule
+    La carta más baja debe jugarse primero @order
+      ¿Es la carta jugada la más baja de todas las manos? @lowest
+        [sí] Se queda en la mesa --> @next
+        [no] Se pierde una vida --> @life
+  Siguiente carta @next
+    ¿Ha terminado el nivel? @level
+      [sí] Pasa al siguiente nivel --> @advance
+      [no] El siguiente jugador juega una carta --> @play
+  Pierde una vida @life
+    ¿No quedan vidas? @lost
+      [sí] El equipo pierde --> @stop
+      [no] Recuperaos y seguid jugando --> @next
+  Siguiente nivel @advance
+    ¿Habéis completado todos los niveles? @win
+      [sí] El equipo gana --> @stop
+      [no] Reparte el nuevo nivel y jugad --> @play
+  Fin de la partida @stop
+    [Nueva partida] --> @play

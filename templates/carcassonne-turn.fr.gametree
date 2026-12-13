@@ -1,0 +1,25 @@
+---
+title: "Carcassonne"
+slug: carcassonne-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-5
+time: 45
+complexity: light
+tags: tuiles, placement, routes
+source: https://www.zmangames.com/en/games/carcassonne/
+---
+
+Pioche une tuile @draw
+  Pose-la pour que chaque bord corresponde @place {note: "Si elle ne peut pas être posée, défausse-la et pioche-en une autre."}
+    Pose un meeple ? @meeple
+      [Oui] Revendique une route, une ville, un cloître ou un champ --> @score
+      [Non] Garde le meeple dans la réserve --> @score
+  Compte les éléments terminés @score
+    As-tu terminé un élément ? @complete
+      [Oui] Compte-le et reprends le meeple --> @end
+      [Non] Laisse le meeple en place --> @end
+  Termine ton tour @end
+    [Joueur suivant] --> @draw

@@ -1,0 +1,32 @@
+---
+title: "Cidades Perdidas"
+slug: lost-cities-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: cartas, duelo
+source: https://boardgamegeek.com/boardgame/50/lost-cities
+---
+
+Jogue ou descarte uma carta @play
+  [Jogar] Adicione uma carta a uma expedição --> @expedition
+  [Descartar] Coloque uma carta na pilha de descarte dela --> @draw
+  Adicione a uma expedição @expedition
+    As cartas precisam subir naquela cor @ascend
+      Uma carta de aposta precisa vir primeiro --> @draw
+  Compre uma carta @draw {note: "Não a carta que você acabou de descartar."}
+    [Baralho] Compre do baralho virado para baixo --> @end
+    [Descarte] Pegue a carta do topo de qualquer pilha de descarte --> @end
+  Encerre seu turno @end
+    O baralho acabou? @over
+      [Sim] Pontue cada expedição --> @score
+      [Não] O outro jogador joga --> @play
+  Pontue as expedições @score
+    Some as cartas, subtraia 20, some 20 por oito cartas, multiplique pelas apostas mais um @points
+      O maior total vence --> @winner
+  Fim de jogo @winner
+    [Nova rodada] --> @play

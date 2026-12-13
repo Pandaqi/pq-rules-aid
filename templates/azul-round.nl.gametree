@@ -1,0 +1,29 @@
+---
+title: "Azul"
+slug: azul-round
+format: outline
+start: turn
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: draften, tegels, patroon
+source: https://www.planbgames.com/en/azul
+---
+
+Pak tegels @turn
+  Kies een fabriek of het midden @pick
+    Neem alle tegels van één kleur @take {note: "De eerste keer uit het midden pakt ook de markeerder en kost 1 punt."}
+      Leg ze op één patroonrij @line
+        Is de rij vol? @full
+          [Ja] Hij scoort aan het einde van de ronde --> @round
+          [Nee] Extra tegels gaan naar het deksel --> @round
+  Alle fabrieken en het midden leeg? @round
+    [Ja] Scoor de muur --> @score
+    [Nee] De volgende speler pakt --> @turn
+  Scoor de muur @score
+    Verplaats één tegel van elke volle rij naar de muur @wall
+      Scoor elke voltooide rij, kolom en kleur --> @refill
+  Vul de fabrieken weer @refill
+    [Nieuwe ronde] --> @turn

@@ -1,0 +1,30 @@
+---
+title: "Rummy"
+slug: rummy-turn
+format: outline
+start: draw
+theme: pandaqi
+direction: down
+players: 2-6
+time: 40
+complexity: light
+tags: kaart, familie
+source: https://buddy.pandaqi.com/template/rummy/
+---
+
+Trek een kaart @draw
+  [Stapel] Trek van de stapel --> @meld
+  [Aflegstapel] Pak de bovenste aflegkaart --> @meld
+  Je mag kaarten neerleggen of aanleggen @meld
+    Een set is drie of vier kaarten van dezelfde waarde @set
+    Een reeks is drie of meer kaarten van dezelfde kleur @run
+      Leg aan op een bestaande combinatie als het past --> @discard
+  Leg één kaart af @discard
+    Hand leeg? @empty
+      [Ja] Je wint de ronde --> @score
+      [Nee] De volgende speler trekt --> @draw
+  Tel de ronde @score
+    Iedereen telt de waarde van zijn restkaarten @points
+      De eerste speler die 100 punten haalt, verliest --> @over
+  Spel voorbij @over
+    [Nieuw spel] --> @draw

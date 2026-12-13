@@ -1,0 +1,32 @@
+---
+title: "Perudo"
+slug: perudo-round
+format: outline
+start: bid
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dés, bluff
+source: https://boardgamegeek.com/boardgame/45/perudo
+---
+
+Fais une enchère ou doute @bid
+  [Enchérir] Annonce une quantité et une face --> @raise
+  [Douter] Conteste la dernière enchère --> @reveal
+  Monte l'enchère @raise
+    Plus de dés, ou autant de dés et une face plus haute @rule
+      Les as sont jokers tant que personne ne les annonce @aces
+        Le joueur suivant enchérit ou doute --> @bid
+  Révèle tous les dés @reveal
+    Compte la face, plus les as si jokers @count
+      L'enchère est vraie ? @true
+        [Oui] Celui qui doute perd un dé --> @end
+        [Non] Celui qui a enchéri perd un dé --> @end
+  Termine la manche @end
+    Un seul joueur a encore des dés ? @over
+      [Oui] Ce joueur gagne --> @stop
+      [Non] Une nouvelle manche commence --> @bid
+  Fin de partie @stop
+    [Nouvelle partie] --> @bid

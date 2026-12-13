@@ -1,0 +1,32 @@
+---
+title: "Les Cités Perdues"
+slug: lost-cities-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2
+time: 30
+complexity: light
+tags: cartes, duel
+source: https://boardgamegeek.com/boardgame/50/lost-cities
+---
+
+Joue ou défausse une carte @play
+  [Jouer] Ajoute une carte à une expédition --> @expedition
+  [Défausser] Pose une carte sur sa pile de défausse --> @draw
+  Ajoute à une expédition @expedition
+    Les cartes doivent monter dans cette couleur @ascend
+      Une carte de mise doit venir en premier --> @draw
+  Pioche une carte @draw {note: "Pas la carte que tu viens de défausser."}
+    [Pioche] Pioche dans la pile face cachée --> @end
+    [Défausse] Prends la carte du dessus d'une pile de défausse --> @end
+  Termine ton tour @end
+    Pioche vide ? @over
+      [Oui] Compte chaque expédition --> @score
+      [Non] L'autre joueur joue --> @play
+  Compte les expéditions @score
+    Additionne les cartes, soustrais 20, ajoute 20 pour huit cartes, multiplie par les mises plus un @points
+      Le total le plus élevé gagne --> @winner
+  Fin de partie @winner
+    [Nouvelle manche] --> @play

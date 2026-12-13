@@ -1,5 +1,5 @@
 ---
-title: "Lost Cities: one turn"
+title: "Lost Cities"
 slug: lost-cities-turn
 format: outline
 start: play
@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/50/lost-cities
 ---
 
 Play or discard one card @play
-  [Play] Add a card to one expedition
+  [Play] Add a card to one expedition --> @expedition
   [Discard] Put a card on its discard pile --> @draw
   Add to an expedition @expedition
     Cards must ascend in that colour @ascend

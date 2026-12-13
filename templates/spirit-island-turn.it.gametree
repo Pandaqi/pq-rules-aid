@@ -1,0 +1,31 @@
+---
+title: "Spirit Island"
+slug: spirit-island-turn
+format: outline
+start: growth
+theme: pandaqi
+direction: down
+players: 1-4
+time: 120
+complexity: heavy
+tags: cooperativo, strategia
+source: https://greaterthangames.com/product/spirit-island/
+---
+
+Fase degli spiriti: scegli un'opzione di crescita @growth
+  Ottieni energia, carte o presenza @gain
+    Metti presenza sull'isola @presence
+      Sblocca più energia e carte da giocare --> @powers
+  Scegli e paga le carte potere @powers
+    I poteri veloci si risolvono ora @fast
+      I poteri lenti aspettano la fase degli invasori --> @invaders
+  Fase degli invasori @invaders
+    Devasta, costruisci, poi esplora @invade
+      Difendi, distruggi o respingi gli invasori @defend
+        La corruzione si diffonde se la terra non è difesa --> @fear
+  Controlla la paura e la condizione di vittoria @fear
+    Tutte le città distrutte, o mazzo paura esaurito? @win
+      [Sì] Gli spiriti vincono --> @stop
+      [No] Inizia la prossima fase degli spiriti --> @growth
+  Fine della partita @stop
+    [Nuova partita] --> @growth

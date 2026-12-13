@@ -1,0 +1,33 @@
+---
+title: "The Crew"
+slug: the-crew-mission
+format: outline
+start: lead
+theme: pandaqi
+direction: down
+players: 3-5
+time: 20
+complexity: medium
+tags: cartas, cooperativo, bazas
+source: https://www.kosmos.de/
+---
+
+El comandante abre la primera baza @lead
+  Sigue el palo si puedes @follow
+    [sí] Juega una carta del palo de salida --> @trick
+    [no] Juega cualquier carta --> @trick
+  Una comunicación por jugador @talk
+    Pon una carta y una ficha en la mesa @signal
+      La carta indica cuál de las tuyas es --> @trick
+  La baza termina @trick
+    Gana el triunfo más alto, o la carta más alta del palo de salida @winner
+      ¿Quedan cartas? @cards
+        [sí] El ganador abre la siguiente baza --> @lead
+        [no] --> @task
+  Comprueba las tareas @task
+    ¿La persona adecuada gana cada tarea? @complete
+      [sí] La misión está completada --> @stop
+      [no] La misión falla y se reintenta --> @start
+  Reintenta o cambia de misión @start
+    [Nueva misión] --> @lead
+  Misión ganada @stop

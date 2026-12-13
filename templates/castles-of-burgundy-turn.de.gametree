@@ -1,0 +1,41 @@
+---
+title: "Castles of Burgundy"
+slug: castles-of-burgundy-turn
+format: outline
+start: die
+theme: pandaqi
+direction: down
+players: 2-4
+time: 90
+complexity: heavy
+tags: brett, würfel, strategie
+source: https://boardgamegeek.com/boardgame/84876/castles-of-burgundy
+---
+
+Nutze einen deiner beiden Würfel @die
+  [Plättchen nehmen] Nimm ein Lagerplättchen, das zum Würfel passt --> @tile
+  [Gehaltenes Plättchen legen] Lege es auf ein passendes Sechseck --> @place
+  [Waren verkaufen] Verkaufe alle Waren einer Sorte --> @ship
+  Nimm ein Plättchen @tile
+    Lege es in dein Anwesen @estate
+      Lege es jetzt oder behalte es für später --> @after
+  Lege ein Plättchen @place
+    Das Sechseck muss zum Plättchen passen @match
+      Führe seinen Effekt aus --> @after
+  Verkaufe Waren @ship
+    Nimm 1 Silber und 2 bis 4 Punkte pro Plättchen @bonus
+      Addiere die Punkte zu deinem Ergebnis --> @after
+  Nach deiner Aktion @after
+    Noch einen zweiten Würfel? @second
+      [Ja] Nutze ihn --> @die
+      [Nein] Der nächste Spieler würfelt --> @next
+  Der nächste Spieler @next
+    Haben alle Spieler beide Würfel genutzt? @round
+      [Ja] Räume die Waren ab und fülle die Lager auf --> @roundend
+      [Nein] --> @die
+  Ende der Runde @roundend
+    Letzte Runde beendet? @over
+      [Ja] Die höchste Punktzahl gewinnt --> @stop
+      [Nein] --> @die
+  Spiel vorbei @stop
+    [Neues Spiel] --> @die

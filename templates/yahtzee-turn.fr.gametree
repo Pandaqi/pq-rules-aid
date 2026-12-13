@@ -1,0 +1,33 @@
+---
+title: "Yahtzee"
+slug: yahtzee-turn
+format: outline
+start: roll
+theme: pandaqi
+direction: down
+players: 2-6
+time: 30
+complexity: light
+tags: dés, famille
+source: https://www.hasbro.com/en-us/product/yahtzee
+---
+
+Lance les cinq dés @roll
+  Garde des dés et relance @reroll
+    Relancer ? @again
+      [Oui] Jusqu'à deux relances de plus --> @reroll
+      [Non] Choisis une catégorie --> @score
+  Choisis une catégorie @score
+    Marque maintenant ou barre @pick
+      [Marquer] Écris la valeur dans une case libre --> @end
+      [Barrer] Écris zéro et bloque la case --> @end
+  Termine ton tour @end
+    Toutes les cases remplies ? @over
+      [Oui] Additionne les totaux --> @final
+      [Non] Le joueur suivant lance --> @roll
+  Score final @final
+    Section supérieure à 63 ou plus ? @bonus
+      [Oui] Ajoute le bonus de 35 points --> @winner
+      [Non] --> @winner
+  Le meilleur score gagne @winner
+    [Nouvelle partie] --> @roll

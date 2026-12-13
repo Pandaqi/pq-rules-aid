@@ -1,0 +1,28 @@
+---
+title: "Root"
+slug: root-turn
+format: outline
+start: phase
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: heavy
+tags: asimmetrico, tabellone, strategia
+source: https://boardgamegeek.com/boardgame/237182/root
+---
+
+Segui l'ordine di turno della tua fazione @phase
+  Canto degli uccelli @birdsong
+    Ottieni risorse o piazza pezzi --> @daylight
+  Luce del giorno @daylight
+    Fai azioni e produci @act
+      Ogni azione ha la sua regola --> @evening
+  Sera @evening
+    Pesca una carta, scarta fino a cinque e segna --> @end
+  Termina il tuo turno @end
+    Un'altra fazione ha raggiunto 30 punti? @over
+      [Sì] Quella fazione vince --> @stop
+      [No] La prossima fazione fa il suo turno --> @phase
+  Fine della partita @stop
+    [Nuova partita] --> @phase

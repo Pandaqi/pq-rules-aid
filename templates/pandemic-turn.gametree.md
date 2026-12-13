@@ -1,5 +1,5 @@
 ---
-title: "Pandemic: one turn"
+title: "Pandemic"
 slug: pandemic-turn
 format: headings
 start: turn
@@ -14,6 +14,7 @@ source: https://www.zmangames.com/en/games/pandemic/
 
 # turn: Take your turn
 ## actions: Do four actions
+--> @draw
 ### [move] move: Move
 #### Move to an adjacent city or play a card --> @actions
 ### [treat] treat: Treat disease

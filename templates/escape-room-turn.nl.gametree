@@ -1,0 +1,31 @@
+---
+title: "Escape Room"
+slug: escape-room-turn
+format: outline
+start: read
+theme: pandaqi
+direction: down
+players: 2-6
+time: 60
+complexity: medium
+tags: feest, realtime
+source: https://buddy.pandaqi.com/template/escape-room/
+---
+
+Lees de intro en de regels @read
+  Start de timer @timer
+    Doorzoek de kamer @search
+      Open een slot of kist @lock
+        Een code of sleutel gevonden? @found
+          [Ja] Open het en pak wat erin zit --> @puzzle
+          [Nee] Zoek ergens anders --> @search
+  Los de hoofdopdracht op @puzzle
+    Een hint nodig? @hint
+      [Ja] Pak een aanwijzing en krijg een tijdstraf --> @solve
+      [Nee] --> @solve
+  Voer het eindantwoord in @solve
+    Klopt het? @correct
+      [Ja] Ontsnap voor de timer afloopt --> @stop
+      [Nee] Blijf doorwerken --> @search
+  De tijd is om @stop
+    [Nieuwe kamer] --> @read

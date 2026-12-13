@@ -1,0 +1,29 @@
+---
+title: "Taboo"
+slug: taboo-turn
+format: outline
+start: clue
+theme: pandaqi
+direction: down
+players: 4-12
+time: 30
+complexity: light
+tags: timer, beurten, feest
+source: https://www.hasbro.com/en-us/product/taboo
+---
+
+Pak een kaart en start de timer @clue
+  Beschrijf het woord zonder de verboden woorden @describe
+    Je team raadt @guess
+      [Goed] Scoor één punt --> @next
+      [Pas] Sla de kaart over, geen punt --> @next
+      [Afgestraft] Leg de kaart weg, geen punt --> @next
+  Volgende kaart @next
+    Nog tijd? @time
+      [Ja] --> @clue
+      [Nee] Het andere team is aan de beurt --> @other
+  Beëindig de beurt @other
+    Tel de kaarten @score
+      Wie het eerst de doelscore haalt, wint --> @stop
+  Spel voorbij @stop
+    [Nieuw spel] --> @clue

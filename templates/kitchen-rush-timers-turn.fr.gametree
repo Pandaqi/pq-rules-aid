@@ -1,0 +1,34 @@
+---
+title: "Kitchen Rush"
+slug: kitchen-rush-timers-turn
+format: outline
+start: shift
+theme: pandaqi
+direction: down
+players: 2-4
+time: 45
+complexity: medium
+tags: minuteur, jetons
+source: https://buddy.pandaqi.com/template/kitchen-rush-timers/
+---
+
+Commence un service @shift
+  Retourne tes sabliers @timers
+    Place un ouvrier et fais une action @worker
+      Cuisine, lave ou approvisionne @action
+        Paie le sablier et les ingrédients de l'action --> @order
+  Termine une commande @order
+    Livre le plat et prends les pièces @deliver
+      Une commande est trop lente ? @late
+        [Oui] Perds la commande et ses pièces --> @end
+        [Non] --> @end
+  Termine le service @end
+    Les sabliers s'épuisent avant la fin des commandes ? @fail
+      [Oui] Le service échoue --> @next
+      [Non] Paie les salaires et compte le score --> @next
+  Service suivant @next
+    Dernier service terminé ? @final
+      [Oui] Le score le plus élevé gagne --> @stop
+      [Non] --> @shift
+  Fin de partie @stop
+    [Nouvelle partie] --> @shift

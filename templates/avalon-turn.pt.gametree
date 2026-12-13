@@ -1,0 +1,38 @@
+---
+title: "Avalon"
+slug: avalon-turn
+format: outline
+start: leader
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: medium
+tags: dedução, festa, votação
+source: https://www.indieboardsandcards.com/
+---
+
+O líder propõe uma equipe @leader
+  Discuta a equipe @discuss
+    Vote aprovar ou rejeitar @vote
+      [Aprovada] A equipe vai à missão --> @mission
+      [Rejeitada] O próximo líder propõe --> @leader
+  A missão acontece em segredo @mission
+    Quantas cartas de falha? @fails
+      [Nenhuma] O bem vence a missão --> @good
+      [Uma] O mal vence, a menos que a missão quatro precise de duas --> @evil
+      [Duas ou mais] O mal vence --> @evil
+  Conte as missões @good
+    Três missões do bem? @goodwin
+      [Sim] O mal pode assassinar Merlin --> @assassin
+      [Não] O próximo líder propõe --> @leader
+  Conte as missões @evil
+    Três missões do mal? @evilwin
+      [Sim] O mal vence na hora --> @end
+      [Não] O próximo líder propõe --> @leader
+  O assassino nomeia um jogador @assassin
+    Era Merlin? @merlin
+      [Sim] O mal vence --> @end
+      [Não] O bem vence --> @end
+  Fim de jogo @end
+    [Novo jogo] --> @leader

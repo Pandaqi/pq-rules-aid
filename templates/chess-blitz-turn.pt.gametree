@@ -1,0 +1,26 @@
+---
+title: "Xadrez"
+slug: chess-blitz-turn
+format: outline
+start: move
+theme: pandaqi
+direction: down
+players: 2
+time: 10-60
+complexity: heavy
+tags: tabuleiro, duelo
+source: https://www.fide.com/
+---
+
+Faça um movimento legal @move
+  Mova uma peça @piece
+    Deu xeque? @check
+      [Sim] O adversário precisa responder ao xeque --> @answer
+      [Não] O adversário joga --> @move
+  O rei está em xeque @answer
+    Mova o rei, bloqueie ou capture o atacante @out
+      Sem movimento legal? @mate
+        [Sim] Xeque-mate encerra o jogo --> @end
+        [Não] O adversário joga --> @move
+  Fim de jogo @end {note: "Rei afogado, repetição ou acordo é empate."}
+    [Novo jogo] --> @move

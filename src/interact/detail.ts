@@ -1,5 +1,5 @@
 import type { GraphDoc, GraphNode, NodeId } from "../model/types";
-import { incoming, nodeById, outgoing } from "../model/doc";
+import { incoming, nodeById, outgoing, visibleOutgoing } from "../model/doc";
 import type { Messages } from "../i18n/types";
 import { translate } from "../i18n/translate";
 import { iconPaths, isIconUrl, safeImageUrl } from "../render/icons";
@@ -134,7 +134,7 @@ export class DetailCard {
       }
     }
 
-    const outcomes = outgoing(doc, node.id);
+    const outcomes = visibleOutgoing(doc, node.id);
     if (outcomes.length) {
       const section = h(this.document, "section", "pq-detail-section");
       section.append(h(this.document, "h3", "pq-detail-subtitle", this.t("panel.outcomes")));
@@ -150,7 +150,7 @@ export class DetailCard {
         const targetLabel = nodeAriaLabel(
           this.messages,
           target,
-          outgoing(doc, target.id).length,
+          visibleOutgoing(doc, target.id).length,
         );
         // The visible edge label must be part of the accessible name.
         button.setAttribute(

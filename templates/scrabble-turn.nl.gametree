@@ -1,0 +1,34 @@
+---
+title: "Scrabble"
+slug: scrabble-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: medium
+tags: woorden, familie
+source: https://en.wikipedia.org/wiki/Scrabble
+---
+
+Leg een woord uit je rek @play
+  Het moet aansluiten op een woord op het bord @connect
+    Betwist een andere speler het? @challenge
+      [Ja] Controleer het woordenboek --> @check
+      [Nee] Tel het woord --> @score
+  Controleer het woordenboek @check
+    Is het geldig? @valid
+      [Ja] De uitdager verliest een beurt --> @score
+      [Nee] Je verliest een beurt en neemt de stenen terug --> @end
+  Tel het woord @score
+    Tel de letterwaarden en de bonusvakjes @points
+      Gebruik je alle zeven stenen? Tel 50 extra --> @end
+  Beëindig je beurt @end
+    Trek weer tot zeven stenen @draw
+      Zak leeg en heeft een speler alle stenen gebruikt? @bag
+        [Ja] Het spel eindigt --> @final
+        [Nee] De volgende speler speelt --> @play
+  Eindscore @final
+    Trek de stenen in je hand ervan af @win
+      De hoogste score wint --> @win

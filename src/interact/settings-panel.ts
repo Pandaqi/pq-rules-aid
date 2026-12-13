@@ -1,7 +1,7 @@
 import type { Direction, EdgeStyle } from "../model/types";
 import type { DetailLevel, LoopbackStyle } from "./types";
 import type { Messages } from "../i18n/types";
-import { translate } from "../i18n/translate";
+import { localeName, translate } from "../i18n/translate";
 import type { ViewSettings } from "./types";
 import { controlButton, h, uniqueId } from "./dom";
 
@@ -169,7 +169,7 @@ export class SettingsPanel {
         this.selectField(
           "locale",
           "settings.locale",
-          this.locales.map((value) => [value, this.t(`language.${value}`)]),
+          this.locales.map((value) => [value, localeName(value)]),
         ),
       );
     }
@@ -187,6 +187,7 @@ export class SettingsPanel {
   private themeOptions(): [string, string][] {
     const values: [string, string][] = [
       ["pandaqi", this.t("settings.theme.pandaqi")],
+      ["playful", this.t("settings.theme.playful")],
       ["neutral", this.t("settings.theme.neutral")],
     ];
     if (!values.some(([value]) => value === this.settings.theme)) {

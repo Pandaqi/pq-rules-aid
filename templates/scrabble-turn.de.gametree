@@ -1,0 +1,34 @@
+---
+title: "Scrabble"
+slug: scrabble-turn
+format: outline
+start: play
+theme: pandaqi
+direction: down
+players: 2-4
+time: 60
+complexity: medium
+tags: wörter, familie
+source: https://en.wikipedia.org/wiki/Scrabble
+---
+
+Lege ein Wort aus deiner Bank @play
+  Es muss an ein Wort auf dem Brett anschließen @connect
+    Bezweifelt ein anderer Spieler es? @challenge
+      [Ja] Prüfe das Wörterbuch --> @check
+      [Nein] Werte das Wort --> @score
+  Prüfe das Wörterbuch @check
+    Ist es gültig? @valid
+      [Ja] Der Zweifler setzt einen Zug aus --> @score
+      [Nein] Du setzt einen Zug aus und nimmst die Steine zurück --> @end
+  Werte das Wort @score
+    Addiere Buchstabenwerte und Bonusfelder @points
+      Alle sieben Steine verwendet? Addiere 50 --> @end
+  Beende deinen Zug @end
+    Ziehe wieder auf sieben Steine auf @draw
+      Beutel leer und ein Spieler hat alle Steine verbraucht? @bag
+        [Ja] Das Spiel endet --> @final
+        [Nein] Der nächste Spieler legt --> @play
+  Endpunktzahlen @final
+    Ziehe die Steine auf der Hand ab @win
+      Die höchste Punktzahl gewinnt --> @win

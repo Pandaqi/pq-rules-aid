@@ -1,0 +1,38 @@
+---
+title: "Avalon"
+slug: avalon-turn
+format: outline
+start: leader
+theme: pandaqi
+direction: down
+players: 5-10
+time: 30
+complexity: medium
+tags: deduzione, festa, voto
+source: https://www.indieboardsandcards.com/
+---
+
+Il capo propone una squadra @leader
+  Discuti la squadra @discuss
+    Vota approva o rifiuta @vote
+      [Approvata] La squadra va in missione --> @mission
+      [Rifiutata] Il capo successivo propone --> @leader
+  La missione si svolge in segreto @mission
+    Quante carte fallimento? @fails
+      [Nessuna] I buoni vincono la missione --> @good
+      [Una] I cattivi vincono, a meno che la quarta missione ne richieda due --> @evil
+      [Due o più] I cattivi vincono --> @evil
+  Conta le missioni @good
+    Tre missioni buone? @goodwin
+      [Sì] I cattivi possono assassinare Merlino --> @assassin
+      [No] Il capo successivo propone --> @leader
+  Conta le missioni @evil
+    Tre missioni cattive? @evilwin
+      [Sì] I cattivi vincono subito --> @end
+      [No] Il capo successivo propone --> @leader
+  L'assassino nomina un giocatore @assassin
+    Era Merlino? @merlin
+      [Sì] I cattivi vincono --> @end
+      [No] I buoni vincono --> @end
+  Fine partita @end
+    [Nuova partita] --> @leader

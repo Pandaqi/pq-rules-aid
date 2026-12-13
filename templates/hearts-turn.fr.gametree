@@ -1,0 +1,38 @@
+---
+title: "Hearts"
+slug: hearts-turn
+format: outline
+start: pass
+theme: pandaqi
+direction: down
+players: 3-6
+time: 45
+complexity: light
+tags: cartes, plis
+source: https://buddy.pandaqi.com/template/hearts/
+---
+
+Passe trois cartes @pass
+  Le joueur qui a le deux de trèfle entame @lead
+    Suis la couleur si tu peux @follow
+      [Oui] Joue un trèfle --> @trick
+      [Non] Joue n'importe quelle carte --> @trick
+    Le pli se termine @trick
+      La carte la plus haute de la couleur entamée gagne @win
+        Dernier pli ? @last
+          [Oui] Compte la manche --> @points
+          [Non] --> @broken
+        Les cœurs sont-ils cassés ? @broken
+          [Oui] Les cœurs et la dame de pique peuvent être entamés --> @lead
+          [Non] Entame une carte qui n'est pas un cœur --> @lead
+  Compte la manche @points
+    Chaque cœur vaut 1, la dame de pique 13 @score
+      Tu as fait un chelem ? @moon
+        [Oui] Tu marques 0, tous les autres 26 --> @next
+        [Non] Ajoute les points de tes cartes --> @next
+  Manche terminée @next
+    Quelqu'un a atteint 100 ? @end
+      [Oui] Le plus petit score gagne --> @stop
+      [Non] Distribue une nouvelle manche --> @pass
+  Fin de partie @stop
+    [Nouvelle partie] --> @pass

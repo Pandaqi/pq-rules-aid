@@ -1,5 +1,5 @@
 ---
-title: "Ticket to Ride: one turn"
+title: "Ticket to Ride"
 slug: ticket-to-ride-turn
 format: headings
 start: turn
