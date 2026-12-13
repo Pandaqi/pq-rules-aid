@@ -1,5 +1,3 @@
-}
-
 .meta-label {
   margin-inline-end: 0.3rem;
   color: var(--pq-text-muted);
@@ -279,14 +277,47 @@
   }
 }
 
-@media (max-width: 620px) {
-  main {
-    padding-block: var(--pq-space-4);
-  }
+/* ---- Related trees ----------------------------------------------------- */
 
-  .grid,
-  .syntax-grid {
+.related {
+  margin-block-start: var(--pq-space-4);
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pq-space-2);
+}
+
+.related-card {
+  display: grid;
+  gap: 0.2rem;
+  padding: var(--pq-space-3);
+  background: var(--pq-surface);
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-md);
+  color: var(--pq-text);
+  text-decoration: none;
+}
+
+.related-card:hover {
+  border-color: var(--pq-primary);
+  background: var(--pq-surface-2);
+}
+
+.related-title {
+  font-family: var(--pq-font-heading);
+  font-weight: 600;
+}
+
+.related-meta {
+  color: var(--pq-text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 620px) {
+  .related-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .filters {

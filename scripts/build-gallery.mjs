@@ -10,6 +10,7 @@ import { gzipSync } from "node:zlib";
 import { writeCss } from "./css.mjs";
 import { buildManifest, GALLERY_DIR } from "./gallery/manifest.mjs";
 import {
+  relatedFor,
   render404,
   renderGamePage,
   renderIndex,
@@ -125,6 +126,7 @@ entries.forEach((entry, index) => {
       source: record?.text ?? "",
       prev: entries[index - 1],
       next: entries[index + 1],
+      related: relatedFor(entries, entry),
     }),
   );
 });

@@ -13,6 +13,7 @@ import {
   type GameMeta,
 } from "./shared";
 import { currentTreeTheme, rememberTreeTheme } from "./theme";
+import { rememberVisit } from "./storage";
 
 // A full tree may be wider than the canvas. Keep the text readable and let
 // the reader pan, instead of shrinking it until the labels are too small.
@@ -34,6 +35,7 @@ export function mountGame(): void {
   if (!host || !source.trim()) return;
 
   const meta = readJSON<GameMeta>("pq-game-meta");
+  rememberVisit(meta?.slug ?? location.pathname.split("/").filter(Boolean)[0] ?? "");
   const texts: Record<string, string> = { en: source };
   const files: Record<string, string> = { ...(meta?.files ?? {}) };
   if (!files.en) files.en = meta?.file ?? "";
@@ -206,6 +208,12 @@ export function mountGame(): void {
     }
     const langNote = byId("pq-tree-lang-note");
     if (langNote) langNote.hidden = next === "en" || hasTranslation;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-related-slug]")) {
+      const related = meta?.related?.find((item) => item.slug === link.dataset.relatedSlug);
+      const relatedTitle = related?.titles[next] ?? related?.titles.en;
+      const label = link.querySelector<HTMLElement>(".related-title");
+      if (relatedTitle && label) label.textContent = relatedTitle;
+    }
     syncDetail();
     syncSource();
     setLabel(edit, t(next, stopEditing ? "game.done" : "game.edit"));

@@ -1,11 +1,24 @@
 import type { Direction, NodeId } from "../../model/types";
 import { getStart, nodeById } from "../../model/doc";
 import { isTextField } from "../dom";
-import { windowOf, clamp, ZOOM_MAX, ZOOM_MIN, type DiagramCore } from "./core";
+import {
+  windowOf,
+  clamp,
+  nearestInDirection,
+  ZOOM_MAX,
+  ZOOM_MIN,
+  type DiagramCore,
+} from "./core";
 import { activateNode, closeDetail, focusNode, select, setHover } from "./selection";
 import { applyViewport, centerOn, fit as fitViewport, zoomBy } from "./viewport";
 import { showNotice } from "./chrome";
-import { rotate, setSettingsOpen, toggleFullscreen } from "./actions";
+import {
+  rotate,
+  setHelpOpen,
+  setSearchOpen,
+  setSettingsOpen,
+  toggleFullscreen,
+} from "./actions";
 
 export function attachPointer(core: DiagramCore): void {
   const signal = core.abort.signal;
@@ -145,6 +158,8 @@ function onPointerUp(core: DiagramCore, event: PointerEvent): void {
 
 function onCanvasClick(core: DiagramCore, event: MouseEvent): void {
   if (core.suppressClick) return;
+  if (core.state.searchOpen) setSearchOpen(core, false);
+  if (core.state.helpOpen) setHelpOpen(core, false);
   const target = event.target as Element | null;
   if (target?.closest(".pq-detail, .pq-settings, .pq-walk, .pq-toolbar")) return;
   const node = target?.closest<SVGGElement>(".pq-node");
@@ -240,7 +255,13 @@ function onKeyDown(core: DiagramCore, event: KeyboardEvent): void {
   }
   if (target?.closest(".pq-toolbar")) return;
   if (event.key === "Escape") {
-    if (core.state.settingsOpen) {
+    if (core.state.helpOpen) {
+      setHelpOpen(core, false);
+      event.preventDefault();
+    } else if (core.state.searchOpen) {
+      setSearchOpen(core, false);
+      event.preventDefault();
+    } else if (core.state.settingsOpen) {
       setSettingsOpen(core, false);
       event.preventDefault();
     } else if (core.detail.isOpen) {
@@ -282,6 +303,16 @@ function onKeyDown(core: DiagramCore, event: KeyboardEvent): void {
       return;
     }
   }
+  if (event.key === "?") {
+    event.preventDefault();
+    setHelpOpen(core, true);
+    return;
+  }
+  if (event.key === "/") {
+    event.preventDefault();
+    setSearchOpen(core, true);
+    return;
+  }
   if (event.key === "r" || event.key === "R") {
     event.preventDefault();
     rotate(core);
@@ -307,7 +338,13 @@ function onKeyDown(core: DiagramCore, event: KeyboardEvent): void {
 function onGlobalKeyDown(core: DiagramCore, event: KeyboardEvent): void {
   if (event.defaultPrevented || event.key !== "Escape") return;
   if (isTextField(event.target)) return;
-  if (core.detail.isOpen) {
+  if (core.state.helpOpen) {
+    setHelpOpen(core, false);
+    event.preventDefault();
+  } else if (core.state.searchOpen) {
+    setSearchOpen(core, false);
+    event.preventDefault();
+  } else if (core.detail.isOpen) {
     closeDetail(core, true);
     event.preventDefault();
   } else if (core.state.selected && core.state.mode === "read") {
@@ -321,33 +358,6 @@ function onGlobalKeyDown(core: DiagramCore, event: KeyboardEvent): void {
 
 function navigate(core: DiagramCore, from: NodeId, direction: Direction): void {
   if (!core.layoutResult) return;
-  const boxes = core.layoutResult.boxes;
-  const current = boxes.get(from);
-  if (!current) return;
-  const bounds = core.layoutResult.bounds;
-  const center = (box: { x: number; y: number; w: number; h: number }) => ({
-    x: box.x + box.w / 2 - bounds.x,
-    y: box.y + box.h / 2 - bounds.y,
-  });
-  const origin = center(current);
-  const wanted = {
-    down: { x: 0, y: 1 },
-    up: { x: 0, y: -1 },
-    left: { x: -1, y: 0 },
-    right: { x: 1, y: 0 },
-  }[direction];
-  let best: { id: NodeId; score: number } | undefined;
-  for (const [id, box] of boxes) {
-    if (id === from) continue;
-    const point = center(box);
-    const dx = point.x - origin.x;
-    const dy = point.y - origin.y;
-    const length = Math.hypot(dx, dy);
-    if (!length) continue;
-    const dot = (dx * wanted.x + dy * wanted.y) / length;
-    if (dot < 0.5) continue;
-    const score = length + (1 - dot) * 120;
-    if (!best || score < best.score) best = { id, score };
-  }
-  if (best) focusNode(core, best.id);
+  const next = nearestInDirection(core.layoutResult, from, direction);
+  if (next) focusNode(core, next);
 }

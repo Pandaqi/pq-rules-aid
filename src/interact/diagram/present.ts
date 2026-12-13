@@ -2,10 +2,11 @@ import { getStart, visibleOutgoing } from "../../model/doc";
 import { LAYOUT_DEFAULTS, layout as runLayout } from "../../layout";
 import type { LayoutOptions, TextStyle } from "../../layout/contract";
 import { render as renderSvg } from "../../render";
-import type { Mode } from "../types";
+import type { Mode, ViewKind } from "../types";
+import { escapeSelector } from "../dom";
 import { applySettingsAttributes, settingsKey } from "./settings";
 import {
-  cssEscape,
+  closePanels,
   definedValues,
   emit,
   FIT_MIN,
@@ -39,10 +40,12 @@ export function applyDoc(core: DiagramCore, withEvent: boolean, mode: Mode = "re
   core.detail.close();
   core.walkBar.hide();
   core.toolbar?.setPlaying(false);
+  closePanels(core);
   core.element.setAttribute("data-start", getStart(core.doc)?.id ?? "");
   if (!getStart(core.doc)) core.element.removeAttribute("data-start");
   core.title = undefined;
   updateHostLabel(core);
+  core.search.setDoc(core.doc);
   draw(core, true);
   if (withEvent) emit(core, "change", { doc: core.doc, diagnostics: core.diagnostics });
 }
@@ -149,6 +152,7 @@ export function draw(core: DiagramCore, fitAfter: boolean): void {
     core.layoutResult = undefined;
     showEmpty(core);
     syncOutline(core);
+    syncView(core);
     renderState(core);
     renderDiagnostics(core);
     return;
@@ -193,6 +197,7 @@ export function draw(core: DiagramCore, fitAfter: boolean): void {
   syncSvgSize(core);
   updateSvgA11y(core);
   syncOutline(core);
+  syncView(core);
   renderDiagnostics(core);
   renderState(core);
   if (fitAfter) {
@@ -273,6 +278,14 @@ export function renderState(core: DiagramCore): void {
   }
 }
 
+export function setView(core: DiagramCore, view: ViewKind): void {
+  if (core.state.view === view) return;
+  core.state.view = view;
+  syncView(core);
+  renderState(core);
+  focusCurrentView(core);
+}
+
 export function syncView(core: DiagramCore): void {
   core.element.dataset.view = core.state.view;
   const list = core.state.view === "list";
@@ -289,7 +302,7 @@ export function focusCurrentView(core: DiagramCore): void {
     if (core.state.view === "list") {
       const row = id
         ? core.outline?.querySelector<HTMLElement>(
-            `[data-node-id="${cssEscape(id)}"]`,
+            `[data-node-id="${escapeSelector(id)}"]`,
           )
         : undefined;
       row?.focus();

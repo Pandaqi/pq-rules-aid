@@ -55,6 +55,8 @@ export const TOOLBAR_ICONS: Record<string, string[]> = {
   restart: ["M4 12 A8 8 0 1 0 7 6", "M4 4 V9 H9"],
   check: ["M4 12 L9 17 L20 6"],
   link: ["M10 13 A4 4 0 0 0 16 13 L19 10 A4 4 0 0 0 13 4 L11 6", "M14 11 A4 4 0 0 0 8 11 L5 14 A4 4 0 0 0 11 20 L13 18"],
+  search: ["M10 4 A6 6 0 1 0 10 16 A6 6 0 1 0 10 4", "M14.5 14.5 L21 21"],
+  help: ["M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3", "M9.5 9 A2.5 2.5 0 0 1 12 6.5 C13.7 6.5 15 7.7 15 9.2 C15 11 12 11.6 12 14", "M12 17 H12.01"],
 };
 
 export function controlButton(

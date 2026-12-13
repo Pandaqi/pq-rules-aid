@@ -1,116 +1,24 @@
-import { isDirection, isEdgeStyle } from "../../model/types";
-import { getStart } from "../../model/doc";
-import { briefDoc, isLargeTree } from "../../model/brief";
-import { LAYOUT_DEFAULTS } from "../../layout";
-import type { LayoutOptions } from "../../layout/contract";
-import { normalizeLocale } from "../../i18n/direction";
-import type { MotionPreference, ResolvedMotion, ViewSettings } from "../types";
+import { isDirection, isEdgeStyle } from "../../../model/types";
+import { getStart } from "../../../model/doc";
+import { isLargeTree } from "../../../model/brief";
+import type { ViewSettings } from "../../types";
 import {
   applyHostLanguage,
   clamp,
-  emit,
   hashDoc,
   localeFor,
   NUMBER_TOKENS,
+  resolveMotion,
+  resolveTheme,
   windowOf,
   type DiagramCore,
   type NumberSetting,
-} from "./core";
-import { draw } from "./present";
-
-/**
- * The theme name goes to `data-theme` as written. `pandaqi` and `neutral`
- * ship in the stylesheet; a host can add its own block for any other name,
- * and an unthemed name still gets the neutral tokens from `.pq-tree`.
- */
-export function resolveTheme(theme: string): string {
-  return theme.trim() || "neutral";
-}
-
-export function resolveMotion(core: DiagramCore, motion: MotionPreference): ResolvedMotion {
-  if (motion === "full" || motion === "reduced" || motion === "none") return motion;
-  try {
-    return windowOf(core).matchMedia?.("(prefers-reduced-motion: reduce)").matches
-      ? "reduced"
-      : "full";
-  } catch {
-    return "full";
-  }
-}
-
-export function token(core: DiagramCore, name: string): string {
-  const view = core.document.defaultView;
-  if (!view) return "";
-  try {
-    return view.getComputedStyle(core.element).getPropertyValue(name).trim();
-  } catch {
-    return "";
-  }
-}
-
-export function initialSettings(core: DiagramCore): ViewSettings {
-  const meta = core.doc.meta;
-  const defaults = core.preset?.defaults;
-  const theme = core.options.theme ?? meta.theme ?? defaults?.theme ?? "pandaqi";
-  const directionValue =
-    core.options.direction ?? meta.direction ?? defaults?.direction ?? "down";
-  const fromMeta = meta.edgeStyle;
-  const edgeValue =
-    core.options.edgeStyle ??
-    (isEdgeStyle(fromMeta) ? fromMeta : undefined) ??
-    defaults?.edgeStyle ??
-    LAYOUT_DEFAULTS.edgeStyle;
-  const motion =
-    core.options.motion ??
-    (meta.motion as MotionPreference | undefined) ??
-    defaults?.motion ??
-    "auto";
-  const numeric = (name: string, fallback: number): number => {
-    const raw = token(core, name);
-    const value = parseFloat(raw);
-    return Number.isFinite(value) ? value : fallback;
-  };
-  return {
-    theme: resolveTheme(theme),
-    direction: isDirection(directionValue) ? directionValue : "down",
-    fontSize:
-      core.options.layout?.fontSize ??
-      defaults?.fontSize ??
-      numeric("--pq-tree-font-size", LAYOUT_DEFAULTS.fontSize),
-    maxNodeWidth:
-      core.options.layout?.maxNodeWidth ??
-      defaults?.maxNodeWidth ??
-      numeric("--pq-tree-max-node-width", LAYOUT_DEFAULTS.maxNodeWidth),
-    rankGap:
-      core.options.layout?.rankGap ??
-      defaults?.rankGap ??
-      numeric("--pq-tree-rank-gap", LAYOUT_DEFAULTS.rankGap),
-    siblingGap:
-      core.options.layout?.siblingGap ??
-      defaults?.siblingGap ??
-      numeric("--pq-tree-sibling-gap", LAYOUT_DEFAULTS.siblingGap),
-    padding:
-      core.options.layout?.padding ??
-      defaults?.padding ??
-      numeric("--pq-tree-padding", LAYOUT_DEFAULTS.padding),
-    edgeStyle: isEdgeStyle(edgeValue) ? edgeValue : "curve",
-    motion: motion === "full" || motion === "reduced" || motion === "none" ? motion : "auto",
-    locale: core.messages.locale,
-    detail: core.options.brief ? "brief" : "full",
-    loopbacks:
-      core.options.loopbacks ??
-      (meta.loopbacks === "full"
-        ? "full"
-        : meta.loopbacks === "auto"
-          ? "auto"
-          : (core.options.preset?.defaults?.loopbacks ?? "full")),
-  };
-}
+} from "../core";
 
 export function sanitize(core: DiagramCore, settings: ViewSettings): ViewSettings {
   const direction = isDirection(settings.direction) ? settings.direction : "down";
   const edgeStyle = isEdgeStyle(settings.edgeStyle) ? settings.edgeStyle : "curve";
-  const motion: MotionPreference =
+  const motion: ViewSettings["motion"] =
     settings.motion === "full" ||
     settings.motion === "reduced" ||
     settings.motion === "none" ||
@@ -154,79 +62,6 @@ export function applySettingsAttributes(core: DiagramCore): void {
   core.state.motion = resolveMotion(core, core.settings.motion);
   core.toolbar?.setSettingsVisible(core.settingsVisible);
   applyHostLanguage(core);
-}
-
-export function setSettings(core: DiagramCore, patch: Partial<ViewSettings>): void {
-  for (const key of Object.keys(patch) as (keyof ViewSettings)[]) {
-    core.explicitSettings.add(key);
-  }
-  const next = sanitize(core, { ...core.settings, ...patch });
-  const localeChanged = next.locale !== core.settings.locale;
-  const directionChanged = next.direction !== core.settings.direction;
-  const detailChanged = next.detail !== core.settings.detail;
-  core.settings = next;
-  if (detailChanged) {
-    core.doc = next.detail === "brief" ? briefDoc(core.fullDoc) : core.fullDoc;
-    core.state.selected = null;
-    core.state.path = [];
-    core.state.walk = null;
-    core.state.mode = "read";
-    core.modeRequest = "read";
-    core.detail.close();
-    core.walkBar.hide();
-    core.toolbar?.setPlaying(false);
-  }
-  for (const key of Object.keys(patch) as (keyof ViewSettings)[]) {
-    if (key in NUMBER_TOKENS) {
-      const numeric = key as NumberSetting;
-      writeNumeric(core, numeric, next[numeric]);
-    }
-  }
-  applySettingsAttributes(core);
-  if (localeChanged) {
-    core.hooks.reloadMessages();
-    core.hooks.onLocaleChange(core.settings.locale);
-  }
-  core.settingsPanel.setValues(core.settings);
-  // Rotating always fits; other setting changes keep a manual zoom.
-  draw(core, directionChanged || !core.state.userZoomed);
-  persist(core);
-  emit(core, "settings", { settings: getSettings(core) });
-}
-
-export function resetSettings(core: DiagramCore): void {
-  for (const key of core.inlineSettings) {
-    core.element.style.removeProperty(NUMBER_TOKENS[key]);
-  }
-  core.inlineSettings.clear();
-  const previousLocale = core.settings.locale;
-  core.settings = { ...core.defaults };
-  core.explicitSettings.clear();
-  core.doc = core.fullDoc;
-  applyDocMeta(core);
-  core.doc = core.settings.detail === "brief" ? briefDoc(core.fullDoc) : core.fullDoc;
-  applySettingsAttributes(core);
-  core.hooks.reloadMessages();
-  if (normalizeLocale(previousLocale) !== normalizeLocale(core.settings.locale)) {
-    core.hooks.onLocaleChange(core.settings.locale);
-  }
-  core.settingsPanel.setValues(core.settings);
-  draw(core, true);
-  clearPersisted(core);
-  emit(core, "settings", { settings: getSettings(core) });
-}
-
-export function setLayoutOptions(
-  core: DiagramCore,
-  patch: Partial<LayoutOptions>,
-): void {
-  core.layoutOptions = { ...core.layoutOptions, ...patch };
-  draw(core, !core.state.userZoomed);
-  emit(core, "settings", { settings: getSettings(core) });
-}
-
-export function getSettings(core: DiagramCore): ViewSettings {
-  return { ...core.settings };
 }
 
 /** Adopt the front matter display hints until the host or the reader changes one. */
@@ -274,6 +109,10 @@ export function applyDocMeta(core: DiagramCore): void {
   core.settings = sanitize(core, { ...core.settings, ...patch });
   if (localeChanged) core.hooks.reloadMessages();
   core.settingsPanel.setValues(core.settings);
+}
+
+export function getSettings(core: DiagramCore): ViewSettings {
+  return { ...core.settings };
 }
 
 export function settingsKey(core: DiagramCore): string {

@@ -138,6 +138,8 @@ export interface InteractionState {
   locale: string;
   motion: ResolvedMotion;
   settingsOpen: boolean;
+  searchOpen: boolean;
+  helpOpen: boolean;
 }
 
 export interface DiagramChange {

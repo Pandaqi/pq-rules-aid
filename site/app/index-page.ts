@@ -11,6 +11,7 @@ import {
   type GalleryGame,
 } from "./shared";
 import { watchPreviews } from "./preview";
+import { readFavorites, toggleFavorite } from "./storage";
 
 interface FilterState {
   q: string;
@@ -57,10 +58,12 @@ function matches(game: GalleryGame, filters: FilterState): boolean {
   return true;
 }
 
-function cardElement(game: GalleryGame): HTMLElement {
+function cardElement(game: GalleryGame, favorites: Set<string>): HTMLElement {
   const article = document.createElement("article");
   article.className = "card";
   article.dataset.slug = game.slug;
+  const favorite = favorites.has(game.slug);
+  article.classList.toggle("is-favorite", favorite);
 
   const link = document.createElement("a");
   link.className = "card-link";
@@ -102,7 +105,16 @@ function cardElement(game: GalleryGame): HTMLElement {
   body.append(cta);
 
   link.append(preview, body);
-  article.append(link);
+  const star = document.createElement("button");
+  star.type = "button";
+  star.className = "card-favorite";
+  star.dataset.favorite = game.slug;
+  star.setAttribute("aria-pressed", String(favorite));
+  const label = t(currentLang(), favorite ? "card.unfavorite" : "card.favorite");
+  star.setAttribute("aria-label", label);
+  star.title = label;
+  star.textContent = "★";
+  article.append(link, star);
   return article;
 }
 
@@ -167,6 +179,8 @@ export function initIndex(): void {
   const complexity = byId<HTMLSelectElement>("filter-complexity");
   const tagBox = byId("tag-filter");
   const random = byId<HTMLButtonElement>("random-tree");
+  const favoritesToggle = byId<HTMLButtonElement>("filter-favorites");
+  const favoritesCount = byId("favorites-count");
   const count = byId("result-count");
   const empty = byId("gallery-empty");
   const form = byId<HTMLFormElement>("gallery-filters");
@@ -174,6 +188,8 @@ export function initIndex(): void {
   let selectedTags: string[] = [];
   let showAllTags = false;
   let visibleGames: GalleryGame[] = [];
+  let favorites = readFavorites();
+  let favoritesOnly = false;
 
   const readFilters = (): FilterState => ({
     q: search?.value ?? "",
@@ -201,6 +217,7 @@ export function initIndex(): void {
     const focused = document.activeElement as HTMLElement | null;
     const focusedTag = focused?.dataset.tag;
     const focusedMore = focused?.dataset.more === "tags";
+    const focusedFavorite = focused?.dataset.favorite;
     if (tagBox) drawTags(tagBox, tagOptions(localizedGames), filters.tags, showAllTags);
     if (tagBox && focusedTag) {
       const next = [...tagBox.children].find(
@@ -210,8 +227,23 @@ export function initIndex(): void {
     } else if (tagBox && focusedMore) {
       tagBox.querySelector<HTMLElement>("[data-more='tags']")?.focus();
     }
-    visibleGames = localizedGames.filter((game) => matches(game, filters));
-    grid.replaceChildren(...visibleGames.map(cardElement));
+    const favoriteSet = new Set(favorites);
+    const knownFavorites = localizedGames.filter((game) => favoriteSet.has(game.slug));
+    if (favoritesToggle) {
+      favoritesToggle.setAttribute("aria-pressed", String(favoritesOnly));
+      favoritesToggle.classList.toggle("is-active", favoritesOnly);
+    }
+    if (favoritesCount) {
+      favoritesCount.textContent = String(knownFavorites.length);
+      favoritesCount.hidden = knownFavorites.length === 0;
+    }
+    visibleGames = localizedGames.filter(
+      (game) => matches(game, filters) && (!favoritesOnly || favoriteSet.has(game.slug)),
+    );
+    grid.replaceChildren(...visibleGames.map((game) => cardElement(game, favoriteSet)));
+    if (focusedFavorite) {
+      grid.querySelector<HTMLElement>(`[data-favorite="${focusedFavorite}"]`)?.focus();
+    }
     const countKey = visibleGames.length === 1 ? "gallery.count.one" : "gallery.count.many";
     if (count) count.textContent = t(currentLang(), countKey, { count: visibleGames.length });
     if (empty) empty.hidden = visibleGames.length > 0;
@@ -238,6 +270,7 @@ export function initIndex(): void {
     if (time) time.value = "any";
     if (complexity) complexity.value = "any";
     selectedTags = [];
+    favoritesOnly = false;
     render();
     search?.focus();
   };
@@ -272,6 +305,20 @@ export function initIndex(): void {
     if (!visibleGames.length) return;
     const pick = visibleGames[Math.floor(Math.random() * visibleGames.length)];
     location.href = `/${pick.slug}/`;
+  });
+  favoritesToggle?.addEventListener("click", () => {
+    favoritesOnly = !favoritesOnly;
+    render();
+    favoritesToggle.focus();
+  });
+  grid.addEventListener("click", (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLButtonElement>(
+      "[data-favorite]",
+    );
+    const slug = button?.dataset.favorite;
+    if (!slug) return;
+    favorites = toggleFavorite(slug);
+    render();
   });
   form?.addEventListener("submit", (event) => event.preventDefault());
   byId("filter-clear")?.addEventListener("click", reset);

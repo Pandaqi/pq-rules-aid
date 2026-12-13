@@ -5,10 +5,9 @@ import {
   nameFor,
   printTree,
 } from "../../render";
-import { t, titleText, windowOf, type DiagramCore } from "./core";
-import { token } from "./settings";
+import { t, titleText, token, windowOf, type DiagramCore } from "./core";
 import { showError } from "./chrome";
-import { setView } from "./actions";
+import { setView } from "./present";
 
 export function print(core: DiagramCore): void {
   if (!core.svg) return;

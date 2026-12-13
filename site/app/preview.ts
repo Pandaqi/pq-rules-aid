@@ -12,7 +12,16 @@ import {
 import { currentTreeTheme } from "./theme";
 
 let observer: IntersectionObserver | undefined;
+const previewTrees = new Set<GameTree>();
 export let heroTree: GameTree | undefined;
+
+/** Drop the old card trees before their hosts leave the document. */
+export function destroyPreviews(): void {
+  observer?.disconnect();
+  observer = undefined;
+  for (const tree of previewTrees) tree.destroy();
+  previewTrees.clear();
+}
 
 async function mountPreview(host: HTMLElement, game: GalleryGame): Promise<void> {
   if (host.dataset.previewMounted) return;
@@ -23,7 +32,8 @@ async function mountPreview(host: HTMLElement, game: GalleryGame): Promise<void>
     const response = await fetch(`/trees/${encodeURIComponent(variant?.file ?? game.file)}`);
     if (!response.ok) return;
     const text = await response.text();
-    new GameTree(host, {
+    if (!host.isConnected) return;
+    const tree = new GameTree(host, {
       text,
       theme: currentTreeTheme(),
       direction: "right",
@@ -35,6 +45,7 @@ async function mountPreview(host: HTMLElement, game: GalleryGame): Promise<void>
       height: "168px",
       silentErrors: true,
     });
+    previewTrees.add(tree);
     host.inert = true;
   } catch {
     // A preview is decoration. A missing one must not break the card.
@@ -42,7 +53,7 @@ async function mountPreview(host: HTMLElement, game: GalleryGame): Promise<void>
 }
 
 export function watchPreviews(hosts: HTMLElement[], games: GalleryGame[]): void {
-  observer?.disconnect();
+  destroyPreviews();
   const bySlug = new Map(games.map((game) => [game.slug, game]));
   const mount = (host: HTMLElement): void => {
     const game = bySlug.get(host.dataset.slug ?? "");

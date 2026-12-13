@@ -216,7 +216,9 @@
 
 .filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns:
+    minmax(0, 1.5fr) repeat(3, minmax(0, 1fr))
+    repeat(3, auto);
   align-items: end;
   gap: var(--pq-space-2);
   margin-block-end: var(--pq-space-4);
@@ -272,6 +274,7 @@
 }
 
 .tag-filter {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -363,5 +366,56 @@
   pointer-events: none;
 }
 
+/* ---- Favorites and recently viewed ------------------------------------ */
 
-.card-body {
+.filters .button[aria-pressed="true"] {
+  border-color: var(--pq-primary);
+  background: var(--pq-primary-soft);
+  color: var(--pq-primary-strong);
+}
+
+.filters .button .badge {
+  margin-inline-start: 0.15rem;
+}
+
+.recent {
+  padding-block: var(--pq-space-4);
+  border-bottom: 1px solid var(--pq-border);
+}
+
+.recent[hidden] {
+  display: none;
+}
+
+.recent-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--pq-space-2);
+  margin-block-start: var(--pq-space-2);
+}
+
+.recent-item {
+  display: grid;
+  gap: 0.2rem;
+  padding: var(--pq-space-2) var(--pq-space-3);
+  background: var(--pq-surface);
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-md);
+  color: var(--pq-text);
+  text-decoration: none;
+}
+
+.recent-item:hover {
+  border-color: var(--pq-primary);
+  background: var(--pq-surface-2);
+}
+
+.recent-item-title {
+  font-family: var(--pq-font-heading);
+  font-weight: 600;
+}
+
+.recent-item-meta {
+  color: var(--pq-text-muted);
+  font-size: 0.85rem;
+}

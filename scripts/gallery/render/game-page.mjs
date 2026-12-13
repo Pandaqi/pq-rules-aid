@@ -1,0 +1,180 @@
+/** One game page: tree, actions, source, pager and related trees. */
+import { humanRange, slugify } from "../manifest.mjs";
+import {
+  canonicalFor,
+  embedJSON,
+  embedSource,
+  escapeHTML,
+  gameUrl,
+  icon,
+  NOTE,
+  page,
+  summaryLine,
+  titleCase,
+} from "./page.mjs";
+
+/** Pick the closest trees by shared tags; title order breaks ties. */
+export function relatedFor(entries, entry, limit = 3) {
+  const tags = new Set(entry.tags.map((tag) => tag.toLowerCase()));
+  return entries
+    .filter((other) => other.slug !== entry.slug)
+    .map((other) => ({
+      entry: other,
+      shared: other.tags.filter((tag) => tags.has(tag.toLowerCase())).length,
+    }))
+    .sort((a, b) => b.shared - a.shared || a.entry.title.localeCompare(b.entry.title))
+    .slice(0, limit)
+    .map((item) => item.entry);
+}
+
+/** Both language sources and the small metadata a page needs to switch live. */
+function gameMeta(entry, source, related) {
+  const files = { en: entry.file };
+  const i18n = {
+    en: {
+      title: entry.title,
+      description: entry.description || `${entry.title}: a decision tree for one turn.`,
+      tags: entry.tags,
+      format: entry.format,
+    },
+  };
+  for (const [lang, variant] of Object.entries(entry.variants ?? {})) {
+    if (variant.file) files[lang] = variant.file;
+    i18n[lang] = {
+      title: variant.title,
+      description: variant.description || `${variant.title}: a decision tree for one turn.`,
+      tags: variant.tags ?? entry.tags,
+      format: entry.format,
+    };
+  }
+  return {
+    slug: entry.slug,
+    file: entry.file,
+    direction: entry.direction,
+    players: entry.players,
+    time: entry.time,
+    complexity: entry.complexity,
+    files,
+    i18n,
+    related: related.map((item) => {
+      const titles = { en: item.title };
+      for (const [lang, variant] of Object.entries(item.variants ?? {})) {
+        titles[lang] = variant.title;
+      }
+      return { slug: item.slug, titles };
+    }),
+  };
+}
+
+function relatedSection(related) {
+  if (!related.length) return "";
+  return `<section class="related" aria-labelledby="related-title">
+  <div class="section-head">
+    <h2 id="related-title" data-i18n="game.related">More trees like this</h2>
+  </div>
+  <div class="related-grid">
+    ${related
+      .map(
+        (item) =>
+          `<a class="related-card" href="${gameUrl(item.slug)}" data-related-slug="${escapeHTML(item.slug)}"><span class="related-title">${escapeHTML(item.title)}</span><span class="related-meta"><span data-i18n="game.players">Players</span> ${escapeHTML(humanRange(item.players))} · <span data-i18n="game.time">Time</span> ${escapeHTML(humanRange(item.time))} <span data-i18n="game.min">min</span></span></a>`,
+      )
+      .join("\n    ")}
+  </div>
+</section>`;
+}
+
+export function renderGamePage({ entry, source, prev, next, related = [] }) {
+  const syntax = titleCase(entry.format);
+  const fileUrl = `/trees/${encodeURIComponent(entry.file)}`;
+  const downloadLabel = `Download .${entry.file.endsWith(".md") ? "gametree.md" : "gametree"}`;
+  const headingNote =
+    entry.format === "headings"
+      ? `<p class="muted" data-i18n="game.headingNote">This tree uses Markdown headings. The same graph would work as an outline.</p>`
+      : "";
+  const pager = `<nav class="pager" aria-label="More trees" data-i18n-aria-label="game.more">
+    ${
+      prev
+        ? `<a class="pager-link" href="${gameUrl(prev.slug)}">${icon("arrowLeft")}<span><span class="pager-kicker" data-i18n="game.prev">Previous</span>${escapeHTML(prev.title)}</span></a>`
+        : `<span></span>`
+    }
+    ${
+      next
+        ? `<a class="pager-link pager-link--next" href="${gameUrl(next.slug)}"><span><span class="pager-kicker" data-i18n="game.next">Next</span>${escapeHTML(next.title)}</span>${icon("arrowRight")}</a>`
+        : `<span></span>`
+    }
+  </nav>`;
+  const content = `<main id="main">
+  <div class="print-header">
+    <p class="eyebrow">Pandaqi Game Trees</p>
+    <h1 id="print-title">${escapeHTML(entry.title)}</h1>
+    <p id="print-summary">${escapeHTML(summaryLine(entry))} · ${escapeHTML(syntax)}</p>
+    <p class="print-url">${escapeHTML(canonicalFor(`/${slugify(entry.slug)}/`))}</p>
+    <p class="print-note" data-i18n="footer.note">${escapeHTML(NOTE)}</p>
+  </div>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/" data-i18n="game.gallery">Gallery</a><span aria-hidden="true">/</span><span aria-current="page" id="pq-game-crumb">${escapeHTML(entry.title)}</span>
+  </nav>
+  <header class="game-head">
+    <div class="game-intro">
+      <p class="eyebrow" id="pq-game-eyebrow">Game tree · ${escapeHTML(syntax)}</p>
+      <h1 id="pq-game-title">${escapeHTML(entry.title)}</h1>
+      <ul class="meta-row">
+        <li>${icon("users")}<span class="meta-label" data-i18n="game.players">Players</span> ${escapeHTML(humanRange(entry.players))}</li>
+        <li>${icon("clock")}<span class="meta-label" data-i18n="game.time">Time</span> ${escapeHTML(humanRange(entry.time))} <span data-i18n="game.min">min</span></li>
+        <li>${icon("gauge")}<span class="meta-label" data-i18n="game.complexity">Complexity</span> <span id="pq-game-complexity">${escapeHTML(titleCase(entry.complexity))}</span></li>
+        <li>${icon("code")}<span class="meta-label" data-i18n="game.syntax">Syntax</span> <span id="pq-game-syntax">${escapeHTML(syntax)}</span></li>
+      </ul>
+      <p class="tags" id="pq-game-tags">${entry.tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join(" ")}</p>
+    </div>
+    <div class="game-actions">
+      <button class="button button--primary" id="play-tree" type="button">${icon("play")}<span data-i18n="game.play">Play</span></button>
+      <button class="button button--accent" id="print-tree" type="button">${icon("print")}<span data-i18n="game.print">Print</span></button>
+      <button class="button button--accent" id="save-tree" type="button">${icon("image")}<span data-i18n="game.save">Save image</span></button>
+      <button class="button" id="edit-tree" type="button">${icon("edit")}<span data-i18n="game.edit">Edit</span></button>
+      <button class="button" id="detail-tree" type="button">${icon("expand")}<span data-i18n="game.brief">Show the full tree</span></button>
+      <label class="theme-picker">
+        ${icon("palette")}
+        <span data-i18n="game.theme">Theme</span>
+        <select id="tree-theme" aria-label="Theme" data-i18n-aria-label="game.theme">
+          <option value="pandaqi" data-i18n="theme.pandaqi">Pandaqi</option>
+          <option value="playful" data-i18n="theme.playful">Playful</option>
+        </select>
+      </label>
+      <a class="button" id="download-tree" href="${escapeHTML(fileUrl)}" download>${icon("download")}<span>${escapeHTML(downloadLabel)}</span></a>
+    </div>
+  </header>
+  <p class="status" id="pq-game-status" role="status" aria-live="polite"></p>
+  <p class="tree-hint tree-hint--read" data-i18n="game.readHint">Click any step for details. Use Play to follow one path.</p>
+  <p class="tree-hint" id="pq-tree-hint">This is the short version. Open the full tree for every step.</p>
+  <p class="tree-hint tree-hint--note" id="pq-tree-lang-note" hidden data-i18n="game.englishOnly">This tree is not translated yet. You see the English version.</p>
+  <div id="pq-game" class="game-tree"></div>
+  <noscript>
+    <p class="notice"><span data-i18n="game.nojs">JavaScript draws the tree. You can still</span> <a href="${escapeHTML(fileUrl)}" download>download the source file</a> and read it as text.</p>
+  </noscript>
+  <details class="source-block">
+    <summary>${icon("code")}<span data-i18n="game.source">View the tree source</span> <span class="badge">${escapeHTML(syntax)}</span></summary>
+    <div class="source-actions">
+      <button class="button button--quiet" id="copy-source" type="button">${icon("copy")}<span data-i18n="game.copy">Copy text</span></button>
+      <a class="text-link" id="source-download" href="${escapeHTML(fileUrl)}" download>${icon("download")}<span>${escapeHTML(downloadLabel)}</span></a>
+    </div>
+    <pre id="pq-source-text" tabindex="0"></pre>
+    ${headingNote}
+  </details>
+  ${pager}
+  ${relatedSection(related)}
+  <aside class="rules-note">
+    <p><strong data-i18n="game.notOfficial">Not official rules.</strong> <span data-i18n="game.notOfficialBody">This tree is an original summary to help you play.</span> <a href="${escapeHTML(entry.source)}" rel="noopener" data-i18n="game.readRules">Read the rules source</a>.</p>
+  </aside>
+  <script type="text/plain" id="pq-tree-source">${embedSource(source)}</script>
+  <script type="application/json" id="pq-game-meta">${embedJSON(gameMeta(entry, source, related))}</script>
+</main>`;
+  return page({
+    title: `${entry.title} — Pandaqi Game Trees`,
+    description: `${entry.title}: a one-turn decision tree for ${humanRange(entry.players)} players, about ${humanRange(entry.time)} minutes.`,
+    path: `/${slugify(entry.slug)}/`,
+    content,
+    bodyClass: "page-game",
+  });
+}
+
+export { relatedSection };

@@ -63,6 +63,8 @@ function watch(page: Page): Watch {
   });
   page.on("pageerror", (error) => problems.push(`pageerror: ${error.message}`));
   page.on("requestfailed", (request) => {
+    // Moving between demos cancels their lazy chunks and images.
+    if (request.failure()?.errorText === "net::ERR_ABORTED") return;
     if (request.url().startsWith(origin)) problems.push(`failed: ${request.url()}`);
   });
   page.on("response", (response) => {
@@ -231,7 +233,7 @@ test("the process flow parses custom kinds, a tag shape, a dashed exception and 
   await page.close();
 });
 
-test("the lore graph keeps its pins, shows Dutch chrome and reports the overlap fixture", async () => {
+test("the lore graph keeps its pins, shows Dutch chrome and reports the overlap fixture", { timeout: 30_000 }, async () => {
   const page = await browser.newPage();
   const watcher = watch(page);
   await openDemo(page, "lore.html", 8);

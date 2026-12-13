@@ -1,76 +1,28 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { chromium, type Browser, type Page } from "playwright";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { AXE, startGallery, type Gallery } from "./gallery-harness";
 
-const ROOT = join(import.meta.dir, "../..");
-const DIST = join(ROOT, "dist-gallery");
-const AXE = join(ROOT, "node_modules/axe-core/axe.min.js");
-
-let server: ReturnType<typeof Bun.serve>;
-let browser: Browser;
+let gallery: Gallery;
 let cardCount = 0;
 
 beforeAll(async () => {
-  const build = Bun.spawnSync([process.execPath, "run", "scripts/build-gallery.mjs"], {
-    cwd: ROOT,
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  if (build.exitCode !== 0) {
-    throw new Error(`gallery build failed:\n${build.stdout.toString()}\n${build.stderr.toString()}`);
-  }
-  if (!existsSync(join(DIST, "index.html"))) throw new Error("dist-gallery/index.html is missing");
-  cardCount = (JSON.parse(readFileSync(join(DIST, "manifest.json"), "utf8")) as {
-    games: unknown[];
-  }).games.length;
-
-  server = Bun.serve({
-    hostname: "127.0.0.1",
-    port: 0,
-    async fetch(request) {
-      const url = new URL(request.url);
-      let pathname = decodeURIComponent(url.pathname);
-      if (pathname.endsWith("/")) pathname += "index.html";
-      if (pathname === "/") pathname = "/index.html";
-      const file = Bun.file(join(DIST, pathname));
-      if (!(await file.exists())) return new Response("Not found", { status: 404 });
-      return new Response(file);
-    },
-  });
-  browser = await chromium.launch();
+  gallery = await startGallery();
+  cardCount = gallery.cardCount;
 }, 120_000);
 
 afterAll(async () => {
-  await browser?.close();
-  server?.stop(true);
+  await gallery?.stop();
 });
 
 function url(path: string): string {
-  return `http://127.0.0.1:${server.port}${path}`;
+  return gallery.url(path);
 }
 
-function watch(page: Page): string[] {
-  const problems: string[] = [];
-  page.on("console", (message) => {
-    if (message.type() === "error") problems.push(message.text());
-  });
-  page.on("pageerror", (error) => problems.push(error.message));
-  page.on("requestfailed", (request) => {
-    if (request.url().startsWith(`http://127.0.0.1:${server.port}`)) {
-      problems.push(`request failed: ${request.url()}`);
-    }
-  });
-  page.on("response", (response) => {
-    if (response.url().startsWith(`http://127.0.0.1:${server.port}`) && response.status() >= 400) {
-      problems.push(`${response.status()} ${response.url()}`);
-    }
-  });
-  return problems;
+function watch(page: Parameters<Gallery["watch"]>[0]): string[] {
+  return gallery.watch(page);
 }
 
 test("the home page filters and shares its state in the URL", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
   await page.goto(url("/"));
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
@@ -109,7 +61,7 @@ test("the home page filters and shares its state in the URL", { timeout: 30_000 
 });
 
 test("a card opens its game page and the tree actions work", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-node");
@@ -162,7 +114,7 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
 });
 
 test("clicking a line inspects the link in read mode", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-edge-hit", { state: "attached" });
@@ -198,7 +150,7 @@ test("clicking a line inspects the link in read mode", { timeout: 30_000 }, asyn
 });
 
 test("the hero tree stays inside its preview on a phone", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 390, height: 844 } });
   const problems = watch(page);
   await page.goto(url("/"));
   await page.waitForSelector("#pq-hero .pq-node");
@@ -222,7 +174,7 @@ test("the hero tree stays inside its preview on a phone", { timeout: 30_000 }, a
 });
 
 test("a wide short tree opens as a list on a phone", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 390, height: 844 } });
   const problems = watch(page);
   await page.goto(url("/wingspan-turn/"));
   await page.waitForSelector(".pq-node", { state: "attached" });
@@ -237,7 +189,7 @@ test("a wide short tree opens as a list on a phone", { timeout: 30_000 }, async 
 });
 
 test("the page fits a 360 px screen", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 360, height: 740 } });
   const problems = watch(page);
   await page.goto(url("/"));
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
@@ -259,7 +211,7 @@ test("the page fits a 360 px screen", { timeout: 30_000 }, async () => {
 });
 
 test("the dark mode toggle flips the shell and the tree and survives a reload", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 1100, height: 900 } });
   const problems = watch(page);
   await page.goto(url("/"));
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
@@ -288,7 +240,7 @@ test("the dark mode toggle flips the shell and the tree and survives a reload", 
 });
 
 test("the language switch loads one language and survives a reload", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-node");
@@ -334,7 +286,7 @@ test("the language switch loads one language and survives a reload", { timeout: 
 });
 
 test("tag chips filter the gallery and the random button opens a tree", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
   await page.goto(url("/"));
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
@@ -371,7 +323,7 @@ test("tag chips filter the gallery and the random button opens a tree", { timeou
 });
 
 test("a step link opens the step, updates the URL and offers a link copy", { timeout: 30_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
     origin: new URL(url("/")).origin,
@@ -408,7 +360,7 @@ test("a step link opens the step, updates the URL and offers a link copy", { tim
 });
 
 test("axe finds no serious or critical problems on the index and a game page", { timeout: 60_000 }, async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
   const results: { id: string; impact: string | null }[] = [];
 

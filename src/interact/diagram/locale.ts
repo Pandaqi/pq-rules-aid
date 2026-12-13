@@ -7,7 +7,6 @@ import {
   isMessagesLoaded,
   loadMessages as loadLocaleTable,
   mergeMessages,
-  preferLocale,
 } from "../../i18n/translate";
 import { applySettingsAttributes, persist } from "./settings";
 import {
@@ -16,7 +15,6 @@ import {
   localeFor,
   t,
   updateHostLabel,
-  windowOf,
   type DiagramCore,
 } from "./core";
 import {
@@ -25,22 +23,11 @@ import {
   syncOutline,
   updateSvgA11y,
 } from "./chrome";
-import { renderState } from "./present";
+import { renderState, syncView } from "./present";
 import { openDetail } from "./selection";
 import { renderWalk } from "./walk";
 
-/** The locale from the host, the document, the page, or the browser. */
-export function preferredLocale(core: DiagramCore): string {
-  const explicit =
-    core.options.locale ??
-    core.doc.meta.locale ??
-    core.hostLang ??
-    core.document.documentElement?.lang ??
-    core.preset?.defaults?.locale;
-  if (explicit) return localeFor(core, explicit);
-  const navigator = windowOf(core).navigator;
-  return preferLocale([...(navigator?.languages ?? []), navigator?.language]);
-}
+export { preferredLocale } from "./core";
 
 export function localeReady(core: DiagramCore, code: string): boolean {
   return isMessagesLoaded(code) || customTableFor(core, code);
@@ -112,8 +99,11 @@ function refreshChrome(core: DiagramCore): void {
   core.settingsPanel.setValues(core.settings);
   core.detail.setMessages(core.messages);
   core.walkBar.setMessages(core.messages);
+  core.search.setMessages(core.messages);
+  core.help.setMessages(core.messages);
   core.live.setAttribute("aria-label", t(core, "a11y.live"));
   syncOutline(core);
+  syncView(core);
   syncEmptyText(core);
   renderDiagnostics(core);
   updateSvgA11y(core);

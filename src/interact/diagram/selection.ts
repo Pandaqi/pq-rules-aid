@@ -1,7 +1,7 @@
 import type { GraphNode, NodeId } from "../../model/types";
 import { getStart, nodeById, visibleOutgoing } from "../../model/doc";
+import { escapeSelector } from "../dom";
 import {
-  cssEscape,
   emit,
   getRule,
   hasWalk,
@@ -12,7 +12,7 @@ import {
   type ViewSnapshot,
 } from "./core";
 import { applyViewport, centerOn } from "./viewport";
-import { setSettings } from "./settings";
+import { setSettings } from "./settings/update";
 import { renderState, syncView } from "./present";
 import { walkStep } from "./walk";
 
@@ -38,7 +38,7 @@ export function select(core: DiagramCore, id: NodeId | null): void {
     if (target) target.focus({ preventScroll: true });
   } else {
     const row = core.outline?.querySelector<HTMLElement>(
-      `[data-node-id="${cssEscape(id)}"]`,
+      `[data-node-id="${escapeSelector(id)}"]`,
     );
     if (row) row.focus();
   }

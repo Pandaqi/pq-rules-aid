@@ -3,14 +3,16 @@
  * listeners and no parser. All geometry comes from the layout module. Text and
  * URLs are set with textContent/attributes, never innerHTML.
  */
-import type { Direction, EdgeDash, EdgeStyle, GraphDoc } from "../model/types";
+import type { EdgeDash, EdgeStyle, GraphDoc } from "../model/types";
 import { getStart } from "../model/doc";
-import type { LayoutResult, NodeBox, TextStyle } from "../layout/contract";
-import type { Messages } from "../i18n/types";
+import type { LayoutResult, TextStyle } from "../layout/contract";
 import { formatMessage } from "../i18n/format";
 import { arrowPath, pathFromPoints } from "./paths";
 import { svgElement } from "./shapes";
 import { appendIcon, drawNode, estimateTextWidth } from "./nodes";
+import type { Metrics, RenderOptions } from "./types";
+
+export type { Metrics, RenderOptions } from "./types";
 
 export { estimateTextWidth } from "./nodes";
 
@@ -24,40 +26,6 @@ const DEFAULT_TEXT_STYLE: TextStyle = {
   padX: 14,
   padY: 12,
 };
-
-export interface RenderOptions {
-  /** Accessible name and <title>. Defaults to meta.title or the UI label. */
-  title?: string;
-  description?: string;
-  /** Default true. */
-  showStart?: boolean;
-  /**
-   * Custom shape path data by shape name. The path is drawn in node-local
-   * coordinates: (0,0) is the top-left corner of the box.
-   */
-  shapes?: Record<string, (box: NodeBox) => string>;
-  /** Custom icon tokens, drawn on the 24×24 grid. A token can also be an image URL. */
-  icons?: Record<string, string | string[]>;
-  theme?: string;
-  messages?: Partial<Messages>;
-  /** Test and iframe hook. Defaults to globalThis.document. */
-  document?: Document;
-  /** Must match the text style that the layout measured with. */
-  textStyle?: TextStyle;
-  mediaGap?: number;
-  /** Corner radius for rounded shapes, before CSS overrides it. */
-  radius?: number;
-  /** Kinds the preset knows. Other kinds get pq-node--custom. */
-  kinds?: string[];
-  direction?: Direction;
-}
-
-export interface Metrics {
-  style: TextStyle;
-  mediaGap: number;
-  radius: number;
-  icons: Record<string, string[]>;
-}
 
 function activeDocument(options: RenderOptions): Document {
   const found = options.document ?? (globalThis as { document?: Document }).document;

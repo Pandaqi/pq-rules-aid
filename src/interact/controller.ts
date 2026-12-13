@@ -9,7 +9,7 @@ import { isDirection, isEdgeStyle } from "../model/types";
 import { getStart, nodeById } from "../model/doc";
 import type { LayoutOptions, LayoutResult } from "../layout/contract";
 import type { Messages } from "../i18n/types";
-import { getMessages, mergeMessages, onMessagesRegistered } from "../i18n/translate";
+import { onMessagesRegistered } from "../i18n/translate";
 import { normalizeLocale } from "../i18n/direction";
 import { VERSION } from "../lib/version";
 import type {
@@ -22,9 +22,8 @@ import type {
   ViewSettings,
 } from "./types";
 import {
-  createCore,
+  createState,
   emit,
-  mergeMessagePatches,
   type DiagramCore,
   type ToolbarButtonHandle,
   type ToolbarButtonSpec,
@@ -33,28 +32,35 @@ import {
 import {
   applySettingsAttributes,
   getSettings as readSettings,
-  initialSettings,
   maybeLoadPersisted,
+} from "./diagram/settings";
+import {
   resetSettings as resetSettingsState,
-  resolveMotion,
   setLayoutOptions as updateLayoutOptions,
   setSettings as updateSettings,
-} from "./diagram/settings";
+} from "./diagram/settings/update";
 import {
   loadLocaleMessages,
   localeReady,
-  preferredLocale,
   reloadMessages,
   setLocale as updateLocale,
   setMessages as updateMessages,
 } from "./diagram/locale";
-import { buildChrome, clearError, showError, showNotice } from "./diagram/chrome";
+import {
+  buildChrome,
+  clearError,
+  showError,
+  showNotice,
+  type ChromeHandlers,
+} from "./diagram/chrome";
 import {
   applyDoc,
   draw,
   observe,
   observeMotion,
   rewriteOnFontLoad,
+  setView as setDiagramView,
+  syncView,
 } from "./diagram/present";
 import { centerOn, fit as fitViewport } from "./diagram/viewport";
 import { attachKeyboard, attachPointer } from "./diagram/input";
@@ -84,11 +90,12 @@ import {
   highlightRule as highlightDiagramRule,
   onToolbarAction,
   setHeight as setDiagramHeight,
+  setHelpOpen,
   setMode as setDiagramMode,
+  setSearchOpen,
   setSettingsOpen,
   setSettingsVisible as setDiagramSettingsVisible,
   setToolbarVisible as setDiagramToolbarVisible,
-  setView as setDiagramView,
 } from "./diagram/actions";
 import { downloadPNG as exportPNG, downloadSVG as exportSVG, print as printTreeView } from "./diagram/export";
 
@@ -126,49 +133,10 @@ export class Diagram {
   constructor(element: HTMLElement, options: DiagramOptions = {}) {
     if (!element) throw new Error("@pandaqi/pq-gametrees: Diagram needs a host element.");
     this.element = element;
-    const c = createCore(element, options);
-    this.c = c;
-    c.hooks = {
-      selectNode: (id) => selectNode(c, id),
-      reloadMessages: () => reloadMessages(c),
-      onLocaleChange: (locale) => this.onLocaleChange(locale),
-    };
-
-    c.customMessages = mergeMessagePatches(c.preset?.messages, options.messages);
-    const requested = preferredLocale(c);
-    c.requestedLocale = requested;
-    c.messages = mergeMessages(getMessages(requested), c.customMessages);
-    // Keep the requested code while its table loads. No other language is
-    // bundled or shown in the meantime.
-    c.messages = { ...c.messages, locale: requested };
     element.classList.add("pq-tree", "pq-tree--host");
-
-    // A language script can load after the diagram. Refresh once its table
-    // registers, without polling or redrawing the SVG.
-    c.messagesUnsubscribe = onMessagesRegistered((code) => {
-      if (normalizeLocale(code) === normalizeLocale(c.settings.locale)) {
-        reloadMessages(c);
-      }
-    });
-
-    c.settings = initialSettings(c);
-    c.defaults = { ...c.settings };
-    c.state = {
-      mode: c.modeRequest,
-      view: options.view === "list" ? "list" : "tree",
-      selected: null,
-      path: [],
-      walk: null,
-      zoom: 1,
-      pan: { x: 0, y: 0 },
-      userZoomed: false,
-      direction: c.settings.direction,
-      theme: c.settings.theme,
-      locale: c.settings.locale,
-      motion: resolveMotion(c, c.settings.motion),
-      settingsOpen: false,
-    };
-    buildChrome(c, {
+    const state = createState(element, options);
+    let c: DiagramCore;
+    const handlers: ChromeHandlers = {
       onToolbar: (action) => onToolbarAction(c, action),
       onCloseDetail: () => closeDetail(c, true),
       onSelect: (id) => {
@@ -188,6 +156,28 @@ export class Diagram {
       onSettingsChange: (patch) => updateSettings(c, patch),
       onSettingsReset: () => resetSettingsState(c),
       onSettingsClose: () => setSettingsOpen(c, false),
+      onSearchPick: (id) => {
+        setSearchOpen(c, false);
+        openDiagramStep(c, id);
+      },
+      onSearchClose: () => setSearchOpen(c, false),
+      onHelpClose: () => setHelpOpen(c, false),
+    };
+    c = Object.assign(state, buildChrome(state, handlers));
+    this.c = c;
+    syncView(c);
+    c.hooks = {
+      selectNode: (id) => selectNode(c, id),
+      reloadMessages: () => reloadMessages(c),
+      onLocaleChange: (locale) => this.onLocaleChange(locale),
+    };
+
+    // A language script can load after the diagram. Refresh once its table
+    // registers, without polling or redrawing the SVG.
+    c.messagesUnsubscribe = onMessagesRegistered((code) => {
+      if (normalizeLocale(code) === normalizeLocale(c.settings.locale)) {
+        reloadMessages(c);
+      }
     });
     attachPointer(c);
     attachKeyboard(c);

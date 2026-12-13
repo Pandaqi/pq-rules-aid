@@ -2,8 +2,8 @@ import type { NodeId } from "../../model/types";
 import { nodeById } from "../../model/doc";
 import { h } from "../dom";
 import type { ToolbarAction } from "../toolbar";
-import type { ViewKind } from "../types";
 import {
+  closePanels,
   getRule as ruleFor,
   nextDirection,
   windowOf,
@@ -11,20 +11,12 @@ import {
   type ToolbarButtonHandle,
   type ToolbarButtonSpec,
 } from "./core";
-import { setSettings } from "./settings";
-import { focusCurrentView, renderState, syncView, afterResize } from "./present";
+import { setSettings } from "./settings/update";
+import { afterResize, renderState, setView } from "./present";
 import { fit, zoomBy } from "./viewport";
 import { openDetail } from "./selection";
 import { play, stop } from "./walk";
 import { print } from "./export";
-
-export function setView(core: DiagramCore, view: ViewKind): void {
-  if (core.state.view === view) return;
-  core.state.view = view;
-  syncView(core);
-  renderState(core);
-  focusCurrentView(core);
-}
 
 export function setMode(core: DiagramCore, mode: "read" | "walk" | "edit"): void {
   if (mode === "edit") {
@@ -32,6 +24,8 @@ export function setMode(core: DiagramCore, mode: "read" | "walk" | "edit"): void
     core.settings.detail = "full";
     core.doc = core.fullDoc;
     core.settingsPanel.setValues(core.settings);
+    closePanels(core);
+    core.search.setDoc(core.doc);
   }
   if (mode === "walk") {
     core.modeRequest = "walk";
@@ -79,6 +73,10 @@ export function addToolbarButton(
 }
 
 export function setSettingsOpen(core: DiagramCore, open: boolean): void {
+  if (open) {
+    setSearchOpen(core, false);
+    setHelpOpen(core, false);
+  }
   core.state.settingsOpen = open;
   core.settingsPanel.element.toggleAttribute("hidden", !open);
   if (open) core.settingsPanel.open();
@@ -95,8 +93,48 @@ export function setSettingsOpen(core: DiagramCore, open: boolean): void {
   }
 }
 
+export function setSearchOpen(core: DiagramCore, open: boolean): void {
+  if (core.state.searchOpen === open) return;
+  const hadFocus = core.search.element.contains(core.document.activeElement);
+  if (open) {
+    setSettingsOpen(core, false);
+    setHelpOpen(core, false);
+  }
+  core.state.searchOpen = open;
+  if (open) core.search.open();
+  else core.search.close();
+  core.toolbar?.setSearchOpen(open);
+  if (!open && hadFocus) focusToolbarButton(core, "search");
+}
+
+export function setHelpOpen(core: DiagramCore, open: boolean): void {
+  if (core.state.helpOpen === open) return;
+  const hadFocus = core.help.element.contains(core.document.activeElement);
+  if (open) {
+    setSettingsOpen(core, false);
+    setSearchOpen(core, false);
+  }
+  core.state.helpOpen = open;
+  if (open) core.help.open();
+  else core.help.close();
+  core.toolbar?.setHelpOpen(open);
+  if (!open && hadFocus) focusToolbarButton(core, "help");
+}
+
+function focusToolbarButton(core: DiagramCore, action: string): void {
+  core.toolbar?.element
+    .querySelector<HTMLButtonElement>(`[data-action="${action}"]`)
+    ?.focus();
+}
+
 export function onToolbarAction(core: DiagramCore, action: ToolbarAction): void {
   switch (action) {
+    case "search":
+      setSearchOpen(core, !core.state.searchOpen);
+      break;
+    case "help":
+      setHelpOpen(core, !core.state.helpOpen);
+      break;
     case "view-tree":
       setView(core, "tree");
       break;

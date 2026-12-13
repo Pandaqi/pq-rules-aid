@@ -9,7 +9,7 @@ import { mediaReservation } from "../layout/measure";
 import { nodeAriaLabel } from "../i18n/a11y";
 import { iconPaths, isIconUrl, safeImageUrl } from "./icons";
 import { createShape, shapePathData, svgElement } from "./shapes";
-import type { Metrics, RenderOptions } from "./render";
+import type { Metrics, RenderOptions } from "./types";
 
 let clipCounter = 0;
 

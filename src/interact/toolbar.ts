@@ -11,6 +11,8 @@ export type ToolbarAction =
   | "zoom-in"
   | "rotate"
   | "fullscreen"
+  | "search"
+  | "help"
   | "settings"
   | "play"
   | "stop"
@@ -37,6 +39,8 @@ export class Toolbar {
   private playing = false;
   private fullscreen = false;
   private settingsOpen = false;
+  private searchOpen = false;
+  private helpOpen = false;
 
   constructor(document: Document, messages: Messages, options: ToolbarOptions) {
     this.document = document;
@@ -85,6 +89,16 @@ export class Toolbar {
       ?.setAttribute("aria-pressed", String(open));
   }
 
+  setSearchOpen(open: boolean): void {
+    this.searchOpen = open;
+    this.labels.search?.setAttribute("aria-pressed", String(open));
+  }
+
+  setHelpOpen(open: boolean): void {
+    this.helpOpen = open;
+    this.labels.help?.setAttribute("aria-pressed", String(open));
+  }
+
   setSettingsVisible(visible: boolean): void {
     this.options.settings = visible;
     const button = this.labels.settings;
@@ -118,6 +132,8 @@ export class Toolbar {
     actionGroup.setAttribute("aria-label", this.t("toolbar.groupActions"));
     this.add(actionGroup, "rotate", "rotate");
     this.add(actionGroup, "fullscreen", "fullscreen");
+    this.add(actionGroup, "search", "search");
+    this.add(actionGroup, "help", "help");
     this.add(actionGroup, "settings", "settings");
     this.add(actionGroup, "print", "print");
     this.element.append(actionGroup);
@@ -175,6 +191,8 @@ export class Toolbar {
       "zoom-in": "toolbar.zoomIn",
       rotate: "toolbar.rotate",
       fullscreen: "toolbar.fullscreen",
+      search: "toolbar.search",
+      help: "toolbar.help",
       settings: "toolbar.display",
       play: "toolbar.play",
       stop: "toolbar.stop",
@@ -218,6 +236,8 @@ export class Toolbar {
     this.labels["view-tree"]?.setAttribute("aria-pressed", String(this.view === "tree"));
     this.labels["view-list"]?.setAttribute("aria-pressed", String(this.view === "list"));
     this.labels.fullscreen?.setAttribute("aria-pressed", String(this.fullscreen));
+    this.labels.search?.setAttribute("aria-pressed", String(this.searchOpen));
+    this.labels.help?.setAttribute("aria-pressed", String(this.helpOpen));
     this.labels.settings?.setAttribute("aria-pressed", String(this.settingsOpen));
   }
 

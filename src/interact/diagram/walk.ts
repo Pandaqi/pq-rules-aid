@@ -1,11 +1,10 @@
 import type { NodeId } from "../../model/types";
 import { getStart, nodeById, visibleOutgoing } from "../../model/doc";
 import { plainText } from "../text";
-import { t, emit, hasWalk, shortestPath, type DiagramCore } from "./core";
+import { t, emit, hasWalk, nodeElement, shortestPath, type DiagramCore } from "./core";
 import { announce } from "./chrome";
 import { centerOn } from "./viewport";
 import { renderState, syncView } from "./present";
-import { focusNode } from "./selection";
 
 export function play(core: DiagramCore, from?: NodeId): void {
   if (!hasWalk(core) || !core.doc.nodes.length) return;
@@ -45,7 +44,11 @@ export function stop(core: DiagramCore): void {
   if (current) {
     core.state.selected = current;
     core.state.path = shortestPath(core.doc, getStart(core.doc)?.id, current);
-    focusNode(core, current);
+    const target = nodeElement(core, current);
+    if (target) {
+      target.focus({ preventScroll: true });
+      centerOn(core, current);
+    }
   } else {
     core.state.path = [];
   }

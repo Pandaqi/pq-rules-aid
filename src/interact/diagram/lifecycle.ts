@@ -73,6 +73,8 @@ export function destroyDiagram(core: DiagramCore): void {
   core.toolbar = undefined;
   core.settingsPanel.close();
   core.detail.close();
+  core.search.close();
+  core.help.close();
   core.walkBar.hide();
   core.svg?.remove();
   core.svg = undefined;

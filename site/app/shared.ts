@@ -44,6 +44,7 @@ export interface GameMeta {
   complexity: string;
   files: Record<string, string>;
   i18n: Record<string, GameText>;
+  related?: { slug: string; titles: Record<string, string> }[];
 }
 
 let lang: Lang = "en";

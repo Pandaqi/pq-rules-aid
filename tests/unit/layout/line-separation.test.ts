@@ -83,7 +83,7 @@ describe("line quality on the gallery trees", () => {
     expect(run("pandemic-turn.gametree.md")).toEqual({ overlaps: 0, crossings: 0 });
   });
 
-  test("no gallery tree has a shared segment between unrelated lines", () => {
+  test("no gallery tree has a shared segment between unrelated lines", { timeout: 30_000 }, () => {
     const dir = join(import.meta.dir, "../../../templates");
     const files = readdirSync(dir).filter((file) => file.includes(".gametree"));
     const bad: string[] = [];

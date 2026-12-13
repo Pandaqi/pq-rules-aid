@@ -9,6 +9,7 @@ import { byId, currentLang, setCurrentLang, setMetaDescription } from "./shared"
 import { applyTheme, currentTheme, initTheme } from "./theme";
 import { heroTree, initHero } from "./preview";
 import { initIndex } from "./index-page";
+import { initRecent } from "./recent";
 import { mountGame } from "./game-page";
 
 function applyPageMeta(): void {
@@ -43,7 +44,10 @@ async function boot(): Promise<void> {
     heroTree?.setLocale(next);
   });
   initHero();
-  if (document.body.classList.contains("page-home")) initIndex();
+  if (document.body.classList.contains("page-home")) {
+    initIndex();
+    initRecent();
+  }
   if (document.body.classList.contains("page-game")) mountGame();
 }
 

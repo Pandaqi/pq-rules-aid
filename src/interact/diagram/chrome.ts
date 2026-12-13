@@ -8,6 +8,8 @@ import { DetailCard } from "../detail";
 import { SettingsPanel } from "../settings-panel";
 import { Toolbar, type ToolbarAction } from "../toolbar";
 import { WalkBar } from "../walk";
+import { ShortcutSheet } from "../help";
+import { SearchPanel } from "../search";
 import { edgeAriaLabel, nodeAriaLabel } from "../text";
 import type { ViewSettings } from "../types";
 import {
@@ -15,10 +17,11 @@ import {
   t,
   titleText,
   windowOf,
+  type DiagramChrome,
   type DiagramCore,
+  type DiagramState,
   type NodeElement,
 } from "./core";
-import { syncView } from "./present";
 
 export interface ChromeHandlers {
   onToolbar(action: ToolbarAction): void;
@@ -34,40 +37,50 @@ export interface ChromeHandlers {
   onSettingsChange(patch: Partial<ViewSettings>): void;
   onSettingsReset(): void;
   onSettingsClose(): void;
+  onSearchPick(id: NodeId): void;
+  onSearchClose(): void;
+  onHelpClose(): void;
 }
 
-export function buildChrome(core: DiagramCore, handlers: ChromeHandlers): void {
+/**
+ * Build every widget and return the chrome. The controller joins it with the
+ * state object, so no field starts as an empty placeholder.
+ */
+export function buildChrome(
+  core: DiagramState,
+  handlers: ChromeHandlers,
+): DiagramChrome {
   const document = core.document;
   core.element.replaceChildren();
   if (core.options.height) {
     core.element.style.setProperty("--pq-tree-height", core.options.height);
   }
 
-  core.status = h(document, "div", "pq-status pq-error");
-  core.status.hidden = true;
-  core.status.setAttribute("role", "alert");
-  core.status.setAttribute("aria-live", "assertive");
+  const status = h(document, "div", "pq-status pq-error");
+  status.hidden = true;
+  status.setAttribute("role", "alert");
+  status.setAttribute("aria-live", "assertive");
 
-  core.diagnosticsBox = h(document, "div", "pq-diagnostics pq-error");
-  core.diagnosticsBox.hidden = true;
-  core.diagnosticsBox.setAttribute("role", "alert");
+  const diagnosticsBox = h(document, "div", "pq-diagnostics pq-error");
+  diagnosticsBox.hidden = true;
+  diagnosticsBox.setAttribute("role", "alert");
 
-  core.toolbar = new Toolbar(document, core.messages, {
+  const toolbar = new Toolbar(document, core.messages, {
     walk: core.preset?.features?.walk === true,
     settings: core.settingsVisible,
     onAction: (action) => handlers.onToolbar(action),
   });
-  core.toolbar.element.hidden = !core.toolbarVisible;
+  toolbar.element.hidden = !core.toolbarVisible;
 
-  core.stage = h(document, "div", "pq-stage");
-  core.canvas = h(document, "div", "pq-canvas");
-  core.canvas.dataset.pqCanvas = "";
-  core.canvas.tabIndex = -1;
-  core.list = h(document, "div", "pq-list");
-  core.list.inert = true;
-  core.list.setAttribute("aria-hidden", "true");
+  const stage = h(document, "div", "pq-stage");
+  const canvas = h(document, "div", "pq-canvas");
+  canvas.dataset.pqCanvas = "";
+  canvas.tabIndex = -1;
+  const list = h(document, "div", "pq-list");
+  list.inert = true;
+  list.setAttribute("aria-hidden", "true");
 
-  core.detail = new DetailCard(document, core.messages, {
+  const detail = new DetailCard(document, core.messages, {
     onClose: () => handlers.onCloseDetail(),
     onCopyLink: core.options.linkForNode
       ? (id) => copyStepLink(core, id)
@@ -79,13 +92,13 @@ export function buildChrome(core: DiagramCore, handlers: ChromeHandlers): void {
     onStartHere: (id) => handlers.onStartHere(id),
     onTrace: (id) => handlers.onTrace(id),
   });
-  core.walkBar = new WalkBar(document, core.messages, {
+  const walkBar = new WalkBar(document, core.messages, {
     onChoose: (edgeId) => handlers.onChoose(edgeId),
     onBack: () => handlers.onBack(),
     onRestart: () => handlers.onRestart(),
     onExit: () => handlers.onExit(),
   });
-  core.settingsPanel = new SettingsPanel(
+  const settingsPanel = new SettingsPanel(
     document,
     core.messages,
     core.settings,
@@ -97,26 +110,54 @@ export function buildChrome(core: DiagramCore, handlers: ChromeHandlers): void {
     },
   );
 
-  core.live = h(document, "p", "pq-live");
-  core.live.setAttribute("role", "status");
-  core.live.setAttribute("aria-live", "polite");
-  core.live.setAttribute("aria-atomic", "true");
-  core.live.setAttribute("aria-label", t(core, "a11y.live"));
+  const search = new SearchPanel(document, core.messages, core.doc, {
+    onPick: (id) => handlers.onSearchPick(id),
+    onClose: () => handlers.onSearchClose(),
+  });
+  const help = new ShortcutSheet(document, core.messages, {
+    onClose: () => handlers.onHelpClose(),
+  });
 
-  core.stage.append(core.canvas, core.list, core.detail.element, core.settingsPanel.element);
-  core.element.append(
-    core.toolbar.element,
-    core.diagnosticsBox,
-    core.status,
-    core.stage,
-    core.live,
-    core.walkBar.element,
+  const live = h(document, "p", "pq-live");
+  live.setAttribute("role", "status");
+  live.setAttribute("aria-live", "polite");
+  live.setAttribute("aria-atomic", "true");
+  live.setAttribute("aria-label", t(core, "a11y.live"));
+
+  stage.append(
+    canvas,
+    list,
+    detail.element,
+    settingsPanel.element,
+    search.element,
+    help.element,
   );
-  syncView(core);
+  core.element.append(
+    toolbar.element,
+    diagnosticsBox,
+    status,
+    stage,
+    live,
+    walkBar.element,
+  );
   applyHostLanguage(core);
+  return {
+    stage,
+    canvas,
+    list,
+    live,
+    status,
+    diagnosticsBox,
+    toolbar,
+    settingsPanel,
+    detail,
+    walkBar,
+    search,
+    help,
+  };
 }
 
-function localeOptions(core: DiagramCore): string[] {
+function localeOptions(core: DiagramState): string[] {
   const values = new Set<string>([
     ...LOCALES,
     ...(core.options.locales ?? []),
@@ -154,7 +195,6 @@ export function syncOutline(core: DiagramCore): void {
     core.hooks.selectNode(id);
   });
   core.list.append(core.outline);
-  syncView(core);
 }
 
 export function renderDiagnostics(core: DiagramCore): void {
@@ -257,7 +297,7 @@ export function showNotice(
 }
 
 /** Copy the host's step URL. The detail card shows the result. */
-export async function copyStepLink(core: DiagramCore, id: string): Promise<boolean> {
+export async function copyStepLink(core: DiagramState, id: string): Promise<boolean> {
   const url = core.options.linkForNode?.(id);
   if (!url) return false;
   try {

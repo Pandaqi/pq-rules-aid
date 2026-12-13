@@ -1,3 +1,4 @@
+.card-body {
   display: grid;
   gap: 0.35rem;
   padding: var(--pq-space-3);
@@ -136,3 +137,50 @@
   width: 1em;
   height: 1em;
   color: var(--pq-text-muted);
+}
+
+/* ---- Favorite toggle --------------------------------------------------- */
+
+.card {
+  position: relative;
+}
+
+.card.is-favorite {
+  border-color: var(--pq-primary);
+}
+
+.card-favorite {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: 1px solid var(--pq-border-strong);
+  border-radius: var(--pq-r-pill);
+  background: var(--pq-surface);
+  color: var(--pq-text-muted);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--pq-shadow-1);
+}
+
+.card-favorite:hover {
+  color: var(--pq-honey);
+  border-color: var(--pq-honey);
+}
+
+.card-favorite[aria-pressed="true"] {
+  border-color: var(--pq-honey);
+  background: var(--pq-honey-soft);
+  color: var(--pq-honey-strong);
+}
+
+.card-favorite:focus-visible {
+  outline: 2px solid var(--pq-focus);
+  outline-offset: 2px;
+}

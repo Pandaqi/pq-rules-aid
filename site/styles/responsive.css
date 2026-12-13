@@ -1,3 +1,14 @@
+@media (max-width: 620px) {
+  main {
+    padding-block: var(--pq-space-4);
+  }
+
+  .grid,
+  .syntax-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
     grid-template-columns: minmax(0, 1fr);
   }
 
