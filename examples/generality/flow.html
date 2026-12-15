@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pq-gametrees — process flow (generality proof)</title>
+    <title>pq-rules-aid — process flow (generality proof)</title>
     <link rel="stylesheet" href="../../dist/style.css" />
     <link rel="stylesheet" href="shell.css" />
     <style>
@@ -102,7 +102,7 @@
         <div>
           <h1>Process flow</h1>
           <p class="lede">
-            A release process, left to right, parsed from <code>.gametree</code> text and mounted
+            A release process, left to right, parsed from <code>.ruletree</code> text and mounted
             with the generic <code>Diagram</code>. The blueprint theme is a page-local CSS block.
             Custom kinds (<code>step</code>, <code>decision</code>, <code>document</code>,
             <code>system</code>) and a custom <code>tag</code> shape come from a preset.
@@ -153,9 +153,9 @@
         },
       };
 
-      const response = await fetch("./flow.gametree");
+      const response = await fetch("./flow.ruletree");
       const source = await response.text();
-      const result = parse(source, { filename: "flow.gametree" });
+      const result = parse(source, { filename: "flow.ruletree" });
 
       const tree = new Diagram(document.getElementById("tree"), {
         doc: result.doc,

@@ -76,16 +76,16 @@ function run(file: string) {
 
 describe("line quality on the gallery trees", () => {
   test("Catan has no shared segments or crossings", () => {
-    expect(run("catan-turn.gametree")).toEqual({ overlaps: 0, crossings: 0 });
+    expect(run("catan-turn.ruletree")).toEqual({ overlaps: 0, crossings: 0 });
   });
 
   test("Pandemic has no shared segments or crossings", () => {
-    expect(run("pandemic-turn.gametree.md")).toEqual({ overlaps: 0, crossings: 0 });
+    expect(run("pandemic-turn.ruletree.md")).toEqual({ overlaps: 0, crossings: 0 });
   });
 
   test("no gallery tree has a shared segment between unrelated lines", { timeout: 30_000 }, () => {
     const dir = join(import.meta.dir, "../../../templates");
-    const files = readdirSync(dir).filter((file) => file.includes(".gametree"));
+    const files = readdirSync(dir).filter((file) => file.includes(".ruletree"));
     const bad: string[] = [];
     for (const file of files) {
       const doc = parse(readFileSync(join(dir, file), "utf8"), { filename: file }).doc;
@@ -111,7 +111,7 @@ describe("line quality on the gallery trees", () => {
         "b -> d",
         "c -> d",
       ].join("\n"),
-      { filename: "small.gametree" },
+      { filename: "small.ruletree" },
     ).doc;
     expect(stats(layout(doc, { measure }))).toEqual({ overlaps: 0, crossings: 0 });
   });

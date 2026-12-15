@@ -9,7 +9,6 @@ const TEMPLATES = join(ROOT, "templates");
 // The gallery build scripts are plain JS; the tests share their functions.
 // @ts-ignore -- no declaration file for the build helper
 import { buildManifest, isLocaleVariant, templateFiles } from "../../../scripts/gallery/manifest.mjs";
-import { LOCALES } from "../../../src/i18n/registry";
 // @ts-ignore -- plain JS build helper, there are no declarations
 import { embedSource, escapeHTML, renderGamePage, renderIndex } from "../../../scripts/gallery/render.mjs";
 
@@ -84,8 +83,10 @@ describe("gallery templates", () => {
     }
   });
 
-  test("every tree has a variant in every shipped language", () => {
-    const wanted = LOCALES.filter((code) => code !== "en");
+  test("every tree has a variant in every translated tree language", () => {
+    // The interface ships in fourteen languages. The tree texts themselves are
+    // translated in seven; the other languages show the English tree with a note.
+    const wanted = ["de", "es", "fr", "it", "nl", "pt"];
     const entries = manifest.entries as (Entry & { variants?: Record<string, unknown> })[];
     const missing: string[] = [];
     for (const entry of entries) {
@@ -108,7 +109,7 @@ describe("gallery HTML", () => {
     tags: ["test", "escape"],
     nodeCount: 2,
     source: "https://example.com/rules?a=1&b=2",
-    file: "escaping-test.gametree",
+    file: "escaping-test.ruletree",
     direction: "down",
   };
 
@@ -189,7 +190,7 @@ describe("gallery build", () => {
         const html = readFileSync(page, "utf8");
         expect(html.match(/id="pq-tree-source"/g)?.length).toBe(1);
         expect(html).toContain(escapeHTML(game.title));
-        expect(html).toContain('class="game-tree"');
+        expect(html).toContain('class="rules-aid"');
         expect(html).toContain(`/trees/${game.file}`);
         expect(existsSync(join(out, "trees", game.file))).toBe(true);
       }

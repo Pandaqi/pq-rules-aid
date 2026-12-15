@@ -202,7 +202,7 @@ You can write them by hand, but the editor is easier. Use `Reset position` in th
 - A jump can sit on the heading line or on its own line.
 - A heading that skips a level gets `W_HEADING_SKIP`, not an error.
 - Headings can be at most six levels deep. Seven or more `#` gives `E_HEADING_DEPTH`.
-- Put `format: headings` in the front matter when the file does not end in `.gametree.md`.
+- Put `format: headings` in the front matter when the file does not end in `.ruletree.md`.
 
 ### Extra fields
 
@@ -276,7 +276,7 @@ A return edge is a link back to an earlier step:
     [Next player] --> @turn
 ```
 
-- A game tree cuts a long return edge to a short tag by default.
+- A ruletree cuts a long return edge to a short tag by default.
 - A plain diagram draws every return edge by default.
 - A return to the first step shows a short `↩` tag with the target name.
 - `{stub: true}` forces a short tag. `{stub: false}` draws the full edge.
@@ -324,7 +324,7 @@ Comments are not kept when the tree is written back.
 ### Parse and write
 
 ```ts
-import { parse, stringify, stringifyChecked } from "@pandaqi/pq-gametrees/parser"
+import { parse, stringify, stringifyChecked } from "@pandaqi/pq-rules-aid/parser"
 
 const { doc, diagnostics } = parse(text)
 const canonical = stringify(doc)

@@ -82,7 +82,7 @@ export class LayeredEngine implements LayoutEngine {
       // Ordering: try a few cheap arrangements and keep the one with the
       // shortest edges, the most even spacing and the fewest inversions.
       // Large or grouped charts keep the stable source order. The search is
-      // for small game trees, where a few pixels decide whether a turn reads
+      // for small ruletrees, where a few pixels decide whether a turn reads
       // cleanly. It also keeps the line-separation guarantee for big charts.
       orderItems(items, rankMap, pairs, itemOf, options.siblingGap, doc.nodes.length <= 24);
 

@@ -2,7 +2,7 @@
 
 > **Status:** done locally. The build makes 104 pages. The Cloudflare deploy and the custom domain are manual.
 
-**Goal:** a public gallery at `gametrees.pandaqi.com` where someone picks their game, sees a clear tree, prints it, and plays tonight — in the same visual language as the rest of Pandaqi.
+**Goal:** a public gallery at `rulesaid.pandaqi.com` where someone picks their game, sees a clear tree, prints it, and plays tonight — in the same visual language as the rest of Pandaqi.
 
 **Time:** about two days. Most of that is writing good templates, not code. **Depends on:** [M3](03-renderer.md), [M5](05-integration.md), [M6](06-editor.md). **Unlocks:** [M8](08-generality.md).
 
@@ -26,7 +26,7 @@ No Vite, no framework, no extra dependency. Use `Bun.build`, template literals, 
 /robots.txt           Allow all; point at the sitemap
 /app.js               App bundle (core + gallery UI); lazy editor chunks
 /style.css            The whole site
-/trees/<slug>.gametree  Downloadable source (or .gametree.md)
+/trees/<slug>.ruletree  Downloadable source (or .ruletree.md)
 ```
 
 Design: use the **Pandaqi design language**, not a custom palette. The gallery's `site/tokens.css`
@@ -61,7 +61,7 @@ Sync the filter state to the URL (`?q=`, `?players=`, `?time=`, `?complexity=`) 
 
 - Breadcrumb, `<h1>`, meta row (players, time, complexity, syntax format).
 - One short line that says the tree covers one turn.
-- Buttons: Play, Print, Edit, Download .gametree / .gametree.md. Play calls `tree.play()`; Print
+- Buttons: Play, Print, Edit, Download .ruletree / .ruletree.md. Play calls `tree.play()`; Print
   calls the M3 print path; Edit lazy-loads the editor entry and switches in place; Download serves
   the template.
 - The tree at a comfortable height (about 70vh) in `read` mode.
@@ -83,7 +83,7 @@ the tree. Do not hide the content behind an empty div.
 Each file is a normal tree file with gallery metadata in the front matter. Both formats are
 first-class:
 
-```gametree
+```ruletree
 ---
 title: Catan — One Turn
 slug: catan
@@ -99,7 +99,7 @@ Your turn begins @turn
   ...
 ```
 
-```gametree.md
+```ruletree.md
 ---
 title: Ticket to Ride — One Turn
 slug: ticket-to-ride
@@ -118,7 +118,7 @@ source: https://www.daysofwonder.com/tickettoride/
 
 Required: `title`, `players`, `time`, `complexity`, `tags`, `source`. `slug` and `format` are
 optional; `format` is inferred from the extension, and a front-matter value wins. The build accepts
-both `.gametree` and `.gametree.md` under `templates/`.
+both `.ruletree` and `.ruletree.md` under `templates/`.
 
 | Field | Format | Validation |
 | --- | --- | --- |
@@ -210,7 +210,7 @@ library's normal settings.
 
 `scripts/build-gallery.mjs`:
 
-1. Read every `templates/*.gametree` and `templates/*.gametree.md`.
+1. Read every `templates/*.ruletree` and `templates/*.ruletree.md`.
 2. Parse with `src/parser`, using the extension/front-matter format. Validate metadata and the graph
    (start, refs, reachability, decision outcomes, 4–60 nodes, heading depth if applicable). Collect
    all failures and print them at once.
@@ -218,7 +218,7 @@ library's normal settings.
 4. Render HTML with template literals. Escape every inserted string with one `escapeHTML` helper.
 5. Embed each tree's text in its page:
    `<script type="text/plain" id="pq-tree-source">…</script>` (escape `</script>`), so the page
-   works without a fetch. Copy the raw file to `/trees/<slug>.gametree` (or `.gametree.md`).
+   works without a fetch. Copy the raw file to `/trees/<slug>.ruletree` (or `.ruletree.md`).
 6. Copy the library stylesheet (`src/theme/style.css`) to `dist-gallery/tree.css`. Copy
    `site/tokens.css` and `site/style.css` and the static OG image. Link `tokens.css`, `tree.css`,
    then the site styles, so the tree inherits the Pandaqi tokens and print rules.
@@ -245,7 +245,7 @@ library's normal settings.
   - Output: `dist-gallery`.
   - Set `BUN_VERSION` if the build image does not pick up `bun.lock`.
   - No functions, no server, no environment secrets.
-- Custom domain `gametrees.pandaqi.com`, HTTPS on. Test the preview deployment first.
+- Custom domain `rulesaid.pandaqi.com`, HTTPS on. Test the preview deployment first.
 - Docs stay on GitHub Pages (M9). The gallery nav links there.
 - Local preview: `bun run scripts/serve.mjs dist-gallery` on port 4174.
 
@@ -256,7 +256,7 @@ library's normal settings.
   format that matches the extension/front matter.
 - Build test: run the build in a temp folder; assert one page per template, `index.html`,
   `sitemap.xml`, `app.js`, `style.css`.
-- Both formats appear in the manifest; a `.gametree.md` template renders the same classes as an
+- Both formats appear in the manifest; a `.ruletree.md` template renders the same classes as an
   outline template, and at least one heading template uses `[yes]`/`[no]` and an inline jump.
 - HTML escaping: a fixture template with `<`, `&` and `"` in the title cannot break the page.
 - Playwright: search narrows the grid; the players filter works; a card opens its page; Play walks

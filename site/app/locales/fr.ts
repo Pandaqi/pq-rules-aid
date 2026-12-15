@@ -4,7 +4,7 @@ const frPage: PageTable = {
   code: "fr",
   name: "Français",
   strings: {
-    "meta.title": "Pandaqi Game Trees - des arbres de décision conviviaux",
+    "meta.title": "Pandaqi Rules Aid - des arbres de décision conviviaux",
     "meta.description":
       "Des arbres de décision clairs et imprimables pour les jeux de société. Lis un tour, imprime-le et joue ce soir. Gratuit et open source.",
     skip: "Aller au contenu",
@@ -28,7 +28,7 @@ const frPage: PageTable = {
     "hero.make": "Crée le tien",
     "hero.nojs":
       "JavaScript dessine l'arbre d'exemple. Chaque arbre ci-dessous a un fichier source à télécharger.",
-    "hero.free": "Gratuit à imprimer. Sans compte. Sept langues.",
+    "hero.free": "Gratuit à imprimer. Sans compte. Quatorze langues.",
     "hero.open": "Ouvrir cet arbre",
     "why.eyebrow": "Pourquoi un arbre",
     "why.title": "Un livret explique tout à la fois. Un tour se joue étape par étape.",
@@ -126,7 +126,7 @@ const frPage: PageTable = {
     "status.noEditor":
       "L'éditeur ne fait pas encore partie de cette version. Télécharge la source et modifie-la comme texte.",
     "status.editorFailed": "L'éditeur n'a pas pu être chargé. Tu peux quand même télécharger la source.",
-    "notfound.meta": "Arbre introuvable - Pandaqi Game Trees",
+    "notfound.meta": "Arbre introuvable - Pandaqi Rules Aid",
     "notfound.description": "Cet arbre n'est pas dans la galerie.",
     "notfound.title": "Arbre introuvable",
     "notfound.lede":

@@ -20,7 +20,7 @@ describe("writer", () => {
   }
 
   test("writes the known front matter keys first", () => {
-    const { doc } = parse(fixture("trees/branch-loop.gametree"));
+    const { doc } = parse(fixture("trees/branch-loop.ruletree"));
     const text = stringify(doc);
     expect(text.startsWith(
       "---\ntitle: Taking a Turn\nstart: turn\ntheme: pandaqi\ndirection: down\n---\n\n",
@@ -29,7 +29,7 @@ describe("writer", () => {
   });
 
   test("switching to headings keeps the graph and writes format: headings", () => {
-    const first = parse(fixture("trees/branch-loop.gametree"));
+    const first = parse(fixture("trees/branch-loop.ruletree"));
     const text = stringify(first.doc, { format: "headings" });
     expect(text).toContain("format: headings");
     const second = parse(text);
@@ -40,7 +40,7 @@ describe("writer", () => {
   });
 
   test("tabs survive and indent: tabs forces tabs", () => {
-    const { doc } = parse(fixture("trees/tabs-mixed.gametree"));
+    const { doc } = parse(fixture("trees/tabs-mixed.ruletree"));
     const text = stringify(doc);
     expect(text).toContain("indent: tabs");
     expect(text).toContain("\tTab child");

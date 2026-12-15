@@ -2,7 +2,7 @@
 
 > **Status:** done. The three demos pass e2e at desktop and 360 px, and axe finds no serious issues.
 
-**Goal:** prove — with running pages, not promises — that the core is a flexible diagram engine and not a game-tree-only renderer. Fix any missing seam here, before the release, not after.
+**Goal:** prove — with running pages, not promises — that the core is a flexible diagram engine and not a rules-aid-only renderer. Fix any missing seam here, before the release, not after.
 
 **Time:** one to one and a half days. **Depends on:** [M3](03-renderer.md), [M5](05-integration.md), [M6](06-editor.md), [M7](07-gallery.md). **Unlocks:** [M9](09-release.md).
 
@@ -10,22 +10,22 @@ Part of the [roadmap](../../ROADMAP.md).
 
 ## The test
 
-Build three diagrams that are **not game trees**, using the public core entry:
+Build three diagrams that are **not ruletrees**, using the public core entry:
 
 ```ts
-import { Diagram } from "@pandaqi/pq-gametrees/core";
-import type { Direction, EdgeStyle, GraphDoc, LayoutEngine, Messages, NodeBox, Preset } from "@pandaqi/pq-gametrees/core";
+import { Diagram } from "@pandaqi/pq-rules-aid/core";
+import type { Direction, EdgeStyle, GraphDoc, LayoutEngine, Messages, NodeBox, Preset } from "@pandaqi/pq-rules-aid/core";
 ```
 
 Rules for this milestone:
 
-- No demo imports `GameTree`, the rulebook adapter or the editor. The process-flow demo uses the
-  generic `parse()` entry from `@pandaqi/pq-gametrees/parser` to prove custom kinds; the org chart
+- No demo imports `RulesAid`, the rulebook adapter or the editor. The process-flow demo uses the
+  generic `parse()` entry from `@pandaqi/pq-rules-aid/parser` to prove custom kinds; the org chart
   and lore graph use hand-built `GraphDoc` objects and no parser.
 - No demo patches the core with a game-specific branch. If a demo needs a field, add it to the
   generic model or the preset contract and re-run the affected tests.
 - No new dependency. No new core layout engine unless the demo proves the interface is unusable.
-- The three demos are examples, not gallery pages. The gallery stays a game-tree product.
+- The three demos are examples, not gallery pages. The gallery stays a rules-aid product.
 
 ## Demo 1 — Org chart
 
@@ -56,8 +56,8 @@ and the core bundle contains no game-parser strings.
 - Explicit ports (`fromPort`, `toPort`) on the loop; one edge icon on the exception path; a long
   90-character node wraps instead of overflowing; a top image banner on one node.
 - One custom shape, `tag`, supplied through the `shapes` option (a path function, about 15 lines).
-- Parsed from `.gametree` text with `parse()` from `@pandaqi/pq-gametrees/parser` and mounted with
-  `Diagram`, **not** `GameTree`. This proves the parser/model is usable without the game preset and
+- Parsed from `.ruletree` text with `parse()` from `@pandaqi/pq-rules-aid/parser` and mounted with
+  `Diagram`, **not** `RulesAid`. This proves the parser/model is usable without the game preset and
   that custom kinds survive.
 - No walk button: the flow preset has `features.walk: false`.
 
@@ -86,8 +86,8 @@ overlap fixture is reported by `findOverlaps`, not moved.
 
 ## The preset contract
 
-The core accepts a preset; the `Preset` type and `src/presets/game-tree.ts` exist from M0, so M4
-compiles. `GameTree` is the built-in game preset. A host can make a small one without a registry:
+The core accepts a preset; the `Preset` type and `src/presets/rules-aid.ts` exist from M0, so M4
+compiles. `RulesAid` is the built-in game preset. A host can make a small one without a registry:
 
 ```ts
 interface PresetDefaults {
@@ -124,9 +124,9 @@ new Diagram(el, { doc, preset: flowPreset });
 `PresetDefaults` is deliberately small: it cannot carry a document, a parser, a measure function or
 an event handler. A preset is presentation defaults, shapes and messages, not a second application.
 
-`GameTree` is `new Diagram(el, { ...options, preset: gameTreePreset })` with `features.walk: true`,
+`RulesAid` is `new Diagram(el, { ...options, preset: rulesAidPreset })` with `features.walk: true`,
 plus `setText` and the rulebook defaults. The game parser is **not** part of the core; it is
-imported by the game preset wrapper and by `GameTree`. A custom preset can bring its own parser or
+imported by the game preset wrapper and by `RulesAid`. A custom preset can bring its own parser or
 use a hand-built `GraphDoc`. The type is not introduced in this milestone; it exists from M0.
 
 The other seams, all exercised above:
@@ -170,9 +170,9 @@ a later patch, not a release blocker.
 
 ## Tests
 
-- Architecture: `dist/core.js` does not export or import `GameTree`, `parse` or `Rulebook`, and
+- Architecture: `dist/core.js` does not export or import `RulesAid`, `parse` or `Rulebook`, and
   contains no game-preset branch. `src/core.ts` does not import `src/parser`,
-  `src/presets/game-tree`, `src/rulebook` or `src/editor`. Walk mode lives in the core but is only
+  `src/presets/rules-aid`, `src/rulebook` or `src/editor`. Walk mode lives in the core but is only
   enabled by a preset's `features.walk`; the core need not hide the walk strings.
 - Org: no box overlaps; the merge has two incoming edges; images reserve space; the two department
   boxes contain their members and do not change ranks; all four directions lay out; 320 px is
@@ -193,12 +193,12 @@ a later patch, not a release blocker.
 
 ## Steps
 
-- [ ] Verify the M0 `Preset` contract and `src/presets/game-tree.ts`; M4 already accepts
+- [ ] Verify the M0 `Preset` contract and `src/presets/rules-aid.ts`; M4 already accepts
       `preset?: Preset`. Do not move this split into M8.
 - [ ] Confirm the controller applies preset defaults, shapes, icons and messages. Add a missing
       `PresetDefaults` field only if a demo proves it.
 - [ ] Build `examples/generality/org.html` from a hand-written `GraphDoc`.
-- [ ] Build `examples/generality/flow.html` from `.gametree` text, with the custom theme and shape.
+- [ ] Build `examples/generality/flow.html` from `.ruletree` text, with the custom theme and shape.
 - [ ] Build `examples/generality/lore.html` with manual positions, Dutch messages and the dark theme.
 - [ ] Add the radial engine and its unit test.
 - [ ] Run the architecture test and the three pages; fix the core seams the demos expose.
@@ -212,7 +212,7 @@ a later patch, not a release blocker.
 - No new core layout engine; the radial engine is an example.
 - No gallery pages for the demos and no marketing screenshots.
 - No new dependency, no animation framework, no diagram editor for arbitrary graphs.
-- Do not redesign the game tree. This milestone proves the core; the product stays the game tree.
+- Do not redesign the ruletree. This milestone proves the core; the product stays the ruletree.
 
 ## Done when
 

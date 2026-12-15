@@ -8,9 +8,9 @@ import { translate } from "../i18n/translate";
 import { downloadBlob, nameFor } from "../render";
 import { readShare } from "../lib/share";
 
-export const gameTreePreset: Preset = {
-  id: "game-tree",
-  name: "Game tree",
+export const rulesAidPreset: Preset = {
+  id: "rules-aid",
+  name: "Ruletree",
   defaults: {
     theme: "pandaqi",
     direction: "right",
@@ -29,7 +29,7 @@ export const gameTreePreset: Preset = {
   },
 };
 
-export interface GameTreeOptions extends Omit<DiagramOptions, "preset"> {
+export interface RulesAidOptions extends Omit<DiagramOptions, "preset"> {
   /** Inline source text. Mounts without a network request. */
   text?: string;
   /** Source URL. Loaded after the first render. */
@@ -44,9 +44,9 @@ export interface GameTreeOptions extends Omit<DiagramOptions, "preset"> {
 
 type LoadOptions = ParseOptions & { source?: boolean };
 
-const LOCALIZED_FILE = /^(.*)\.([a-z]{2}(?:-[a-z]{2,8})?)(\.gametree(?:\.md)?)([?#].*)?$/i;
+const LOCALIZED_FILE = /^(.*)\.([a-z]{2}(?:-[a-z]{2,8})?)(\.ruletree(?:\.md)?)([?#].*)?$/i;
 
-/** `trees/turn.en.gametree` -> `trees/turn.gametree`. */
+/** `trees/turn.en.ruletree` -> `trees/turn.ruletree`. */
 export function baseSource(src: string): string | undefined {
   const match = src.match(LOCALIZED_FILE);
   return match ? `${match[1]}${match[3]}${match[4] ?? ""}` : undefined;
@@ -58,8 +58,8 @@ export function localeOfSource(src: string): string | undefined {
 }
 
 /**
- * `trees/turn.gametree` + `nl` -> `trees/turn.nl.gametree`.
- * `trees/turn.en.gametree` + `nl` -> `trees/turn.nl.gametree`.
+ * `trees/turn.ruletree` + `nl` -> `trees/turn.nl.ruletree`.
+ * `trees/turn.en.ruletree` + `nl` -> `trees/turn.nl.ruletree`.
  */
 export function localizedSource(src: string, locale: string): string | undefined {
   const code = locale.split("-")[0].toLowerCase();
@@ -70,11 +70,11 @@ export function localizedSource(src: string, locale: string): string | undefined
     return `${match[1]}.${code}${match[3]}${match[4] ?? ""}`;
   }
   if (code === "en") return src;
-  if (/\.gametree\.md(?:[?#].*)?$/i.test(src)) {
-    return src.replace(/\.gametree\.md/i, `.${code}.gametree.md`);
+  if (/\.ruletree\.md(?:[?#].*)?$/i.test(src)) {
+    return src.replace(/\.ruletree\.md/i, `.${code}.ruletree.md`);
   }
-  if (/\.gametree(?:[?#].*)?$/i.test(src)) {
-    return src.replace(/\.gametree/i, `.${code}.gametree`);
+  if (/\.ruletree(?:[?#].*)?$/i.test(src)) {
+    return src.replace(/\.ruletree/i, `.${code}.ruletree`);
   }
   return undefined;
 }
@@ -84,15 +84,15 @@ function looksLikeSource(value: string): boolean {
   if (!trimmed || trimmed.includes("\n")) return false;
   if (/^(https?:)?\/\//i.test(trimmed)) return true;
   if (/^\.\.?\//.test(trimmed) || trimmed.startsWith("/")) return true;
-  return /\.(gametree|md)(?:[?#].*)?$/i.test(trimmed);
+  return /\.(ruletree|md)(?:[?#].*)?$/i.test(trimmed);
 }
 
 /**
- * The game preset: a Diagram with game-tree defaults and the `.gametree`
+ * The game preset: a Diagram with rules-aid defaults and the `.ruletree`
  * parser. Walk mode is enabled by the preset flag.
  */
-export class GameTree extends Diagram {
-  static readonly preset = gameTreePreset;
+export class RulesAid extends Diagram {
+  static readonly preset = rulesAidPreset;
 
   private readonly texts?: Record<string, string>;
   private readonly filename?: string;
@@ -102,11 +102,11 @@ export class GameTree extends Diagram {
   private localeToken = 0;
   private editing = false;
 
-  constructor(element: HTMLElement, options: GameTreeOptions = {}) {
+  constructor(element: HTMLElement, options: RulesAidOptions = {}) {
     super(element, {
       ...options,
       locale: options.locale,
-      preset: gameTreePreset,
+      preset: rulesAidPreset,
       settingsKey: options.settingsKey ?? options.src,
     });
     // The controller has resolved the host option, the document, the page and
@@ -119,7 +119,7 @@ export class GameTree extends Diagram {
     this.silentErrors = options.silentErrors === true;
     this.source = options.src;
     this.sourceLocale = options.src ? (localeOfSource(options.src) ?? "en") : undefined;
-    if (options.rulebook) element.setAttribute("data-gametree-rulebook", "");
+    if (options.rulebook) element.setAttribute("data-rules-aid-rulebook", "");
     const view = element.ownerDocument.defaultView;
     const shared = view ? readShare(view.location.hash) : undefined;
     if (shared !== undefined) {
@@ -128,7 +128,7 @@ export class GameTree extends Diagram {
       this.showNotice(translate(this.messages, "share.loaded"), {
         label: translate(this.messages, "share.download"),
         onClick: () => {
-          const extension = this.doc.format === "headings" ? ".gametree.md" : ".gametree";
+          const extension = this.doc.format === "headings" ? ".ruletree.md" : ".ruletree";
           downloadBlob(
             new Blob([shared], { type: "text/plain;charset=utf-8" }),
             `${nameFor(this.doc.meta.title ?? "tree")}${extension}`,
@@ -167,7 +167,7 @@ export class GameTree extends Diagram {
     if (!editing) super.setDoc(markSequence(this.doc), []);
   }
 
-  /** A game tree hides start shortcuts that repeat a later step. */
+  /** A ruletree hides start shortcuts that repeat a later step. */
   override setDoc(doc: GraphDoc, diagnostics: Diagnostic[] = []): void {
     super.setDoc(this.editing ? doc : markSequence(doc), diagnostics);
   }
@@ -198,7 +198,7 @@ export class GameTree extends Diagram {
     return this.setText(source, options);
   }
 
-  /** Fetch a `.gametree` file and parse it. Errors are shown inline and rethrown. */
+  /** Fetch a `.ruletree` file and parse it. Errors are shown inline and rethrown. */
   async loadSource(src: string, options: ParseOptions = {}): Promise<ParseResult> {
     this.source = src;
     this.clearError();
@@ -217,7 +217,7 @@ export class GameTree extends Diagram {
     } catch (error) {
       this.element.setAttribute("aria-busy", "false");
       const message = translate(this.messages, "error.fetch", { url: src });
-      if (this.silentErrors) console.error("[pq-gametrees]", error);
+      if (this.silentErrors) console.error("[pq-rules-aid]", error);
       else this.showError(message);
       throw error;
     }
@@ -225,7 +225,7 @@ export class GameTree extends Diagram {
 
   /**
    * Switch the tree text with the interface. A `texts` entry wins. A `src`
-   * file is loaded as `name.<locale>.gametree`, with the base file as fallback.
+   * file is loaded as `name.<locale>.ruletree`, with the base file as fallback.
    */
   protected override onLocaleChange(locale: string): void {
     const code = locale.split("-")[0].toLowerCase();
@@ -268,7 +268,7 @@ export class GameTree extends Diagram {
     if (token !== this.localeToken) return this.setTextKeepingView(this.toText(), {});
     // No translation and no base: report the original source, not the variant.
     const message = translate(this.messages, "error.fetch", { url: source });
-    if (this.silentErrors) console.error("[pq-gametrees]", lastError);
+    if (this.silentErrors) console.error("[pq-rules-aid]", lastError);
     else this.showError(message);
     throw lastError;
   }

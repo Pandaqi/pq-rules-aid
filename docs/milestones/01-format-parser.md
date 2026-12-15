@@ -2,7 +2,7 @@
 
 > **Status:** done. Both formats parse, round-trip and produce the same graph in the tests.
 
-**Goal:** a `.gametree` file that reads like rules — or like Markdown — goes in; a clean graph document comes out; and the same text comes back out without surprises.
+**Goal:** a `.ruletree` file that reads like rules — or like Markdown — goes in; a clean graph document comes out; and the same text comes back out without surprises.
 
 **Time:** one day. **Depends on:** [M0](00-foundations.md). **Unlocks:** [M2](02-layout.md), [M6](06-editor.md).
 
@@ -12,11 +12,11 @@ Part of the [roadmap](../../ROADMAP.md).
 
 Both examples below describe the **same** turn. The first is the indented outline; the second is the
 Markdown-heading form. A file picks its format with `format:` in the front matter, or by using the
-`.gametree.md` extension. The default is `outline`.
+`.ruletree.md` extension. The default is `outline`.
 
 ### Outline
 
-```gametree
+```ruletree
 ---
 title: Taking a Turn
 start: turn
@@ -40,7 +40,7 @@ Your turn begins @turn
 
 ### Headings
 
-```gametree.md
+```ruletree.md
 ---
 title: Taking a Turn
 format: headings
@@ -81,7 +81,7 @@ this, stop and fix the format before M2.
   not kept in `meta`.
 - All other keys are free metadata. The gallery uses `players`, `time`, `complexity`, `source`.
   The core keeps them and ignores them.
-- No front matter is valid. Then `format` is `outline` (unless the `.gametree.md` extension says
+- No front matter is valid. Then `format` is `outline` (unless the `.ruletree.md` extension says
   `headings`), `start` defaults to the first root node, `theme` to `pandaqi`, and `direction` to
   `down`.
 - `indent` defaults to the style of the first indented content line: tabs if it starts with a tab,

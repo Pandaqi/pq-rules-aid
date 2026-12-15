@@ -37,11 +37,11 @@ test("the blank example loads the global bundle without errors", async () => {
 
   await page.goto(`http://127.0.0.1:${server.port}/examples/blank.html`);
   await page.waitForFunction(() =>
-    document.getElementById("status")?.textContent?.startsWith("Loaded pq-gametrees"),
+    document.getElementById("status")?.textContent?.startsWith("Loaded pq-rules-aid"),
   );
 
   expect(await page.locator("#status").textContent()).toContain(
-    `Loaded pq-gametrees ${pkg.version}.`,
+    `Loaded pq-rules-aid ${pkg.version}.`,
   );
   expect(await page.locator("#parse").textContent()).toContain(
     "Parsed 3 nodes, 2 edges, 0 diagnostics.",
@@ -79,7 +79,7 @@ test("the renderer page switches, prints and exports without errors", async () =
   await page.waitForFunction(() => document.getElementById("tree")?.dataset.direction === "right");
   expect(await page.locator("#tree").getAttribute("data-theme")).toBe("neutral");
 
-  await page.selectOption("#fixture", "trees/grouped.gametree");
+  await page.selectOption("#fixture", "trees/grouped.ruletree");
   await page.waitForFunction(() => document.querySelectorAll(".pq-node").length === 7);
   expect(await page.locator(".pq-group").count()).toBe(2);
 

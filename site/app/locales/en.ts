@@ -4,7 +4,7 @@ const enPage: PageTable = {
   code: "en",
   name: "English",
   strings: {
-  "meta.title": "Pandaqi Game Trees - friendly decision trees",
+  "meta.title": "Pandaqi Rules Aid - friendly decision trees",
   "meta.description":
     "Friendly, printable decision trees for board games. Read one turn, print it, and play tonight. Free and open source.",
   "skip": "Skip to content",
@@ -29,7 +29,7 @@ const enPage: PageTable = {
   "hero.make": "Make your own",
   "hero.nojs":
     "JavaScript draws the example tree. Every tree below has a downloadable source file.",
-  "hero.free": "Free to print. No account. Seven languages.",
+  "hero.free": "Free to print. No account. Fourteen languages.",
   "hero.open": "Open this tree",
   "why.eyebrow": "Why a tree",
   "why.title": "A rulebook explains everything at once. A turn happens one step at a time.",
@@ -82,7 +82,7 @@ const enPage: PageTable = {
   "card.favorite": "Add to favorites",
   "card.unfavorite": "Remove from favorites",
   "game.gallery": "Gallery",
-  "game.eyebrow": "Game tree · {format}",
+  "game.eyebrow": "Ruletree · {format}",
   "game.players": "Players",
   "game.time": "Time",
   "game.complexity": "Complexity",
@@ -126,7 +126,7 @@ const enPage: PageTable = {
   "status.noEditor":
     "The editor is not part of this build yet. Download the source and edit it as text.",
   "status.editorFailed": "The editor could not be loaded. You can still download the source.",
-  "notfound.meta": "Tree not found - Pandaqi Game Trees",
+  "notfound.meta": "Tree not found - Pandaqi Rules Aid",
   "notfound.description": "This tree is not in the gallery.",
   "notfound.title": "Tree not found",
   "notfound.lede": "This page is not in the gallery. It may have moved, or the link has a typo.",

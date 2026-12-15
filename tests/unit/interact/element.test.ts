@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
-import { GameTree } from "../../../src/presets/game-tree";
+import { RulesAid } from "../../../src/presets/rules-aid";
 
 function makeHost(window: Window): HTMLElement {
   const host = window.document.createElement("div");
@@ -9,10 +9,10 @@ function makeHost(window: Window): HTMLElement {
 }
 
 describe("public element classes", () => {
-  test("GameTree owns the host, theme and messages", () => {
+  test("RulesAid owns the host, theme and messages", () => {
     const window = new Window();
     const host = makeHost(window);
-    const tree = new GameTree(host, { title: "Turn tree" });
+    const tree = new RulesAid(host, { title: "Turn tree" });
 
     expect(host.classList.contains("pq-tree")).toBe(true);
     expect(host.getAttribute("data-theme")).toBe("pandaqi");
@@ -38,7 +38,7 @@ describe("public element classes", () => {
   test("front matter display hints apply until the host changes one", () => {
     const window = new Window();
     const host = makeHost(window);
-    const tree = new GameTree(host, {});
+    const tree = new RulesAid(host, {});
     tree.load(
       "---\nstart: start\ntheme: neutral\ndirection: right\nedgeStyle: orthogonal\nmotion: reduced\n---\n\nStart @start\n  Next\n",
     );
@@ -61,23 +61,23 @@ describe("public element classes", () => {
   test("options override the theme and locale", () => {
     const window = new Window();
     const host = makeHost(window);
-    const tree = new GameTree(host, { theme: "neutral", locale: "nl" });
+    const tree = new RulesAid(host, { theme: "neutral", locale: "nl" });
     expect(host.getAttribute("data-theme")).toBe("neutral");
     expect(host.getAttribute("lang")).toBe("nl");
     expect(tree.messages.locale).toBe("nl");
   });
 
-  test("auto mounts data-gametree hosts and skips rulebook content", async () => {
+  test("auto mounts data-rules-aid hosts and skips rulebook content", async () => {
     const window = new Window();
     const { mountAll } = await import("../../../src/entries/auto");
 
-    window.document.body.innerHTML = "<div data-gametree>Start\n  Next</div>";
+    window.document.body.innerHTML = "<div data-rules-aid>Start\n  Next</div>";
     const trees = mountAll(window.document as unknown as ParentNode);
     expect(trees).toHaveLength(1);
-    expect(window.document.querySelector("[data-gametree]")?.getAttribute("data-pq-mounted")).toBe("");
+    expect(window.document.querySelector("[data-rules-aid]")?.getAttribute("data-pq-mounted")).toBe("");
 
     window.document.body.innerHTML =
-      '<div class="rulebook-shell"><div data-gametree>Start</div></div>';
+      '<div class="rulebook-shell"><div data-rules-aid>Start</div></div>';
     expect(mountAll(window.document as unknown as ParentNode)).toHaveLength(0);
   });
 
@@ -85,13 +85,13 @@ describe("public element classes", () => {
     const window = new Window();
     const { mountRulebookTrees } = await import("../../../src/entries/rulebook");
     window.document.body.innerHTML =
-      '<div class="rulebook-shell"><div id="rulebook-content"><div data-gametree>Start</div></div></div>';
+      '<div class="rulebook-shell"><div id="rulebook-content"><div data-rules-aid>Start</div></div></div>';
 
     const content = window.document.querySelector("#rulebook-content") as unknown as HTMLElement;
     const trees = mountRulebookTrees({ api: { node: content } });
     expect(trees).toHaveLength(1);
     expect(
-      window.document.querySelector("[data-gametree]")?.getAttribute("data-pq-mounted"),
+      window.document.querySelector("[data-rules-aid]")?.getAttribute("data-pq-mounted"),
     ).toBe("");
   });
 
@@ -99,10 +99,10 @@ describe("public element classes", () => {
     const window = new Window();
     const { mountRulebookTrees } = await import("../../../src/entries/rulebook");
     window.document.body.innerHTML =
-      '<div class="rulebook-shell"><div id="rulebook-content"><div data-gametree>Start</div></div></div>';
+      '<div class="rulebook-shell"><div id="rulebook-content"><div data-rules-aid>Start</div></div></div>';
 
     expect(mountRulebookTrees({})).toEqual([]);
-    expect(window.document.querySelector("[data-gametree]")?.hasAttribute("data-pq-mounted")).toBe(
+    expect(window.document.querySelector("[data-rules-aid]")?.hasAttribute("data-pq-mounted")).toBe(
       false,
     );
   });

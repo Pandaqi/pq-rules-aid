@@ -26,12 +26,12 @@ describe("diagnostics", () => {
     expect(codesOf("---\nstart: ghost\n---\n\nStart\n")).toContain("E_START");
     expect(codesOf("---\nformat: mindmap\n---\n\nStart\n")).toContain("E_FORMAT");
     expect(codesOf("--> @a\nOne @a\n")).toContain("E_JUMP_NO_PARENT");
-    expect(codesOf("# One\n####### Seven\n", "x.gametree.md")).toContain("E_HEADING_DEPTH");
+    expect(codesOf("# One\n####### Seven\n", "x.ruletree.md")).toContain("E_HEADING_DEPTH");
   });
 
   test("warnings", () => {
-    expect(codesOf("# A\n### C\n## D\n", "x.gametree.md")).toContain("W_HEADING_SKIP");
-    expect(codesOf("# 2: Two\n", "x.gametree.md")).toContain("W_BAD_TAG");
+    expect(codesOf("# A\n### C\n## D\n", "x.ruletree.md")).toContain("W_HEADING_SKIP");
+    expect(codesOf("# 2: Two\n", "x.ruletree.md")).toContain("W_BAD_TAG");
     expect(codesOf("Root\n  [yes] Child {label: no}\n")).toContain("W_DUP_LABEL");
     expect(codesOf("A\nB\n")).toContain("W_UNREACHABLE");
     expect(codesOf("Done?\n")).toContain("W_NO_OUTCOMES");

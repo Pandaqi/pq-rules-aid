@@ -44,7 +44,7 @@ function docOf(name: string): GraphDoc {
 
 describe("nodes and edges", () => {
   test("node count, edge count, ids and classes", () => {
-    const { doc, svg } = make(docOf("trees/branch-loop.gametree"), {}, { title: "Taking a Turn" });
+    const { doc, svg } = make(docOf("trees/branch-loop.ruletree"), {}, { title: "Taking a Turn" });
     expect(svg.querySelectorAll(".pq-node")).toHaveLength(doc.nodes.length);
     expect(svg.querySelectorAll(".pq-edge")).toHaveLength(doc.edges.length);
     expect(svg.querySelector('.pq-node[data-node-id="turn"]')).not.toBeNull();
@@ -53,7 +53,7 @@ describe("nodes and edges", () => {
   });
 
   test("start marker, decision shape and end class", () => {
-    const { svg } = make(docOf("trees/branch-loop.gametree"));
+    const { svg } = make(docOf("trees/branch-loop.ruletree"));
     const start = svg.querySelector('.pq-node[data-node-id="turn"]');
     expect(start?.classList.contains("is-start")).toBe(true);
     expect(start?.querySelector(".pq-start-dot")).not.toBeNull();
@@ -83,7 +83,7 @@ describe("nodes and edges", () => {
   });
 
   test("every text line is centered in its node box", () => {
-    const { result, svg } = make(docOf("trees/simple-turn.gametree"));
+    const { result, svg } = make(docOf("trees/simple-turn.ruletree"));
     for (const group of svg.querySelectorAll(".pq-node")) {
       const id = group.getAttribute("data-node-id") ?? "";
       const box = result.boxes.get(id);
@@ -132,7 +132,7 @@ describe("media", () => {
   });
 
   test("left media stays inside its node on every node", () => {
-    const doc = docOf("trees/media.gametree");
+    const doc = docOf("trees/media.ruletree");
     const { svg, result } = make(doc);
     const leftNodes = doc.nodes.filter((node) => node.media?.position === "left");
     expect(leftNodes.length).toBeGreaterThan(0);
@@ -237,7 +237,7 @@ describe("edges", () => {
 
 describe("groups and themes", () => {
   test("groups draw behind edges, with a label and no tab stop", () => {
-    const { svg } = make(docOf("trees/grouped.gametree"));
+    const { svg } = make(docOf("trees/grouped.ruletree"));
     const groups = svg.querySelector(".pq-groups");
     expect(groups).not.toBeNull();
     const layers = [...svg.children].map((child) => child.getAttribute("class"));
@@ -268,7 +268,7 @@ describe("groups and themes", () => {
 
 describe("export and print", () => {
   test("SVG export adds xmlns and a background, without a style block", () => {
-    const { svg } = make(docOf("trees/simple-turn.gametree"));
+    const { svg } = make(docOf("trees/simple-turn.ruletree"));
     const exported = exportSvgString(svg);
     expect(exported).toContain('xmlns="http://www.w3.org/2000/svg"');
     expect(exported).toContain("pq-export-bg");
@@ -279,11 +279,11 @@ describe("export and print", () => {
   test("file names come from the title slug", () => {
     expect(nameFor("Taking a Turn")).toBe("taking-a-turn");
     expect(nameFor("Café & Crème!")).toBe("cafe-creme");
-    expect(nameFor("")).toBe("game-tree");
+    expect(nameFor("")).toBe("rules-aid");
   });
 
   test("printTree sets a print pass and cleans up afterprint", () => {
-    const { window, svg } = make(docOf("trees/simple-turn.gametree"));
+    const { window, svg } = make(docOf("trees/simple-turn.ruletree"));
     const host = window.document.createElement("div") as unknown as HTMLElement;
     host.append(svg);
     let printed = 0;
@@ -303,7 +303,7 @@ describe("export and print", () => {
   });
 
   test("a very large tree shows the print hint", () => {
-    const { window, svg } = make(docOf("trees/wide.gametree"));
+    const { window, svg } = make(docOf("trees/wide.ruletree"));
     const host = window.document.createElement("div") as unknown as HTMLElement;
     host.append(svg);
     let printed = 0;

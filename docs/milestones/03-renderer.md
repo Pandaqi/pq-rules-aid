@@ -26,7 +26,7 @@ interface RenderOptions {
 function render(doc: GraphDoc, layout: LayoutResult, options?: RenderOptions): SVGSVGElement;
 ```
 
-The generic core uses the same function for org charts and flows. `GameTree` only supplies defaults
+The generic core uses the same function for org charts and flows. `RulesAid` only supplies defaults
 (shapes for action/decision/end, walk-related classes).
 
 ## Markup
@@ -338,7 +338,7 @@ One page per tree in v1. This is enough for a turn tree. Say so in the docs.
 
 | Format | How | Notes |
 | --- | --- | --- |
-| `.gametree` | `stringify(doc)` + download | Always available, even for a `src` file. |
+| `.ruletree` | `stringify(doc)` + download | Always available, even for a `src` file. |
 | `.svg` | Clone the SVG, inline computed paints, fonts and geometry, add `xmlns` | Self-contained for text; external images may stay external. |
 | `.png` | SVG → `Image` → canvas at 2× → `toBlob` | Transparent or surface background, max 4096 px. |
 

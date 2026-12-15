@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pq-gametrees — rulebook demo</title>
+    <title>pq-rules-aid — rulebook demo</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <style>
       :root {
@@ -167,7 +167,7 @@
           </div>
         </section>
 
-        <pq-gametree theme="pandaqi" height="540px">
+        <pq-rules-aid theme="pandaqi" height="540px">
           <script type="text/plain">
 ---
 title: Turn reference
@@ -191,11 +191,11 @@ Gain resources @gain
   Take one per tile @tiles
     Back to the turn --> @turn
           </script>
-        </pq-gametree>
+        </pq-rules-aid>
         </div>
 
         <aside class="rulebook-aside" aria-label="Quick tree">
-        <div data-gametree data-theme="neutral" data-title="Quick turn reference" data-height="430px" data-settings="false">
+        <div data-rules-aid data-theme="neutral" data-title="Quick turn reference" data-height="430px" data-settings="false">
 Start here @turn
   Roll the dice @roll
     Rolled a 7? @seven
@@ -205,7 +205,7 @@ Start here @turn
 Move the robber @robber
   Steal one card @steal
         </div>
-        <div data-gametree data-theme="neutral" data-height="260px" data-settings="false">
+        <div data-rules-aid data-theme="neutral" data-height="260px" data-settings="false">
 Score points @scoring
   Check the track @track
         </div>
@@ -249,8 +249,8 @@ Score points @scoring
         };
       })();
     </script>
-    <script src="../dist/pq-gametrees.global.js"></script>
-    <script src="../dist/pq-gametrees.en.global.js"></script>
+    <script src="../dist/pq-rules-aid.global.js"></script>
+    <script src="../dist/pq-rules-aid.en.global.js"></script>
     <script type="module">
       import { mountRulebookTrees } from "../dist/entries/rulebook.js";
       const api = window.PQRulebook.active;

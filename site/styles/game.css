@@ -81,7 +81,7 @@
   font-size: 0.86rem;
 }
 
-.game-tree {
+.rules-aid {
   min-width: 0;
   background: var(--pq-surface);
   border: 1px solid var(--pq-border);
@@ -91,7 +91,7 @@
 }
 
 /* The tree already owns its height; keep the wrapper out of the way. */
-.game-tree.pq-tree--host {
+.rules-aid.pq-tree--host {
   padding: 0.4rem;
 }
 

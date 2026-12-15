@@ -4,7 +4,7 @@ const dePage: PageTable = {
   code: "de",
   name: "Deutsch",
   strings: {
-    "meta.title": "Pandaqi Game Trees - freundliche Entscheidungsbäume",
+    "meta.title": "Pandaqi Rules Aid - freundliche Entscheidungsbäume",
     "meta.description":
       "Freundliche, druckbare Entscheidungsbäume für Brettspiele. Lies einen Zug, drucke ihn und spiele heute Abend. Kostenlos und Open Source.",
     skip: "Zum Inhalt springen",
@@ -28,7 +28,7 @@ const dePage: PageTable = {
     "hero.make": "Eigenen Baum bauen",
     "hero.nojs":
       "JavaScript zeichnet den Beispielbaum. Jeder Baum unten hat eine Quelldatei zum Herunterladen.",
-    "hero.free": "Kostenlos drucken. Kein Konto. Sieben Sprachen.",
+    "hero.free": "Kostenlos drucken. Kein Konto. Vierzehn Sprachen.",
     "hero.open": "Diesen Baum öffnen",
     "why.eyebrow": "Warum ein Baum",
     "why.title": "Ein Regelbuch erklärt alles auf einmal. Ein Zug läuft Schritt für Schritt.",
@@ -126,7 +126,7 @@ const dePage: PageTable = {
     "status.noEditor":
       "Der Editor ist noch nicht in diesem Build. Lade die Quelle herunter und bearbeite sie als Text.",
     "status.editorFailed": "Der Editor konnte nicht geladen werden. Du kannst die Quelle weiterhin herunterladen.",
-    "notfound.meta": "Baum nicht gefunden - Pandaqi Game Trees",
+    "notfound.meta": "Baum nicht gefunden - Pandaqi Rules Aid",
     "notfound.description": "Dieser Baum ist nicht in der Galerie.",
     "notfound.title": "Baum nicht gefunden",
     "notfound.lede":

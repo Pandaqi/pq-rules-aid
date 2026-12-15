@@ -1,9 +1,9 @@
 import { defineConfig } from "vitepress";
 
 export default defineConfig({
-  title: "PQ Gametrees",
+  title: "PQ Rules Aid",
   description: "Decision trees and connected diagrams for game rules.",
-  base: "/pq-gametrees/",
+  base: "/pq-rules-aid/",
   srcExclude: ["milestones/**"],
   themeConfig: {
     nav: [
@@ -11,7 +11,7 @@ export default defineConfig({
       { text: "Syntax", link: "/guide/syntax" },
       { text: "Rulebook", link: "/guide/pandaqi" },
       { text: "API", link: "/reference/api" },
-      { text: "Gallery", link: "https://gametrees.pandaqi.com" },
+      { text: "Gallery", link: "https://rulesaid.pandaqi.com" },
     ],
     sidebar: [
       {
@@ -41,6 +41,7 @@ export default defineConfig({
       {
         text: "Integrations",
         items: [
+          { text: "pq-game-buddy", link: "/guide/game-buddy" },
           { text: "pq-rulebook and pandaqi.com", link: "/guide/pandaqi" },
           { text: "Generic diagrams", link: "/guide/core" },
           { text: "API reference", link: "/reference/api" },
@@ -49,7 +50,7 @@ export default defineConfig({
     ],
     search: { provider: "local" },
     socialLinks: [
-      { icon: "github", link: "https://github.com/Pandaqi/pq-gametrees" },
+      { icon: "github", link: "https://github.com/Pandaqi/pq-rules-aid" },
     ],
     footer: {
       message: "MIT license. Trees are summaries, not official rules.",

@@ -30,7 +30,7 @@ const DEFAULT_TEXT_STYLE: TextStyle = {
 function activeDocument(options: RenderOptions): Document {
   const found = options.document ?? (globalThis as { document?: Document }).document;
   if (!found) {
-    throw new Error("@pandaqi/pq-gametrees: render() needs a document.");
+    throw new Error("@pandaqi/pq-rules-aid: render() needs a document.");
   }
   return found;
 }

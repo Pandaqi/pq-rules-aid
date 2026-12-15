@@ -3,18 +3,18 @@ import { parse } from "../../../src/parser";
 import { parentOf } from "../../../src/model/doc";
 import { codes, errors, fixture, graphOf } from "../helpers";
 
-const parseMd = (source: string) => parse(source, { filename: "test.gametree.md" });
+const parseMd = (source: string) => parse(source, { filename: "test.ruletree.md" });
 
 describe("heading parser", () => {
   test("the heading fixture produces the same graph as the outline one", () => {
-    const outline = parse(fixture("trees/branch-loop.gametree"));
-    const headings = parse(fixture("headings/headings-turn.gametree.md"));
+    const outline = parse(fixture("trees/branch-loop.ruletree"));
+    const headings = parse(fixture("headings/headings-turn.ruletree.md"));
     expect(errors(headings.diagnostics)).toEqual([]);
     expect(graphOf(headings.doc)).toEqual(graphOf(outline.doc));
   });
 
   test("the file extension selects headings", () => {
-    const { doc, diagnostics } = parse("# Start\n## Next\n", { filename: "x.gametree.md" });
+    const { doc, diagnostics } = parse("# Start\n## Next\n", { filename: "x.ruletree.md" });
     expect(doc.format).toBe("headings");
     expect(errors(diagnostics)).toEqual([]);
     expect(doc.nodes.map((node) => node.id)).toEqual(["start", "next"]);
@@ -145,8 +145,8 @@ describe("heading parser", () => {
   });
 
   test("seven hashes is an error and is clamped to six", () => {
-    const { diagnostics } = parse(fixture("invalid/heading-depth.gametree.md"), {
-      filename: "heading-depth.gametree.md",
+    const { diagnostics } = parse(fixture("invalid/heading-depth.ruletree.md"), {
+      filename: "heading-depth.ruletree.md",
     });
     expect(codes(diagnostics)).toContain("E_HEADING_DEPTH");
   });

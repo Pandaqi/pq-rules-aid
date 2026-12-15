@@ -13,7 +13,7 @@ const MIME: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
-  ".gametree": "text/plain; charset=utf-8",
+  ".ruletree": "text/plain; charset=utf-8",
   ".map": "application/json; charset=utf-8",
 };
 
@@ -306,7 +306,7 @@ test("the core bundle stays small and carries no game parser", () => {
   console.log(`dist/entries/core.js ${(gzipSync(core).byteLength / 1024).toFixed(1)} KB gzipped`);
   console.log(`dist/entries/index.js ${(gzipSync(index).byteLength / 1024).toFixed(1)} KB gzipped`);
   const text = core.toString("utf8");
-  for (const word of ["GameTree", "gameTreePreset", "enableEditing", "mountRulebookTrees"]) {
+  for (const word of ["RulesAid", "rulesAidPreset", "enableEditing", "mountRulebookTrees"]) {
     expect(text.includes(word)).toBe(false);
   }
 });

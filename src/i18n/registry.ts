@@ -11,16 +11,23 @@ export interface LocaleInfo {
 }
 
 /** Locales that ship a table, in picker order. */
-export const LOCALES: string[] = ["en", "de", "es", "fr", "it", "nl", "pt"];
+export const LOCALES: string[] = ["en", "de", "es", "fr", "id", "it", "ja", "ko", "nl", "pl", "pt", "tr", "vi", "zh"];
 
 export const localeInfo: Record<string, LocaleInfo> = {
   en: { code: "en", name: "English", dir: "ltr" },
   de: { code: "de", name: "Deutsch", dir: "ltr" },
   es: { code: "es", name: "Español", dir: "ltr" },
   fr: { code: "fr", name: "Français", dir: "ltr" },
+  id: { code: "id", name: "Bahasa Indonesia", dir: "ltr" },
   it: { code: "it", name: "Italiano", dir: "ltr" },
+  ja: { code: "ja", name: "日本語", dir: "ltr" },
+  ko: { code: "ko", name: "한국어", dir: "ltr" },
   nl: { code: "nl", name: "Nederlands", dir: "ltr" },
+  pl: { code: "pl", name: "Polski", dir: "ltr" },
   pt: { code: "pt", name: "Português", dir: "ltr" },
+  tr: { code: "tr", name: "Türkçe", dir: "ltr" },
+  vi: { code: "vi", name: "Tiếng Việt", dir: "ltr" },
+  zh: { code: "zh", name: "简体中文", dir: "ltr" },
 };
 
 /** One lazy import per table. A bundler turns each entry into its own chunk. */
@@ -29,7 +36,14 @@ export const localeLoaders: Record<string, () => Promise<Messages>> = {
   de: () => import("./messages/de").then((module) => module.de),
   es: () => import("./messages/es").then((module) => module.es),
   fr: () => import("./messages/fr").then((module) => module.fr),
+  id: () => import("./messages/id").then((module) => module.id),
   it: () => import("./messages/it").then((module) => module.it),
+  ja: () => import("./messages/ja").then((module) => module.ja),
+  ko: () => import("./messages/ko").then((module) => module.ko),
   nl: () => import("./messages/nl").then((module) => module.nl),
+  pl: () => import("./messages/pl").then((module) => module.pl),
   pt: () => import("./messages/pt").then((module) => module.pt),
+  tr: () => import("./messages/tr").then((module) => module.tr),
+  vi: () => import("./messages/vi").then((module) => module.vi),
+  zh: () => import("./messages/zh").then((module) => module.zh),
 };

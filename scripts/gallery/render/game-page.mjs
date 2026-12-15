@@ -86,7 +86,7 @@ function relatedSection(related) {
 export function renderGamePage({ entry, source, prev, next, related = [] }) {
   const syntax = titleCase(entry.format);
   const fileUrl = `/trees/${encodeURIComponent(entry.file)}`;
-  const downloadLabel = `Download .${entry.file.endsWith(".md") ? "gametree.md" : "gametree"}`;
+  const downloadLabel = `Download .${entry.file.endsWith(".md") ? "ruletree.md" : "ruletree"}`;
   const headingNote =
     entry.format === "headings"
       ? `<p class="muted" data-i18n="game.headingNote">This tree uses Markdown headings. The same graph would work as an outline.</p>`
@@ -105,7 +105,7 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
   </nav>`;
   const content = `<main id="main">
   <div class="print-header">
-    <p class="eyebrow">Pandaqi Game Trees</p>
+    <p class="eyebrow">Pandaqi Rules Aid</p>
     <h1 id="print-title">${escapeHTML(entry.title)}</h1>
     <p id="print-summary">${escapeHTML(summaryLine(entry))} · ${escapeHTML(syntax)}</p>
     <p class="print-url">${escapeHTML(canonicalFor(`/${slugify(entry.slug)}/`))}</p>
@@ -116,7 +116,7 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
   </nav>
   <header class="game-head">
     <div class="game-intro">
-      <p class="eyebrow" id="pq-game-eyebrow">Game tree · ${escapeHTML(syntax)}</p>
+      <p class="eyebrow" id="pq-game-eyebrow">Ruletree · ${escapeHTML(syntax)}</p>
       <h1 id="pq-game-title">${escapeHTML(entry.title)}</h1>
       <ul class="meta-row">
         <li>${icon("users")}<span class="meta-label" data-i18n="game.players">Players</span> ${escapeHTML(humanRange(entry.players))}</li>
@@ -147,7 +147,7 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
   <p class="tree-hint tree-hint--read" data-i18n="game.readHint">Click any step for details. Use Play to follow one path.</p>
   <p class="tree-hint" id="pq-tree-hint">This is the short version. Open the full tree for every step.</p>
   <p class="tree-hint tree-hint--note" id="pq-tree-lang-note" hidden data-i18n="game.englishOnly">This tree is not translated yet. You see the English version.</p>
-  <div id="pq-game" class="game-tree"></div>
+  <div id="pq-game" class="rules-aid"></div>
   <noscript>
     <p class="notice"><span data-i18n="game.nojs">JavaScript draws the tree. You can still</span> <a href="${escapeHTML(fileUrl)}" download>download the source file</a> and read it as text.</p>
   </noscript>
@@ -169,7 +169,7 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
   <script type="application/json" id="pq-game-meta">${embedJSON(gameMeta(entry, source, related))}</script>
 </main>`;
   return page({
-    title: `${entry.title} — Pandaqi Game Trees`,
+    title: `${entry.title} — Pandaqi Rules Aid`,
     description: `${entry.title}: a one-turn decision tree for ${humanRange(entry.players)} players, about ${humanRange(entry.time)} minutes.`,
     path: `/${slugify(entry.slug)}/`,
     content,

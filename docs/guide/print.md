@@ -34,12 +34,12 @@ The tree chooses the paper direction from the tree direction:
 | `down`, `up` | Portrait |
 | `left`, `right` | Landscape |
 
-A wide game tree often reads better with `direction: "right"`. It prints in landscape.
+A wide ruletree often reads better with `direction: "right"`. It prints in landscape.
 
 Set the direction in the front matter, in the display settings, or in the constructor:
 
 ```ts
-new GameTree(host, { text, direction: "right" })
+new RulesAid(host, { text, direction: "right" })
 ```
 
 ## Large trees
@@ -131,7 +131,7 @@ A gallery page adds its own print header with the title, players, time, and page
 ## Technical details
 
 ```ts
-import { printTree } from "@pandaqi/pq-gametrees"
+import { printTree } from "@pandaqi/pq-rules-aid"
 
 const scale = printTree(host, tree.svg!, "right", { messages: tree.messages })
 ```

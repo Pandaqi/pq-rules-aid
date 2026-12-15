@@ -109,7 +109,7 @@ test("download gives the canonical text", async () => {
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download", exact: true }).click(),
   ]);
-  expect(download.suggestedFilename()).toMatch(/\.gametree$/);
+  expect(download.suggestedFilename()).toMatch(/\.ruletree$/);
   const stream = await download.createReadStream();
   const chunks: Buffer[] = [];
   for await (const chunk of stream) chunks.push(chunk as Buffer);
@@ -123,7 +123,7 @@ test("download gives the canonical text", async () => {
 test("an invalid file shows a diagnostic and still downloads", async () => {
   const { page, problems } = await harness.openPage();
   await page.locator('#tree input[type="file"]').setInputFiles({
-    name: "broken.gametree",
+    name: "broken.ruletree",
     mimeType: "text/plain",
     buffer: Buffer.from("Your turn begins @turn\n  --> @ghost\n", "utf8"),
   });

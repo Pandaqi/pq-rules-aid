@@ -7,13 +7,13 @@ It takes about five minutes.
 ## 1. Install the package
 
 ```sh
-bun add @pandaqi/pq-gametrees
+bun add @pandaqi/pq-rules-aid
 ```
 
 With npm:
 
 ```sh
-npm install @pandaqi/pq-gametrees
+npm install @pandaqi/pq-rules-aid
 ```
 
 ## 2. Add the stylesheet
@@ -21,13 +21,13 @@ npm install @pandaqi/pq-gametrees
 Import it once in your app:
 
 ```ts
-import "@pandaqi/pq-gametrees/style.css"
+import "@pandaqi/pq-rules-aid/style.css"
 ```
 
 If you use plain HTML, link the built file instead:
 
 ```html
-<link rel="stylesheet" href="/vendor/pq-gametrees/style.css" />
+<link rel="stylesheet" href="/vendor/pq-rules-aid/style.css" />
 ```
 
 ## 3. Add a container
@@ -42,9 +42,9 @@ Give it a height.
 ## 4. Mount the tree
 
 ```ts
-import { GameTree } from "@pandaqi/pq-gametrees"
+import { RulesAid } from "@pandaqi/pq-rules-aid"
 
-const tree = new GameTree(document.querySelector("#tree")!, {
+const tree = new RulesAid(document.querySelector("#tree")!, {
   text: `What do you want to do? @turn
   Roll the dice
   Take one action @act`,
@@ -71,21 +71,21 @@ Inline text is fine for a short tree.
 A file is better for a real turn.
 
 ```ts
-const tree = new GameTree(host, {
-  src: "/trees/catan.gametree",
-  filename: "catan.gametree",
+const tree = new RulesAid(host, {
+  src: "/trees/catan.ruletree",
+  filename: "catan.ruletree",
 })
 ```
 
 The extension picks the format:
 
-- `.gametree` is the outline form.
-- `.gametree.md` is the heading form.
+- `.ruletree` is the outline form.
+- `.ruletree.md` is the heading form.
 
 You can force a format when the file has another extension:
 
 ```ts
-const tree = new GameTree(host, {
+const tree = new RulesAid(host, {
   src: "/trees/flow.md",
   format: "headings",
 })
@@ -98,19 +98,19 @@ Read [Write a tree](/guide/syntax) for the syntax.
 Load the auto entry once:
 
 ```html
-<script type="module" src="/vendor/pq-gametrees/auto.js"></script>
+<script type="module" src="/vendor/pq-rules-aid/auto.js"></script>
 ```
 
 Then write the tree in the page:
 
 ```html
-<pq-gametree theme="pandaqi" height="520px">
+<pq-rules-aid theme="pandaqi" height="520px">
   <script type="text/plain">
 What do you want to do? @turn
   Roll the dice
   Take one action @act
   </script>
-</pq-gametree>
+</pq-rules-aid>
 ```
 
 The `text/plain` block keeps the indentation.
@@ -119,7 +119,7 @@ Text placed directly in the element also works, but the HTML parser can remove s
 The element also accepts a file:
 
 ```html
-<pq-gametree src="/trees/catan.gametree" height="560px"></pq-gametree>
+<pq-rules-aid src="/trees/catan.ruletree" height="560px"></pq-rules-aid>
 ```
 
 ## Use script tags
@@ -127,11 +127,11 @@ The element also accepts a file:
 For a page without a build step, load the all-in-one code bundle and **one language file**:
 
 ```html
-<link rel="stylesheet" href="pq-gametrees/style.css" />
-<script src="pq-gametrees/pq-gametrees.global.js"></script>
-<script src="pq-gametrees/pq-gametrees.en.global.js"></script>
+<link rel="stylesheet" href="pq-rules-aid/style.css" />
+<script src="pq-rules-aid/pq-rules-aid.global.js"></script>
+<script src="pq-rules-aid/pq-rules-aid.en.global.js"></script>
 <script>
-  new PQ_GAMETREES.GameTree(document.querySelector("#tree"), {
+  new PQ_RULES_AID.RulesAid(document.querySelector("#tree"), {
     text: "Start\n  Next\n",
   })
 </script>
@@ -139,7 +139,7 @@ For a page without a build step, load the all-in-one code bundle and **one langu
 
 The code bundle has no interface text.
 Each language file registers one language.
-Use `pq-gametrees.de.global.js` for German, `pq-gametrees.fr.global.js` for French, and so on.
+Use `pq-rules-aid.de.global.js` for German, `pq-rules-aid.fr.global.js` for French, and so on.
 
 Load the language file before you create the tree.
 Load more than one if you want the language picker.
@@ -151,7 +151,7 @@ Read [Languages](/guide/i18n) for the full list and the lazy module build.
 Set the height with an option:
 
 ```ts
-const tree = new GameTree(host, { text, height: "min(70vh, 720px)" })
+const tree = new RulesAid(host, { text, height: "min(70vh, 720px)" })
 ```
 
 Or with CSS:
@@ -165,7 +165,7 @@ Or with CSS:
 Pick a theme and a direction:
 
 ```ts
-const tree = new GameTree(host, {
+const tree = new RulesAid(host, {
   text,
   theme: "pandaqi",
   direction: "right",
@@ -178,7 +178,7 @@ const tree = new GameTree(host, {
 Start with the short view:
 
 ```ts
-const tree = new GameTree(host, {
+const tree = new RulesAid(host, {
   text,
   brief: true,
   loopbacks: "auto",
@@ -191,7 +191,7 @@ Open the Display settings to switch to the full tree.
 Hide the chrome for a small preview:
 
 ```ts
-const tree = new GameTree(host, {
+const tree = new RulesAid(host, {
   text,
   toolbar: false,
   settings: false,
@@ -202,7 +202,7 @@ const tree = new GameTree(host, {
 Use another language:
 
 ```ts
-const tree = new GameTree(host, { text, locale: "de" })
+const tree = new RulesAid(host, { text, locale: "de" })
 ```
 
 The interface language does not translate the tree text.
@@ -223,13 +223,13 @@ Read [Languages](/guide/i18n) for tree files per language.
 
 The package exports these entries:
 
-- `@pandaqi/pq-gametrees` — the game tree, the parser and the core.
-- `@pandaqi/pq-gametrees/core` — the generic diagram engine, without the game parser.
-- `@pandaqi/pq-gametrees/parser` — `parse`, `stringify` and `stringifyChecked` only.
-- `@pandaqi/pq-gametrees/auto` — mounts `[data-gametree]` and `<pq-gametree>` on load.
-- `@pandaqi/pq-gametrees/editor` — the in-page editor.
-- `@pandaqi/pq-gametrees/rulebook` — the pq-rulebook adapter.
-- `@pandaqi/pq-gametrees/global` — the ESM build that assigns `globalThis.PQ_GAMETREES`.
+- `@pandaqi/pq-rules-aid` — the ruletree, the parser and the core.
+- `@pandaqi/pq-rules-aid/core` — the generic diagram engine, without the game parser.
+- `@pandaqi/pq-rules-aid/parser` — `parse`, `stringify` and `stringifyChecked` only.
+- `@pandaqi/pq-rules-aid/auto` — mounts `[data-rules-aid]` and `<pq-rules-aid>` on load.
+- `@pandaqi/pq-rules-aid/editor` — the in-page editor.
+- `@pandaqi/pq-rules-aid/rulebook` — the pq-rulebook adapter.
+- `@pandaqi/pq-rules-aid/global` — the ESM build that assigns `globalThis.PQ_RULES_AID`.
 
 The parser never throws on user text.
 Every problem becomes a diagnostic with a code, a line and a column.

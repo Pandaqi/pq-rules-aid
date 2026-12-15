@@ -154,7 +154,7 @@ for (const table of libOrdered) {
     `import { ${table.code} } from "../messages/${table.code}";`,
     "",
     "type Api = { registerMessages?: (table: typeof " + table.code + ") => void };",
-    "const api = (globalThis as { PQ_GAMETREES?: Api }).PQ_GAMETREES;",
+    "const api = (globalThis as { PQ_RULES_AID?: Api }).PQ_RULES_AID;",
     `api?.registerMessages?.(${table.code});`,
     "",
   ];

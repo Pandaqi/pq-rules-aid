@@ -114,9 +114,9 @@ test("keyboard navigation, rotation, zoom and roving tabindex", { timeout: 15000
   expect(next).toBeTruthy();
   expect(next).not.toBe("turn");
 
-  const direction = await page.locator("pq-gametree").getAttribute("data-direction");
+  const direction = await page.locator("pq-rules-aid").getAttribute("data-direction");
   await page.keyboard.press("r");
-  expect(await page.locator("pq-gametree").getAttribute("data-direction")).not.toBe(direction);
+  expect(await page.locator("pq-rules-aid").getAttribute("data-direction")).not.toBe(direction);
   expect(
     await page.locator('.pq-node[data-node-id="turn"]').getAttribute("transform"),
   ).not.toContain("rotate");
@@ -130,16 +130,16 @@ test("keyboard navigation, rotation, zoom and roving tabindex", { timeout: 15000
   expect(await page.locator(".pq-viewport").getAttribute("transform")).not.toBe(before);
 
   // Rotate after a manual zoom must fit the new layout.
-  const directionBefore = await page.locator("pq-gametree").getAttribute("data-direction");
+  const directionBefore = await page.locator("pq-rules-aid").getAttribute("data-direction");
   await page.locator('[data-action="rotate"]').click();
-  expect(await page.locator("pq-gametree").getAttribute("data-direction")).not.toBe(directionBefore);
+  expect(await page.locator("pq-rules-aid").getAttribute("data-direction")).not.toBe(directionBefore);
   await page.waitForTimeout(80);
   const zoomAfterRotate = await page.evaluate(() => {
-    const tree = (document.querySelector("pq-gametree") as unknown as { tree: any }).tree;
+    const tree = (document.querySelector("pq-rules-aid") as unknown as { tree: any }).tree;
     return tree?.zoom as number;
   });
   const fitZoom = await page.evaluate(() => {
-    const tree = (document.querySelector("pq-gametree") as unknown as { tree: any }).tree;
+    const tree = (document.querySelector("pq-rules-aid") as unknown as { tree: any }).tree;
     const bounds = tree.layoutResult.bounds;
     const canvas = document.querySelector(".pq-canvas") as HTMLElement;
     return Math.min(canvas.clientWidth / Math.max(1, bounds.w), canvas.clientHeight / Math.max(1, bounds.h), 1);
@@ -174,7 +174,7 @@ test("display settings change the layout and persist, then reset", { timeout: 20
   });
   await page.waitForTimeout(250);
   expect(
-    await page.locator("pq-gametree").evaluate((element) =>
+    await page.locator("pq-rules-aid").evaluate((element) =>
       getComputedStyle(element).getPropertyValue("--pq-tree-font-size").trim(),
     ),
   ).toBe("20px");
@@ -205,7 +205,7 @@ test("display settings change the layout and persist, then reset", { timeout: 20
   await page.reload();
   await page.waitForSelector('.pq-node[data-node-id="turn"]');
   expect(
-    await page.locator("pq-gametree").evaluate((element) =>
+    await page.locator("pq-rules-aid").evaluate((element) =>
       getComputedStyle(element).getPropertyValue("--pq-tree-font-size").trim(),
     ),
   ).toBe("20px");
@@ -213,7 +213,7 @@ test("display settings change the layout and persist, then reset", { timeout: 20
   await page.locator('[data-action="settings"]').click();
   await page.locator(".pq-settings-actions button").click();
   expect(
-    await page.locator("pq-gametree").evaluate((element) =>
+    await page.locator("pq-rules-aid").evaluate((element) =>
       getComputedStyle(element).getPropertyValue("--pq-tree-font-size").trim(),
     ),
   ).toBe("15px");
@@ -251,7 +251,7 @@ test("the layout stays usable at 320px and the detail is a sheet", { timeout: 15
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
   ).toBe(true);
-  expect(await page.locator("pq-gametree").getAttribute("data-narrow")).toBe("");
+  expect(await page.locator("pq-rules-aid").getAttribute("data-narrow")).toBe("");
   expect(
     await page.locator(".pq-toolbar .pq-control-label").first().evaluate((element) => {
       const box = element.getBoundingClientRect();

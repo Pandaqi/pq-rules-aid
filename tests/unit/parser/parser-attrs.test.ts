@@ -4,7 +4,7 @@ import { codes, errors, fixture } from "../helpers";
 
 describe("attributes", () => {
   test("node, media, group and edge attributes are read", () => {
-    const { doc, diagnostics } = parse(fixture("trees/attrs.gametree"));
+    const { doc, diagnostics } = parse(fixture("trees/attrs.ruletree"));
     expect(errors(diagnostics)).toEqual([]);
     const byId = new Map(doc.nodes.map((node) => [node.id, node]));
     const start = byId.get("start");
@@ -42,7 +42,7 @@ describe("attributes", () => {
   });
 
   test("media positions and URLs round-trip through the model", () => {
-    const { doc, diagnostics } = parse(fixture("trees/media.gametree"));
+    const { doc, diagnostics } = parse(fixture("trees/media.ruletree"));
     expect(errors(diagnostics)).toEqual([]);
     const media = doc.nodes.map((node) => node.media);
     expect(media[0]).toBeUndefined();

@@ -1,13 +1,13 @@
-# pq-gametrees
+# pq-rules-aid
 
 Draw a decision tree for a game's turn.
 Write plain text.
 Get a clear diagram you can read, print, walk and edit in the page.
 
 - Made by [Pandaqi](https://pandaqi.com).
-- Gallery: <https://gametrees.pandaqi.com>.
-- Docs: <https://pandaqi.github.io/pq-gametrees/>.
-- npm: <https://www.npmjs.com/package/@pandaqi/pq-gametrees>.
+- Gallery: <https://rulesaid.pandaqi.com>.
+- Docs: <https://pandaqi.github.io/pq-rules-aid/>.
+- npm: <https://www.npmjs.com/package/@pandaqi/pq-rules-aid>.
 
 ![The Catan turn tree in the gallery](docs/public/screenshot.png)
 
@@ -16,13 +16,13 @@ Get a clear diagram you can read, print, walk and edit in the page.
 Install the package:
 
 ```sh
-bun add @pandaqi/pq-gametrees
+bun add @pandaqi/pq-rules-aid
 ```
 
 With npm:
 
 ```sh
-npm install @pandaqi/pq-gametrees
+npm install @pandaqi/pq-rules-aid
 ```
 
 Add a container with a height:
@@ -34,10 +34,10 @@ Add a container with a height:
 Mount the tree:
 
 ```ts
-import { GameTree } from "@pandaqi/pq-gametrees"
-import "@pandaqi/pq-gametrees/style.css"
+import { RulesAid } from "@pandaqi/pq-rules-aid"
+import "@pandaqi/pq-rules-aid/style.css"
 
-const tree = new GameTree(document.querySelector("#tree")!, {
+const tree = new RulesAid(document.querySelector("#tree")!, {
   text: `What do you want to do? @turn
   Roll the dice
   Take one action @act`,
@@ -47,7 +47,7 @@ const tree = new GameTree(document.querySelector("#tree")!, {
 That is the whole setup.
 The tree fills its container and reacts to size changes.
 
-The [quickstart](https://pandaqi.github.io/pq-gametrees/guide/getting-started) also shows the `<pq-gametree>` element and the code-plus-language script setup.
+The [quickstart](https://pandaqi.github.io/pq-rules-aid/guide/getting-started) also shows the `<pq-rules-aid>` element and the code-plus-language script setup.
 
 ## Write a tree
 
@@ -56,7 +56,7 @@ The [quickstart](https://pandaqi.github.io/pq-gametrees/guide/getting-started) a
 - `[yes]` labels a choice.
 - `-->` jumps to another step.
 
-```gametree
+```ruletree
 What do you want to do? @turn
   Roll the dice
     Rolled a 7? @seven
@@ -75,8 +75,8 @@ Both forms make the same graph.
 #### [yes] Move the robber --> @act
 ```
 
-- Use a `.gametree` file for the outline form.
-- Use `.gametree.md` for the heading form.
+- Use a `.ruletree` file for the outline form.
+- Use `.ruletree.md` for the heading form.
 - Set `format: headings` in the front matter if the file has another extension.
 
 ## What you get
@@ -90,12 +90,14 @@ Both forms make the same graph.
 - A gallery with tag filters, a random-tree button and a filter-aware URL.
 - Edit mode with drag, resize, inline text, undo, drafts and share links.
 - Friendly `pandaqi`, `playful` and `neutral` themes, custom themes in CSS, and dark mode.
-- Seven interface languages, plus one tree file per language.
+- Fourteen interface languages (the same list as pq-game-buddy), plus one tree file per language.
 - A generic core for org charts, process flows and lore maps.
 
 ## Languages
 
-The interface ships in English, Dutch, German, French, Spanish, Italian and Portuguese.
+The interface ships in English, Dutch, German, French, Spanish, Italian, Portuguese,
+Indonesian, Turkish, Vietnamese, Polish, Japanese, Chinese and Korean.
+These are the same fourteen languages as pq-game-buddy.
 Set `locale: "de"` to use German.
 
 No language sits in the main bundle.
@@ -106,35 +108,37 @@ A page downloads only the table it uses.
 A tree file can have one variant per language:
 
 ```text
-turn.gametree
-turn.de.gametree
-turn.fr.gametree
+turn.ruletree
+turn.de.ruletree
+turn.fr.ruletree
 ```
 
 The base file is the fallback.
-The loader picks `turn.de.gametree` when the locale is German.
-Every gallery tree has a file for all seven languages.
+The loader picks `turn.de.ruletree` when the locale is German.
+Every gallery tree has a file for all seven tree languages: English, Dutch, German,
+French, Spanish, Italian and Portuguese.
+The other seven interface languages show the English tree with a note.
 
 The gallery switches the interface with `?lang=de`.
 It shows a tree's German file when one exists and a note when it does not.
 
 A new language is data: add `src/i18n/messages/<code>.ts` and `site/app/locales/<code>.ts`, then run `bun run locales`.
 No code or list changes.
-The [language guide](https://pandaqi.github.io/pq-gametrees/guide/i18n) covers the script-tag build, auto-detection and inline texts.
+The [language guide](https://pandaqi.github.io/pq-rules-aid/guide/i18n) covers the script-tag build, auto-detection and inline texts.
 
 With a script tag, the code bundle has no language.
 Load one language file next to it:
 
 ```html
-<script src="pq-gametrees/pq-gametrees.global.js"></script>
-<script src="pq-gametrees/pq-gametrees.en.global.js"></script>
+<script src="pq-rules-aid/pq-rules-aid.global.js"></script>
+<script src="pq-rules-aid/pq-rules-aid.en.global.js"></script>
 ```
 
 ## Use it with pq-rulebook
 
 Add a section ID to a node:
 
-```gametree
+```ruletree
 Take one action @act {rule: gameplay}
 ```
 
@@ -142,7 +146,7 @@ Mount the tree after the rulebook is ready:
 
 ```ts
 import { loadRulebook } from "@pandaqi/pq-rulebook"
-import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook"
+import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook"
 
 loadRulebook({
   onReady: (api) => {
@@ -157,9 +161,43 @@ A section header click highlights the matching node.
 The full pandaqi.com setup is in [docs/guide/pandaqi.md](docs/guide/pandaqi.md).
 It lists the exact files to change and the order to change them.
 
+## Use it with pq-game-buddy
+
+pq-game-buddy can show a turn guide for its templates.
+Add a `[tree]` section to a template:
+
+```text
+[tree]
+src: catan-turn
+```
+
+`src` takes a bundled tree id, a URL or path, or the name of a local `.ruletree` file that the player imported in the app.
+For a small tree, put the outline in the template itself:
+
+```text
+[tree]
+text: |
+  What do you want to do? @turn
+    Roll the dice
+    Take one action @act
+```
+
+The session shows a **Turn guide** button only when the template has a tree.
+The guide loads on demand and opens in a full-screen overlay that follows the Game Buddy theme.
+It speaks every Game Buddy language and falls back to English tree text with a note.
+
+Game Buddy installs this package from npm.
+A build without the package and without tree buttons is also possible:
+
+```sh
+bun run build:without-rules-aid
+```
+
+The full setup, template format and authoring steps are in [docs/guide/game-buddy.md](docs/guide/game-buddy.md).
+
 ## Package layout
 
-The [API reference](https://pandaqi.github.io/pq-gametrees/reference/api) lists every entry point.
+The [API reference](https://pandaqi.github.io/pq-rules-aid/reference/api) lists every entry point.
 
 ## Code size
 
@@ -167,8 +205,11 @@ The [API reference](https://pandaqi.github.io/pq-gametrees/reference/api) lists 
 - A folder has at most about 12 entries.
 
 `bun run check:size` checks both, and `bun run test` runs it first. Split by
-responsibility, not by cutting a file in half. Large stylesheets live in
-`src/theme/parts/` and `site/styles/`; the build joins each into one file. See [CONTRIBUTING.md](CONTRIBUTING.md)
+responsibility, not by cutting a file in half. The locale data folders
+(`src/i18n/messages/`, `src/i18n/global/`, `site/app/locales/`) are exempt from
+the folder entry count, because each language adds one file; the line limit still
+applies. Large stylesheets live in `src/theme/parts/` and `site/styles/`; the build
+joins each into one file. See [CONTRIBUTING.md](CONTRIBUTING.md)
 for the layout and the checks.
 
 ## Development
@@ -197,4 +238,4 @@ No Internet Explorer and no polyfills.
 MIT. See [LICENSE.md](LICENSE.md).
 
 The core is generic.
-`GameTree` is the game preset.
+`RulesAid` is the game preset.

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pq-gametrees editor demo</title>
+    <title>pq-rules-aid editor demo</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <style>
       :root {
@@ -53,7 +53,7 @@
   </head>
   <body>
     <header>
-      <h1>Edit a game tree in the page</h1>
+      <h1>Edit a ruletree in the page</h1>
       <p>
               Drag a node to move it, double-click to change its text, and use
       the panel on the left for kinds, notes, media and edge styles.
@@ -64,7 +64,7 @@
       <div id="tree"></div>
     </main>
     <script type="module">
-      import { GameTree } from "../dist/entries/index.js";
+      import { RulesAid } from "../dist/entries/index.js";
       import { enableEditing } from "../dist/entries/editor.js";
 
       const text = `---
@@ -93,7 +93,7 @@ Your turn begins @turn
 `;
 
       const host = document.getElementById("tree");
-      const tree = new GameTree(host, { text, theme: "pandaqi", height: "640px" });
+      const tree = new RulesAid(host, { text, theme: "pandaqi", height: "640px" });
       const editor = enableEditing(tree, { text, storage: true });
 
       window.demo = { tree, editor };

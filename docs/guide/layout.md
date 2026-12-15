@@ -5,10 +5,10 @@ The tree lays itself out. Start with a working tree, then change only the settin
 ## Start with the common settings
 
 ```ts
-import { GameTree } from "@pandaqi/pq-gametrees"
+import { RulesAid } from "@pandaqi/pq-rules-aid"
 
-const tree = new GameTree(host, {
-  src: "/trees/turn.gametree",
+const tree = new RulesAid(host, {
+  src: "/trees/turn.ruletree",
   direction: "right",
   edgeStyle: "curve",
   brief: true,
@@ -23,14 +23,14 @@ const tree = new GameTree(host, {
 ```
 
 - The host needs a width and a height.
-- A `GameTree` starts in the `right` direction. A plain `Diagram` starts `down`.
+- A `RulesAid` starts in the `right` direction. A plain `Diagram` starts `down`.
 - Values in `layout` win over the CSS tokens and the display panel.
 
 ## Settings that matter
 
 | Setting | Option | CSS token | Default |
 | --- | --- | --- | --- |
-| Direction | `direction` | — | `right` in a game tree, `down` in a diagram |
+| Direction | `direction` | — | `right` in a ruletree, `down` in a diagram |
 | Edge style | `edgeStyle` | — | `curve` |
 | Font size | `layout.fontSize` | `--pq-tree-font-size` | `15px` |
 | Maximum node width | `layout.maxNodeWidth` | `--pq-tree-max-node-width` | `240px` |
@@ -42,7 +42,7 @@ const tree = new GameTree(host, {
 | Space inside a group box | `layout.groupPadding` | `--pq-tree-group-padding` | `16px` |
 | Space inside a node | `layout.padX`, `layout.padY` | `--pq-tree-node-pad-x`, `--pq-tree-node-pad-y` | `14px`, `12px` |
 | Short view | `brief` | — | `false` |
-| Return edges | `loopbacks` | — | `auto` in a game tree, `full` in a diagram |
+| Return edges | `loopbacks` | — | `auto` in a ruletree, `full` in a diagram |
 
 `direction` accepts `down`, `right`, `up` and `left`. The tree is laid out again for each direction. Text stays upright.
 
@@ -98,10 +98,10 @@ Print uses one A4 page. A tree that needs a scale below 0.55 shows a hint: print
 
 ## Return edges and groups
 
-A game tree turns a return edge into a short tag by default. The tag names the target, for example `↩ Start`. A plain diagram draws every return edge.
+A ruletree turns a return edge into a short tag by default. The tag names the target, for example `↩ Start`. A plain diagram draws every return edge.
 
 ```ts
-new GameTree(host, { src: "/trees/turn.gametree", loopbacks: "full" })
+new RulesAid(host, { src: "/trees/turn.ruletree", loopbacks: "full" })
 ```
 
 - Per edge, `{stub: true}` forces a tag and `{stub: false}` keeps the full line.
@@ -132,8 +132,8 @@ Children keep the order they have in the file. The layout never sorts them by te
 Set `engine: "manual"` and give each node a centre position:
 
 ```ts
-import { Diagram } from "@pandaqi/pq-gametrees/core"
-import type { GraphDoc } from "@pandaqi/pq-gametrees/core"
+import { Diagram } from "@pandaqi/pq-rules-aid/core"
+import type { GraphDoc } from "@pandaqi/pq-rules-aid/core"
 
 const doc: GraphDoc = {
   meta: {},
@@ -152,7 +152,7 @@ new Diagram(host, { doc, layout: { engine: "manual" } })
 - `moveNode(doc, id, { x, y })` pins a node. `moveNode(doc, id, null)` releases it. Both return a new document.
 
 ```ts
-import { moveNode } from "@pandaqi/pq-gametrees/editor"
+import { moveNode } from "@pandaqi/pq-rules-aid/editor"
 ```
 
 `Reset layout` in the editor clears every pin and size.
@@ -160,8 +160,8 @@ import { moveNode } from "@pandaqi/pq-gametrees/editor"
 ### Your own layout engine
 
 ```ts
-import { Diagram } from "@pandaqi/pq-gametrees/core"
-import type { LayoutEngine } from "@pandaqi/pq-gametrees/core"
+import { Diagram } from "@pandaqi/pq-rules-aid/core"
+import type { LayoutEngine } from "@pandaqi/pq-rules-aid/core"
 // doc comes from the manual example above.
 
 const row: LayoutEngine = {

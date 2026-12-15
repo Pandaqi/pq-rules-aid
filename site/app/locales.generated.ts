@@ -5,7 +5,7 @@
 import type { PageTable } from "./locales/types";
 
 /** Gallery languages, in picker order. */
-export const PAGE_LOCALES: { code: string; name: string }[] = [{ code: "en", name: "English" }, { code: "de", name: "Deutsch" }, { code: "es", name: "Español" }, { code: "fr", name: "Français" }, { code: "it", name: "Italiano" }, { code: "nl", name: "Nederlands" }, { code: "pt", name: "Português" }];
+export const PAGE_LOCALES: { code: string; name: string }[] = [{ code: "en", name: "English" }, { code: "de", name: "Deutsch" }, { code: "es", name: "Español" }, { code: "fr", name: "Français" }, { code: "id", name: "Bahasa Indonesia" }, { code: "it", name: "Italiano" }, { code: "ja", name: "日本語" }, { code: "ko", name: "한국어" }, { code: "nl", name: "Nederlands" }, { code: "pl", name: "Polski" }, { code: "pt", name: "Português" }, { code: "tr", name: "Türkçe" }, { code: "vi", name: "Tiếng Việt" }, { code: "zh", name: "简体中文" }];
 
 /** One lazy import per page table. */
 export const pageLoaders: Record<string, () => Promise<PageTable>> = {
@@ -13,7 +13,14 @@ export const pageLoaders: Record<string, () => Promise<PageTable>> = {
   de: () => import("./locales/de").then((module) => module.default),
   es: () => import("./locales/es").then((module) => module.default),
   fr: () => import("./locales/fr").then((module) => module.default),
+  id: () => import("./locales/id").then((module) => module.default),
   it: () => import("./locales/it").then((module) => module.default),
+  ja: () => import("./locales/ja").then((module) => module.default),
+  ko: () => import("./locales/ko").then((module) => module.default),
   nl: () => import("./locales/nl").then((module) => module.default),
+  pl: () => import("./locales/pl").then((module) => module.default),
   pt: () => import("./locales/pt").then((module) => module.default),
+  tr: () => import("./locales/tr").then((module) => module.default),
+  vi: () => import("./locales/vi").then((module) => module.default),
+  zh: () => import("./locales/zh").then((module) => module.default),
 };

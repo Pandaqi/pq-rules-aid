@@ -17,8 +17,11 @@ as `layout/layered/` for the phases of one layout engine.
 
 The rule applies to code: `src/`, `site/`, `scripts/` and `tests/`, including
 CSS. It does not apply to generated output, documentation, templates or test
-fixture data. Stylesheets follow the same rule: `src/theme/parts/` and
-`site/styles/` hold the sections, and the build joins them into one file.
+fixture data. The locale data folders (`src/i18n/messages/`, `src/i18n/global/`,
+`site/app/locales/`) are exempt from the folder entry count, because each language
+adds one file; the 500-line file limit still applies. Stylesheets follow the same
+rule: `src/theme/parts/` and `site/styles/` hold the sections, and the build joins
+them into one file.
 
 ## Where code lives
 

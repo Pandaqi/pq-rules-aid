@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pq-gametrees — parser</title>
+    <title>pq-rules-aid — parser</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <style>
       body {
@@ -74,7 +74,7 @@
   </head>
   <body>
     <main>
-      <h1>pq-gametrees parser</h1>
+      <h1>pq-rules-aid parser</h1>
       <section>
         <h2>Source</h2>
         <textarea id="source" spellcheck="false"></textarea>
@@ -87,8 +87,8 @@
         <pre id="canonical"></pre>
       </section>
     </main>
-    <script src="../dist/pq-gametrees.global.js"></script>
-    <script src="../dist/pq-gametrees.en.global.js"></script>
+    <script src="../dist/pq-rules-aid.global.js"></script>
+    <script src="../dist/pq-rules-aid.en.global.js"></script>
     <script>
       const SAMPLE = [
         "---",
@@ -112,7 +112,7 @@
         "    [Next player] --> @turn",
       ].join("\n");
 
-      const api = window.PQ_GAMETREES;
+      const api = window.PQ_RULES_AID;
       const source = document.getElementById("source");
       const summary = document.getElementById("summary");
       const diagnosticsBox = document.getElementById("diagnostics");

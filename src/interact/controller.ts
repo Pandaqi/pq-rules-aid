@@ -131,7 +131,7 @@ export class Diagram {
   private readonly c: DiagramCore;
 
   constructor(element: HTMLElement, options: DiagramOptions = {}) {
-    if (!element) throw new Error("@pandaqi/pq-gametrees: Diagram needs a host element.");
+    if (!element) throw new Error("@pandaqi/pq-rules-aid: Diagram needs a host element.");
     this.element = element;
     element.classList.add("pq-tree", "pq-tree--host");
     const state = createState(element, options);

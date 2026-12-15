@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pq-gametrees — renderer</title>
+    <title>pq-rules-aid — renderer</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <style>
       :root {
@@ -187,7 +187,7 @@
     <div class="pq-tree shell" id="app" data-theme="pandaqi">
       <header class="head">
         <div>
-          <h1>pq-gametrees</h1>
+          <h1>pq-rules-aid</h1>
           <p class="lede">
             Layout and renderer preview. Switch direction, edge style, theme and display mode. The
             page defines the real <code>--pq-*</code> tokens, so the tree follows the site palette.
@@ -199,15 +199,15 @@
         <label>
           Tree
           <select id="fixture">
-            <option value="trees/branch-loop.gametree" selected>Taking a Turn</option>
-            <option value="trees/simple-turn.gametree">Simple turn</option>
-            <option value="trees/wide.gametree">Wide flow</option>
-            <option value="trees/media.gametree">Media</option>
-            <option value="trees/grouped.gametree">Groups</option>
-            <option value="trees/second-root.gametree">Two components</option>
-            <option value="trees/attrs.gametree">Attributes</option>
-            <option value="headings/headings-merge.gametree.md">Headings merge</option>
-            <option value="styles/edge-styles.gametree">Edge styles</option>
+            <option value="trees/branch-loop.ruletree" selected>Taking a Turn</option>
+            <option value="trees/simple-turn.ruletree">Simple turn</option>
+            <option value="trees/wide.ruletree">Wide flow</option>
+            <option value="trees/media.ruletree">Media</option>
+            <option value="trees/grouped.ruletree">Groups</option>
+            <option value="trees/second-root.ruletree">Two components</option>
+            <option value="trees/attrs.ruletree">Attributes</option>
+            <option value="headings/headings-merge.ruletree.md">Headings merge</option>
+            <option value="styles/edge-styles.ruletree">Edge styles</option>
           </select>
         </label>
         <label>
@@ -283,10 +283,10 @@
       </div>
     </div>
 
-    <script src="../dist/pq-gametrees.global.js"></script>
-    <script src="../dist/pq-gametrees.en.global.js"></script>
+    <script src="../dist/pq-rules-aid.global.js"></script>
+    <script src="../dist/pq-rules-aid.en.global.js"></script>
     <script>
-      const api = window.PQ_GAMETREES;
+      const api = window.PQ_RULES_AID;
       const host = document.getElementById("tree");
       const app = document.getElementById("app");
       const status = document.getElementById("status");
@@ -351,7 +351,7 @@
           if (!response.ok) throw new Error(String(response.status));
           const text = await response.text();
           if (!tree) {
-            tree = new api.GameTree(host, {
+            tree = new api.RulesAid(host, {
               theme: themeSelect.value,
               direction: directionSelect.value,
               edgeStyle: edgeSelect.value,
@@ -392,7 +392,7 @@
       document.getElementById("export-svg").addEventListener("click", () => {
         if (!tree || !tree.svg) return;
         const markup = api.exportSvgString(tree.svg, { background: themeBackground() });
-        const name = api.nameFor(tree.doc.meta.title || "game-tree") + ".svg";
+        const name = api.nameFor(tree.doc.meta.title || "rules-aid") + ".svg";
         api.downloadBlob(new Blob([markup], { type: "image/svg+xml;charset=utf-8" }), name);
         setStatus("Exported " + name + ".");
       });
@@ -403,7 +403,7 @@
         api
           .exportPngBlob(tree.svg, { background: themeBackground(), scale: 2 })
           .then((blob) => {
-            const name = api.nameFor(tree.doc.meta.title || "game-tree") + ".png";
+            const name = api.nameFor(tree.doc.meta.title || "rules-aid") + ".png";
             api.downloadBlob(blob, name);
             setStatus("Exported " + name + ".");
           })

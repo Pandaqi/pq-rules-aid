@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { parse } from "../../src/parser/index.ts";
 import { getStart, maxDepth, outgoing, pathFromStart } from "../../src/model/doc.ts";
 
-export const BASE_URL = "https://gametrees.pandaqi.com";
+export const BASE_URL = "https://rulesaid.pandaqi.com";
 export const GALLERY_DIR = "templates";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -18,7 +18,7 @@ const COMPLEXITIES = new Set(["light", "medium", "heavy"]);
 const FORMATS = new Set(["outline", "headings"]);
 const DIRECTIONS = new Set(["down", "right", "up", "left"]);
 const GRAPH_WARNINGS = new Set(["W_UNREACHABLE", "W_NO_OUTCOMES", "W_DUP_EDGE", "W_FORMAT_FALLBACK"]);
-const VARIANT = /^(.+)\.([a-z]{2})\.gametree(\.md)?$/;
+const VARIANT = /^(.+)\.([a-z]{2})\.ruletree(\.md)?$/;
 
 /** Lowercase, ASCII, hyphenated. The same rule as the parser's auto IDs. */
 export function slugify(value) {
@@ -31,22 +31,22 @@ export function slugify(value) {
     .slice(0, 48);
 }
 
-/** `.gametree.md` implies headings; `.gametree` implies outline. */
+/** `.ruletree.md` implies headings; `.ruletree` implies outline. */
 export function formatOfFile(file) {
-  return file.endsWith(".gametree.md") ? "headings" : "outline";
+  return file.endsWith(".ruletree.md") ? "headings" : "outline";
 }
 
 export function templateFiles(directory) {
   return readdirSync(directory)
-    .filter((file) => file.endsWith(".gametree") || file.endsWith(".gametree.md"))
+    .filter((file) => file.endsWith(".ruletree") || file.endsWith(".ruletree.md"))
     .sort((a, b) => a.localeCompare(b));
 }
 
-/** `wingspan-turn.nl.gametree` -> base `wingspan-turn.gametree`, locale `nl`. */
+/** `wingspan-turn.nl.ruletree` -> base `wingspan-turn.ruletree`, locale `nl`. */
 export function variantOfFile(file) {
   const match = VARIANT.exec(file);
   if (!match) return undefined;
-  return { base: `${match[1]}.gametree${match[3] ?? ""}`, locale: match[2] };
+  return { base: `${match[1]}.ruletree${match[3] ?? ""}`, locale: match[2] };
 }
 
 export function isLocaleVariant(file) {
@@ -87,7 +87,7 @@ export function readTemplate(directory, file) {
   const extensionFormat = formatOfFile(file);
   const format = doc.format ?? extensionFormat;
   const title = (meta.title ?? "").trim();
-  const slug = (meta.slug ?? "").trim() || slugify(title) || file.replace(/\.gametree(\.md)?$/, "");
+  const slug = (meta.slug ?? "").trim() || slugify(title) || file.replace(/\.ruletree(\.md)?$/, "");
   const tags = String(meta.tags ?? "")
     .split(",")
     .map((tag) => tag.trim())
@@ -112,7 +112,7 @@ export function readTemplate(directory, file) {
   if (!tags.length) problems.push(`${file}: tags must list at least one tag`);
   if (!FORMATS.has(format)) problems.push(`${file}: format "${format}" is not outline or headings`);
   if (format !== extensionFormat) {
-    problems.push(`${file}: format "${format}" does not match the .${file.endsWith(".md") ? "md" : "gametree"} extension (${extensionFormat})`);
+    problems.push(`${file}: format "${format}" does not match the .${file.endsWith(".md") ? "md" : "ruletree"} extension (${extensionFormat})`);
   }
 
   const nodeCount = doc.nodes.length;

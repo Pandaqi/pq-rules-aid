@@ -69,22 +69,22 @@ export function graphOf(doc: GraphDoc) {
 }
 
 export const VALID_FIXTURES = [
-  "trees/simple-turn.gametree",
-  "trees/branch-loop.gametree",
-  "headings/headings-turn.gametree.md",
-  "headings/headings-merge.gametree.md",
-  "trees/second-root.gametree",
-  "trees/tabs-mixed.gametree",
-  "trees/attrs.gametree",
-  "trees/media.gametree",
-  "styles/edge-styles.gametree",
-  "headings/deep-headings.gametree.md",
-  "trees/wide.gametree",
+  "trees/simple-turn.ruletree",
+  "trees/branch-loop.ruletree",
+  "headings/headings-turn.ruletree.md",
+  "headings/headings-merge.ruletree.md",
+  "trees/second-root.ruletree",
+  "trees/tabs-mixed.ruletree",
+  "trees/attrs.ruletree",
+  "trees/media.ruletree",
+  "styles/edge-styles.ruletree",
+  "headings/deep-headings.ruletree.md",
+  "trees/wide.ruletree",
 ] as const;
 
 export const VALID_TEMPLATES = [
-  "catan-turn.gametree",
-  "catan-turn.gametree.md",
-  "wingspan-turn.gametree",
-  "wingspan-turn.gametree.md",
+  "catan-turn.ruletree",
+  "catan-turn.ruletree.md",
+  "wingspan-turn.ruletree",
+  "wingspan-turn.ruletree.md",
 ] as const;

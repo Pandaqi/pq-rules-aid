@@ -5,8 +5,8 @@ import { codes, errors, fixture, warnings } from "../helpers";
 
 describe("outline parser", () => {
   test("the branch-loop fixture parses with no errors", () => {
-    const { doc, diagnostics } = parse(fixture("trees/branch-loop.gametree"), {
-      filename: "trees/branch-loop.gametree",
+    const { doc, diagnostics } = parse(fixture("trees/branch-loop.ruletree"), {
+      filename: "trees/branch-loop.ruletree",
     });
     expect(errors(diagnostics)).toEqual([]);
     expect(doc.format).toBe("outline");
@@ -42,7 +42,7 @@ describe("outline parser", () => {
   });
 
   test("tabs and spaces land on the same 4-column levels", () => {
-    const { doc, diagnostics } = parse(fixture("trees/tabs-mixed.gametree"));
+    const { doc, diagnostics } = parse(fixture("trees/tabs-mixed.ruletree"));
     expect(errors(diagnostics)).toEqual([]);
     expect(doc.indent).toBe("tabs");
     const parent = new Map(doc.nodes.map((node) => [node.id, parentOf(doc, node.id)?.id]));
@@ -172,7 +172,7 @@ describe("outline parser", () => {
   });
 
   test("multiple roots are separate components and warn once each", () => {
-    const { doc, diagnostics } = parse(fixture("trees/second-root.gametree"));
+    const { doc, diagnostics } = parse(fixture("trees/second-root.ruletree"));
     expect(errors(diagnostics)).toEqual([]);
     expect(warnings(diagnostics).filter((entry) => entry.code === "W_UNREACHABLE")).toHaveLength(2);
     expect(doc.nodes).toHaveLength(4);

@@ -45,19 +45,19 @@ A step with no choices shows **End of this path**. The walk does not move furthe
 Pass `mode: "walk"` to open the tree in walk mode:
 
 ```ts
-new GameTree(host, { text, mode: "walk" })
+new RulesAid(host, { text, mode: "walk" })
 ```
 
 The custom element accepts the same setting:
 
 ```html
-<pq-gametree src="/trees/turn.gametree" mode="walk"></pq-gametree>
+<pq-rules-aid src="/trees/turn.ruletree" mode="walk"></pq-rules-aid>
 ```
 
 A data host uses `data-mode`:
 
 ```html
-<div data-gametree data-src="/trees/turn.gametree" data-mode="walk"></div>
+<div data-rules-aid data-src="/trees/turn.ruletree" data-mode="walk"></div>
 ```
 
 Start at a specific step with `play("step-id")`. The detail card also has **Start here** on every step.
@@ -92,7 +92,7 @@ The announcements use `walk.announce` and `walk.finished`. A host can replace th
 A small preview may hide the toolbar:
 
 ```ts
-new GameTree(host, { text, toolbar: false })
+new RulesAid(host, { text, toolbar: false })
 ```
 
 Then the reader cannot click Play. Call `tree.play()` from your own button.
@@ -118,11 +118,11 @@ offEnd()
 
 ## Preset support
 
-Walk mode needs the preset flag `features.walk`. The `GameTree` preset sets it.
+Walk mode needs the preset flag `features.walk`. The `RulesAid` preset sets it.
 
 ```ts
 const preset = {
-  ...gameTreePreset,
+  ...rulesAidPreset,
   features: { walk: false },
 }
 ```
@@ -132,7 +132,7 @@ With `walk: false`, the Play button is hidden and `play()` does nothing. Read [G
 ## Motion
 
 ```ts
-new GameTree(host, { text, motion: "reduced" })
+new RulesAid(host, { text, motion: "reduced" })
 ```
 
 | Value | Effect |

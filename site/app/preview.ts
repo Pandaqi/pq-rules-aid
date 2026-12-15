@@ -1,5 +1,5 @@
 /** Lazy card previews and the home-page hero tree. */
-import { GameTree } from "../../src/entries/index";
+import { RulesAid } from "../../src/entries/index";
 import {
   byId,
   currentLang,
@@ -12,8 +12,8 @@ import {
 import { currentTreeTheme } from "./theme";
 
 let observer: IntersectionObserver | undefined;
-const previewTrees = new Set<GameTree>();
-export let heroTree: GameTree | undefined;
+const previewTrees = new Set<RulesAid>();
+export let heroTree: RulesAid | undefined;
 
 /** Drop the old card trees before their hosts leave the document. */
 export function destroyPreviews(): void {
@@ -33,7 +33,7 @@ async function mountPreview(host: HTMLElement, game: GalleryGame): Promise<void>
     if (!response.ok) return;
     const text = await response.text();
     if (!host.isConnected) return;
-    const tree = new GameTree(host, {
+    const tree = new RulesAid(host, {
       text,
       theme: currentTreeTheme(),
       direction: "right",
@@ -84,7 +84,7 @@ export function initHero(): void {
     const data = readJSON<GalleryData>("pq-gallery-data");
     const hero = data?.games.find((game) => game.slug === data.heroSlug);
     const base = decodeSource(source);
-    heroTree = new GameTree(host, {
+    heroTree = new RulesAid(host, {
       text: base,
       src: hero?.file ? `/trees/${encodeURIComponent(hero.file)}` : undefined,
       locale: currentLang(),

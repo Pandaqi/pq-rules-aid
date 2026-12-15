@@ -14,10 +14,10 @@ The editor is a separate entry: `src/editor.ts`. The core never imports it, so p
 tree do not download the editor.
 
 ```ts
-import { GameTree } from "@pandaqi/pq-gametrees";
-import { enableEditing } from "@pandaqi/pq-gametrees/editor";
+import { RulesAid } from "@pandaqi/pq-rules-aid";
+import { enableEditing } from "@pandaqi/pq-rules-aid/editor";
 
-const tree = new GameTree(el, { text });
+const tree = new RulesAid(el, { text });
 const editor = enableEditing(tree, { storage: true });
 ```
 
@@ -134,7 +134,7 @@ that part of the text. Keep the scope small.
   `Ctrl/Cmd+Shift+Z`. Buttons mirror the state.
 - Text fields take a snapshot on focus, then commit one change on blur if the value changed. Do not
   push a snapshot per keystroke.
-- Autosave the canonical text to `localStorage` under `pq-gametrees:<docKey>`, debounced 300 ms.
+- Autosave the canonical text to `localStorage` under `pq-rules-aid:<docKey>`, debounced 300 ms.
   `docKey` is the `src` URL when there is one, else a short hash of the original text.
 - On open: if a draft exists and differs from the source, show a restore bar before applying it:
   "Unsaved changes from earlier. Restore / Discard." Never silently overwrite a `src` tree.
@@ -146,10 +146,10 @@ that part of the text. Keep the scope small.
 
 | Action | Result |
 | --- | --- |
-| Download | `.gametree` or `.gametree.md` file from `stringify(doc)`, matching the current format |
+| Download | `.ruletree` or `.ruletree.md` file from `stringify(doc)`, matching the current format |
 | Copy text | Canonical text on the clipboard |
 | Share link | `#pq-tree=<base64url(utf8 text)>` in the URL |
-| Load file | File input and drag-drop a `.gametree` or `.gametree.md` file onto the tree |
+| Load file | File input and drag-drop a `.ruletree` or `.ruletree.md` file onto the tree |
 | Print | The current document, one page |
 | SVG / PNG | The current document, via M3 |
 

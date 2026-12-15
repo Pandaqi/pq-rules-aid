@@ -44,13 +44,13 @@ async function prepareTree(page: Page, file: string): Promise<number> {
   await page.evaluate(async (name) => {
     const text = await (await fetch(`/templates/${name}`)).text();
     const api = (window as unknown as {
-      PQ_GAMETREES: { GameTree: new (host: HTMLElement, options: { text: string }) => unknown };
-    }).PQ_GAMETREES;
+      PQ_RULES_AID: { RulesAid: new (host: HTMLElement, options: { text: string }) => unknown };
+    }).PQ_RULES_AID;
     const host = document.createElement("div");
     host.id = "print-host";
     host.style.width = "900px";
     document.body.replaceChildren(host);
-    const tree = new api.GameTree(host, { text });
+    const tree = new api.RulesAid(host, { text });
     (window as unknown as { printTree: unknown }).printTree = tree;
   }, file);
   await page.waitForSelector("#print-host .pq-node");
@@ -62,10 +62,10 @@ async function printCurrent(
 ): Promise<{ nodes: number; texts: number; mmW: number; mmH: number; printed: boolean }> {
   return page.evaluate(() => {
     const api = (window as unknown as {
-      PQ_GAMETREES: {
+      PQ_RULES_AID: {
         printTree: (container: HTMLElement, svg: SVGSVGElement, direction: string) => void;
       };
-    }).PQ_GAMETREES;
+    }).PQ_RULES_AID;
     const tree = (window as unknown as {
       printTree: { element: HTMLElement; svg: SVGSVGElement; direction: string };
     }).printTree;
@@ -84,7 +84,7 @@ async function printCurrent(
 }
 
 test("Catan and Wingspan print on one A4 page without losing nodes", { timeout: 60000 }, async () => {
-  for (const file of ["catan-turn.gametree", "wingspan-turn.gametree"]) {
+  for (const file of ["catan-turn.ruletree", "wingspan-turn.ruletree"]) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
     try {
       const problems: string[] = [];

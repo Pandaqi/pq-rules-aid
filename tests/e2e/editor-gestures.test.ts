@@ -38,7 +38,7 @@ test("keyboard only: select, edit, add child and save", async () => {
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download", exact: true }).focus().then(() => page.keyboard.press("Enter")),
   ]);
-  expect(download.suggestedFilename()).toMatch(/\.gametree$/);
+  expect(download.suggestedFilename()).toMatch(/\.ruletree$/);
   expect(problems).toEqual([]);
   await page.close();
 }, { timeout: 20000 });

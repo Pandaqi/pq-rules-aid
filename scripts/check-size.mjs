@@ -4,7 +4,7 @@
  * not code.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 
 const ROOTS = ["src", "site", "scripts", "tests"];
 const CODE = /\.(?:ts|mts|js|mjs|cjs|css)$/;
@@ -16,15 +16,26 @@ const SKIP = new Set([
   ".freebuff",
   ".git",
 ]);
+// Locale tables are data: one file per language, so the entry count grows with
+// every language we ship. Their line count still counts.
+const DATA_FOLDERS = new Set([
+  "src/i18n/global",
+  "src/i18n/messages",
+  "site/app/locales",
+]);
 const MAX_LINES = 500;
 const MAX_ENTRIES = 12;
+
+function folderKey(directory) {
+  return relative(process.cwd(), directory).split(sep).join("/");
+}
 
 const files = [];
 const folders = [];
 
 function walk(directory) {
   const entries = readdirSync(directory).filter((name) => !name.startsWith("."));
-  folders.push({ directory, count: entries.length });
+  if (!DATA_FOLDERS.has(folderKey(directory))) folders.push({ directory, count: entries.length });
   for (const name of entries) {
     const full = join(directory, name);
     if (statSync(full).isDirectory()) {

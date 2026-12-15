@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pq-gametrees — blank</title>
+    <title>pq-rules-aid — blank</title>
     <link rel="stylesheet" href="../dist/style.css" />
   </head>
   <body>
     <main class="pq-tree" data-theme="neutral" style="padding: 2rem; max-width: 48rem">
-      <h1>pq-gametrees</h1>
+      <h1>pq-rules-aid</h1>
       <p id="status">Loading…</p>
       <p id="parse"></p>
     </main>
-    <script src="../dist/pq-gametrees.global.js"></script>
-    <script src="../dist/pq-gametrees.en.global.js"></script>
+    <script src="../dist/pq-rules-aid.global.js"></script>
+    <script src="../dist/pq-rules-aid.en.global.js"></script>
     <script>
       const status = document.getElementById("status");
       const parseLine = document.getElementById("parse");
 
-      if (!window.PQ_GAMETREES) {
+      if (!window.PQ_RULES_AID) {
         status.textContent = "The bundle did not load. Run `bun run build` first.";
       } else {
-        const api = window.PQ_GAMETREES;
-        status.textContent = "Loaded pq-gametrees " + api.VERSION + ".";
+        const api = window.PQ_RULES_AID;
+        status.textContent = "Loaded pq-rules-aid " + api.VERSION + ".";
 
         const result = api.parse("Start\n  Go left\n  Go right");
         parseLine.textContent =

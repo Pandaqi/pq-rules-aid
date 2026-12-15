@@ -4,18 +4,18 @@
 
 | Import | What it gives you |
 | --- | --- |
-| `@pandaqi/pq-gametrees` | `GameTree`, `gameTreePreset`, `parse`, `stringify`, `stringifyChecked` and the core |
-| `@pandaqi/pq-gametrees/core` | `Diagram`, the model, layout, renderer, messages and preset types. No parser |
-| `@pandaqi/pq-gametrees/parser` | `parse`, `stringify`, `stringifyChecked` |
-| `@pandaqi/pq-gametrees/auto` | Mount `[data-gametree]` and `<pq-gametree>` on load |
-| `@pandaqi/pq-gametrees/editor` | `enableEditing`, `Editor`, `EditorPanel`, the pure operations and share helpers |
-| `@pandaqi/pq-gametrees/rulebook` | `mountRulebookTrees` |
-| `@pandaqi/pq-gametrees/global` | ESM bundle that assigns `globalThis.PQ_GAMETREES` |
-| `@pandaqi/pq-gametrees/style.css` | Tokens, layout and print styles |
+| `@pandaqi/pq-rules-aid` | `RulesAid`, `rulesAidPreset`, `parse`, `stringify`, `stringifyChecked` and the core |
+| `@pandaqi/pq-rules-aid/core` | `Diagram`, the model, layout, renderer, messages and preset types. No parser |
+| `@pandaqi/pq-rules-aid/parser` | `parse`, `stringify`, `stringifyChecked` |
+| `@pandaqi/pq-rules-aid/auto` | Mount `[data-rules-aid]` and `<pq-rules-aid>` on load |
+| `@pandaqi/pq-rules-aid/editor` | `enableEditing`, `Editor`, `EditorPanel`, the pure operations and share helpers |
+| `@pandaqi/pq-rules-aid/rulebook` | `mountRulebookTrees` |
+| `@pandaqi/pq-rules-aid/global` | ESM bundle that assigns `globalThis.PQ_RULES_AID` |
+| `@pandaqi/pq-rules-aid/style.css` | Tokens, layout and print styles |
 
-## `new GameTree(element, options)`
+## `new RulesAid(element, options)`
 
-`GameTree` accepts every `Diagram` option and adds:
+`RulesAid` accepts every `Diagram` option and adds:
 
 | Option | Type | Meaning |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Extra methods:
 | `loadSource(src, options?)` | Fetch and parse a file. Returns a promise |
 | `toText(options?)` | Canonical text for the current document |
 
-Static helpers: `GameTree.parse(text, options?)` and `GameTree.stringify(doc, options?)`.
+Static helpers: `RulesAid.parse(text, options?)` and `RulesAid.stringify(doc, options?)`.
 
 The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Diagram`.
 
@@ -54,7 +54,7 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 | `locales` | string[] | every shipped locale |
 | `messages` | `Partial<Messages>` | `{}` |
 | `brief` | boolean | `false` |
-| `loopbacks` | `auto`, `full` | `auto` in a game tree, `full` in a plain diagram |
+| `loopbacks` | `auto`, `full` | `auto` in a ruletree, `full` in a plain diagram |
 | `motion` | `auto`, `full`, `reduced`, `none` | `auto` |
 | `dir` | `ltr`, `rtl` | page direction |
 | `layout` | `Partial<LayoutOptions>` | theme tokens |
@@ -128,7 +128,7 @@ No language is in the main bundle. Each table, English included, is a lazy chunk
 | `formatDiagnostic(diagnostic, messages)` | The localized sentence for a diagnostic |
 
 ```ts
-import { loadMessages, resolveLocale, LOCALES, localeName } from "@pandaqi/pq-gametrees"
+import { loadMessages, resolveLocale, LOCALES, localeName } from "@pandaqi/pq-rules-aid"
 
 await loadMessages("de")
 LOCALES // ["en", "de", ...]
@@ -140,8 +140,8 @@ localeName("de") // "Deutsch"
 The tree loads its table in the background after the first render.
 Call `loadMessages` before you mount the tree to avoid the short empty state.
 
-With a script tag, `pq-gametrees.global.js` has code only.
-Load `pq-gametrees.<code>.global.js` for each language, before you create the tree.
+With a script tag, `pq-rules-aid.global.js` has code only.
+Load `pq-rules-aid.<code>.global.js` for each language, before you create the tree.
 The [language guide](/guide/i18n) covers the data files and the script build.
 
 ## Events
@@ -173,7 +173,7 @@ short view hides it, and centres it.
 ```ts
 const link = (id: string) => `${location.origin}${location.pathname}?step=${id}`
 
-const tree = new GameTree(host, {
+const tree = new RulesAid(host, {
   text,
   step: new URLSearchParams(location.search).get("step") ?? undefined,
   linkForNode: link,
@@ -219,7 +219,7 @@ Share helpers: `encodeShare`, `decodeShare`, `readShare`, `hashHasShare`, `hashT
 ## Rulebook
 
 ```ts
-import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook"
+import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook"
 
 mountRulebookTrees({ api, follow: true, autoBind: true, onError })
 ```
@@ -229,20 +229,20 @@ See [pq-rulebook and pandaqi.com](/guide/pandaqi) for the full setup.
 ## Auto mount
 
 ```ts
-import { mountAll } from "@pandaqi/pq-gametrees/auto"
+import { mountAll } from "@pandaqi/pq-rules-aid/auto"
 
 mountAll(root?, { onError, force, tree })
 ```
 
-`mountAll` scans `[data-gametree]` and `<pq-gametree>` once.
-It skips `pre`, `code`, `[data-gametree-skip]` and, unless `force` is true,
+`mountAll` scans `[data-rules-aid]` and `<pq-rules-aid>` once.
+It skips `pre`, `code`, `[data-rules-aid-skip]` and, unless `force` is true,
 `#rulebook-content` and `.rulebook-shell`.
 
 ## Types
 
 `GraphDoc`, `GraphNode`, `GraphEdge`, `NodeId`, `Direction`, `EdgeStyle`, `EdgeDash`,
 `Arrow`, `Port`, `Shape`, `Media`, `Diagnostic`, `LayoutEngine`, `LayoutResult`, `NodeBox`,
-`Preset`, `PresetDefaults`, `DiagramOptions`, `GameTreeOptions`, `Messages`, `EditorOptions`,
+`Preset`, `PresetDefaults`, `DiagramOptions`, `RulesAidOptions`, `Messages`, `EditorOptions`,
 `EditorHandle`, `ViewSettings`, `DetailLevel`, `LoopbackStyle`, `RulebookOptions`, `LocaleInfo`.
 Locale helpers: `fallbackLocale`, `formatDiagnostic`, `formatMessage`, `getMessages`,
 `isMessagesLoaded`, `loadMessages`, `localeInfo`, `localeName`, `LOCALES`, `matchLocale`,

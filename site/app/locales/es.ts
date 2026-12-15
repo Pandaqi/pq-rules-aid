@@ -4,7 +4,7 @@ const esPage: PageTable = {
   code: "es",
   name: "Español",
   strings: {
-    "meta.title": "Pandaqi Game Trees - árboles de decisión amenos",
+    "meta.title": "Pandaqi Rules Aid - árboles de decisión amenos",
     "meta.description":
       "Árboles de decisión amenos y listos para imprimir para juegos de mesa. Lee un turno, imprímelo y juega esta noche. Gratis y de código abierto.",
     "skip": "Saltar al contenido",
@@ -28,7 +28,7 @@ const esPage: PageTable = {
     "hero.make": "Crea el tuyo",
     "hero.nojs":
       "JavaScript dibuja el árbol de ejemplo. Cada árbol de abajo tiene un archivo de origen que puedes descargar.",
-    "hero.free": "Gratis para imprimir. Sin cuenta. Siete idiomas.",
+    "hero.free": "Gratis para imprimir. Sin cuenta. Catorce idiomas.",
     "hero.open": "Abrir este árbol",
     "why.eyebrow": "Por qué un árbol",
     "why.title": "Un reglamento lo explica todo a la vez. Un turno ocurre paso a paso.",
@@ -125,7 +125,7 @@ const esPage: PageTable = {
     "status.noEditor":
       "El editor aún no forma parte de esta versión. Descarga el código y edítalo como texto.",
     "status.editorFailed": "No se pudo cargar el editor. Aun así puedes descargar el código.",
-    "notfound.meta": "Árbol no encontrado - Pandaqi Game Trees",
+    "notfound.meta": "Árbol no encontrado - Pandaqi Rules Aid",
     "notfound.description": "Este árbol no está en la galería.",
     "notfound.title": "Árbol no encontrado",
     "notfound.lede": "Esta página no está en la galería. Puede que se haya movido o que el enlace tenga un error.",

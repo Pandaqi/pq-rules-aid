@@ -13,27 +13,27 @@ Part of the [roadmap](../../ROADMAP.md).
 ### 1. Plain HTML
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@pandaqi/pq-gametrees/dist/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@pandaqi/pq-rules-aid/dist/style.css">
 <script type="module">
-  import { mountAll } from "https://unpkg.com/@pandaqi/pq-gametrees/dist/auto.js";
+  import { mountAll } from "https://unpkg.com/@pandaqi/pq-rules-aid/dist/auto.js";
   mountAll();
 </script>
 
-<div data-gametree data-src="/trees/catan.gametree" data-theme="pandaqi"
+<div data-rules-aid data-src="/trees/catan.ruletree" data-theme="pandaqi"
      style="height: 560px"></div>
 ```
 
 The global build is also available for pages without modules:
 
 ```html
-<script src="https://unpkg.com/@pandaqi/pq-gametrees/dist/pq-gametrees.global.js"></script>
-<script>PQ_GAMETREES.mountAll();</script>
+<script src="https://unpkg.com/@pandaqi/pq-rules-aid/dist/pq-rules-aid.global.js"></script>
+<script>PQ_RULES_AID.mountAll();</script>
 ```
 
 ### 2. Custom element
 
 ```html
-<pq-gametree src="/trees/catan.gametree" theme="pandaqi" height="560px"></pq-gametree>
+<pq-rules-aid src="/trees/catan.ruletree" theme="pandaqi" height="560px"></pq-rules-aid>
 ```
 
 Attributes: `src`, `theme`, `direction`, `mode` (`read` or `walk`), `view` (`tree` or `list`),
@@ -46,7 +46,7 @@ Inline text: a child `<script type="text/plain">` with the tree content. Do not 
 directly in the element: indentation is easy to lose in HTML editors.
 
 ```html
-<pq-gametree theme="pandaqi">
+<pq-rules-aid theme="pandaqi">
   <script type="text/plain">
 ---
 title: A tiny turn
@@ -54,26 +54,26 @@ title: A tiny turn
 Start
   Do the thing
   </script>
-</pq-gametree>
+</pq-rules-aid>
 ```
 
 ### 3. Programmatic
 
 ```js
-import { GameTree } from "@pandaqi/pq-gametrees";
-const tree = new GameTree(document.querySelector("#tree"), {
+import { RulesAid } from "@pandaqi/pq-rules-aid";
+const tree = new RulesAid(document.querySelector("#tree"), {
   text: source,
   theme: "pandaqi",
   mode: "walk"
 });
 
 // Generic diagram, no game parser:
-import { Diagram } from "@pandaqi/pq-gametrees/core";
+import { Diagram } from "@pandaqi/pq-rules-aid/core";
 const diagram = new Diagram(el, { doc });
 ```
 
-`src/auto.ts` scans `[data-gametree]` and `<pq-gametree>` on DOMContentLoaded. It skips elements
-inside `pre`/`code`, elements with `data-gametree-skip`, and everything inside `#rulebook-content`
+`src/auto.ts` scans `[data-rules-aid]` and `<pq-rules-aid>` on DOMContentLoaded. It skips elements
+inside `pre`/`code`, elements with `data-rules-aid-skip`, and everything inside `#rulebook-content`
 or `.rulebook-shell`. The rulebook adapter is the only owner inside a rulebook. It calls
 `mountAll(api.node, { force: true })`; `force` bypasses the skip only for that scoped root. Normal
 page code never sets it. Add `auto` when you want zero JS on the page.
@@ -103,7 +103,7 @@ The rendered DOM gives us the rest (checked against `src/sections.ts` in pq-rule
 
 Give a tree node a rule link in the tree file:
 
-```gametree
+```ruletree
 Take one action @act {rule: gameplay}
 ```
 
@@ -133,14 +133,14 @@ IDs. Do not call `foldSections()` on load: that is the reader's choice.
   <p>...</p>
 
   <aside class="sidebar">
-    <div data-gametree="catan" data-src="/trees/catan.gametree"
-         data-gametree-rulebook data-gametree-follow></div>
+    <div data-rules-aid="catan" data-src="/trees/catan.ruletree"
+         data-rules-aid-rulebook data-rules-aid-follow></div>
   </aside>
 </div>
 
 <script type="module">
   import { loadRulebook } from "@pandaqi/pq-rulebook";
-  import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook";
+  import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook";
 
   loadRulebook({
     onReady: (api) => mountRulebookTrees({ api, autoBind: true })
@@ -162,9 +162,9 @@ content with the built tree (`node.replaceChildren`), and calls `params.onReady(
 - There must be exactly **one** `loadRulebook()` call per page. Add `onReady` to the call the page
   already has; do not add a second loader.
 
-Mount every `[data-gametree]` **and** `<pq-gametree>` inside `api.node` once, using
+Mount every `[data-rules-aid]` **and** `<pq-rules-aid>` inside `api.node` once, using
 `mountAll(api.node, { force: true })`, mark `data-mounted`, and return the instances. The Hugo
-shortcode emits `<pq-gametree>`, so querying only `[data-gametree]` would render nothing. Do not
+shortcode emits `<pq-rules-aid>`, so querying only `[data-rules-aid]` would render nothing. Do not
 fall back to `document`: a tree outside the rulebook is a normal page embed and does not need this
 adapter.
 
@@ -203,19 +203,19 @@ article's children with its section tree and calls `onReady`. **The binding ther
 as on a plain HTML page**: the tree placeholder is part of the rendered HTML, and the adapter mounts
 it after pq-rulebook is ready. The source being Markdown instead of HTML changes nothing.
 
-There is one Hugo-specific rule: **do not use `.gametree.md` as a page resource inside `content/`.**
-Hugo treats any `.md` file as a page, not a resource. Use `.gametree` in the page bundle and put
-`format: headings` in its front matter when you want the heading syntax. `.gametree.md` is fine in
+There is one Hugo-specific rule: **do not use `.ruletree.md` as a page resource inside `content/`.**
+Hugo treats any `.md` file as a page, not a resource. Use `.ruletree` in the page bundle and put
+`format: headings` in its front matter when you want the heading syntax. `.ruletree.md` is fine in
 `assets/`, `static/`, the gallery, and standalone downloads.
 
 ### The shortcode
 
-Ship it at `hugo/_shortcodes/gametree.html`, mounted into the site's `layouts` (see below):
+Ship it at `hugo/_shortcodes/ruletree.html`, mounted into the site's `layouts` (see below):
 
 ```go-html-template
 {{- $src := .Get "src" -}}
 {{- if not $src -}}
-  {{- errorf "gametree: the src parameter is required (%s)" .Page.RelPermalink -}}
+  {{- errorf "ruletree: the src parameter is required (%s)" .Page.RelPermalink -}}
 {{- end -}}
 {{- $res := .Page.Resources.GetMatch $src -}}
 {{- if not $res -}}
@@ -225,9 +225,9 @@ Ship it at `hugo/_shortcodes/gametree.html`, mounted into the site's `layouts` (
 {{- $direction := .Get "direction" -}}
 {{- $url := $src | relURL -}}
 {{- with $res }}{{ $url = .RelPermalink }}{{ end -}}
-<pq-gametree src="{{ $url }}"
+<pq-rules-aid src="{{ $url }}"
   {{- with $theme }} theme="{{ . }}"{{ end }}
-  {{- with $direction }} direction="{{ . }}"{{ end }}></pq-gametree>
+  {{- with $direction }} direction="{{ . }}"{{ end }}></pq-rules-aid>
 ```
 
 The shortcode does not default `theme` or `direction`; an explicit parameter wins, otherwise the
@@ -239,16 +239,16 @@ Use it in the rulebook Markdown:
 ```markdown
 ## Gameplay
 
-{{< gametree src="turn.gametree" >}}
+{{< ruletree src="turn.ruletree" >}}
 ```
 
 Three places a tree can live:
 
 | Place | Path | Resolution |
 | --- | --- | --- |
-| Page bundle (recommended for a game) | `content/<game>/rules/turn.gametree` | `.Page.Resources.GetMatch "turn.gametree"` |
-| Site assets (shared trees) | `assets/trees/turn.gametree` | `resources.Get "trees/turn.gametree"` |
-| Static (no Hugo processing) | `static/trees/turn.gametree` | the fallback `relURL` path |
+| Page bundle (recommended for a game) | `content/<game>/rules/turn.ruletree` | `.Page.Resources.GetMatch "turn.ruletree"` |
+| Site assets (shared trees) | `assets/trees/turn.ruletree` | `resources.Get "trees/turn.ruletree"` |
+| Static (no Hugo processing) | `static/trees/turn.ruletree` | the fallback `relURL` path |
 
 For a page bundle, the section page's `.Resources` must contain the file. If a branch bundle does
 not expose it in your Hugo version, use `assets/trees` for that tree; the shortcode resolves it
@@ -259,7 +259,7 @@ there. Do not guess: run `hugo --debug` and check the generated `src` attribute.
 Add the package to `pandaqi-studio/package.json`:
 
 ```json
-"@pandaqi/pq-gametrees": "^1.0.0"
+"@pandaqi/pq-rules-aid": "^1.0.0"
 ```
 
 Add two mounts to `pandaqi-studio/config.toml`. The layouts mount makes the shortcode and partial
@@ -267,24 +267,24 @@ available; the assets mount publishes the CSS and the auto entry through Hugo's 
 
 ```toml
 [[module.mounts]]
-  source = "node_modules/@pandaqi/pq-gametrees/dist/hugo"
+  source = "node_modules/@pandaqi/pq-rules-aid/dist/hugo"
   target = "layouts"
 
 [[module.mounts]]
-  source = "node_modules/@pandaqi/pq-gametrees/dist"
-  target = "assets/lib/pq-gametrees"
+  source = "node_modules/@pandaqi/pq-rules-aid/dist"
+  target = "assets/lib/pq-rules-aid"
 ```
 
-The package's `hugo/` folder contains `_shortcodes/gametree.html` and
-`_partials/pq-gametrees-assets.html` at its root, so the `layouts` target is correct.
+The package's `hugo/` folder contains `_shortcodes/ruletree.html` and
+`_partials/pq-rules-aid-assets.html` at its root, so the `layouts` target is correct.
 
-`hugo/_partials/pq-gametrees-assets.html`:
+`hugo/_partials/pq-rules-aid-assets.html`:
 
 ```go-html-template
-{{- with resources.Get "lib/pq-gametrees/style.css" }}
+{{- with resources.Get "lib/pq-rules-aid/style.css" }}
   <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{- end }}
-{{- with resources.Get "lib/pq-gametrees/auto.js" }}
+{{- with resources.Get "lib/pq-rules-aid/auto.js" }}
   {{- $opts := dict "target" "es2019" "format" "esm" "minify" (not hugo.IsDevelopment) -}}
   {{- $js := . | js.Build $opts -}}
   <script type="module" src="{{ $js.RelPermalink }}"></script>
@@ -300,10 +300,10 @@ already carries `func/load-page-styles.html`, so append rather than replace it:
      "extra" $paged_config
      "head_extra" (printf "%s%s"
        (partial "func/load-page-styles.html" .)
-       (partial "pq-gametrees-assets.html" .))) }}
+       (partial "pq-rules-aid-assets.html" .))) }}
 ```
 
-Gate it on `enableRulesJS` (and, if you add one, a `gametrees: true` page param). The CSS belongs in
+Gate it on `enableRulesJS` (and, if you add one, a `ruletrees: true` page param). The CSS belongs in
 the head to avoid a flash of unstyled tree; the module is deferred, so one partial in the head is
 fine. Do not include it on every page of the site; only pages that can contain a tree.
 
@@ -317,7 +317,7 @@ mounts the tree. On a non-rulebook page, `auto.js` mounts normally.
 
 ```ts
 import { loadRulebook } from "@pandaqi/pq-rulebook";
-import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook";
+import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook";
 
 loadRulebook({
   onReady: (api) => mountRulebookTrees({ api, autoBind: true })
@@ -337,9 +337,9 @@ by every target browser; there is no IE fallback.
 
 The chain is:
 
-1. Hugo renders `_index.md`, including `{{< gametree >}}`, into HTML inside `#rulebook-content`.
+1. Hugo renders `_index.md`, including `{{< ruletree >}}`, into HTML inside `#rulebook-content`.
 2. pq-rulebook reads that HTML, builds sections, and replaces the article's children. The
-   `<pq-gametree>` element is preserved because it is not a heading or a section wrapper.
+   `<pq-rules-aid>` element is preserved because it is not a heading or a section wrapper.
 3. `onReady(api)` runs. The adapter queries `api.node`, finds the element, and mounts it.
 4. The tree's `rule` attributes and the section IDs refer to the same rendered headings, so the
    two-way highlight works.
@@ -356,8 +356,8 @@ themes, zoom, images or print CSS. It is the small-and-rigid version this projec
 Do not extend it. In M5 or a follow-up patch:
 
 - [ ] Find every import: `grep -rn "pq-trees" pandaqi-studio/assets pandaqi-studio/themes`.
-- [ ] Convert the data to `.gametree` (or `.gametree` with `format: headings` if the author prefers).
-- [ ] Replace the `<canvas>` host with `<pq-gametree>` and the `pandaqi` theme.
+- [ ] Convert the data to `.ruletree` (or `.ruletree` with `format: headings` if the author prefers).
+- [ ] Replace the `<canvas>` host with `<pq-rules-aid>` and the `pandaqi` theme.
 - [ ] Compare the new rendering with the old page; keep the old module until the new page is live.
 - [ ] Delete the old module only when no page imports it.
 
@@ -384,7 +384,7 @@ what feels wrong; this is the actual product.
 
 ## Steps
 
-- [ ] Write `src/element/game-tree.ts`: attributes, `src` fetch, format inference, loading and error
+- [ ] Write `src/element/rules-aid.ts`: attributes, `src` fetch, format inference, loading and error
       states, connected/disconnected lifecycle, `data-mounted` guard.
 - [ ] Write `src/auto.ts` and `src/global.ts`; add the rulebook skip list.
 - [ ] Write the rulebook adapter, selector module and `autoBind`.
@@ -400,9 +400,9 @@ what feels wrong; this is the actual product.
 
 - Fetch failure shows the error box with the URL; no uncaught rejection.
 - Inline `<script type="text/plain">` source mounts without a network request.
-- `<pq-gametree>` upgrades, mounts once, and destroys on removal.
+- `<pq-rules-aid>` upgrades, mounts once, and destroys on removal.
 - `mountAll()` is idempotent: running it twice does not double-mount.
-- Format inference: `.gametree.md` parses as headings; `.gametree` with `format: headings` does too;
+- Format inference: `.ruletree.md` parses as headings; `.ruletree` with `format: headings` does too;
   an unknown extension defaults to outline.
 - Adapter with no `PQRulebook`: returns `[]`, no errors.
 - Adapter fixture: node click unfolds the section; header click marks the node; `#hash` highlights.
@@ -410,11 +410,11 @@ what feels wrong; this is the actual product.
   already complete, `onReady` runs synchronously. The source content is never mounted.
 - `autoBind: true` links a matching ID; `autoBind: false` does not.
 - `follow: true` pans to the node; `follow: false` does not change the transform.
-- The Hugo shortcode resolves a page-bundle `.gametree` and an `assets/trees` file; a missing
+- The Hugo shortcode resolves a page-bundle `.ruletree` and an `assets/trees` file; a missing
   `src` parameter fails the build. A missing resource falls back to the static URL, and the element
   shows a fetch error naming it.
-- A Hugo build of the fixture page has one `<pq-gametree>`; the adapter mounts it inside `api.node`
-  exactly once. The fixture also covers a `[data-gametree]` element and a shortcode element that
+- A Hugo build of the fixture page has one `<pq-rules-aid>`; the adapter mounts it inside `api.node`
+  exactly once. The fixture also covers a `[data-rules-aid]` element and a shortcode element that
   must not be double-mounted.
 - axe on the demo: no serious or critical issues.
 - Bundle check: record the core IIFE size. Target 30 KB gzipped; report it, do not fail the build.
@@ -435,7 +435,7 @@ what feels wrong; this is the actual product.
 
 - One `<link>` and one `<script>` put a working, themed, walkable tree on a plain page.
 - A real pq-rulebook page opens sections from the tree and highlights nodes from the headers.
-- A real Pandaqi-Studio Hugo rulebook renders a tree from a page-bundle `.gametree` with the
+- A real Pandaqi-Studio Hugo rulebook renders a tree from a page-bundle `.ruletree` with the
   `pandaqi` theme.
 - Both directions work after the rulebook has been folded and unfolded a few times.
 - No pq-rulebook dependency is added to the package.

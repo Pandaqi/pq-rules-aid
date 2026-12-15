@@ -28,12 +28,12 @@ It uses the public API and the section classes.
 
 | File | What changes |
 | --- | --- |
-| `pandaqi-studio/package.json` | Add `@pandaqi/pq-gametrees` |
+| `pandaqi-studio/package.json` | Add `@pandaqi/pq-rules-aid` |
 | `pandaqi-studio/config.toml` | Add two Hugo module mounts |
 | `themes/pandaqi-woodland/layouts/rules/list.html` | Load the tree assets on rules pages |
 | `assets/lib/rulebook-default.ts` | Add the `onReady` adapter call |
 | `content/<game>/rules/_index.md` | Add the shortcode |
-| `content/<game>/rules/<name>.gametree` | The tree itself |
+| `content/<game>/rules/<name>.ruletree` | The tree itself |
 
 Paths differ by theme version.
 Check the names in your site before you edit.
@@ -44,7 +44,7 @@ Add the package to the site:
 
 ```sh
 cd pandaqi-studio
-bun add @pandaqi/pq-gametrees
+bun add @pandaqi/pq-rules-aid
 ```
 
 The site already uses `@pandaqi/pq-rulebook`.
@@ -56,12 +56,12 @@ Add two mounts to `config.toml`.
 
 ```toml
 [[module.mounts]]
-  source = "node_modules/@pandaqi/pq-gametrees/dist/hugo"
+  source = "node_modules/@pandaqi/pq-rules-aid/dist/hugo"
   target = "layouts"
 
 [[module.mounts]]
-  source = "node_modules/@pandaqi/pq-gametrees/dist"
-  target = "assets/lib/pq-gametrees"
+  source = "node_modules/@pandaqi/pq-rules-aid/dist"
+  target = "assets/lib/pq-rules-aid"
 ```
 
 The first mount provides the shortcode.
@@ -78,7 +78,7 @@ If the config has no mount list yet, add the default `layouts` and `assets` moun
 The package has a partial for this:
 
 ```
-dist/hugo/_partials/pq-gametrees-assets.html
+dist/hugo/_partials/pq-rules-aid-assets.html
 ```
 
 Include it in the rules page head, next to the rulebook styles:
@@ -89,7 +89,7 @@ Include it in the rules page head, next to the rulebook styles:
      "extra" $paged_config
      "head_extra" (printf "%s%s"
        (partial "func/load-page-styles.html" .)
-       (partial "pq-gametrees-assets.html" .))) }}
+       (partial "pq-rules-aid-assets.html" .))) }}
 ```
 
 The partial adds two things:
@@ -115,7 +115,7 @@ Change it to:
 
 ```ts
 import { loadRulebook } from "@pandaqi/pq-rulebook"
-import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook"
+import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook"
 
 loadRulebook({
   onReady: (api) => {
@@ -141,7 +141,7 @@ If several pages repeat the code, add one small wrapper in `assets/lib`:
 
 ```ts
 import { loadRulebook } from "@pandaqi/pq-rulebook"
-import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook"
+import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook"
 
 type RulebookParams = NonNullable<Parameters<typeof loadRulebook>[0]>
 
@@ -166,10 +166,10 @@ Put the tree file in the page bundle:
 ```
 content/catan/rules/
   _index.md
-  turn.gametree
+  turn.ruletree
 ```
 
-Use `.gametree`, not `.gametree.md`.
+Use `.ruletree`, not `.ruletree.md`.
 Hugo treats `.md` files in `content/` as pages, not bundle resources.
 For the heading syntax, set `format: headings` in the file:
 
@@ -190,7 +190,7 @@ Then add the shortcode in `_index.md`:
 ```markdown
 ## Gameplay
 
-{{< gametree src="turn.gametree" >}}
+{{< ruletree src="turn.ruletree" >}}
 ```
 
 The shortcode tries the page bundle first.
@@ -200,7 +200,7 @@ Then it falls back to a normal URL.
 Pass `theme`, `direction`, `height` or `toolbar` only when you want to override the file:
 
 ```markdown
-{{< gametree src="turn.gametree" direction="right" height="520px" >}}
+{{< ruletree src="turn.ruletree" direction="right" height="520px" >}}
 ```
 
 A Dutch page loads the Dutch tree when the file exists:
@@ -208,8 +208,8 @@ A Dutch page loads the Dutch tree when the file exists:
 ```text
 content/catan/rules/
   _index.md
-  turn.gametree
-  turn.nl.gametree
+  turn.ruletree
+  turn.nl.ruletree
 ```
 
 The shortcode uses the page language by default.
@@ -219,7 +219,7 @@ Read [Languages](/guide/i18n) for the full model.
 A short rulebook tree:
 
 ```markdown
-{{< gametree src="turn.gametree" brief="true" loopbacks="auto" >}}
+{{< ruletree src="turn.ruletree" brief="true" loopbacks="auto" >}}
 ```
 
 The short view keeps the first level.
@@ -279,7 +279,7 @@ The order matters:
 1. Hugo renders the Markdown and the shortcode into HTML.
 2. pq-rulebook reads `#rulebook-content`, builds sections and replaces the article content.
 3. pq-rulebook calls `onReady(api)`.
-4. The adapter scans `api.node` for `pq-gametree` and `[data-gametree]`.
+4. The adapter scans `api.node` for `pq-rules-aid` and `[data-rules-aid]`.
 5. Each tree mounts and records its rule bindings.
 6. A header click reads `data-section-id` and flashes the matching nodes.
 7. A node click reads the node `rule` and opens that section.
@@ -301,7 +301,7 @@ Under `prefers-reduced-motion`, the scroll is instant.
 | The tree is unstyled | The assets partial is missing from the rules page head |
 | The tree has no height | Set `height` or `--pq-tree-height` on the host |
 | A 404 on the tree file | The page bundle does not expose the file, or the name is wrong |
-| Hugo treats the tree as a page | The file ends in `.md`. Rename it to `.gametree` |
+| Hugo treats the tree as a page | The file ends in `.md`. Rename it to `.ruletree` |
 | A heading ID has a suffix | The heading text appears twice. Use the ID with `-2` |
 
 ## Optional: a sidebar tree
@@ -311,8 +311,8 @@ Put the tree in a sidebar element inside the article:
 
 ```html
 <aside class="sidebar">
-  <div data-gametree
-       data-src="/trees/turn.gametree"
+  <div data-rules-aid
+       data-src="/trees/turn.ruletree"
        data-height="420px"
        data-theme="pandaqi"></div>
 </aside>
@@ -333,7 +333,7 @@ Walk mode starts at the `start` node.
 For a print handout, turn the toolbar off:
 
 ```html
-<pq-gametree src="turn.gametree" toolbar="false" height="520px"></pq-gametree>
+<pq-rules-aid src="turn.ruletree" toolbar="false" height="520px"></pq-rules-aid>
 ```
 
 The print stylesheet removes the chrome anyway.
@@ -344,8 +344,8 @@ The old module is `assets/lib/pq-trees`.
 Do not extend it.
 Move a page by:
 
-1. Writing a `.gametree` file with the same steps.
-2. Replacing the canvas host with `<pq-gametree>`.
+1. Writing a `.ruletree` file with the same steps.
+2. Replacing the canvas host with `<pq-rules-aid>`.
 3. Comparing the new page with the old one.
 4. Deleting the old module only when no page imports it.
 

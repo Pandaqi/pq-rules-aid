@@ -44,13 +44,13 @@ Built-in icons:
 
 An icon name must start with a lowercase letter and contain only lowercase letters, digits and hyphens. An unknown name draws nothing.
 
-For a game tree, use a built-in name or an absolute image URL:
+For a ruletree, use a built-in name or an absolute image URL:
 
 ```text
 Ship the order {icon: "https://example.com/icons/ship.svg"}
 ```
 
-A relative path is not accepted for `icon`. Use `image` for a relative file, or a custom icon set for a game tree that needs its own icons.
+A relative path is not accepted for `icon`. Use `image` for a relative file, or a custom icon set for a ruletree that needs its own icons.
 
 ## Add an edge icon
 
@@ -62,11 +62,11 @@ The icon sits on the label pill, not in the middle of the line, so it cannot hid
 
 ## Use a custom icon set
 
-A custom icon set belongs to a preset. A `GameTree` uses the game preset, so use the generic `Diagram` when you need one.
+A custom icon set belongs to a preset. A `RulesAid` uses the game preset, so use the generic `Diagram` when you need one.
 
 ```ts
-import { Diagram } from "@pandaqi/pq-gametrees/core"
-import type { Preset } from "@pandaqi/pq-gametrees/core"
+import { Diagram } from "@pandaqi/pq-rules-aid/core"
+import type { Preset } from "@pandaqi/pq-rules-aid/core"
 
 const flowPreset: Preset = {
   id: "flow",

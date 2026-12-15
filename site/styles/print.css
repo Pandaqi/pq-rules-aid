@@ -58,13 +58,13 @@
     font-style: italic;
   }
 
-  .game-tree {
+  .rules-aid {
     border: 0;
     box-shadow: none;
     background: #fff;
   }
 
-  .game-tree.pq-tree--host {
+  .rules-aid.pq-tree--host {
     padding: 0;
     height: auto !important;
   }

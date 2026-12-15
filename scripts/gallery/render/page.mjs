@@ -90,7 +90,7 @@ export function page({ title, description, path, content, bodyClass = "", head =
 <meta name="description" content="${escapeHTML(description)}">
 <link rel="canonical" href="${escapeHTML(canonical)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pandaqi Game Trees">
+<meta property="og:site_name" content="Pandaqi Rules Aid">
 <meta property="og:title" content="${escapeHTML(title)}">
 <meta property="og:description" content="${escapeHTML(description)}">
 <meta property="og:url" content="${escapeHTML(canonical)}">
@@ -108,12 +108,12 @@ ${head}</head>
 <body class="${escapeHTML(bodyClass)}">
 <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-head">
-  <a class="wordmark" href="/"><span class="wordmark-mark" aria-hidden="true">PQ</span> <span>Game&nbsp;Trees</span></a>
+  <a class="wordmark" href="/"><span class="wordmark-mark" aria-hidden="true">PQ</span> <span>Rules&nbsp;Aid</span></a>
   <nav class="site-nav" aria-label="Site">
     <a href="/" aria-current="${path === "/" ? "page" : "false"}">${icon("grid")}<span data-i18n="nav.gallery">Gallery</span></a>
     <a href="/#syntax">${icon("code")}<span data-i18n="nav.syntax">Syntax</span></a>
-    <a href="https://github.com/Pandaqi/pq-gametrees" rel="noopener">${icon("github")}<span>GitHub</span></a>
-    <a href="https://pandaqi.github.io/pq-gametrees/" rel="noopener">${icon("book")}<span data-i18n="nav.docs">Docs</span></a>
+    <a href="https://github.com/Pandaqi/pq-rules-aid" rel="noopener">${icon("github")}<span>GitHub</span></a>
+    <a href="https://pandaqi.github.io/pq-rules-aid/" rel="noopener">${icon("book")}<span data-i18n="nav.docs">Docs</span></a>
     <div class="nav-tools">
       <label class="nav-control">
         ${icon("globe")}
@@ -135,7 +135,7 @@ ${content}
 <footer class="site-foot">
   <nav aria-label="Footer">
     <a href="/" data-i18n="nav.gallery">Gallery</a>
-    <a href="https://github.com/Pandaqi/pq-gametrees" rel="noopener">GitHub</a>
+    <a href="https://github.com/Pandaqi/pq-rules-aid" rel="noopener">GitHub</a>
     <a href="${BASE_URL}/sitemap.xml" data-i18n="footer.sitemap">Sitemap</a>
     <span>MIT</span>
   </nav>

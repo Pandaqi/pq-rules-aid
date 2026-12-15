@@ -4,7 +4,7 @@ import { SHARE_HASH_KEY, SHARE_MAX_LENGTH, encodeShare } from "../lib/share";
 
 /** Save the current text with the extension that matches its format. */
 export function downloadText(text: string, format: Format, title: string): void {
-  const extension = format === "headings" ? ".gametree.md" : ".gametree";
+  const extension = format === "headings" ? ".ruletree.md" : ".ruletree";
   downloadBlob(
     new Blob([text], { type: "text/plain;charset=utf-8" }),
     `${nameFor(title)}${extension}`,

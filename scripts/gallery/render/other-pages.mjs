@@ -16,7 +16,7 @@ export function render404(entries) {
   <ul class="plain-list">${links}</ul>
 </main>`;
   return page({
-    title: "Tree not found - Pandaqi Game Trees",
+    title: "Tree not found - Pandaqi Rules Aid",
     description: "This tree is not in the gallery.",
     path: "/404.html",
     content,

@@ -4,7 +4,7 @@ const nlPage: PageTable = {
   code: "nl",
   name: "Nederlands",
   strings: {
-    "meta.title": "Pandaqi Game Trees - vriendelijke beslisbomen",
+    "meta.title": "Pandaqi Rules Aid - vriendelijke beslisbomen",
     "meta.description":
       "Vriendelijke, printbare beslisbomen voor bordspellen. Lees één beurt, print hem en speel vanavond. Gratis en open source.",
     skip: "Naar de inhoud",
@@ -28,7 +28,7 @@ const nlPage: PageTable = {
     "hero.make": "Maak je eigen boom",
     "hero.nojs":
       "JavaScript tekent de voorbeeldboom. Elke boom hieronder heeft een bronbestand om te downloaden.",
-    "hero.free": "Gratis te printen. Geen account. Zeven talen.",
+    "hero.free": "Gratis te printen. Geen account. Veertien talen.",
     "hero.open": "Open deze boom",
     "why.eyebrow": "Waarom een boom",
     "why.title": "Een regelboek vertelt alles tegelijk. Een beurt gaat stap voor stap.",
@@ -125,7 +125,7 @@ const nlPage: PageTable = {
     "status.noEditor":
       "De editor zit nog niet in deze build. Download de bron en bewerk hem als tekst.",
     "status.editorFailed": "De editor kon niet worden geladen. Je kunt de bron nog downloaden.",
-    "notfound.meta": "Boom niet gevonden - Pandaqi Game Trees",
+    "notfound.meta": "Boom niet gevonden - Pandaqi Rules Aid",
     "notfound.description": "Deze boom staat niet in de galerij.",
     "notfound.title": "Boom niet gevonden",
     "notfound.lede":

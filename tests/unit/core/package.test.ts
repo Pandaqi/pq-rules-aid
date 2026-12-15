@@ -9,7 +9,7 @@ test("the version in package.json and src/version.ts match", () => {
 });
 
 test("the package name and licence are locked", () => {
-  expect(pkg.name).toBe("@pandaqi/pq-gametrees");
+  expect(pkg.name).toBe("@pandaqi/pq-rules-aid");
   expect(pkg.license).toBe("MIT");
   expect(pkg.type).toBe("module");
 });

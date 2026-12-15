@@ -3,10 +3,10 @@
 A theme is a set of CSS custom properties on the tree host. There is no theme object and no JavaScript palette.
 
 ```ts
-new GameTree(host, { src: "/trees/turn.gametree", theme: "pandaqi" })
+new RulesAid(host, { src: "/trees/turn.ruletree", theme: "pandaqi" })
 ```
 
-`pandaqi` is the default for `GameTree`.
+`pandaqi` is the default for `RulesAid`.
 
 ## Built-in themes
 
@@ -32,7 +32,7 @@ Any other name passes through. The host gets `data-theme="blueprint"`, for examp
 4. Override only the tokens you care about. The rest keep their base values.
 
 ```ts
-const tree = new GameTree(host, { src: "/trees/turn.gametree", theme: "blueprint" })
+const tree = new RulesAid(host, { src: "/trees/turn.ruletree", theme: "blueprint" })
 ```
 
 ```css

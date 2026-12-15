@@ -10,13 +10,13 @@ test("the custom element fetches, takes inline text and reports a missing source
   const problems = collectProblems(page);
   await page.goto(harness.url("/examples/blank.html"));
   await page.waitForFunction(
-    () => !!(window as unknown as { PQ_GAMETREES?: unknown }).PQ_GAMETREES,
+    () => !!(window as unknown as { PQ_RULES_AID?: unknown }).PQ_RULES_AID,
   );
 
   await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
+    const tree = document.createElement("pq-rules-aid");
     tree.id = "fetched";
-    tree.setAttribute("src", "/tests/fixtures/trees/simple-turn.gametree");
+    tree.setAttribute("src", "/tests/fixtures/trees/simple-turn.ruletree");
     tree.setAttribute("height", "320px");
     document.body.append(tree);
   });
@@ -25,7 +25,7 @@ test("the custom element fetches, takes inline text and reports a missing source
   expect(await page.locator("#fetched").getAttribute("data-mounted")).toBe("");
 
   await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
+    const tree = document.createElement("pq-rules-aid");
     tree.id = "inline";
     const source = document.createElement("script");
     source.type = "text/plain";
@@ -36,7 +36,7 @@ test("the custom element fetches, takes inline text and reports a missing source
   await page.waitForFunction(() => document.querySelectorAll("#inline .pq-node").length === 2);
 
   await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
+    const tree = document.createElement("pq-rules-aid");
     tree.id = "plain";
     tree.textContent = "Plain @plain\n  [yes] Child";
     document.body.append(tree);
@@ -51,9 +51,9 @@ test("the custom element fetches, takes inline text and reports a missing source
   ).toBe("plain");
 
   await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
+    const tree = document.createElement("pq-rules-aid");
     tree.id = "async-walk";
-    tree.setAttribute("src", "/tests/fixtures/trees/simple-turn.gametree");
+    tree.setAttribute("src", "/tests/fixtures/trees/simple-turn.ruletree");
     tree.setAttribute("mode", "walk");
     tree.setAttribute("height", "320px");
     document.body.append(tree);
@@ -63,15 +63,15 @@ test("the custom element fetches, takes inline text and reports a missing source
   expect(await page.locator("#async-walk .pq-walk-title").textContent()).toBe("Begin");
 
   await page.evaluate(() => {
-    const api = (window as unknown as { PQ_GAMETREES: { mountAll: () => unknown } }).PQ_GAMETREES;
+    const api = (window as unknown as { PQ_RULES_AID: { mountAll: () => unknown } }).PQ_RULES_AID;
     api.mountAll();
   });
   expect(await page.locator("#fetched .pq-node").count()).toBe(3);
 
   await page.evaluate(() => {
-    const tree = document.createElement("pq-gametree");
+    const tree = document.createElement("pq-rules-aid");
     tree.id = "missing";
-    tree.setAttribute("src", "/missing.gametree");
+    tree.setAttribute("src", "/missing.ruletree");
     tree.setAttribute("height", "240px");
     document.body.append(tree);
   });
@@ -79,7 +79,7 @@ test("the custom element fetches, takes inline text and reports a missing source
     const box = document.querySelector("#missing .pq-status");
     return !!box && !box.hasAttribute("hidden");
   });
-  expect(await page.locator("#missing .pq-status").textContent()).toContain("/missing.gametree");
+  expect(await page.locator("#missing .pq-status").textContent()).toContain("/missing.ruletree");
   expect(problems.filter((problem) => !problem.includes("Failed to load resource"))).toEqual([]);
   await page.close();
 });
@@ -110,12 +110,12 @@ test("motion settings override the system preference", { timeout: 20000 }, async
   const auto = await harness.newPage({ viewport: { width: 1100, height: 900 } });
   await auto.goto(harness.url("/examples/basic.html"));
   await auto.waitForSelector(".pq-node");
-  expect(await auto.locator("pq-gametree").getAttribute("data-motion")).toBe("full");
+  expect(await auto.locator("pq-rules-aid").getAttribute("data-motion")).toBe("full");
   await auto.emulateMedia({ reducedMotion: "reduce" });
   await auto.waitForFunction(
-    () => document.querySelector("pq-gametree")?.getAttribute("data-motion") === "reduced",
+    () => document.querySelector("pq-rules-aid")?.getAttribute("data-motion") === "reduced",
   );
-  expect(await auto.locator("pq-gametree").getAttribute("data-motion")).toBe("reduced");
+  expect(await auto.locator("pq-rules-aid").getAttribute("data-motion")).toBe("reduced");
   await auto.close();
   await page.close();
 });
@@ -130,9 +130,9 @@ test("async rulebook trees bind and apply the hash after loading", { timeout: 20
     window.location.hash = "gameplay";
     const api = (window as unknown as { PQRulebook: { active: { node: HTMLElement } } }).PQRulebook
       .active;
-    const host = document.createElement("pq-gametree");
+    const host = document.createElement("pq-rules-aid");
     host.id = "async-rule";
-    host.setAttribute("src", "/tests/fixtures/trees/rulebook-bind.gametree");
+    host.setAttribute("src", "/tests/fixtures/trees/rulebook-bind.ruletree");
     host.setAttribute("height", "300px");
     api.node.querySelector(".rulebook-main")?.append(host);
     const path = "/dist/entries/rulebook.js";
@@ -162,7 +162,7 @@ test("the rulebook adapter opens sections and highlights nodes", { timeout: 2000
   await page.goto(harness.url("/examples/rulebook.html"));
   await page.waitForFunction(() => document.querySelectorAll(".pq-tree-svg").length === 3);
 
-  await page.locator('.rulebook-main pq-gametree .pq-node[data-node-id="seven"]').click();
+  await page.locator('.rulebook-main pq-rules-aid .pq-node[data-node-id="seven"]').click();
   expect(
     await page.locator('.rulebook-section-header[data-section-id="gameplay"]').getAttribute(
       "aria-expanded",

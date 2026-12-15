@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pq-gametrees — interaction demo</title>
+    <title>pq-rules-aid — interaction demo</title>
     <link rel="stylesheet" href="../dist/style.css" />
     <style>
       :root {
@@ -50,7 +50,7 @@
         margin: 0 0 1rem;
         color: var(--pq-text-muted);
       }
-      pq-gametree {
+      pq-rules-aid {
         display: block;
       }
     </style>
@@ -63,7 +63,7 @@
         Play and make a choice. The Display button changes the tree without touching the document.
       </p>
 
-      <pq-gametree theme="pandaqi" height="620px" settings="true" toolbar="true">
+      <pq-rules-aid theme="pandaqi" height="620px" settings="true" toolbar="true">
         <script type="text/plain">
 ---
 title: Taking a Turn
@@ -93,9 +93,9 @@ Produce resources @produce
   Take one resource for each adjacent tile @take
     Return to your turn --> @turn
         </script>
-      </pq-gametree>
+      </pq-rules-aid>
     </main>
-    <script src="../dist/pq-gametrees.global.js"></script>
-    <script src="../dist/pq-gametrees.en.global.js"></script>
+    <script src="../dist/pq-rules-aid.global.js"></script>
+    <script src="../dist/pq-rules-aid.en.global.js"></script>
   </body>
 </html>

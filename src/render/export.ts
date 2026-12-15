@@ -120,13 +120,13 @@ export function exportSvgString(svg: SVGSVGElement, options: SvgExportOptions = 
 }
 
 export function nameFor(title: string | undefined): string {
-  const source = (title ?? "game tree")
+  const source = (title ?? "ruletree")
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  return source || "game-tree";
+  return source || "rules-aid";
 }
 
 export function downloadBlob(blob: Blob, filename: string, window?: Window): void {

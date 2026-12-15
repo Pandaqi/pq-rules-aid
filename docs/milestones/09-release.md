@@ -15,9 +15,9 @@ VitePress in `docs/`, deployed to GitHub Pages. Exclude the internal milestones:
 ```ts
 // docs/.vitepress/config.mts
 export default defineConfig({
-  title: "PQ Gametrees",
+  title: "PQ Rules Aid",
   description: "Decision trees and connected diagrams for game rules.",
-  base: "/pq-gametrees/",
+  base: "/pq-rules-aid/",
   srcExclude: ["milestones/**"],
   themeConfig: { /* nav + sidebar */ }
 });
@@ -53,13 +53,13 @@ Keep it under 140 lines:
 
 1. Name, one-line pitch, one screenshot.
 2. Why: decision trees beat walls of rules for a first play.
-3. Install: `bun add @pandaqi/pq-gametrees` / `npm install ...`.
+3. Install: `bun add @pandaqi/pq-rules-aid` / `npm install ...`.
 4. Three ways to mount, each in five lines.
 5. The syntax in ten lines, in both formats (side by side or one after the other).
 6. Links: gallery, docs, npm, license.
 7. Development: `bun install`, `bun run dev`, `bun run test`, `bun run build`.
 8. Browser support: current Chrome, Firefox, Safari. No IE.
-9. A one-line note that the core is generic and `GameTree` is the game preset.
+9. A one-line note that the core is generic and `RulesAid` is the game preset.
 
 Take the screenshot from a real rendered tree (Playwright or the browser), 1200×630 or similar.
 Commit it under `docs/public/`. Use it in the README and as the OG image if it fits.
@@ -88,12 +88,12 @@ pq-midi file has drifted.)
 - Push `HEAD --follow-tags`.
 - `npm publish` with `NODE_AUTH_TOKEN`.
 - `gh release create "v$VERSION" --title "v$VERSION" --generate-notes` with
-  `dist/pq-gametrees.global.js` attached as "Browser bundle (IIFE): `globalThis.PQ_GAMETREES`".
+  `dist/pq-rules-aid.global.js` attached as "Browser bundle (IIFE): `globalThis.PQ_RULES_AID`".
   Optionally attach `dist/core.js` and `dist/hugo` as a framework/Hugo zip.
 
 One-time setup:
 
-- A granular npm token with read/write on `@pandaqi/pq-gametrees`, stored as `NPM_TOKEN`.
+- A granular npm token with read/write on `@pandaqi/pq-rules-aid`, stored as `NPM_TOKEN`.
 - `publishConfig.access: "public"` in `package.json`.
 - `prepublishOnly: "bun run build"` so the tarball matches the tag.
 - `version` starts at `0.1.0`. Before the launch run, set it to `1.0.0` in `package.json`.
@@ -107,8 +107,8 @@ Before the first release:
 - [ ] Pack the tarball into a temp folder. Import each entry (`import()`) and mount a tree from
       `dist/` in a blank HTML page. Check the `.d.ts` files exist and `dist/core.d.ts` exports
       `Diagram`, `GraphDoc`, `LayoutEngine` and `Preset`.
-- [ ] `bun add @pandaqi/pq-gametrees` in a fresh temp project, follow the README, and look at the
-      page. Also import `@pandaqi/pq-gametrees/core` and mount a hand-built doc.
+- [ ] `bun add @pandaqi/pq-rules-aid` in a fresh temp project, follow the README, and look at the
+      page. Also import `@pandaqi/pq-rules-aid/core` and mount a hand-built doc.
 - [ ] The Hugo shortcode and partial are in `dist/hugo/` at `_shortcodes/` and `_partials/`.
 - [ ] No secrets, no `.env`, no local paths in the package.
 
@@ -140,14 +140,14 @@ Do these once, at the end. They are manual on purpose.
 | Themes | `pandaqi` light and dark, `neutral`, and the M8 custom themes | No unreadable text; chrome and graph match |
 | Syntax | Parse the outline and heading Catan fixtures, a heading with `[yes]`/inline jumps, a tab-indented file and a `->`-in-text file | All work; the same graph |
 | Print | Print Catan, Wingspan and the 40-node flow to PDF | One page each, readable, no clipped text |
-| Hugo | Build one real Pandaqi-Studio rulebook with the shortcode and a page-bundle `.gametree` | Tree mounts after `onReady`; heading ↔ node sync works |
+| Hugo | Build one real Pandaqi-Studio rulebook with the shortcode and a page-bundle `.ruletree` | Tree mounts after `onReady`; heading ↔ node sync works |
 | pq-rulebook | Click a node and a section header in the real rulebook | Both directions work after folding |
 | Media | A node with a left image, a top image, a background image and an edge icon | No overlap; alt text present; export caveat documented |
 | Groups | Org chart departments and lore factions | Boxes contain their members; ranking is unchanged |
 | Localization | Dutch lore page and a long-string fixture at 320 px | No clipping; `lang` set; no hard-coded toolbar text |
 | Motion | `prefers-reduced-motion: reduce` | No smooth pan/draw-in; still usable |
 | Browsers | Chrome, Firefox, Safari: render, walk, print preview | No broken layout or console errors |
-| Bundle sizes | `gzip -c dist/index.js dist/core.js dist/pq-gametrees.global.js dist/editor.js` | Record the numbers in the README; no hard target beyond M8 |
+| Bundle sizes | `gzip -c dist/index.js dist/core.js dist/pq-rules-aid.global.js dist/editor.js` | Record the numbers in the README; no hard target beyond M8 |
 | Clean build | Fresh clone, `bun install --frozen-lockfile`, build all three targets | Passes without local state |
 | Docs links | Click every nav and sidebar link; check the npm and GitHub links | No 404 |
 | Dogfood | Put one real Pandaqi rulebook page online with its tree | The heading ↔ node sync works in production |
@@ -158,13 +158,13 @@ and the keyboard pass.
 
 ## Launch
 
-- [ ] Gallery live at `gametrees.pandaqi.com` with HTTPS.
+- [ ] Gallery live at `rulesaid.pandaqi.com` with HTTPS.
 - [ ] Docs live on GitHub Pages; the gallery nav points at them.
 - [ ] npm `1.0.0` published; the fresh-project install works, including `./core`.
 - [ ] GitHub release with the browser bundle.
 - [ ] README screenshot and all links correct.
 - [ ] One real Pandaqi rulebook uses a tree (the best demo there is).
-- [ ] One Pandaqi-Studio rulebook page uses a page-bundle `.gametree` with `format: headings`.
+- [ ] One Pandaqi-Studio rulebook page uses a page-bundle `.ruletree` with `format: headings`.
 - [ ] A short post on pandaqi.com: one image, one link, three sentences. No marketing campaign.
 - [ ] Ask three people to follow one tree without help. Fix the first confusion they hit.
 

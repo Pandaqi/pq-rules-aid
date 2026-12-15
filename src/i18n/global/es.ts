@@ -5,5 +5,5 @@
 import { es } from "../messages/es";
 
 type Api = { registerMessages?: (table: typeof es) => void };
-const api = (globalThis as { PQ_GAMETREES?: Api }).PQ_GAMETREES;
+const api = (globalThis as { PQ_RULES_AID?: Api }).PQ_RULES_AID;
 api?.registerMessages?.(es);

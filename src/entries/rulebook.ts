@@ -1,5 +1,5 @@
 import { mountAll } from "./auto";
-import type { GameTree } from "../presets/game-tree";
+import type { RulesAid } from "../presets/rules-aid";
 import type { NodeId } from "../model/types";
 import {
   RULEBOOK_SECTION,
@@ -43,10 +43,10 @@ export interface RulebookOptions {
   onError?: (error: Error) => void;
 }
 
-const BOUND_TREES = new WeakSet<GameTree>();
+const BOUND_TREES = new WeakSet<RulesAid>();
 const ROOTS = new WeakMap<
   HTMLElement,
-  { trees: Set<GameTree>; follow: boolean; bound: boolean }
+  { trees: Set<RulesAid>; follow: boolean; bound: boolean }
 >();
 
 function globalApi(view?: Window | null): RulebookAPI | undefined {
@@ -147,7 +147,7 @@ function openSection(api: RulebookAPI, id: string): void {
   });
 }
 
-function bindHeaderClicks(api: RulebookAPI, tree: GameTree, follow: boolean): void {
+function bindHeaderClicks(api: RulebookAPI, tree: RulesAid, follow: boolean): void {
   let record = ROOTS.get(api.node);
   if (!record) {
     record = { trees: new Set(), follow, bound: false };
@@ -177,7 +177,7 @@ function bindHeaderClicks(api: RulebookAPI, tree: GameTree, follow: boolean): vo
  * Mount every tree inside a pq-rulebook page and connect it to its sections.
  * The adapter is the only owner inside a rulebook; auto skips that subtree.
  */
-export function mountRulebookTrees(options: RulebookOptions = {}): GameTree[] {
+export function mountRulebookTrees(options: RulebookOptions = {}): RulesAid[] {
   const view = (options.root as Node | undefined)?.ownerDocument?.defaultView;
   const api = options.api ?? globalApi(view);
   // Never fall back to the document: a tree outside the rulebook is a normal
@@ -189,8 +189,8 @@ export function mountRulebookTrees(options: RulebookOptions = {}): GameTree[] {
     options.onError?.(error instanceof Error ? error : new Error(String(error)));
   };
 
-  for (const element of root.querySelectorAll<HTMLElement>("pq-gametree")) {
-    element.setAttribute("data-gametree-force", "");
+  for (const element of root.querySelectorAll<HTMLElement>("pq-rules-aid")) {
+    element.setAttribute("data-rules-aid-force", "");
   }
   const trees = mountAll(root, { force: true, onError });
   for (const element of root.querySelectorAll<HTMLElement>("[data-pq-mounted]")) {
@@ -204,7 +204,7 @@ export function mountRulebookTrees(options: RulebookOptions = {}): GameTree[] {
     return location?.hash ? decodeURIComponent(location.hash.slice(1)) : "";
   };
 
-  const bindLoadedDoc = (tree: GameTree): void => {
+  const bindLoadedDoc = (tree: RulesAid): void => {
     if (options.autoBind) {
       for (const node of tree.doc.nodes) {
         if (!tree.getRule(node.id) && sectionIds.has(node.id)) {

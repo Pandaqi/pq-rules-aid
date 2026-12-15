@@ -4,7 +4,7 @@ const ptPage: PageTable = {
   code: "pt",
   name: "Português",
   strings: {
-    "meta.title": "Pandaqi Game Trees - árvores de decisão amigáveis",
+    "meta.title": "Pandaqi Rules Aid - árvores de decisão amigáveis",
     "meta.description":
       "Árvores de decisão amigáveis e imprimíveis para jogos de tabuleiro. Leia um turno, imprima e jogue hoje. Grátis e de código aberto.",
     skip: "Ir para o conteúdo",
@@ -28,7 +28,7 @@ const ptPage: PageTable = {
     "hero.make": "Criar a sua própria",
     "hero.nojs":
       "O JavaScript desenha a árvore de exemplo. Todas as árvores abaixo têm um arquivo de origem para baixar.",
-    "hero.free": "Grátis para imprimir. Sem conta. Sete idiomas.",
+    "hero.free": "Grátis para imprimir. Sem conta. Catorze idiomas.",
     "hero.open": "Abrir esta árvore",
     "why.eyebrow": "Porquê uma árvore",
     "why.title": "Um livro de regras explica tudo de uma vez. Um turno acontece passo a passo.",
@@ -125,7 +125,7 @@ const ptPage: PageTable = {
     "status.noEditor":
       "O editor ainda não faz parte desta versão. Baixe a origem e edite-a como texto.",
     "status.editorFailed": "Não foi possível carregar o editor. Ainda pode baixar a origem.",
-    "notfound.meta": "Árvore não encontrada - Pandaqi Game Trees",
+    "notfound.meta": "Árvore não encontrada - Pandaqi Rules Aid",
     "notfound.description": "Esta árvore não está na galeria.",
     "notfound.title": "Árvore não encontrada",
     "notfound.lede":

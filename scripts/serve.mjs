@@ -15,7 +15,7 @@ const MIME = {
   ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".md": "text/markdown; charset=utf-8",
-  ".gametree": "text/plain; charset=utf-8",
+  ".ruletree": "text/plain; charset=utf-8",
 };
 
 function escapeHtml(text) {
@@ -69,5 +69,5 @@ export function serve(rootFolder = ".", port = 4173) {
 if (import.meta.main) {
   const port = Number(process.argv[3] ?? 4173);
   const server = serve(process.argv[2] ?? ".", port);
-  console.log(`pq-gametrees dev server: http://127.0.0.1:${server.port}/examples/blank.html`);
+  console.log(`pq-rules-aid dev server: http://127.0.0.1:${server.port}/examples/blank.html`);
 }

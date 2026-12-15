@@ -3,9 +3,9 @@
 The core entry draws any connected graph. It has no game parser and no game preset. Use it for an org chart, a process flow or a lore map.
 
 ```ts
-import { Diagram } from "@pandaqi/pq-gametrees/core"
-import type { GraphDoc } from "@pandaqi/pq-gametrees/core"
-import "@pandaqi/pq-gametrees/style.css"
+import { Diagram } from "@pandaqi/pq-rules-aid/core"
+import type { GraphDoc } from "@pandaqi/pq-rules-aid/core"
+import "@pandaqi/pq-rules-aid/style.css"
 
 const doc: GraphDoc = {
   meta: { title: "Release flow" },
@@ -32,10 +32,10 @@ new Diagram(host, { doc, direction: "right", edgeStyle: "orthogonal" })
 | Use | Entry |
 | --- | --- |
 | You already have a `GraphDoc` | `/core` |
-| You want to parse `.gametree` text yourself | `/core` plus `/parser` |
-| You want `GameTree`, game defaults, walk mode and localized text files | `@pandaqi/pq-gametrees` |
+| You want to parse `.ruletree` text yourself | `/core` plus `/parser` |
+| You want `RulesAid`, game defaults, walk mode and localized text files | `@pandaqi/pq-rules-aid` |
 
-`GameTree` adds the parser, the game preset and file loading. A page that imports only `/core` downloads none of that.
+`RulesAid` adds the parser, the game preset and file loading. A page that imports only `/core` downloads none of that.
 
 ## The document
 
@@ -84,7 +84,7 @@ Keep edge IDs stable and unique. `${from}->${to}:${index}` is the convention.
 A preset holds presentation defaults, kinds, shapes, icons and messages. It cannot carry a document, a parser, a measure function or an event handler.
 
 ```ts
-import type { Preset } from "@pandaqi/pq-gametrees/core"
+import type { Preset } from "@pandaqi/pq-rules-aid/core"
 
 const flowPreset: Preset = {
   id: "flow",
@@ -165,8 +165,8 @@ Read the [API reference](/reference/api) for every option and event.
 ## Custom layout
 
 ```ts
-import { Diagram } from "@pandaqi/pq-gametrees/core"
-import type { LayoutEngine } from "@pandaqi/pq-gametrees/core"
+import { Diagram } from "@pandaqi/pq-rules-aid/core"
+import type { LayoutEngine } from "@pandaqi/pq-rules-aid/core"
 // doc comes from the first example.
 
 const row: LayoutEngine = {
@@ -195,7 +195,7 @@ new Diagram(host, { doc, layout: { engine: row } })
 Layout is pure. It runs without a DOM when you pass a measure function:
 
 ```ts
-import { layout } from "@pandaqi/pq-gametrees/core"
+import { layout } from "@pandaqi/pq-rules-aid/core"
 
 const result = layout(doc, {
   measure: (text, style) => text.length * style.fontSize * 0.55,
@@ -205,7 +205,7 @@ const result = layout(doc, {
 The renderer needs a document:
 
 ```ts
-import { render } from "@pandaqi/pq-gametrees/core"
+import { render } from "@pandaqi/pq-rules-aid/core"
 
 const svg = render(doc, result, { document })
 ```

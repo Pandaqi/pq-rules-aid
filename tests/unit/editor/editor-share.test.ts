@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
-import { GameTree } from "../../../src/presets/game-tree";
+import { RulesAid } from "../../../src/presets/rules-aid";
 import { enableEditing } from "../../../src/entries/editor";
 import { en } from "../../../src/i18n/messages/en";
 import { registerMessages } from "../../../src/i18n/translate";
@@ -34,7 +34,7 @@ function makeTree(text = SOURCE) {
   const window = new Window();
   const host = window.document.createElement("div");
   window.document.body.append(host);
-  const tree = new GameTree(host as unknown as HTMLElement, { text });
+  const tree = new RulesAid(host as unknown as HTMLElement, { text });
   const editor = enableEditing(tree, { text, storage: false });
   return { window, host: host as unknown as HTMLElement, tree, editor };
 }
@@ -229,7 +229,7 @@ describe("editor over a Diagram", () => {
     note.value = "One action.";
     note.dispatchEvent(new window.Event("change") as unknown as Event);
     const text = editor.getText();
-    const reparsed = new GameTree(host.ownerDocument.createElement("div") as unknown as HTMLElement, {
+    const reparsed = new RulesAid(host.ownerDocument.createElement("div") as unknown as HTMLElement, {
       text,
     });
     expect(reparsed.doc.nodes.map((node) => node.id)).toEqual(tree.doc.nodes.map((node) => node.id));

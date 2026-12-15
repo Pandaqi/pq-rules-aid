@@ -10,11 +10,11 @@ Part of the [roadmap](../../ROADMAP.md).
 
 ## What we are building
 
-A small graph-and-diagram engine with a **game-tree preset**, not a game-tree-only renderer.
+A small graph-and-diagram engine with a **rules-aid preset**, not a rules-aid-only renderer.
 
 - The **core** (`Diagram`) owns the graph model, layout contract, SVG renderer, interaction, settings, themes and messages. It knows nothing about game rules or `?` decisions; walk mode is a generic interaction that a preset can enable.
-- The **preset** (`GameTree`) provides the game-tree defaults: the `.gametree` syntax, action/decision/end kinds, rulebook links and the walk feature flag. It is a thin layer over the core.
-- `@pandaqi/pq-gametrees/core` must be useful for an org chart, a process flow or a lore graph without importing the game parser. M8 proves this with three demos. If that proof finds a missing extension point, fix the core there; do not fork.
+- The **preset** (`RulesAid`) provides the rules-aid defaults: the `.ruletree` syntax, action/decision/end kinds, rulebook links and the walk feature flag. It is a thin layer over the core.
+- `@pandaqi/pq-rules-aid/core` must be useful for an org chart, a process flow or a lore graph without importing the game parser. M8 proves this with three demos. If that proof finds a missing extension point, fix the core there; do not fork.
 
 The v1 product is still a beautiful decision tree for board-game rules. The core is generic because retrofitting generality later is exactly the failure this plan must avoid.
 
@@ -24,12 +24,12 @@ Do not revisit these later unless a milestone proves one wrong. Write them in th
 
 | Area | Decision | Why |
 | --- | --- | --- |
-| Name | Keep `@pandaqi/pq-gametrees`; public tree class `GameTree`, generic class `Diagram`; files `.gametree` and `.gametree.md`. | The repo and domain already say "game trees". Avoid the name `pq-trees`: it is a computer science term **and** Pandaqi-Studio already has a small Canvas module at `assets/lib/pq-trees`. Do not extend that module; M5 replaces its use. |
-| Architecture | Generic core plus presets. `GameTree` is the game preset; `Diagram` is the core. | Themes, layout, line styles, media and localization belong in the core. A game-only API would make M8 a rewrite. |
+| Name | Keep `@pandaqi/pq-rules-aid`; public tree class `RulesAid`, generic class `Diagram`; files `.ruletree` and `.ruletree.md`. | The repo and domain already say "ruletrees". Avoid the name `pq-trees`: it is a computer science term **and** Pandaqi-Studio already has a small Canvas module at `assets/lib/pq-trees`. Do not extend that module; M5 replaces its use. |
+| Architecture | Generic core plus presets. `RulesAid` is the game preset; `Diagram` is the core. | Themes, layout, line styles, media and localization belong in the core. A game-only API would make M8 a rewrite. |
 | UI framework | None. Vanilla TypeScript and direct DOM. | The library must drop into any page and add no runtime dependencies. pq-rulebook is vanilla too. The UI is one toolbar and two small panels, not an app. |
 | Drawing | SVG with native `<text>` (no `foreignObject`). | Themes through CSS, crisp print, keyboard focus, and PNG export without extra libraries. |
 | Layout | Our own layered layout (about 300–400 lines) plus a manual engine and a `LayoutEngine` function interface. | dagre and elkjs are larger than this whole library. We need layered trees, cycles, merges, components and freeform pins; a custom engine is a function, not a plugin registry. |
-| Syntax | Two equal formats: indented outline and Markdown-style headings. Front matter chooses `format: outline` or `format: headings`; `.gametree.md` implies headings. Edge labels use `[label]` in both; a heading can put its jump on the same line. | The outline reads like rules; the heading form reads like Markdown. Both produce the same graph and both must round-trip. See [M1](01-format-parser.md). |
+| Syntax | Two equal formats: indented outline and Markdown-style headings. Front matter chooses `format: outline` or `format: headings`; `.ruletree.md` implies headings. Edge labels use `[label]` in both; a heading can put its jump on the same line. | The outline reads like rules; the heading form reads like Markdown. Both produce the same graph and both must round-trip. See [M1](01-format-parser.md). |
 | Jumps | Double arrow `-->` only. `->` and `=>` are plain text. A heading can put its link jump on the same line when it needs no extra edge attributes. | The user writes `->` and `=>` in ordinary rules text. `-->` does not collide with either. |
 | Indentation | Spaces and tabs are equal. Tabs advance to the next 4-column tab stop; mixed indentation is normal. | Rejecting tabs creates bugs for users who paste text. Canonical output uses two spaces, but input is never punished for tabs. |
 | Model | A graph of nodes and edges. `kind` is a string; `action` and `decision` are presets. Edges carry style, dash, arrow, ports, icon and label. | Another framework can add kinds and edges without forking the core. |
@@ -91,9 +91,9 @@ The brief's "a day or two" is the smallest fast core, not the full product. M8 i
 ```
 src/
   core.ts               generic API: Diagram, Preset, layout/render contracts, themes, messages
-  index.ts              public game preset: GameTree, mountAll, parse, stringify, types
-  auto.ts               auto-mount [data-gametree] and <pq-gametree>
-  global.ts             global entry: ESM + IIFE (globalThis.PQ_GAMETREES)
+  index.ts              public game preset: RulesAid, mountAll, parse, stringify, types
+  auto.ts               auto-mount [data-rules-aid] and <pq-rules-aid>
+  global.ts             global entry: ESM + IIFE (globalThis.PQ_RULES_AID)
   editor.ts             editor add-on (imports the core; never the reverse)
   rulebook.ts           optional pq-rulebook adapter
   model/                graph types, queries, pure edit operations
@@ -104,16 +104,16 @@ src/
   editor/               panel, inline edit, undo, persistence, share links
   theme/                style.css, token contract, pandaqi + neutral
   i18n/                 messages/en.ts, format.ts
-  element/              <pq-gametree> custom element
-  presets/              game-tree.ts (the default preset)
+  element/              <pq-rules-aid> custom element
+  presets/              rules-aid.ts (the default preset)
   rulebook/             selectors + adapter
 hugo/
-  _shortcodes/gametree.html
-  _partials/pq-gametrees-assets.html
+  _shortcodes/ruletree.html
+  _partials/pq-rules-aid-assets.html
 tests/
   unit/                 parser, layout, ops, i18n, architecture guard
   e2e/                  Playwright smoke tests
-  fixtures/             .gametree and .gametree.md files
+  fixtures/             .ruletree and .ruletree.md files
 templates/              both formats, for the gallery
 site/                   gallery source (not imported by the library)
 scripts/                build, gallery build, dev server
@@ -133,11 +133,11 @@ docs/                   VitePress site + milestones
 - [ ] Add `.gitignore`: `node_modules/`, `dist/`, `dist-gallery/`, `docs/.vitepress/cache/`,
       `docs/.vitepress/dist/`, `test-results/`, `.DS_Store`.
 - [ ] Add `LICENSE.md` (MIT) and a short `README.md` stub.
-- [ ] Add the build script and stub entries: `src/index.ts` (`GameTree`), `src/core.ts` (`Diagram`),
+- [ ] Add the build script and stub entries: `src/index.ts` (`RulesAid`), `src/core.ts` (`Diagram`),
       `src/auto.ts`, `src/global.ts`, `src/editor.ts`, `src/rulebook.ts`. Prove the pipeline before
       writing features.
-- [ ] Add the `Preset` type to `src/core.ts` and a stub `src/presets/game-tree.ts` with the walk
-      feature flag. `GameTree` wraps it. This split is created in M0, not retrofitted in M8.
+- [ ] Add the `Preset` type to `src/core.ts` and a stub `src/presets/rules-aid.ts` with the walk
+      feature flag. `RulesAid` wraps it. This split is created in M0, not retrofitted in M8.
 - [ ] Add `tests/unit/architecture.test.ts` (see below).
 - [ ] Add `examples/blank.html` that loads the built global bundle and prints the version.
 - [ ] Add CI (see below).
@@ -147,13 +147,13 @@ docs/                   VitePress site + milestones
 
 ```json
 {
-  "name": "@pandaqi/pq-gametrees",
+  "name": "@pandaqi/pq-rules-aid",
   "version": "0.1.0",
   "type": "module",
   "description": "Turn game rules and connected processes into beautiful, interactive diagrams.",
   "license": "MIT",
   "author": "Pandaqi",
-  "homepage": "https://gametrees.pandaqi.com",
+  "homepage": "https://rulesaid.pandaqi.com",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -203,8 +203,8 @@ Production dependencies stay empty. The package ships no CSS inside the JS: page
 //   src/auto.ts    -> dist/auto.js
 //   src/editor.ts  -> dist/editor.js
 //   src/rulebook.ts-> dist/rulebook.js
-//   src/global.ts  -> dist/global.js               (esm; assigns globalThis.PQ_GAMETREES)
-//                     dist/pq-gametrees.global.js  (iife, globalName: "PQ_GAMETREES")
+//   src/global.ts  -> dist/global.js               (esm; assigns globalThis.PQ_RULES_AID)
+//                     dist/pq-rules-aid.global.js  (iife, globalName: "PQ_RULES_AID")
 // Then copy src/theme/style.css -> dist/style.css.
 // Then copy hugo/ -> dist/hugo/.
 // Then `tsc -p tsconfig.build.json` writes the .d.ts files into dist/.
@@ -230,15 +230,15 @@ builds. It returns the server, so e2e tests can start it on port `0` and read `s
 | `render` | model, layout, icon paths | parser, interact, editor |
 | `interact` | model, layout, render, i18n | parser, editor |
 | `core` | model, layout, render, interact, i18n | parser, preset, rulebook, editor |
-| `presets/game-tree` | core, parser, model | rulebook, editor |
+| `presets/rules-aid` | core, parser, model | rulebook, editor |
 | `index` | core, preset, parser | editor, rulebook |
 | `rulebook` | index/core public API | editor |
 | `editor` | all of the above, model ops | rulebook, site |
 | `element` | index, interact/controller | editor, parser |
 | `auto` | index, element | editor, rulebook |
 
-`Diagram` lives in `src/interact/controller.ts`; `GameTree` is the preset wrapper in
-`src/presets/game-tree.ts`. `src/core.ts` must build and run without `src/parser/` or
+`Diagram` lives in `src/interact/controller.ts`; `RulesAid` is the preset wrapper in
+`src/presets/rules-aid.ts`. `src/core.ts` must build and run without `src/parser/` or
 `src/presets/`. `auto` skips `#rulebook-content` and `.rulebook-shell`, because pq-rulebook replaces
 that content on load; the rulebook adapter is the only owner inside a rulebook.
 
@@ -284,7 +284,7 @@ and in the release workflow (M9). One browser (Chromium) is enough.
 
 - `bun install`, `bun run typecheck`, `bun run test:unit`, and `bun run build` pass.
 - `dist/index.js`, `dist/core.js`, `dist/index.d.ts`, `dist/style.css`,
-      `dist/pq-gametrees.global.js` and `dist/hugo/_shortcodes/gametree.html` exist.
+      `dist/pq-rules-aid.global.js` and `dist/hugo/_shortcodes/ruletree.html` exist.
 - `examples/blank.html` loads the built global bundle without console errors.
 - `bun pm pack --dry-run` lists only `dist/`, `templates/`, `README.md`, `LICENSE.md`, and `package.json`.
 - The architecture test passes, including the `core` → no parser/preset rule.

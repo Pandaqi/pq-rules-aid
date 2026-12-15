@@ -35,7 +35,7 @@ import { slug, uniqueId } from "./ids";
 export interface ParseOptions {
   /** Overrides the front matter and the file extension. */
   format?: Format;
-  /** `.gametree.md` implies the heading format. */
+  /** `.ruletree.md` implies the heading format. */
   filename?: string;
   tabWidth?: number;
 }
@@ -382,9 +382,9 @@ function fillDoc(doc: GraphDoc, raws: RawNode[], diagnostics: Diagnostic[]): voi
 }
 
 /**
- * Parse `.gametree` or `.gametree.md` text. Never throws on user text.
+ * Parse `.ruletree` or `.ruletree.md` text. Never throws on user text.
  * The default format is an indented outline; `format: headings` or the
- * `.gametree.md` file name selects Markdown headings.
+ * `.ruletree.md` file name selects Markdown headings.
  */
 export function parse(text: string, options: ParseOptions = {}): ParseResult {
   const tabWidth = options.tabWidth ?? TAB_WIDTH;
@@ -404,7 +404,7 @@ export function parse(text: string, options: ParseOptions = {}): ParseResult {
       format = "outline";
     } else if (front.format) {
       format = front.format;
-    } else if (options.filename && /\.gametree\.md$/i.test(options.filename)) {
+    } else if (options.filename && /\.ruletree\.md$/i.test(options.filename)) {
       format = "headings";
     } else {
       format = "outline";

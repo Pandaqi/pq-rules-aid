@@ -35,7 +35,7 @@ jobs:
       - name: Check the npm token
         run: |
           if [ -z "${{ secrets.NPM_TOKEN }}" ]; then
-            echo "::error::NPM_TOKEN is missing. Add a granular npm token with read/write access to @pandaqi/pq-gametrees."
+            echo "::error::NPM_TOKEN is missing. Add a granular npm token with read/write access to @pandaqi/pq-rules-aid."
             exit 1
           fi
 
@@ -74,7 +74,7 @@ jobs:
           gh release create "v${{ steps.version.outputs.version }}"
           --title "v${{ steps.version.outputs.version }}"
           --generate-notes
-          dist/pq-gametrees.global.js
-          dist/pq-gametrees.*.global.js
+          dist/pq-rules-aid.global.js
+          dist/pq-rules-aid.*.global.js
         env:
           GH_TOKEN: ${{ github.token }}

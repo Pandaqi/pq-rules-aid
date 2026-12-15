@@ -173,7 +173,7 @@ describe("M8 — org chart", () => {
 });
 
 describe("M8 — process flow", () => {
-  const flow = parse(readDemo("flow.gametree"), { filename: "flow.gametree" });
+  const flow = parse(readDemo("flow.ruletree"), { filename: "flow.ruletree" });
   const node = (id: string) => flow.doc.nodes.find((entry) => entry.id === id);
 
   test("parses cleanly and keeps the custom kinds", () => {
@@ -286,7 +286,7 @@ describe("M8 — the demos stay generic", () => {
   test("no demo imports the game preset, the editor or the rulebook adapter", () => {
     for (const name of ["org.html", "flow.html", "lore.html"]) {
       const html = readDemo(name);
-      expect(html).not.toContain("GameTree");
+      expect(html).not.toContain("RulesAid");
       expect(html).not.toContain("enableEditing");
       expect(html).not.toContain("rulebook");
       expect(html).toContain("../../dist/entries/core.js");

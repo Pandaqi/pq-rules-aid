@@ -6,7 +6,7 @@ import { getStart, maxDepth, outgoing, pathFromStart } from "../../../src/model/
 
 const DIR = join(import.meta.dir, "../../../templates");
 const FILES = readdirSync(DIR)
-  .filter((name) => /\.gametree(\.md)?$/.test(name))
+  .filter((name) => /\.ruletree(\.md)?$/.test(name))
   .sort();
 
 /** Warnings that make a gallery template unfit to publish. */
@@ -33,14 +33,14 @@ function formatOf(name: string): Format {
   return name.endsWith(".md") ? "headings" : "outline";
 }
 
-const LOCALE_VARIANT = /\.[a-z]{2}(?:-[a-z]{2,8})?\.gametree(?:\.md)?$/i;
+const LOCALE_VARIANT = /\.[a-z]{2}(?:-[a-z]{2,8})?\.ruletree(?:\.md)?$/i;
 
 function isLocaleVariant(name: string): boolean {
   return LOCALE_VARIANT.test(name);
 }
 
 function gameName(name: string): string {
-  return name.replace(/(?:\.[a-z]{2}(?:-[a-z]{2,8})?)?\.gametree(?:\.md)?$/i, "");
+  return name.replace(/(?:\.[a-z]{2}(?:-[a-z]{2,8})?)?\.ruletree(?:\.md)?$/i, "");
 }
 
 const ENTRIES = FILES.map((name) => {
@@ -138,7 +138,7 @@ describe("gallery templates", () => {
   }
 
   test("both formats carry a labeled decision and an inline jump", () => {
-    const ticketed = ENTRIES.find((entry) => entry.name === "ticket-to-ride-turn.gametree.md");
+    const ticketed = ENTRIES.find((entry) => entry.name === "ticket-to-ride-turn.ruletree.md");
     expect(ticketed).toBeDefined();
     const doc = ticketed!.result.doc;
     expect(doc.edges.filter((edge) => !!edge.label).length).toBeGreaterThanOrEqual(3);

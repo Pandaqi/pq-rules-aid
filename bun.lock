@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@pandaqi/pq-gametrees",
+      "name": "@pandaqi/pq-rules-aid",
       "devDependencies": {
         "@types/bun": "^1.4.5",
         "axe-core": "^4.14.1",

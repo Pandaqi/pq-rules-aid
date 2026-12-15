@@ -1,6 +1,6 @@
 {{- $src := .Get "src" -}}
 {{- if not $src -}}
-  {{- errorf "gametree: the src parameter is required (%s)" .Page.RelPermalink -}}
+  {{- errorf "ruletree: the src parameter is required (%s)" .Page.RelPermalink -}}
 {{- end -}}
 {{- $res := .Page.Resources.GetMatch $src -}}
 {{- if not $res -}}
@@ -16,11 +16,11 @@
 {{- $loopbacks := .Get "loopbacks" -}}
 {{- $url := $src | relURL -}}
 {{- with $res }}{{ $url = .RelPermalink }}{{ end -}}
-<pq-gametree src="{{ $url }}"
+<pq-rules-aid src="{{ $url }}"
   {{- with $theme }} theme="{{ . }}"{{ end }}
   {{- with $direction }} direction="{{ . }}"{{ end }}
   {{- with $height }} height="{{ . }}"{{ end }}
   {{- with $toolbar }} toolbar="{{ . }}"{{ end }}
   {{- with $locale }} locale="{{ . }}"{{ end }}
   {{- with $brief }} brief="{{ . }}"{{ end }}
-  {{- with $loopbacks }} loopbacks="{{ . }}"{{ end }}></pq-gametree>
+  {{- with $loopbacks }} loopbacks="{{ . }}"{{ end }}></pq-rules-aid>

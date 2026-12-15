@@ -1,5 +1,5 @@
 /** One game page: mount the tree, follow language, keep the step in the URL. */
-import { GameTree } from "../../src/entries/index";
+import { RulesAid } from "../../src/entries/index";
 import { onLanguage, t, translateTag, type Lang } from "./i18n";
 import {
   byId,
@@ -26,7 +26,7 @@ interface EditorHandle {
 }
 
 interface EditorModule {
-  enableEditing?: (tree: GameTree, options?: Record<string, unknown>) => EditorHandle;
+  enableEditing?: (tree: RulesAid, options?: Record<string, unknown>) => EditorHandle;
 }
 
 export function mountGame(): void {
@@ -50,7 +50,7 @@ export function mountGame(): void {
     return url;
   };
   const linkForNode = (id: string): string => stepUrl(id).toString();
-  const tree = new GameTree(host, {
+  const tree = new RulesAid(host, {
     text: source,
     src: files.en ? `/trees/${encodeURIComponent(files.en)}` : undefined,
     filename: meta?.file,
@@ -141,7 +141,7 @@ export function mountGame(): void {
   const requestedSources = new Set<string>();
   const syncSource = (): void => {
     const file = activeFile();
-    const ext = file.endsWith(".md") ? "gametree.md" : "gametree";
+    const ext = file.endsWith(".md") ? "ruletree.md" : "ruletree";
     const href = file ? `/trees/${encodeURIComponent(file)}` : "#";
     for (const id of ["download-tree", "source-download"]) {
       const link = byId<HTMLAnchorElement>(id);
@@ -186,7 +186,7 @@ export function mountGame(): void {
     if (printSummary && meta) {
       printSummary.textContent = `${humanRange(meta.players)} ${t(next, "filter.players").toLowerCase()} · ${humanRange(meta.time)} ${t(next, "game.min")} · ${t(next, `filter.${meta.complexity}`)}`;
     }
-    document.title = `${title} - Pandaqi Game Trees`;
+    document.title = `${title} - Pandaqi Rules Aid`;
     setMetaDescription(info.description);
     const format = t(next, `game.format.${info.format || "outline"}`);
     const eyebrow = byId("pq-game-eyebrow");

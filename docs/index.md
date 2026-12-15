@@ -1,4 +1,4 @@
-# PQ Gametrees
+# PQ Rules Aid
 
 Write a game's turn as a short text file.
 Get a clear tree you can read, print, walk and edit in the page.
@@ -6,14 +6,14 @@ Get a clear tree you can read, print, walk and edit in the page.
 The core is a general diagram engine.
 You can also draw an org chart, a process flow or a lore map.
 
-[Read the quickstart](/guide/getting-started) · [Open the gallery](https://gametrees.pandaqi.com)
+[Read the quickstart](/guide/getting-started) · [Open the gallery](https://rulesaid.pandaqi.com)
 
 ## Put a tree on a page
 
 Install the package:
 
 ```sh
-bun add @pandaqi/pq-gametrees
+bun add @pandaqi/pq-rules-aid
 ```
 
 Add a container and mount the tree:
@@ -23,10 +23,10 @@ Add a container and mount the tree:
 ```
 
 ```ts
-import { GameTree } from "@pandaqi/pq-gametrees"
-import "@pandaqi/pq-gametrees/style.css"
+import { RulesAid } from "@pandaqi/pq-rules-aid"
+import "@pandaqi/pq-rules-aid/style.css"
 
-new GameTree(document.querySelector("#tree")!, {
+new RulesAid(document.querySelector("#tree")!, {
   text: `What do you want to do? @turn
   Roll the dice
   Take one action @act`,
@@ -36,7 +36,7 @@ new GameTree(document.querySelector("#tree")!, {
 The tree fills the container.
 It reacts when the container changes size.
 
-The [quickstart](/guide/getting-started) also shows the `<pq-gametree>` element and the code-plus-language script setup.
+The [quickstart](/guide/getting-started) also shows the `<pq-rules-aid>` element and the code-plus-language script setup.
 
 ## Write a tree
 
@@ -64,8 +64,8 @@ Both forms make the same graph.
 #### [yes] Move the robber --> @act
 ```
 
-- Use `.gametree` for the outline form.
-- Use `.gametree.md` for the heading form.
+- Use `.ruletree` for the outline form.
+- Use `.ruletree.md` for the heading form.
 - Set `format: headings` in the front matter when the file has another extension.
 
 The [syntax guide](/guide/syntax) covers every rule.
@@ -90,8 +90,8 @@ A tree gives the table one clear path:
 - One-page print, SVG export and PNG export.
 - Edit mode with drag, resize, inline text, undo, drafts and share links.
 - Friendly `pandaqi`, `playful` and `neutral` themes, custom themes in CSS, and dark mode.
-- Seven interface languages, plus one tree file per language.
-- A generic core for diagrams that are not game trees.
+- Fourteen interface languages (matching pq-game-buddy), plus one tree file per language.
+- A generic core for diagrams that are not ruletrees.
 
 ## Start here
 
@@ -101,10 +101,12 @@ A tree gives the table one clear path:
 - [Walk mode](/guide/walk): play one path at a time.
 - [Edit in the page](/guide/editor): change a tree without a code editor.
 - [Languages](/guide/i18n): one tree file per language.
+- [pq-game-buddy](/guide/game-buddy): show a tree as a full-screen turn guide in a game session.
 
 ## For developers
 
 - [API reference](/reference/api): every option, method and event.
 - [Generic diagrams](/guide/core): use the engine without the game parser.
+- [pq-game-buddy](/guide/game-buddy): bundle a tree with a Game Buddy template.
 - [pq-rulebook and pandaqi.com](/guide/pandaqi): connect a tree to a rulebook.
 - [Themes](/guide/themes): write your own theme with CSS tokens.

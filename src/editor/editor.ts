@@ -20,7 +20,7 @@ import type { EditorHandle, EditorOptions } from "./types";
 
 export type { EditorHandle, EditorOptions, EditorState } from "./types";
 
-const STORAGE_PREFIX = "pq-gametrees:";
+const STORAGE_PREFIX = "pq-rules-aid:";
 
 /** The editor over one Diagram. The core never imports this class. */
 export class Editor implements EditorHandle {
@@ -70,7 +70,7 @@ export class Editor implements EditorHandle {
     this.status.setAttribute("aria-live", "polite");
     this.fileInput = this.document.createElement("input");
     this.fileInput.type = "file";
-    this.fileInput.accept = ".gametree,.md,.gametree.md,text/plain";
+    this.fileInput.accept = ".ruletree,.md,.ruletree.md,text/plain";
     this.fileInput.hidden = true;
     this.fileInput.addEventListener("change", () => {
       const file = this.fileInput.files?.[0];

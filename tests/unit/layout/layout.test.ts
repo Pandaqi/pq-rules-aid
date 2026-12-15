@@ -12,18 +12,18 @@ const measure: Measure = (text, style) =>
   text.length * style.fontSize * (style.fontWeight >= 600 ? 0.62 : 0.56);
 
 const AUTO_FIXTURES = [
-  "trees/simple-turn.gametree",
-  "trees/branch-loop.gametree",
-  "headings/headings-turn.gametree.md",
-  "headings/headings-merge.gametree.md",
-  "trees/second-root.gametree",
-  "trees/tabs-mixed.gametree",
-  "trees/attrs.gametree",
-  "trees/media.gametree",
-  "styles/edge-styles.gametree",
-  "headings/deep-headings.gametree.md",
-  "trees/wide.gametree",
-  "trees/grouped.gametree",
+  "trees/simple-turn.ruletree",
+  "trees/branch-loop.ruletree",
+  "headings/headings-turn.ruletree.md",
+  "headings/headings-merge.ruletree.md",
+  "trees/second-root.ruletree",
+  "trees/tabs-mixed.ruletree",
+  "trees/attrs.ruletree",
+  "trees/media.ruletree",
+  "styles/edge-styles.ruletree",
+  "headings/deep-headings.ruletree.md",
+  "trees/wide.ruletree",
+  "trees/grouped.ruletree",
 ] as const;
 
 function docOf(name: string): GraphDoc {
@@ -170,13 +170,13 @@ describe("layered layout", () => {
   });
 
   test("two runs on the same input are deep-equal", () => {
-    for (const name of ["trees/branch-loop.gametree", "trees/wide.gametree", "trees/attrs.gametree"]) {
+    for (const name of ["trees/branch-loop.ruletree", "trees/wide.ruletree", "trees/attrs.ruletree"]) {
       expect(snapshot(run(name))).toEqual(snapshot(run(name)));
     }
   });
 
   test("the four directions keep every node and change the port sides", () => {
-    const doc = docOf("trees/simple-turn.gametree");
+    const doc = docOf("trees/simple-turn.ruletree");
     const down = layout(doc, { measure, direction: "down" });
     const sourceId = doc.nodes[0].id;
     const expected = {
@@ -203,7 +203,7 @@ describe("layered layout", () => {
   });
 
   test("an explicit fromPort and toPort are honoured", () => {
-    const doc = docOf("trees/attrs.gametree");
+    const doc = docOf("trees/attrs.ruletree");
     const edge = doc.edges.find((candidate) => candidate.label === "yes");
     expect(edge).toBeDefined();
     if (!edge) return;
@@ -220,7 +220,7 @@ describe("layered layout", () => {
   });
 
   test("edge style changes the route style, not the waypoints", () => {
-    const doc = docOf("trees/branch-loop.gametree");
+    const doc = docOf("trees/branch-loop.ruletree");
     const curve = layout(doc, { measure, edgeStyle: "curve" });
     const orthogonal = layout(doc, { measure, edgeStyle: "orthogonal" });
     const straight = layout(doc, { measure, edgeStyle: "straight" });
@@ -238,7 +238,7 @@ describe("layered layout", () => {
 
 describe("cycles and components", () => {
   test("a cycle terminates and places every node", () => {
-    const doc = docOf("trees/branch-loop.gametree");
+    const doc = docOf("trees/branch-loop.ruletree");
     const result = layout(doc, { measure });
     expect(result.boxes.size).toBe(doc.nodes.length);
     const back = result.routes.find((route) => route.to === "turn" && route.from !== "turn");
@@ -247,7 +247,7 @@ describe("cycles and components", () => {
   });
 
   test("a cycle-closing edge runs around the outside when loopbacks are full", () => {
-    const result = run("trees/branch-loop.gametree", { loopbacks: "full" });
+    const result = run("trees/branch-loop.ruletree", { loopbacks: "full" });
     const route = result.routes.find((candidate) => candidate.to === "turn" && candidate.from !== "turn");
     expect(route).toBeDefined();
     if (!route) return;
@@ -271,7 +271,7 @@ describe("cycles and components", () => {
   });
 
   test("return edges become a short tagged stub by default", () => {
-    const result = run("trees/branch-loop.gametree");
+    const result = run("trees/branch-loop.ruletree");
     const route = result.routes.find((candidate) => candidate.to === "turn" && candidate.from !== "turn");
     expect(route?.back).toBe(true);
     expect(route?.stub).toBe(true);
@@ -305,7 +305,7 @@ describe("cycles and components", () => {
   });
 
   test("disconnected components are placed and separated", () => {
-    const doc = docOf("trees/second-root.gametree");
+    const doc = docOf("trees/second-root.ruletree");
     const result = layout(doc, { measure, componentGap: 80 });
     expect(result.boxes.size).toBe(4);
     const first = [result.boxes.get("first-root"), result.boxes.get("a-child")].filter(
@@ -322,7 +322,7 @@ describe("cycles and components", () => {
 
 describe("groups", () => {
   test("a group box contains its members and the group padding", () => {
-    const doc = docOf("trees/grouped.gametree");
+    const doc = docOf("trees/grouped.ruletree");
     const result = layout(doc, { measure, groupPadding: 16 });
     expect(result.groups).toBeDefined();
     const groups = result.groups ?? [];
@@ -343,7 +343,7 @@ describe("groups", () => {
   });
 
   test("groups keep every rank and stay inside bounds", () => {
-    const doc = docOf("trees/grouped.gametree");
+    const doc = docOf("trees/grouped.ruletree");
     const withGroups = layout(doc, { measure });
     const plain: GraphDoc = {
       ...doc,
@@ -393,7 +393,7 @@ describe("groups", () => {
 
 describe("manual layout", () => {
   test("pinned centres are honoured within one pixel", () => {
-    const doc = docOf("trees/freeform.gametree");
+    const doc = docOf("trees/freeform.ruletree");
     const result = layout(doc, { measure, engine: "manual" });
     for (const node of doc.nodes) {
       if (!node.pos) continue;
@@ -407,7 +407,7 @@ describe("manual layout", () => {
   });
 
   test("unpinned nodes fall back into a grid to the right", () => {
-    const doc = docOf("trees/freeform.gametree");
+    const doc = docOf("trees/freeform.ruletree");
     const result = layout(doc, { measure, engine: "manual" });
     let pinnedRight = -Infinity;
     for (const node of doc.nodes) {
@@ -436,7 +436,7 @@ describe("manual layout", () => {
 
 describe("metrics and engines", () => {
   test("changing maxNodeWidth, fontSize, rankGap or padding changes the result", () => {
-    const doc = docOf("trees/simple-turn.gametree");
+    const doc = docOf("trees/simple-turn.ruletree");
     const base = layout(doc, { measure });
     const narrow = layout(doc, { measure, maxNodeWidth: 150 });
     const big = layout(doc, { measure, fontSize: 20 });
@@ -459,7 +459,7 @@ describe("metrics and engines", () => {
       bounds: { x: 0, y: 0, w: 10, h: 10 },
     };
     const engine = { id: "fixed", layout: () => fixed };
-    expect(layout(docOf("trees/simple-turn.gametree"), { measure, engine })).toBe(fixed);
+    expect(layout(docOf("trees/simple-turn.ruletree"), { measure, engine })).toBe(fixed);
   });
 });
 

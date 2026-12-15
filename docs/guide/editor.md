@@ -87,7 +87,7 @@ A tree loaded from `src` is read-only on disk. The panel says to download your c
 
 | Action | Result |
 | --- | --- |
-| Download | A `.gametree` or `.gametree.md` file in the current format |
+| Download | A `.ruletree` or `.ruletree.md` file in the current format |
 | Copy text | The canonical text on the clipboard |
 | Share link | `#pq-tree=<base64url>` in the address bar |
 | Load file | A file picker, or drop a file on the tree |
@@ -138,11 +138,11 @@ Every panel control has a visible label or an accessible name.
 ## Put the editor on your page
 
 ```ts
-import { GameTree } from "@pandaqi/pq-gametrees"
-import { enableEditing } from "@pandaqi/pq-gametrees/editor"
-import "@pandaqi/pq-gametrees/style.css"
+import { RulesAid } from "@pandaqi/pq-rules-aid"
+import { enableEditing } from "@pandaqi/pq-rules-aid/editor"
+import "@pandaqi/pq-rules-aid/style.css"
 
-const tree = new GameTree(host, { text })
+const tree = new RulesAid(host, { text })
 const editor = enableEditing(tree, { storage: true })
 ```
 

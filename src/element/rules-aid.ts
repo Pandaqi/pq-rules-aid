@@ -1,10 +1,10 @@
-import { GameTree, type GameTreeOptions } from "../presets/game-tree";
+import { RulesAid, type RulesAidOptions } from "../presets/rules-aid";
 import type { Direction, EdgeStyle, Format } from "../model/types";
 import type { ViewKind } from "../interact/types";
 
-export const GAME_TREE_TAG = "pq-gametree";
+export const RULES_AID_TAG = "pq-rules-aid";
 
-export const GAME_TREE_ATTRIBUTES = [
+export const RULES_AID_ATTRIBUTES = [
   "src",
   "theme",
   "direction",
@@ -22,7 +22,7 @@ export const GAME_TREE_ATTRIBUTES = [
 ];
 
 // Keeps the module importable in Node and Bun; the class is only used after
-// defineGameTreeElement runs in a browser.
+// defineRulesAidElement runs in a browser.
 const ElementBase = (
   typeof HTMLElement === "undefined" ? class {} : HTMLElement
 ) as typeof HTMLElement;
@@ -41,27 +41,27 @@ function inlineText(element: HTMLElement): string | undefined {
 }
 
 /**
- * `<pq-gametree>`: attributes become GameTree options, a child
+ * `<pq-rules-aid>`: attributes become RulesAid options, a child
  * `<script type="text/plain">` is inline source, and removal destroys the tree.
  */
-export class GameTreeElement extends ElementBase {
-  static observedAttributes = GAME_TREE_ATTRIBUTES;
+export class RulesAidElement extends ElementBase {
+  static observedAttributes = RULES_AID_ATTRIBUTES;
 
-  private instance?: GameTree;
+  private instance?: RulesAid;
   private loadToken = 0;
   private inlineSource?: string;
 
-  get tree(): GameTree | undefined {
+  get tree(): RulesAid | undefined {
     return this.instance;
   }
 
   connectedCallback(): void {
     if (this.instance) return;
     // The rulebook adapter is the only owner inside a rulebook. It marks the
-    // final mounted content with data-gametree-force.
+    // final mounted content with data-rules-aid-force.
     if (
       this.closest("#rulebook-content, .rulebook-shell") &&
-      !this.hasAttribute("data-gametree-force")
+      !this.hasAttribute("data-rules-aid-force")
     ) {
       return;
     }
@@ -96,7 +96,7 @@ export class GameTreeElement extends ElementBase {
     } else if (name === "height") this.instance.setHeight(newValue ?? undefined);
     else if (name === "toolbar") this.instance.setToolbarVisible(readBoolean(this, "toolbar"));
     else if (name === "settings") this.instance.setSettingsVisible(readBoolean(this, "settings"));
-    else if (name === "rulebook") this.toggleAttribute("data-gametree-rulebook", newValue !== null);
+    else if (name === "rulebook") this.toggleAttribute("data-rules-aid-rulebook", newValue !== null);
     else if (name === "brief") this.instance.setBrief(readBoolean(this, "brief", false));
     else if (name === "loopbacks") {
       this.instance.setSettings({ loopbacks: newValue === "full" ? "full" : "auto" });
@@ -114,7 +114,7 @@ export class GameTreeElement extends ElementBase {
     if (text !== undefined) this.inlineSource = text;
     const src = this.getAttribute("src") ?? undefined;
     const format = this.getAttribute("format");
-    const options: GameTreeOptions = {
+    const options: RulesAidOptions = {
       src,
       text,
       filename: this.getAttribute("data-filename") ?? src,
@@ -145,7 +145,7 @@ export class GameTreeElement extends ElementBase {
       rulebook: this.hasAttribute("rulebook"),
       silentErrors: this.hasAttribute("data-silent-errors"),
     };
-    this.instance = new GameTree(this, options);
+    this.instance = new RulesAid(this, options);
     this.dataset.pqMounted = "";
     this.setAttribute("data-mounted", "");
   }
@@ -161,10 +161,10 @@ export class GameTreeElement extends ElementBase {
 }
 
 /** Register the element once; safe when custom elements are unavailable. */
-export function defineGameTreeElement(
+export function defineRulesAidElement(
   registry: CustomElementRegistry | undefined = (globalThis as { customElements?: CustomElementRegistry })
     .customElements,
 ): void {
-  if (!registry || registry.get(GAME_TREE_TAG)) return;
-  registry.define(GAME_TREE_TAG, GameTreeElement);
+  if (!registry || registry.get(RULES_AID_TAG)) return;
+  registry.define(RULES_AID_TAG, RulesAidElement);
 }

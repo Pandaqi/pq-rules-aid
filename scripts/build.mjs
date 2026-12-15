@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 
 const root = process.cwd();
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const banner = `/*! @pandaqi/pq-gametrees v${pkg.version} — MIT — gametrees.pandaqi.com */`;
+const banner = `/*! @pandaqi/pq-rules-aid v${pkg.version} — MIT — rulesaid.pandaqi.com */`;
 
 rmSync(join(root, "dist"), { recursive: true, force: true });
 mkdirSync(join(root, "dist"), { recursive: true });
@@ -60,9 +60,9 @@ const codeOnlyLocales = {
 };
 
 await bundle(["src/entries/global.ts"], {
-  naming: "pq-gametrees.global.[ext]",
+  naming: "pq-rules-aid.global.[ext]",
   format: "iife",
-  globalName: "PQ_GAMETREES",
+  globalName: "PQ_RULES_AID",
   plugins: [codeOnlyLocales],
 });
 
@@ -71,7 +71,7 @@ const localeCodes = readdirSync(join(root, "src/i18n/messages"))
   .map((file) => file.slice(0, 2));
 for (const code of localeCodes) {
   await bundle([`src/i18n/global/${code}.ts`], {
-    naming: `pq-gametrees.${code}.global.[ext]`,
+    naming: `pq-rules-aid.${code}.global.[ext]`,
     format: "iife",
   });
 }
@@ -101,9 +101,9 @@ const required = [
   "dist/entries/index.d.ts",
   "dist/entries/core.d.ts",
   "dist/style.css",
-  "dist/pq-gametrees.global.js",
-  ...locales.map((code) => `dist/pq-gametrees.${code}.global.js`),
-  "dist/hugo/_shortcodes/gametree.html",
+  "dist/pq-rules-aid.global.js",
+  ...locales.map((code) => `dist/pq-rules-aid.${code}.global.js`),
+  "dist/hugo/_shortcodes/ruletree.html",
 ];
 const missing = required.filter((file) => !existsSync(join(root, file)));
 if (missing.length) {
@@ -111,9 +111,9 @@ if (missing.length) {
   process.exit(1);
 }
 
-console.log(`Built @pandaqi/pq-gametrees v${pkg.version}`);
+console.log(`Built @pandaqi/pq-rules-aid v${pkg.version}`);
 console.log(required.map((file) => `  ${file}`).join("\n"));
-for (const file of ["dist/entries/core.js", "dist/entries/index.js", "dist/pq-gametrees.global.js"]) {
+for (const file of ["dist/entries/core.js", "dist/entries/index.js", "dist/pq-rules-aid.global.js"]) {
   const gzipped = gzipSync(readFileSync(join(root, file))).byteLength / 1024;
   console.log(`  ${file}: ${gzipped.toFixed(1)} KB gzipped`);
 }

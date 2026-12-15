@@ -1,7 +1,7 @@
-import { GameTree, type GameTreeOptions } from "../presets/game-tree";
+import { RulesAid, type RulesAidOptions } from "../presets/rules-aid";
 import type { Direction, Format } from "../model/types";
-import { defineGameTreeElement, GameTreeElement } from "../element/game-tree";
-export { GameTreeElement, defineGameTreeElement } from "../element/game-tree";
+import { defineRulesAidElement, RulesAidElement } from "../element/rules-aid";
+export { RulesAidElement, defineRulesAidElement } from "../element/rules-aid";
 
 export interface MountOptions {
   /** Called when one host fails, instead of throwing out of the whole scan. */
@@ -12,12 +12,12 @@ export interface MountOptions {
    */
   force?: boolean;
   /** Extra options for programmatic hosts. Custom elements use their attributes. */
-  tree?: Partial<GameTreeOptions>;
+  tree?: Partial<RulesAidOptions>;
 }
 
 /** pq-rulebook replaces its source content; only the adapter may mount there. */
 const SKIP_INSIDE = "#rulebook-content, .rulebook-shell";
-const HARD_SKIP = "pre, code, [data-gametree-skip]";
+const HARD_SKIP = "pre, code, [data-rules-aid-skip]";
 
 function shouldSkip(element: HTMLElement, force: boolean): boolean {
   if (element.closest(HARD_SKIP)) return true;
@@ -33,7 +33,7 @@ function booleanOf(value: string | undefined, fallback = true): boolean {
   return value !== "false" && value !== "0" && value !== "off";
 }
 
-function dataOptions(element: HTMLElement, src: string | undefined): GameTreeOptions {
+function dataOptions(element: HTMLElement, src: string | undefined): RulesAidOptions {
   const dataset = element.dataset;
   return {
     theme: dataset.theme,
@@ -57,12 +57,12 @@ function dataOptions(element: HTMLElement, src: string | undefined): GameTreeOpt
 function mountDataHost(
   element: HTMLElement,
   options: MountOptions,
-): GameTree | undefined {
+): RulesAid | undefined {
   const src = element.dataset.src;
   const text = element.textContent ?? "";
   const format = formatOf(element.dataset.format);
-  const filename = element.dataset.gametree || src;
-  const tree = new GameTree(element, {
+  const filename = element.dataset.rulesAid || src;
+  const tree = new RulesAid(element, {
     ...options.tree,
     ...dataOptions(element, src),
     src,
@@ -75,11 +75,11 @@ function mountDataHost(
 }
 
 function mountCustomElement(
-  element: GameTreeElement,
+  element: RulesAidElement,
   options: MountOptions,
-): GameTree | undefined {
-  defineGameTreeElement(element.ownerDocument.defaultView?.customElements);
-  if (options.force) element.setAttribute("data-gametree-force", "");
+): RulesAid | undefined {
+  defineRulesAidElement(element.ownerDocument.defaultView?.customElements);
+  if (options.force) element.setAttribute("data-rules-aid-force", "");
   if (!element.tree) {
     try {
       element.connectedCallback();
@@ -91,31 +91,31 @@ function mountCustomElement(
   const tree = element.tree;
   if (!tree) return undefined;
   if (element.hasAttribute("data-silent-errors")) {
-    // GameTree already showed the inline message; the host can opt out by
+    // RulesAid already showed the inline message; the host can opt out by
     // clearing it after the promise settles. The element handles that path.
   }
   return tree;
 }
 
 /**
- * Mount every `[data-gametree]` and `<pq-gametree>` under `root` once. Safe to
+ * Mount every `[data-rules-aid]` and `<pq-rules-aid>` under `root` once. Safe to
  * call more than once; mounted hosts keep `data-pq-mounted`.
  */
 export function mountAll(
   root?: ParentNode,
   options: MountOptions = {},
-): GameTree[] {
+): RulesAid[] {
   const scope = root ?? (globalThis as { document?: Document }).document;
   if (!scope) return [];
-  const trees: GameTree[] = [];
-  const found = scope.querySelectorAll<HTMLElement>("[data-gametree], pq-gametree");
+  const trees: RulesAid[] = [];
+  const found = scope.querySelectorAll<HTMLElement>("[data-rules-aid], pq-rules-aid");
   for (const element of found) {
     if (element.hasAttribute("data-pq-mounted")) continue;
     if (shouldSkip(element, options.force === true)) continue;
     try {
       const tree =
-        element.tagName.toLowerCase() === "pq-gametree"
-          ? mountCustomElement(element as GameTreeElement, options)
+        element.tagName.toLowerCase() === "pq-rules-aid"
+          ? mountCustomElement(element as RulesAidElement, options)
           : mountDataHost(element, options);
       if (tree) trees.push(tree);
     } catch (error) {
@@ -126,7 +126,7 @@ export function mountAll(
 }
 
 if (typeof document !== "undefined" && typeof document.querySelectorAll === "function") {
-  defineGameTreeElement();
+  defineRulesAidElement();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => mountAll(), { once: true });
   } else {

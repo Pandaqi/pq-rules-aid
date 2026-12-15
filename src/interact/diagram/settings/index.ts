@@ -136,7 +136,7 @@ export function maybeLoadPersisted(core: DiagramCore): void {
   const storage = storageAvailable(core);
   if (!storage) return;
   try {
-    const raw = storage.getItem(`pq-gametrees:settings:${core.settingsKey}`);
+    const raw = storage.getItem(`pq-rules-aid:settings:${core.settingsKey}`);
     if (!raw) return;
     const parsed = JSON.parse(raw) as Partial<ViewSettings>;
     const next = sanitize(core, { ...core.settings, ...parsed });
@@ -157,7 +157,7 @@ export function persist(core: DiagramCore): void {
   const storage = storageAvailable(core);
   if (!storage) return;
   try {
-    storage.setItem(`pq-gametrees:settings:${core.settingsKey}`, JSON.stringify(core.settings));
+    storage.setItem(`pq-rules-aid:settings:${core.settingsKey}`, JSON.stringify(core.settings));
   } catch {
     // Private mode or a full quota is not an error for the diagram.
   }
@@ -167,7 +167,7 @@ export function clearPersisted(core: DiagramCore): void {
   const storage = storageAvailable(core);
   if (!storage) return;
   try {
-    storage.removeItem(`pq-gametrees:settings:${core.settingsKey}`);
+    storage.removeItem(`pq-rules-aid:settings:${core.settingsKey}`);
   } catch {
     // Ignore storage failures.
   }

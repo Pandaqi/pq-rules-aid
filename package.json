@@ -1,17 +1,17 @@
 {
-  "name": "@pandaqi/pq-gametrees",
+  "name": "@pandaqi/pq-rules-aid",
   "version": "1.0.0",
   "type": "module",
   "description": "Turn game rules and connected processes into beautiful, interactive diagrams.",
   "license": "MIT",
   "author": "Pandaqi",
-  "homepage": "https://gametrees.pandaqi.com",
+  "homepage": "https://rulesaid.pandaqi.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Pandaqi/pq-gametrees.git"
+    "url": "git+https://github.com/Pandaqi/pq-rules-aid.git"
   },
   "bugs": {
-    "url": "https://github.com/Pandaqi/pq-gametrees/issues"
+    "url": "https://github.com/Pandaqi/pq-rules-aid/issues"
   },
   "keywords": [
     "decision-tree",

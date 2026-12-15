@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
 import { loadMessages } from "../../../src/i18n/translate";
-import { GameTree } from "../../../src/presets/game-tree";
+import { RulesAid } from "../../../src/presets/rules-aid";
 
 beforeAll(async () => {
   await loadMessages("en");
@@ -16,11 +16,11 @@ const TEXT = [
   "      [no] Produce resources @produce",
 ].join("\n");
 
-function mount(): { window: Window; host: HTMLElement; tree: GameTree } {
+function mount(): { window: Window; host: HTMLElement; tree: RulesAid } {
   const window = new Window();
   const host = window.document.createElement("div");
   window.document.body.append(host);
-  const tree = new GameTree(host as unknown as HTMLElement, {
+  const tree = new RulesAid(host as unknown as HTMLElement, {
     locale: "en",
     persist: false,
   });

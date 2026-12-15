@@ -35,7 +35,7 @@ Turn @turn
 `;
 
 function sample(): GraphDoc {
-  return parse(SOURCE, { filename: "sample.gametree" }).doc;
+  return parse(SOURCE, { filename: "sample.ruletree" }).doc;
 }
 
 function snapshot(doc: GraphDoc): string {

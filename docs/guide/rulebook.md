@@ -8,7 +8,7 @@ Call the adapter after the rulebook is ready:
 
 ```ts
 import { loadRulebook } from "@pandaqi/pq-rulebook"
-import { mountRulebookTrees } from "@pandaqi/pq-gametrees/rulebook"
+import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook"
 
 loadRulebook({
   onReady: (api) => {
@@ -83,17 +83,17 @@ All selectors live in `src/rulebook/selectors.ts`. A pq-rulebook DOM change is a
 
 - The auto entry skips `#rulebook-content` and `.rulebook-shell`.
 - The adapter is the only owner inside a rulebook.
-- It mounts both `<pq-gametree>` and `[data-gametree]`.
-- The Hugo shortcode emits `<pq-gametree>`:
+- It mounts both `<pq-rules-aid>` and `[data-rules-aid]`.
+- The Hugo shortcode emits `<pq-rules-aid>`:
 
 ```markdown
-{{< gametree src="turn.gametree" >}}
+{{< ruletree src="turn.ruletree" >}}
 ```
 
 The shortcode uses the page language by default. Pass `locale` to override it:
 
 ```markdown
-{{< gametree src="turn.gametree" locale="de" >}}
+{{< ruletree src="turn.ruletree" locale="de" >}}
 ```
 
 ## Check it

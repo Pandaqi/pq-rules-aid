@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>pq-gametrees — layout debug</title>
+    <title>pq-rules-aid — layout debug</title>
     <style>
       :root {
         color-scheme: light;
@@ -142,15 +142,15 @@
       <label>
         Fixture
         <select id="fixture">
-          <option value="trees/simple-turn.gametree">simple turn</option>
-          <option value="trees/branch-loop.gametree" selected>branch loop</option>
-          <option value="trees/wide.gametree">wide flow</option>
-          <option value="trees/media.gametree">media</option>
-          <option value="trees/second-root.gametree">two components</option>
-          <option value="trees/grouped.gametree">groups</option>
-          <option value="trees/freeform.gametree">freeform pins</option>
-          <option value="headings/headings-merge.gametree.md">headings merge</option>
-          <option value="styles/edge-styles.gametree">edge styles</option>
+          <option value="trees/simple-turn.ruletree">simple turn</option>
+          <option value="trees/branch-loop.ruletree" selected>branch loop</option>
+          <option value="trees/wide.ruletree">wide flow</option>
+          <option value="trees/media.ruletree">media</option>
+          <option value="trees/second-root.ruletree">two components</option>
+          <option value="trees/grouped.ruletree">groups</option>
+          <option value="trees/freeform.ruletree">freeform pins</option>
+          <option value="headings/headings-merge.ruletree.md">headings merge</option>
+          <option value="styles/edge-styles.ruletree">edge styles</option>
         </select>
       </label>
       <label>
@@ -198,10 +198,10 @@
     <p class="stats" id="stats">Loading…</p>
     <div id="stage"></div>
 
-    <script src="../dist/pq-gametrees.global.js"></script>
-    <script src="../dist/pq-gametrees.en.global.js"></script>
+    <script src="../dist/pq-rules-aid.global.js"></script>
+    <script src="../dist/pq-rules-aid.en.global.js"></script>
     <script>
-      const api = window.PQ_GAMETREES;
+      const api = window.PQ_RULES_AID;
       const stage = document.getElementById("stage");
       const stats = document.getElementById("stats");
       const fixtureSelect = document.getElementById("fixture");
@@ -216,7 +216,7 @@
       };
       let direction = "down";
       let doc = null;
-      let filename = "branch-loop.gametree";
+      let filename = "branch-loop.ruletree";
 
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d");

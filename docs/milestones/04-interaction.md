@@ -10,7 +10,7 @@ Part of the [roadmap](../../ROADMAP.md).
 
 ## Controller
 
-`Diagram` lives in `src/interact/controller.ts`; `src/core.ts` re-exports it. `GameTree` is the
+`Diagram` lives in `src/interact/controller.ts`; `src/core.ts` re-exports it. `RulesAid` is the
 preset wrapper that enables walk mode and supplies rulebook defaults. It is the one object a page
 needs:
 
@@ -31,7 +31,7 @@ interface ViewOptions {
   onNodeClick?: (node: GraphNode) => void;
 }
 
-interface GameTreeOptions extends ViewOptions {
+interface RulesAidOptions extends ViewOptions {
   text?: string;
   src?: string;
   rulebook?: boolean;
@@ -41,7 +41,7 @@ class Diagram {
   constructor(container: HTMLElement, options: ViewOptions);
   setDoc(doc: GraphDoc): void;
   getDoc(): GraphDoc;
-  // GameTree adds setText(text): ParseResult and load(src).
+  // RulesAid adds setText(text): ParseResult and load(src).
   setMode(mode: "read" | "walk"): void; // "edit" only via the editor entry
   setTheme(theme: string): void;
   setDirection(direction: Direction): void;
@@ -67,7 +67,7 @@ class Diagram {
 
 The controller owns `doc`, `layout`, `svg`, `measure`, the interaction state, settings and the
 toolbar. `Preset` is defined in M0's core types; the core uses it for defaults, shapes, icons,
-messages and feature flags. `GameTree` is the built-in game preset. It re-renders only when the document, theme, direction or a layout metric changes. Hover,
+messages and feature flags. `RulesAid` is the built-in game preset. It re-renders only when the document, theme, direction or a layout metric changes. Hover,
 selection and walk steps only toggle classes. That keeps a 200-node tree smooth.
 
 `ViewSettings` is the serializable subset: `{ theme, direction, fontSize, maxNodeWidth, rankGap,
@@ -197,7 +197,7 @@ because the brief wants pages to be configurable without entering edit mode.
 
 - Every control has a `<label>` and a visible value. Changes apply live (debounced 120 ms for
   sliders). Settings persist per `docKey` (the `src` URL or a hash of the text) in
-  `localStorage["pq-gametrees:settings:<key>"]`.
+  `localStorage["pq-rules-aid:settings:<key>"]`.
 - Settings never modify the document. If the author wants the defaults to travel with the file, they
   put `theme`, `direction`, `locale` and `motion` in the front matter; those are the initial values.
 - A `settings: false` option hides the button but leaves the API.

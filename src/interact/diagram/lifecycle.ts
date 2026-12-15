@@ -23,7 +23,7 @@ export function setDoc(core: DiagramCore, doc: GraphDoc, diagnostics: Diagnostic
   core.diagnostics = [...diagnostics];
   const errors = core.diagnostics.filter((diagnostic) => diagnostic.severity === "error");
   if (core.silentErrors && errors.length) {
-    console.error("[pq-gametrees]", ...errors);
+    console.error("[pq-rules-aid]", ...errors);
   }
   core.state.walk = null;
   core.state.selected = null;
