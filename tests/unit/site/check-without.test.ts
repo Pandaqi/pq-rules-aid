@@ -61,6 +61,25 @@ describe("without-rules-aid build check", () => {
     expect(err).toContain("wingspan-turn.de.ruletree");
   });
 
+  test("passes Game Buddy's own tree-file support and editor strings", () => {
+    const dir = folder();
+    writeFileSync(
+      join(dir, "app.js"),
+      'const TREE_FILE = /\\.ruletree(\\.md)?$/i;\nconst accept = ".gamebuddy,.ruletree,.ruletree.md";\nconst label = "editor.title";\n',
+    );
+    const result = run(dir);
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout.toString()).toContain("OK: scanned 1 file(s)");
+  });
+
+  test("fails when bundled tree text leaks", () => {
+    const dir = folder();
+    writeFileSync(join(dir, "app.js"), 'export const tree = "---\\ntitle: Catan\\nslug: catan-turn\\n---";\n');
+    const result = run(dir);
+    expect(result.exitCode).toBe(1);
+    expect(result.stderr.toString()).toContain("tree text front matter");
+  });
+
   test("fails an empty build folder", () => {
     const dir = folder();
     const result = run(dir);

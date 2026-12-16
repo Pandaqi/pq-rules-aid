@@ -91,8 +91,9 @@ bun run check:without-rules-aid <build-dir>
 
 - It scans every file in the folder.
 - It fails on a tree chunk file name.
-- It fails on library strings such as `pq-rules-aid`, `PQ_RULES_AID`, `ruletree`, `pq-node` and `pq-tree`.
-- It fails on the `TurnGuide` component name.
+- It fails on library strings such as `pq-rules-aid`, `PQ_RULES_AID`, `data-rules-aid`, `pq-node` and `pq-tree`.
+- It fails on bundled tree text and on the `TurnGuide` component name.
+- It allows Game Buddy's own `.ruletree` file import code, which stays in that build.
 - It exits with code 0 when the build is clean.
 - Run it in the Game Buddy CI after `build:without-rules-aid`.
 

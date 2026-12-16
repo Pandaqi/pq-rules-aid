@@ -19,11 +19,11 @@ const CONTENT_RULES = [
   ["package name", /pq-rules-aid/i],
   ["global name", /PQ_RULES_AID/],
   ["tree host", /data-rules-aid/i],
-  ["tree source", /ruletree/i],
+  ["tree text front matter", /---(?:\n|\\n)title:/],
   ["tree class", /\bpq-(?:tree|node|edge|canvas|walk|toolbar|detail|chrome|minimap|zoom|search|editor|source|status|print)\b/],
   ["library API", /\b(?:RulesAid|rulesAidPreset|mountRulebookTrees|DiagramOptions|VoiceSpeaker)\b/],
   ["diagnostic code", /\b(?:E_(?:INDENT|DUP_ID|UNKNOWN_REF|EMPTY_TEXT|ATTR|START|FORMAT|JUMP_NO_PARENT|HEADING_DEPTH|INTERNAL)|W_(?:HEADING_SKIP|BAD_TAG|DUP_LABEL|UNREACHABLE|NO_OUTCOMES|DUP_EDGE|UNKNOWN_ATTR|UNKNOWN_SHAPE|UNKNOWN_EDGE|BAD_URL|FORMAT_FALLBACK|BAD_KIND))\b/],
-  ["library message key", /["'](?:toolbar\.(?:label|tree|list|fit|zoomIn|zoomOut|rotate|fullscreen|play|stop|print|display|search|help|voice|exportSvg|exportPng)|walk\.(?:label|continue|end|back|restart|exit|current|announce|finished)|diagnostics\.(?:title|more)|brief\.(?:showFull|showBrief|hint)|loopback\.(?:backTo|short)|share\.(?:loaded|download)|editor\.(?:title|srcNote|sharedNote|restoreButton))["']/],
+  ["library message key", /["'](?:toolbar\.(?:label|tree|list|fit|zoomIn|zoomOut|rotate|fullscreen|play|stop|print|display|search|help|voice|exportSvg|exportPng)|walk\.(?:label|continue|end|back|restart|exit|current|announce|finished)|diagnostics\.(?:title|more)|brief\.(?:showFull|showBrief|hint)|loopback\.(?:backTo|short)|share\.(?:loaded|download)|editor\.(?:srcNote|sharedNote|restoreButton))["']/],
   ["library message text", /(?:Tree controls|Rotate the tree|Exit walk mode|End of this path|Show the short tree|This tree came from a share link\.|Problems in this tree|Loaded from a file\. Download to keep changes\.)/],
   ["guide component", /\bTurnGuide\b|turn-guide/i],
 ];
