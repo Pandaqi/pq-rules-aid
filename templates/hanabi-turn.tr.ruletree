@@ -1,0 +1,40 @@
+---
+title: Hanabi
+start: choice
+theme: pandaqi
+direction: down
+slug: hanabi-turn
+players: 2-5
+time: 25
+complexity: medium
+tags: kart, iş birlikçi
+source: "https://boardgamegeek.com/boardgame/98778/hanabi"
+cover: "https://cf.geekdo-images.com/JDVksMwfcqoem1k_xtZrOA__itemrep@2x/img/LyLpjMu9OT3JXpx6wSMp5hlG7yg=/fit-in/492x600/filters:strip_icc()/pic2007286.jpg"
+---
+
+Bir eylem seçin @choice
+  [Bir ipucu ver] Bir ipucu jetonu harca @spend-one-clue-token --> @clue
+  [At] Bir kartı atın ve bir ipucu jetonu kazanın @discard-a-card-and-gain-a-clue-t --> @discard
+  [Oynamak] Kart oyna @play-a-card --> @play
+  Bir ipucu ver @clue
+    Bir oyuncunun kartlarına doğrultun @point
+      Bir rengi veya sayıyı ve eşleşen her kartı adlandırın @name
+        Bir ipucu jetonu harcandı @a-clue-token-is-spent --> @end
+  Kartı atma @discard
+    Herhangi bir kart atılabilir @safe {note: Son kopya havai fişek gösterisini imkansız hale getirebilir.}
+      Onu atın ve bir ipucu edinin @discard-it-and-gain-a-clue --> @end
+  Kart oyna @play
+    Bir sonraki kart kendi renginde mi? @next
+      [Evet] Havai fişeklere ekleyin @add-it-to-the-fireworks --> @end
+      [HAYIR] Bir sigorta jetonu kayboldu @a-fuse-token-is-lost --> @fuse
+  Sigorta belirteçlerini kontrol edin @fuse
+    Üçü kayıp mı? @over
+      [HAYIR] --> @end
+      [Evet] Maç 0 puanla bitiyor @the-game-ends-with-0-points --> @stop
+  Sıranı sonlandır @end
+    Güverte boş mu? @empty
+      [Evet] Son bir tur, ardından gol @one-final-round-then-score --> @score
+      [HAYIR] Bir sonraki oyuncu harekete geçer @the-next-player-acts --> @choice
+  Nihai puan @score
+    Beş tam havai fişek puanı 25 @five-complete-fireworks-score-25 --> @stop
+  Oyun bitti @stop

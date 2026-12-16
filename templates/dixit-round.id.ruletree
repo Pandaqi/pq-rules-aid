@@ -1,0 +1,33 @@
+---
+title: Dixit
+start: teller
+theme: pandaqi
+direction: down
+slug: dixit-round
+players: 3-6
+time: 30
+complexity: light
+tags: kartu, pesta
+source: "https://www.libellud.com/"
+cover: "https://cf.geekdo-images.com/J0PlHArkZDJ57H-brXW2Fw__itemrep@2x/img/KLwExlTzRJJWirlhiyev9WV_pXQ=/fit-in/492x600/filters:strip_icc()/pic6738336.jpg"
+---
+
+Pendongeng memberi petunjuk @teller
+  Ucapkan sebuah kata, frasa, atau suara @clue
+    Setiap pemain lain menambahkan kartu yang cocok @others
+      Kocok dan ungkapkan semua kartu @reveal
+        Semua orang memilih kartu pendongeng @vote --> @score
+  Skor suara @score
+    Kartu Pendongeng ditemukan oleh sebagian orang, tetapi tidak semua? @normal
+      [Ya] Pendongeng dan pemilih yang benar mendapat skor 3 @storyteller-and-correct-voters-s --> @bonus
+      [TIDAK] Semua orang mendapat skor 2 dan pendongeng mendapat skor 0 @everyone-else-scores-2-and-the-s --> @bonus
+    Kartu pemain memenangkan suara? @bonus
+      [TIDAK] --> @next
+      [Ya] Pemain itu mendapat skor 1 per suara @that-player-scores-1-per-vote --> @next
+  Mulai putaran berikutnya @next
+    Pendongeng baru, bagikan kembali ke enam kartu @deal
+      Dek kosong? @empty
+        [TIDAK] --> @teller
+        [Ya] Skor tertinggi menang @highest-score-wins --> @end
+  Permainan selesai @end
+    [Permainan baru] --> @teller

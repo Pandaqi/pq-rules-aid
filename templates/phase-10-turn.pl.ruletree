@@ -1,0 +1,33 @@
+---
+title: Phase 10
+start: draw
+theme: pandaqi
+direction: down
+slug: phase-10-turn
+players: 2-6
+time: 45
+complexity: light
+tags: karty, rodzinna
+source: "https://www.mattelgames.com/"
+cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_qDwQgLXar5I9zP4SF-K_XPgM=/fit-in/492x600/filters:strip_icc()/pic7621070.png"
+---
+
+Dobierz jedną kartę @draw
+  [Pokład] Weź wierzchnią kartę z talii @take-the-top-card-of-the-deck --> @phase
+  [Wyrzucać] Weź wierzchnią kartę ze stosu kart odrzuconych @take-the-top-card-of-the-discard --> @phase
+  Czy możesz ukończyć swoją fazę? @phase
+    [Tak] Połóż karty @lay-the-cards-down --> @hit
+    [NIE] Trzymaj karty w ręku @keep-the-cards-in-hand --> @hit
+  Uderz lub pomiń @hit
+    [Uderzyć] Dodaj kartę do fazy układania @add-a-card-to-a-laid-phase --> @discard
+    [Pominąć] Nie uderzaj @do-not-hit --> @discard
+  Odrzuć jedną kartę @discard
+    Wyszedłeś w tej turze? @out
+      [Tak] Podlicz karty pozostawione w innych rękach @score-the-cards-left-in-other-ha --> @next
+      [NIE] Następny gracz losuje @the-next-player-draws --> @draw
+  Następna runda @next
+    Zakończyć fazę 10? @win
+      [Tak] Wygrywa najniższy łączny wynik @lowest-total-score-wins --> @stop
+      [NIE] Przejdź do następnej fazy @advance-to-the-next-phase --> @draw
+  Koniec gry @stop
+    [Nowa gra] --> @draw

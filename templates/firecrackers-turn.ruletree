@@ -10,6 +10,7 @@ time: 60
 complexity: medium
 tags: card, deck-building, pandaqi, push-your-luck
 source: https://pandaqi.com/firecrackers/
+cover: "https://pandaqi.com/firecrackers/assets/firecrackers-header.webp"
 ---
 
 Reveal the top card or stop @reveal

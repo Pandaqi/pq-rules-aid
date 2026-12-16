@@ -1,0 +1,33 @@
+---
+title: Mapped Out
+start: play
+theme: pandaqi
+direction: down
+slug: mapped-out-turn
+players: 2-5
+time: 30
+complexity: medium
+tags: tahta, pandaqi, parça
+source: "https://pandaqi.com/mapped-out/"
+cover: "https://pandaqi.com/mapped-out/assets/mapped-out-header.webp"
+---
+
+Bir harita döşemesini oynat @play
+  Paylaşılan haritaya yerleştirin @place
+    Döşemenin yerleştirme eylemini çözümleyin @action
+      [Ortaya çıkarmak] Bir hareket kartını açığa çıkarın @reveal-a-movement-card --> @draw
+      [Takas] Bir hareket kartını diğeriyle değiştirin @swap-one-movement-card-with-anot --> @draw
+      [Çalışmak] Birkaç hareket kartına bakın @look-at-several-movement-cards --> @draw
+  Yeni bir döşeme çizin @draw
+    Sekiz hareket kartının tümü ortaya çıktı mı yoksa kareler bitti mi? @over
+      [Evet] Harita aşaması sona eriyor @the-map-phase-ends --> @walk
+      [HAYIR] Sonraki oyuncu bir taş yerleştirir @the-next-player-places-a-tile --> @play
+  Hareket sıranızı soldan sağa doğru yürüyün @walk
+    En çok ziyaret ettiğiniz balık türünü bulun @fish
+      Tekrarlanan ziyaretler sayılmaz @repeat-visits-do-not-count --> @score
+  Bu balık türünü puanlayın @score
+    Bu tür balık başına bir puan @one-point-per-fish-of-that-type
+      --> @winner
+      En yüksek puanlı galibiyet @highest-score-wins --> @winner
+  Oyun bitti @winner
+    [Yeni oyun] --> @play

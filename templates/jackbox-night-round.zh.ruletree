@@ -1,0 +1,29 @@
+---
+title: Jackbox Night
+start: pick
+theme: pandaqi
+direction: down
+slug: jackbox-night-round
+players: 2-8
+time: 45
+complexity: light
+tags: 派对, 电子游戏
+source: "https://buddy.pandaqi.com/template/jackbox-night/"
+---
+
+选择 Jackbox 游戏 @pick
+  在主屏幕上打开房间 @room
+    每个人都使用房间代码加入 @join
+      当所有玩家都进入后开始游戏 @start --> @round
+  玩回合 @round
+    按照手机上的提示操作 @prompt
+      在计时前提交答案、抽奖或投票 @submit
+        主屏幕显示结果 @the-main-screen-shows-the-result --> @score
+  本轮得分 @score
+    最佳答案和投票将获得积分 @points
+      又一轮？ @more {kind: decision}
+        [是的] --> @round
+        [不] --> @final
+  最终结果 @final
+    [新游戏] --> @pick
+    最高分获胜当晚 @stop

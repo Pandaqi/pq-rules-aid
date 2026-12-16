@@ -1,0 +1,27 @@
+---
+title: Feed the Beast
+start: place
+theme: pandaqi
+direction: down
+slug: feed-the-beast-turn
+players: 2-6
+time: 30
+complexity: light
+tags: tahta, aile, pandaqi
+source: "https://pandaqi.com/feed-the-beast/"
+cover: "https://pandaqi.com/feed-the-beast/assets/feed-the-beast-header.webp"
+---
+
+Canavarın üzerine bir yiyecek jetonu yerleştirin @place {note: Daha yüksek bir seviye daha düşük bir seviyenin yerini alabilir. Yerleştirmeden önce menüyü kontrol edin.}
+  Menüde var mı? @menu
+    [Evet] Ödülü alın veya yiyecek jetonunu yükseltin @take-the-reward-or-upgrade-a-foo --> @reset
+    [HAYIR] Bir yiyeceğin derecesini düşürün ve 1. Kademe yiyecek çekin @downgrade-one-food-and-draw-a-ti --> @reset
+  Canavar 10 yiyeceğe ulaşıyor mu? @reset
+    [HAYIR] --> @end
+    [Evet] Yeni bir menüye geçin, yiyecekleri temizleyin ve pazarı yeniden doldurun @swap-in-a-new-menu-clear-the-foo --> @end
+  Sıranı sonlandır @end
+    Yiyecek deponuz boş mu? @win
+      [Evet] Bir anda kazanırsın @you-win-at-once --> @stop
+      [HAYIR] Sonraki oyuncu yerleri @the-next-player-places --> @place
+  Oyun bitti @stop
+    [Yeni oyun] --> @place

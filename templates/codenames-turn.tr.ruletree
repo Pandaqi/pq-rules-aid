@@ -1,0 +1,31 @@
+---
+title: Codenames
+start: clue
+theme: pandaqi
+direction: down
+slug: codenames-turn
+players: 4-8
+time: 20
+complexity: light
+tags: parti, kelimeler
+source: "https://boardgamegeek.com/boardgame/178900/codenames"
+cover: "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__itemrep@2x/img/aunQPNKfQbrb3ok4ayEhC4osqkc=/fit-in/492x600/filters:strip_icc()/pic8907965.jpg"
+---
+
+İstihbarat şefi bir ipucu veriyor @clue
+  Bir kelime ve bir sayı söyle @say
+    Ekip bu sayının bir artısına kadar tahminde bulunabilir @guess
+      Hangi kelime? @word
+        [Temsilcimiz] Kapatın ve tekrar tahmin edin veya durun @cover-it-and-guess-again-or-stop --> @again
+        [Seyirci] end-the-turn --> @end
+        [Onların temsilcisi] Dönüşü bitirin, yaklaşıyorlar @end-the-turn-they-are-closer --> @end
+        [Suikastçı] Diğer takım kazanır @the-other-team-wins --> @stop
+  Tekrar tahmin et? @again
+    [Evet] --> @word
+    [HAYIR] end-the-turn-2 --> @end
+  end @end
+    Tüm ajanlarımız kapsam dahilinde mi? @win
+      [Evet] Biz kazandık @we-win --> @stop
+      [HAYIR] Diğer casus şefi bir ipucu veriyor @the-other-spymaster-gives-a-clue --> @clue
+  Oyun bitti @stop
+    [Yeni oyun] --> @clue

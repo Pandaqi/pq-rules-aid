@@ -1,0 +1,38 @@
+---
+title: Avalon
+start: leader
+theme: pandaqi
+direction: down
+slug: avalon-turn
+players: 5-10
+time: 30
+complexity: medium
+tags: 推理, 派对, 投票
+source: "https://www.indieboardsandcards.com/"
+cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho2GMg9S2-oZaC51J90YjPLxM=/fit-in/492x600/filters:strip_icc()/pic1398895.jpg"
+---
+
+领导提出一个团队 @leader
+  讨论团队 @discuss
+    投票批准或拒绝 @vote
+      [得到正式认可的] 团队继续执行任务 @the-team-goes-on-the-mission --> @mission
+      [被拒绝] 下一届领导人提议 @the-next-leader-proposes --> @leader
+  任务秘密进行 @mission
+    有多少张失败卡？ @fails {kind: decision}
+      [没有任何] 好胜使命 @good-wins-the-mission --> @good
+      [一] 邪恶获胜，除非任务四需要两个 @evil-wins-unless-mission-four-ne --> @evil
+      [两个或更多] 邪恶获胜 @evil-wins --> @evil
+  计算任务 @good
+    三个好任务？ @goodwin {kind: decision}
+      [是的] 邪恶可能会刺杀梅林 @evil-may-assassinate-merlin --> @assassin
+      [不] 下一届领导人提议 @the-next-leader-proposes-2 --> @leader
+  计算任务 @evil
+    三个邪恶任务？ @evilwin {kind: decision}
+      [是的] 邪恶立刻获胜 @evil-wins-at-once --> @end
+      [不] 下一届领导人提议 @the-next-leader-proposes-3 --> @leader
+  刺客命名一名玩家 @assassin
+    是梅林吗？ @merlin {kind: decision}
+      [是的] 邪恶获胜 @evil-wins-2 --> @end
+      [不] 好的胜利 @good-wins --> @end
+  游戏结束 @end
+    [新游戏] --> @leader

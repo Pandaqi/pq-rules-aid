@@ -1,0 +1,33 @@
+---
+title: The Game of Dilemmas
+start: turn
+theme: pandaqi
+direction: down
+slug: the-game-of-dilemmas-round
+players: 3-6
+time: 30
+complexity: light
+tags: parti, oylama, ikilemler
+source: "https://pandaqi.com/the-game-of-dilemmas/rules/"
+cover: "https://pandaqi.com/the-game-of-dilemmas/assets/the-game-of-dilemmas-header.webp"
+---
+
+Bir tur başlat @turn
+  Kart çek @draw
+    Pozitif ve negatif bir kart alın @hand
+      Elinizden bir ikilem oluşturun @build-one-dilemma-from-your-hand --> @reveal
+  İkilemleri ortaya çıkarın @reveal
+    Evet ve hayır jetonlarıyla oy verin @vote
+      Oyları toplayın @count
+        Birincilik için beraberlik var mı? @tie
+          [Evet] Berabere kalan oyuncular puanları paylaşır @tied-players-share-the-points --> @score
+          [HAYIR] En iyi oyuncu puanları alır @the-top-player-takes-the-points --> @score
+  Turu puanla @score
+    İkileminiz en çok oyu aldı mı? @most
+      [Evet] Turu siz puanlayın @you-score-the-round --> @next
+      [HAYIR] Bu turda hiçbir puan alamadın @you-score-nothing-this-round --> @next
+  Sonraki tura başla @next
+    Beş tur oynandı mı? @rounds
+      [HAYIR] --> @turn
+      [Evet] En yüksek puanlı galibiyet @highest-score-wins --> @end
+  Oyunu sonlandır @end

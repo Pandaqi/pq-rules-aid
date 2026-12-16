@@ -1,0 +1,37 @@
+---
+title: Splendor Duel
+start: action
+theme: pandaqi
+direction: down
+slug: splendor-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: kartu, duel, mesin
+source: "https://boardgamegeek.com/boardgame/363641/splendor-duel"
+cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcAU4QBrEe_aa45DdzHcivR5P0=/fit-in/492x600/filters:strip_icc()/pic6929347.jpg"
+---
+
+Ambil satu tindakan @action
+  [Ambil token] Ambil hingga tiga token @take-up-to-three-tokens --> @tokens
+  [Beli kartu] Bayar biayanya dan ambillah @pay-its-cost-and-take-it --> @card
+  [Menyimpan] Pegang kartu dan ambil emas @hold-a-card-and-take-a-gold --> @reserve
+  Ambil token @tokens
+    Papan diisi ulang dari tas @refill
+      Akhiri giliran Anda @end-your-turn --> @end
+  Beli kartu @card
+    Ini memberikan bonus dan poin @bonus
+      Mahkota atau kekuatan bonus terpicu @a-crown-or-bonus-power-triggers --> @end
+  Pesan kartu @reserve
+    Pemain lain dapat membelinya nanti @the-other-player-may-buy-it-late --> @end
+  Akhiri giliran Anda @end
+    Dua puluh poin? @points
+      [Ya] kamu menang @you-win --> @stop
+    Sepuluh mahkota? @crowns
+      [Ya] kamu menang @you-win-2 --> @stop
+    Sepuluh poin dalam satu warna? @colour
+      [Ya] kamu menang @you-win-3 --> @stop
+    Belum menang? @next
+      [TIDAK] Pemain lain bertindak @the-other-player-acts --> @action
+  Permainan selesai @stop
+    [Permainan baru] --> @action

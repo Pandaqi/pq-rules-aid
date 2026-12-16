@@ -1,0 +1,36 @@
+---
+title: Decrypto
+start: code
+theme: pandaqi
+direction: down
+slug: decrypto-round
+players: 3-8
+time: 30
+complexity: medium
+tags: deduksi, pesta
+source: "https://www.scorpionmasque.com/"
+cover: "https://cf.geekdo-images.com/hHZWXnUTMYDd_KTAM6Jwlw__itemrep@2x/img/PLfYCe9BTsXbYJvTSh57L-zgDe0=/fit-in/492x600/filters:strip_icc()/pic3759421.jpg"
+---
+
+Pemberi petunjuk menulis kode tiga angka @code
+  Sebutkan tiga petunjuk untuk kata kunci tersebut @clues
+    Tim Anda menebak kodenya @teamguess
+      Urutan yang benar? @right
+        [Ya] Tidak ada tanda @no-token --> @intercept
+        [TIDAK] Ambil token miskomunikasi @take-a-miscommunication-token --> @intercept
+  Tim lain mungkin mencegat @intercept
+    Apakah mereka mencoba? @try
+      [TIDAK] --> @check
+      [Ya] Mereka menyebutkan tebakan mereka @theirs
+        Benar? @caught
+          [Ya] Mereka mengambil token intersepsi @they-take-an-interception-token --> @check
+          [TIDAK] Tidak ada yang terjadi @nothing-happens --> @check
+  Periksa tokennya @check
+    Dua token intersepsi? @win
+      [Ya] Tim itu menang @that-team-wins --> @stop
+    Dua token miskomunikasi? @lose
+      [Ya] Tim itu kalah @that-team-loses --> @stop
+    Belum berakhir? @next
+      [Ya] Lewati pemberi petunjuk @pass-the-clue-giver --> @code
+  Permainan selesai @stop
+    [Permainan baru] --> @code

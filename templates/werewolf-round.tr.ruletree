@@ -1,0 +1,32 @@
+---
+title: Werewolf
+start: night
+theme: pandaqi
+direction: down
+slug: werewolf-round
+players: 5-10
+time: 30
+complexity: light
+tags: çıkarım, parti
+source: "https://en.wikipedia.org/wiki/Mafia_(party_game)"
+cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-mBDtpo1QJglYROHFVIwrkbaE=/fit-in/492x600/filters:strip_icc()/pic2453810.jpg"
+---
+
+Gece çöküyor @night
+  Gece senaryosunu takip edin @script
+    Kurt adamlar uyanır ve bir kurban seçer @wolves
+    Kahin bir oyuncuyu inceliyor @seer
+      Herkes uyanır @everyone-wakes --> @day
+  Gün tartışması @day
+    Kararlaştırılan süre boyunca konuşun @talk
+      Daha sonra bir oyuncuya oy verin @vote
+        Ev sahibi tarafından belirlenen eşitliklerle en çok oy çıktı @the-most-votes-is-out-with-ties --> @check
+  Köyü kontrol edin @check
+    Bütün kurt adamlar dışarıda mı? @good
+      [Evet] Köy kazanır @the-village-wins --> @stop
+    Kurt adamlar köylülerle eşit mi? @evil
+      [Evet] Kurt adamlar kazandı @the-werewolves-win --> @stop
+    Henüz kazanan yok mu? @next
+      [Evet] Gece yine çöküyor @night-falls-again --> @night
+  Oyun bitti @stop
+    [Yeni oyun] --> @night

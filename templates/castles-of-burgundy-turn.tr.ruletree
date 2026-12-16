@@ -1,0 +1,41 @@
+---
+title: Castles of Burgundy
+start: die
+theme: pandaqi
+direction: down
+slug: castles-of-burgundy-turn
+players: 2-4
+time: 90
+complexity: heavy
+tags: tahta, zar, strateji
+source: "https://boardgamegeek.com/boardgame/84876/castles-of-burgundy"
+cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0O2D2No1yQxb5YNSBKh3vgwU=/fit-in/492x600/filters:strip_icc()/pic8745814.jpg"
+---
+
+İki zarınızdan birini kullanın @die
+  [Bir fayans al] Zarla eşleşen bir depo taşı alın @take-a-depot-tile-that-matches-t --> @tile
+  [Tutulan bir döşemeyi yerleştirin] Eşleşen bir altıgen üzerine yerleştirin @place-it-on-a-matching-hex --> @place
+  [Mal satmak] Bir türden her malı sat @sell-every-good-of-one-type --> @ship
+  Bir fayans al @tile
+    Mülkünüze ekleyin @estate
+      Şimdi yerleştirin veya sonraya saklayın @place-it-now-or-keep-it-for-late --> @after
+  Bir döşeme yerleştirin @place
+    Altıgen döşemeyle eşleşmelidir @match
+      Etkisini çöz @resolve-its-effect --> @after
+  Mal satmak @ship
+    Taş başına 1 gümüş ve 2 ila 4 puan alın @bonus
+      Puanları toplamınıza ekleyin @add-the-points-to-your-total --> @after
+  Eyleminizden sonra @after
+    İkinci kalıp kaldı mı? @second
+      [Evet] Kullan onu @use-it --> @die
+      [HAYIR] Bir sonraki oyuncu yuvarlanıyor @the-next-player-rolls --> @next
+  Sonraki oyuncu @next
+    Tüm oyuncular her iki zarı da mı kullandı? @round
+      [HAYIR] --> @die
+      [Evet] Malları temizleyin ve depoları yeniden doldurun @clear-the-goods-and-refill-the-d --> @roundend
+  Turun sonu @roundend
+    Son tur bitti mi? @over
+      [HAYIR] --> @die
+      [Evet] En yüksek puanlı galibiyet @highest-score-wins --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @die

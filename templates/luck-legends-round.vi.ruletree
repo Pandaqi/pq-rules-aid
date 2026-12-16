@@ -1,0 +1,30 @@
+---
+title: The Luck Legends
+start: roll
+theme: pandaqi
+direction: down
+slug: luck-legends-round
+players: 2-8
+time: 30
+complexity: light
+tags: xúc xắc, pandaqi, chiến thuật
+source: "https://pandaqi.com/the-luck-legends/"
+cover: "https://pandaqi.com/the-luck-legends/assets/the-luck-legends-header.webp"
+---
+
+Lấy lá bài trên cùng của bộ bài chết của riêng bạn @roll
+  Hãy xem nó một cách bí mật hoặc tiết lộ nó nếu trò chơi nói như vậy @result
+    Giải quyết kết quả cho trò chơi của bạn @resolve
+      [Nhà vô địch cơ hội] Hãy làm trống bàn tay của bạn trước @empty-your-hand-first --> @check
+      [Một cái chết nhỏ màu trắng] Giữ nhiều thẻ nhất khi có người hết @hold-the-most-cards-when-someone --> @check
+      [Sư tử may mắn] Đạt 10 điểm @reach-10-points --> @check
+      [Ném hổ] Hầu hết các thẻ khi ai đó giảm xuống dưới 2 @most-cards-when-someone-drops-be --> @check
+      [Sự điên rồ & vận may] Nhiều sức khỏe nhất khi mọi bàn tay đều trống rỗng @most-health-when-every-hand-is-e --> @check
+      [Hợp đồng hỗn loạn] Đạt 6 hợp đồng @reach-6-contracts --> @check
+      [sự lừa dối] Hầu hết các thẻ khi ai đó giảm xuống 3 @most-cards-when-someone-is-down --> @check
+  Kiểm tra phần kết thúc @check
+    Trò chơi kết thúc? @over
+      [Đúng] Người chiến thắng trong trò chơi đó đã được quyết định @that-game-s-winner-is-decided --> @stop
+      [KHÔNG] Người chơi tiếp theo sẽ đến lượt của họ @the-next-player-takes-their-turn --> @roll
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @roll

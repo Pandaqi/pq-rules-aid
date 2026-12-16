@@ -1,0 +1,33 @@
+---
+title: Slippery Slopes
+start: word
+theme: pandaqi
+direction: down
+slug: slippery-slopes-turn
+players: 2-10
+time: 20
+complexity: light
+tags: 추측, pandaqi, 파티
+source: "https://pandaqi.com/slippery-slopes/"
+cover: "https://pandaqi.com/slippery-slopes/assets/slippery-slopes-header.webp"
+---
+
+비밀 단어를 그려보세요 @word
+  하나 이상의 슬라이더를 교체하십시오. 전부는 아닙니다. @sliders
+    옆쪽 카드로 단어의 순위를 표시하세요. @mark
+      타이머 시작 @timer --> @show
+  슬라이더로만 통신 @show
+    누구나 추측하거나 질문할 수 있습니다. @guess
+      옳은? @correct
+        [예] 5점 획득 @score-5-points --> @end
+        [아니요] 타이머가 끝날 때까지 계속 추측하세요 @keep-guessing-until-the-timer-en --> @guess
+  턴을 종료한다 @end
+    추측이 맞나요? @scored
+      [예] 5점 획득 @score-5-points-2 --> @next
+      [아니요] 0점 획득 @score-0-points --> @next
+  다음 턴 @next
+    10라운드 진행됐나요? @score
+      [예] 테이블의 포인트 추가 @add-the-table-s-points --> @stop
+      [아니요] 다음 플레이어가 단어를 그립니다. @the-next-player-draws-a-word --> @word
+  게임 종료 @stop
+    [새로운 게임] --> @word

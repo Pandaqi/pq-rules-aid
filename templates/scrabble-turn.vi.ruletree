@@ -1,0 +1,34 @@
+---
+title: Scrabble
+start: play
+theme: pandaqi
+direction: down
+slug: scrabble-turn
+players: 2-4
+time: 60
+complexity: medium
+tags: từ, gia đình
+source: "https://en.wikipedia.org/wiki/Scrabble"
+cover: "https://cf.geekdo-images.com/mVmmntn2oQd0PfFrWBvwIQ__itemrep@2x/img/vcGsi6l6XMyjIGctlmK9TVd6pQQ=/fit-in/492x600/filters:strip_icc()/pic404651.jpg"
+---
+
+Chơi một từ từ giá của bạn @play
+  Nó phải kết nối với một từ trên bảng @connect
+    Người chơi khác có thách thức nó không? @challenge
+      [Đúng] Kiểm tra từ điển @check-the-dictionary --> @check
+      [KHÔNG] Cho điểm từ @score-the-word --> @score
+  Kiểm tra từ điển @check
+    Nó có hợp lệ không? @valid
+      [Đúng] Người thách đấu thua một lượt @the-challenger-loses-a-turn --> @score
+      [KHÔNG] Bạn thua một lượt và lấy lại quân cờ @you-lose-a-turn-and-take-back-th --> @end
+  Cho điểm từ @score
+    Thêm các giá trị chữ cái và hình vuông cao cấp @points
+      Sử dụng tất cả bảy gạch? Thêm 50 @use-all-seven-tiles-add-50 --> @end
+  Kết thúc lượt của bạn @end
+    Rút lại bảy ô @draw
+      Túi rỗng và một người chơi đã sử dụng từng viên gạch? @bag
+        [Đúng] Trò chơi kết thúc @the-game-ends --> @final
+        [KHÔNG] Người chơi tiếp theo chơi @the-next-player-plays --> @play
+  Điểm chung cuộc @final
+    Trừ số gạch còn lại trong tay @win
+      Điểm cao nhất sẽ thắng @highest-score-wins --> @win

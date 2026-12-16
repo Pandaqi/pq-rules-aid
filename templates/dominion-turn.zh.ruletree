@@ -1,0 +1,29 @@
+---
+title: Dominion
+start: turn
+theme: pandaqi
+direction: right
+slug: dominion-turn
+players: 2-4
+time: 30
+complexity: medium
+tags: 牌组构筑, 卡牌, 引擎
+source: "https://www.riograndegames.com/games/dominion/"
+cover: "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__itemrep@2x/img/6pTUe8e0xuNPTFgNMYabr7zg4ks=/fit-in/492x600/filters:strip_icc()/pic394356.jpg"
+---
+
+这个回合你想做什么？ @turn {kind: decision}
+  行动阶段 @actions {note: 你从一个动作开始。卡可以给你更多。}
+    打一张行动卡 @action
+      [更多的] 执行另一个动作 @play-another-action --> @action
+      [完毕] 进入购买阶段 @go-to-the-buy-phase --> @buy
+购买阶段 @buy
+  打出你的宝藏卡 @coins
+    数一下你的硬币 @money
+      买一张卡 @pick
+        [买] 付出代价并丢弃它 @pay-its-cost-and-discard-it --> @cleanup
+        [跳过] 保留你的硬币 @keep-your-coins --> @cleanup
+清理 @cleanup
+  弃掉你的手牌并抽出五张 @discard-your-hand-and-draw-five --> @end
+结束你的回合 @end
+  [下一位玩家] --> @turn

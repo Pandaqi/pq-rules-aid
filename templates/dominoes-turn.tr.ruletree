@@ -1,0 +1,30 @@
+---
+title: Dominoes
+start: play
+theme: pandaqi
+direction: down
+slug: dominoes-turn
+players: 2-4
+time: 20
+complexity: light
+tags: aile, parça
+source: "https://buddy.pandaqi.com/template/dominoes/"
+cover: "https://cf.geekdo-images.com/7YdY99fgAanc04jyhqQ66w__itemrep/img/7We10bb8ryNMZC7aMXfnCjgRiW8=/fit-in/246x300/filters:strip_icc()/pic90585.jpg"
+---
+
+Eşleşen bir döşemeyi oynat @play
+  Bir döşeme açık uçla eşleşiyor mu? @match
+    [Evet] O uca yerleştirin @place-it-on-that-end --> @end
+    [HAYIR] Mezarlıktan çizim yapın @draw-from-the-boneyard --> @draw
+  Bir döşeme çiz @draw
+    Eşleşiyor mu? @drawn
+      [Evet] Oynat @play-it --> @end
+      [HAYIR] Mezarlık boşsa tekrar beraberlik yapın veya pas verin @draw-again-or-pass-if-the-boneya --> @draw
+  Sıranı sonlandır @end
+    Eliniz boş mu? @empty
+      [Evet] Turu kazandın @you-win-the-round --> @stop
+      [HAYIR] Bir sonraki oyuncu oynuyor @the-next-player-plays --> @play
+    Oyun engellendi mi? @blocked
+      [Evet] En düşük pip sayısı kazanır @lowest-pip-count-wins --> @stop
+  Oyun bitti @stop
+    [Yeni tur] --> @play

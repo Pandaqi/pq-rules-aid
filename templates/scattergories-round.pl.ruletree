@@ -1,0 +1,29 @@
+---
+title: Scattergories
+start: letter
+theme: pandaqi
+direction: down
+slug: scattergories-round
+players: 2-6
+time: 30
+complexity: light
+tags: słowa, timer, imprezowa
+source: "https://www.hasbro.com/en-us/product/scattergories"
+cover: "https://cf.geekdo-images.com/eIL4hvMb7ZPgizc7BZOh-g__itemrep@2x/img/2IzmpOzkQM5CfUrAu5-cDcAZ_vQ=/fit-in/492x600/filters:strip_icc()/pic4994410.jpg"
+---
+
+Rzuć kostką z literą @letter
+  Uruchom minutnik @timer
+    Wpisz jedną odpowiedź w każdej kategorii @write
+      Każda odpowiedź musi zaczynać się od litery @rule
+        Zatrzymaj się, gdy skończy się czas @stop-when-the-timer-ends --> @compare
+  Porównaj listy @compare
+    Skreśl odpowiedzi pasujące do innego gracza @duplicate
+      [Duplikat] Nie ma sensu taka odpowiedź @no-point-for-that-answer --> @score
+      [Unikalny] Jeden punkt, jeśli odpowiedź zostanie zaakceptowana @one-point-if-the-answer-is-accep --> @score
+  Punktuj rundę @score
+    Jeden punkt za unikalną odpowiedź @points
+      Rozegraj trzy rundy z tymi samymi kategoriami @play-three-rounds-with-the-same --> @end
+  Koniec gry @end
+    Najwyższe łączne wygrane @win
+      [Nowa gra] --> @letter

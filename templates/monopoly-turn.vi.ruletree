@@ -1,0 +1,37 @@
+---
+title: Monopoly
+start: roll
+theme: pandaqi
+direction: down
+slug: monopoly-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: bàn cờ, xúc xắc, gia đình
+source: "https://www.hasbro.com/en-us/product/monopoly"
+cover: "https://cf.geekdo-images.com/9nGoBZ0MRbi6rdH47sj2Qg__itemrep@2x/img/Zz16xaNMWZagI4qS2JrJmCTVsow=/fit-in/492x600/filters:strip_icc()/pic5786795.jpg"
+---
+
+Đổ xúc xắc @roll
+  Di chuyển nhiều không gian @move
+    Không gian nào? @space
+      [Tài sản] Mua nó hoặc để nó để bán đấu giá @buy-it-or-leave-it-for-auction --> @end
+      [Thuê] Trả tiền cho chủ sở hữu @pay-the-owner --> @pay
+      [Thuế] Trả tiền ngân hàng @pay-the-bank --> @pay
+      [Thẻ] Rút thăm cơ hội hoặc rương cộng đồng @draw-chance-or-community-chest --> @card
+      [đi tù] Di chuyển tới đó và kết thúc lượt đi @move-there-and-end-the-turn --> @end
+  Giải quyết thẻ @card
+    Theo dõi nội dung thẻ @follow
+      Kết thúc lượt @end-the-turn --> @end
+  Trả những gì bạn nợ @pay
+    Bạn có thể trả tiền được không? @afford
+      [Đúng] --> @end
+      [KHÔNG] --> @bankrupt
+  Kết thúc lượt của bạn @end
+    Nhân đôi? @doubles {note: Ba lần đánh đôi liên tiếp sẽ đưa bạn vào tù.}
+      [Đúng] Cuộn và di chuyển một lần nữa @roll-and-move-again --> @roll
+      [KHÔNG] Người chơi tiếp theo lăn @the-next-player-rolls --> @roll
+  phá sản @bankrupt
+    Bạn đã ra ngoài; tài sản của bạn đi đến ngân hàng hoặc chủ nợ @you-are-out-your-property-goes-t --> @stop
+  Người chơi cuối cùng đứng @stop
+    [Trò chơi mới] --> @roll

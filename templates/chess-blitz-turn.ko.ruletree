@@ -1,0 +1,26 @@
+---
+title: Chess
+start: move
+theme: pandaqi
+direction: down
+slug: chess-blitz-turn
+players: 2
+time: 10-60
+complexity: heavy
+tags: 보드, 결투
+source: "https://www.fide.com/"
+cover: "https://cf.geekdo-images.com/0_RWFMNapgr5yCrdhvGi_Q__itemrep@2x/img/dF65ixtsL8DCBab1acUS71fBauo=/fit-in/492x600/filters:strip_icc()/pic8785991.jpg"
+---
+
+합법적인 조치를 취하세요 @move
+  조각을 이동 @piece
+    수표를 주나요? @check
+      [예] 상대는 체크에 답해야 한다 @the-opponent-must-answer-the-che --> @answer
+      [아니요] 상대가 움직인다 @the-opponent-moves --> @move
+  왕이 점검 중이다 @answer
+    왕을 움직이고, 공격자를 막거나 포획하세요 @out
+      합법적인 움직임은 없나요? @mate
+        [예] 체크메이트가 게임을 종료합니다. @checkmate-ends-the-game --> @end
+        [아니요] 상대가 움직인다 @the-opponent-moves-2 --> @move
+  게임 종료 @end {note: 교착상태, 반복 또는 합의는 무승부입니다.}
+    [새로운 게임] --> @move

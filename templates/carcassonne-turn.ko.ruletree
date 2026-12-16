@@ -1,0 +1,25 @@
+---
+title: Carcassonne
+start: draw
+theme: pandaqi
+direction: down
+slug: carcassonne-turn
+players: 2-5
+time: 45
+complexity: light
+tags: 타일, 배치, 도로
+source: "https://www.zmangames.com/en/games/carcassonne/"
+cover: "https://cf.geekdo-images.com/peUgu3A20LRmAXAMyDQfpQ__itemrep@2x/img/5X0usMdIui2cFTdbDSTBfCqNZr8=/fit-in/492x600/filters:strip_icc()/pic8621446.jpg"
+---
+
+타일 ​​그리기 @draw
+  모든 모서리가 일치하도록 배치하세요. @place {note: 배치할 수 없으면 버리고 다른 것을 뽑습니다.}
+    미플을 배치하시겠습니까? @meeple
+      [예] 도로, 도시, 회랑 또는 농장을 차지하세요 @claim-a-road-city-cloister-or-fa --> @score
+      [아니요] 미플을 공급품에 남겨두세요 @leave-the-meeple-in-the-supply --> @score
+  완성된 기능 점수 매기기 @score
+    기능을 완료하셨나요? @complete
+      [예] 점수를 매기고 미플을 되찾으세요. @score-it-and-take-the-meeple-bac --> @end
+      [아니요] 미플을 제자리에 유지하세요 @keep-the-meeple-in-place --> @end
+  차례를 종료하세요 @end
+    [다음 플레이어] --> @draw

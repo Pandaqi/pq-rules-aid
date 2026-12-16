@@ -1,0 +1,30 @@
+---
+title: D&D 5e
+start: turn
+theme: pandaqi
+direction: down
+slug: dnd-5e-combat-turn
+players: 3-7
+time: 60
+complexity: heavy
+tags: chiến đấu, nhập vai
+source: "https://dnd.wizards.com/"
+---
+
+Lượt của bạn bắt đầu @turn {note: Một sinh vật ở 0 điểm trúng đòn sẽ thực hiện cú ném cứu mạng: ba lần thành công hoặc thất bại.}
+  Di chuyển theo tốc độ của bạn @move
+    Thực hiện một hành động @action
+      [Tấn công] Lăn để đánh @roll-to-hit --> @attack
+      [Truyền một câu thần chú] Giải quyết câu thần chú @resolve-the-spell --> @spell
+      [Lao, Rút lui, Ẩn nấp, Trợ giúp hoặc Sẵn sàng] Sử dụng hành động @use-the-action --> @bonus
+  Tấn công @attack
+    Đánh bại lớp áo giáp của mục tiêu? @hit
+      [Đúng] Thiệt hại cuộn @roll-damage --> @bonus
+      [KHÔNG] Cuộc tấn công trượt @the-attack-misses --> @bonus
+  Truyền một câu thần chú @spell
+    Câu thần chú có yêu cầu cứu không? @save
+      [Đúng] Mục tiêu được cứu một nửa hoặc không có tác dụng @the-target-saves-for-half-or-no --> @bonus
+      [KHÔNG] Giải quyết toàn bộ hiệu ứng @resolve-the-full-effect --> @bonus
+  Thực hiện một hành động thưởng, nếu bạn có @bonus
+    Kết thúc lượt của bạn @end
+      [Sáng kiến ​​tiếp theo] --> @turn

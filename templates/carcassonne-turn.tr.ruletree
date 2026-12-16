@@ -1,0 +1,25 @@
+---
+title: Carcassonne
+start: draw
+theme: pandaqi
+direction: down
+slug: carcassonne-turn
+players: 2-5
+time: 45
+complexity: light
+tags: parçalar, yerleştirme, yollar
+source: "https://www.zmangames.com/en/games/carcassonne/"
+cover: "https://cf.geekdo-images.com/peUgu3A20LRmAXAMyDQfpQ__itemrep@2x/img/5X0usMdIui2cFTdbDSTBfCqNZr8=/fit-in/492x600/filters:strip_icc()/pic8621446.jpg"
+---
+
+Bir döşeme çiz @draw
+  Her kenar eşleşecek şekilde yerleştirin @place {note: Yerleştirilemiyorsa atın ve yenisini çizin.}
+    Bir kişi yerleştirelim mi? @meeple
+      [Evet] Bir yolu, şehri, manastırı veya çiftliği talep edin @claim-a-road-city-cloister-or-fa --> @score
+      [HAYIR] Meeple'ı tedarikte bırakın @leave-the-meeple-in-the-supply --> @score
+  Tamamlanan özellikleri puanlayın @score
+    Bir özelliği tamamladınız mı? @complete
+      [Evet] Puanlayın ve insanları geri alın @score-it-and-take-the-meeple-bac --> @end
+      [HAYIR] Meeple'ı yerinde tutun @keep-the-meeple-in-place --> @end
+  Sıranı sonlandır @end
+    [Sonraki oyuncu] --> @draw

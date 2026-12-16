@@ -1,0 +1,36 @@
+---
+title: Death by Digits
+start: action
+theme: pandaqi
+direction: down
+slug: death-by-digits-turn
+players: 2-6
+time: 30
+complexity: light
+tags: kartu, deduksi, pandaqi
+source: "https://pandaqi.com/death-by-digits/"
+cover: "https://pandaqi.com/death-by-digits/assets/death-by-digits-header.webp"
+---
+
+Pilih satu tindakan @action
+  [Tebakan] Sebutkan kartu tertinggi atau terendah pemain @name-a-player-s-highest-or-lowes --> @guess
+  [kombo] Mainkan satu, dua atau tiga kartu ke Bukti @play-one-two-or-three-cards-to-t --> @combo
+  Tebak kartu @guess
+    Benar? @right
+      [Ya] Ambil kartunya @take-the-card --> @end
+      [TIDAK] Tidak ada yang terjadi @nothing-happens --> @end
+  Mainkan kombo @combo
+    Apa yang kamu mainkan? @kind
+      [Satu kartu] Curi 3 kartu acak, kecuali ada yang memanggil Stop @steal-3-random-cards-unless-some --> @end
+      [Dua kartu] Tambahkan atau kurangi Bilangan Tengah dan ambil 2 dari Buktinya @add-or-subtract-to-the-midnumber --> @end
+      [Tiga jenis] Lihatlah satu kartu Pembunuhan @look-at-one-murder-card --> @end
+  Akhiri giliran Anda @end
+    Sebutkan tiga nomor Pembunuhan? @optional
+      [Ya] Ucapkan dengan lantang @say-them-out-loud --> @solve
+      [TIDAK] Pemain berikutnya bertindak @the-next-player-acts --> @action
+  Sebutkan Pembunuhan itu @solve
+    Benar? @correct
+      [Ya] Anda menang sekaligus @you-win-at-once --> @stop
+      [TIDAK] Anda keluar dari permainan @you-are-out-of-the-game --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @action

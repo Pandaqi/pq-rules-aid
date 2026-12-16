@@ -1,0 +1,38 @@
+---
+title: Hearts
+start: pass
+theme: pandaqi
+direction: down
+slug: hearts-turn
+players: 3-6
+time: 45
+complexity: light
+tags: kartu, trik kartu
+source: "https://buddy.pandaqi.com/template/hearts/"
+cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFYIstcz18R4hI2eVVQI9Vk=/fit-in/246x300/filters:strip_icc()/pic1393547.jpg"
+---
+
+Berikan tiga kartu @pass
+  Pemain dengan dua klub memimpin @lead
+    Ikutilah jika Anda bisa @follow
+      [Ya] Mainkan klub @play-a-club --> @trick
+      [TIDAK] Mainkan kartu apa pun @play-any-card --> @trick
+    Triknya berakhir @trick
+      Kartu tertinggi dari jenis yang dipimpin menang @win
+        Trik terakhir? @last
+          [TIDAK] --> @broken
+          [Ya] Hitung putarannya @count-the-round --> @points
+        Hati telah hancur? @broken
+          [Ya] Hati dan ratu sekop mungkin dipimpin @hearts-and-the-queen-of-spades-m --> @lead
+          [TIDAK] Pimpin kartu yang bukan hati @lead-a-card-that-is-not-a-heart --> @lead
+  Hitung putarannya @points
+    Setiap hati mendapat skor 1, ratu sekop 13 @score
+      Menembak bulan? @moon
+        [Ya] Anda mendapat skor 0, yang lainnya 26 @you-score-0-everyone-else-26 --> @next
+        [TIDAK] Tambahkan poin kartu Anda @add-your-cards-points --> @next
+  Berbalik @next
+    Seseorang mencapai 100? @end
+      [Ya] Skor terendah menang @lowest-score-wins --> @stop
+      [TIDAK] Hadapi babak baru @deal-a-new-round --> @pass
+  Permainan selesai @stop
+    [Permainan baru] --> @pass

@@ -1,0 +1,30 @@
+---
+title: D&D 5e
+start: turn
+theme: pandaqi
+direction: down
+slug: dnd-5e-combat-turn
+players: 3-7
+time: 60
+complexity: heavy
+tags: tempur, rpg
+source: "https://dnd.wizards.com/"
+---
+
+Giliran Anda dimulai @turn {note: Makhluk dengan titik pukulan 0 melakukan lemparan penyelamat maut: tiga berhasil atau gagal.}
+  Naikkan kecepatan Anda @move
+    Ambil satu tindakan @action
+      [Menyerang] Berguling untuk memukul @roll-to-hit --> @attack
+      [Ucapkan mantra] Selesaikan mantranya @resolve-the-spell --> @spell
+      [Dash, Disengage, Sembunyikan, Bantuan atau Siap] Gunakan aksinya @use-the-action --> @bonus
+  Menyerang @attack
+    Kalahkan kelas armor target? @hit
+      [Ya] Kerusakan gulungan @roll-damage --> @bonus
+      [TIDAK] Serangannya meleset @the-attack-misses --> @bonus
+  Ucapkan mantra @spell
+    Apakah mantranya memerlukan penyelamatan? @save
+      [Ya] Targetnya menghemat setengah atau tanpa efek @the-target-saves-for-half-or-no --> @bonus
+      [TIDAK] Atasi efek penuhnya @resolve-the-full-effect --> @bonus
+  Ambil tindakan bonus, jika ada @bonus
+    Akhiri giliran Anda @end
+      [Inisiatif berikutnya] --> @turn

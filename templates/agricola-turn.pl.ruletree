@@ -1,0 +1,37 @@
+---
+title: Agricola
+start: place
+theme: pandaqi
+direction: down
+slug: agricola-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: plansza, gospodarstwo, strategia
+source: "https://boardgamegeek.com/boardgame/31260/agricola"
+cover: "https://cf.geekdo-images.com/3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLllK6HGLr406rykMMFimUQ=/fit-in/246x300/filters:strip_icc()/pic1899157.jpg"
+---
+
+Umieść członka rodziny na pustym polu akcji @place
+  Podejmij jego działanie @action
+    [Zebrać] Drewno, glina, trzcina, kamień lub żywność @wood-clay-reed-stone-or-food --> @again
+    [Zbudować] Pokoje, ogrodzenia lub ulepszenia @rooms-fences-or-improvements --> @again
+    [Orać lub siać] Przygotuj pola i zboże @prepare-fields-and-grain --> @again
+    [Rodzina lub zwierzęta] Powiększ rodzinę lub zabierz zwierzęta @grow-your-family-or-take-animals --> @again
+  Więcej członków rodziny do umieszczenia? @again
+    [Tak] Następny gracz umieszcza robotnika @the-next-player-places-a-worker --> @place
+    [NIE] Zbiór @harvest-2 --> @harvest
+  Zbiór @harvest
+    Zbierz plony, a następnie nakarm swoją rodzinę @feed
+      Zapłać 2 karmy na osobę dorosłą i 1 na noworodka @enough
+        [Wystarczająco] Żadnej karty żebraczej @no-begging-card --> @breed
+        [Nie wystarczy] Weź kartę żebraczą, minus 3 punkty @take-a-begging-card-minus-3-poin --> @breed
+  Hoduj zwierzęta @breed
+    Każda para tego samego zwierzęcia daje jedno młode @young
+      Odkryj karty akcji następnej rundy @reveal-the-next-round-s-action-c --> @round
+  Następna runda @round
+    Rozegrano czternaście rund? @over
+      [NIE] --> @place
+      [Tak] Oceniaj pola, pastwiska, zwierzęta, rodzinę i ulepszenia @score-fields-pastures-animals-fa --> @score
+  Najwyższy wynik wygrywa @score
+    [Nowa gra] --> @place

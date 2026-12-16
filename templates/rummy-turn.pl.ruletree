@@ -1,0 +1,30 @@
+---
+title: Rummy
+start: draw
+theme: pandaqi
+direction: down
+slug: rummy-turn
+players: 2-6
+time: 40
+complexity: light
+tags: karty, rodzinna
+source: "https://buddy.pandaqi.com/template/rummy/"
+cover: "https://cf.geekdo-images.com/0dNnQyrYWHp5U4yaHUh-1w__itemrep@2x/img/fqt8td1cIYESajNvYYy1dXQRC54=/fit-in/492x600/filters:strip_icc()/pic1287045.jpg"
+---
+
+Narysuj kartę @draw
+  [Pokład] Pobieraj z zapasów @draw-from-the-stock --> @meld
+  [Wyrzucać] Weź górną odrzuconą kartę @take-the-top-discard --> @meld
+  Możesz łączyć lub odrzucać karty @meld
+    Zestaw to trzy lub cztery sztuki tej samej rangi @set
+    Run to trzy lub więcej w jednym kolorze @run
+      Zrezygnuj z istniejącego połączenia, jeśli pasuje @lay-off-on-an-existing-meld-if-i --> @discard
+  Odrzuć jedną kartę @discard
+    Ręka pusta? @empty
+      [Tak] Wygrywasz rundę @you-win-the-round --> @score
+      [NIE] Następny gracz losuje @the-next-player-draws --> @draw
+  Punktuj rundę @score
+    Każdy dodaje wartość swojego posuszu @points
+      Pierwszy gracz, który zdobędzie 100 punktów, przegrywa @the-first-player-to-100-points-l --> @over
+  Koniec gry @over
+    [Nowa gra] --> @draw

@@ -1,0 +1,35 @@
+---
+title: Jaipur
+start: action
+theme: pandaqi
+direction: down
+slug: jaipur-turn
+players: 2
+time: 30
+complexity: light
+tags: kart, ticaret
+source: "https://boardgamegeek.com/boardgame/54043/jaipur"
+cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegca8Y6LO7RuZFDYzRx89KjE6o=/fit-in/492x600/filters:strip_icc()/pic5100947.jpg"
+---
+
+Tek bir eylem gerçekleştirin @action
+  [Almak] Marketten veya desteden bir kart alın @take-one-card-from-the-market-or --> @market
+  [Satmak] Bir malın bir veya daha fazla kartını sat @sell-one-or-more-cards-of-one-go --> @sell
+  [Değişme] Kartları pazarla değiştirin @swap-cards-with-the-market --> @market
+  Bir kart al @market
+    Elinize ekleyin @hand
+      Pazar güverteden yeniden doluyor @the-market-refills-from-the-deck --> @end
+  Mal satmak @sell
+    Satış değeri daha önce kaç tane satıldığına bağlıdır @value
+      Üç veya daha fazla kart mı? @bonuscards
+        [HAYIR] --> @coins
+        [Evet] Bonus jetonu alın @take-a-bonus-token --> @coins
+    Elmas, altın ve gümüşün satılması için iki karta ihtiyacı var @minimum
+  Paraları toplamınıza ekleyin @coins
+    Sıranı sonlandır @end-your-turn --> @end
+  Sıranı sonlandır @end
+    Üç mal türü boş mu yoksa güverte boş mu? @over
+      [Evet] Develeri ve bonus jetonlarını sayın @count-the-camels-and-bonus-token --> @score
+      [HAYIR] Diğer oyuncu bir eylemde bulunur @the-other-player-takes-an-action --> @action
+  En yüksek puanlı galibiyet @score
+    [Yeni tur] --> @action

@@ -13,7 +13,7 @@
   color: var(--pq-tree-panel-ink);
   border: 1px solid var(--pq-tree-panel-border);
   border-radius: var(--pq-tree-radius);
-  box-shadow: 0 8px 32px color-mix(in srgb, var(--pq-tree-ink) 20%, transparent);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.2);
 }
 
 .pq-settings[hidden] {
@@ -171,7 +171,7 @@
 
 .pq-walk-choice:hover,
 .pq-walk-choice:focus-visible {
-  background: color-mix(in srgb, var(--pq-tree-accent) 14%, var(--pq-tree-panel-bg));
+  background: var(--pq-tree-accent-soft);
 }
 
 .pq-walk-end {

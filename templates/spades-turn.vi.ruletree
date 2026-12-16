@@ -1,0 +1,41 @@
+---
+title: Spades
+start: bid
+theme: pandaqi
+direction: down
+slug: spades-turn
+players: 4
+time: 45
+complexity: medium
+tags: thẻ bài, ăn mẹo
+source: "https://buddy.pandaqi.com/template/spades/"
+cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi1edj59TmCfYr2FZoIO-o=/fit-in/246x300/filters:strip_icc()/pic1977642.jpg"
+---
+
+Nhìn vào bàn tay của bạn và đặt giá thầu @bid
+  Đặt giá thầu ít nhất một thủ thuật @number
+    Đối tác của bạn cũng đặt giá thầu @partner
+      Giá thầu kết hợp là mục tiêu của nhóm @the-combined-bid-is-the-team-tar --> @lead
+  Dẫn đầu thủ thuật đầu tiên @lead
+    Hãy làm theo nếu bạn có thể @follow
+      [Đúng] Chơi bộ đồ đó @play-that-suit --> @play
+      [KHÔNG] Chơi bất kỳ quân bài nào, kể cả quân bài thuổng @play-any-card-including-a-spade --> @play
+  Thủ thuật kết thúc @play
+    Chiến thắng thuổng cao nhất hoặc cao nhất của bộ đồ dẫn đầu @trick
+      Thẻ còn lại? @left
+        [Đúng] Người chiến thắng dẫn đầu thủ thuật tiếp theo @the-winner-leads-the-next-trick --> @lead
+        [KHÔNG] Đếm thủ đoạn @count-the-tricks --> @score
+  Đếm thủ đoạn @score
+    Đội đã thực hiện giá thầu của mình? @made
+      [Đúng] Điểm 10 cho mỗi giá thầu, cộng với túi @score-10-per-bid-plus-bags --> @nil
+      [KHÔNG] Mất 10 mỗi giá thầu @lose-10-per-bid --> @nil
+  Kiểm tra giá thầu không @nil
+    Người trả giá không có thủ đoạn gì? @nils
+      [Đúng] Thêm 100 điểm @add-100-points --> @end
+      [KHÔNG] Trừ 100 điểm @subtract-100-points --> @end
+  Làm tròn lại @end
+    Có ai đạt tới 500 không? @over
+      [Đúng] Đội đó thắng @that-team-wins --> @stop
+      [KHÔNG] Giải quyết một vòng mới @deal-a-new-round --> @bid
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @bid

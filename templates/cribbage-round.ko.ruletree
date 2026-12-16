@@ -1,0 +1,38 @@
+---
+title: Cribbage
+start: deal
+theme: pandaqi
+direction: down
+slug: cribbage-round
+players: 2
+time: 30
+complexity: medium
+tags: 카드, 가족
+source: "https://buddy.pandaqi.com/template/cribbage/"
+cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eeteiM-fWtYmrNbEUnegCq1k8qs=/fit-in/492x600/filters:strip_icc()/pic121093.jpg"
+---
+
+각각 6장의 카드를 딜링하세요. @deal
+  각 플레이어는 침대에 두 개를 버립니다. @crib
+    스타터 카드용 덱을 잘라냅니다. @cut
+      그의 발뒤꿈치? @heels
+        [다른] --> @play
+        [잭] 딜러 점수 2 @the-dealer-scores-2 --> @play
+  페깅 라운드 플레이 @play
+    카운트를 31 이하로 유지하는 카드를 놓으십시오. @card
+      어떤 점수라도 획득하세요 @count
+        [15] 점수 2 @score-2
+        [31] 2점을 받고 재설정하세요. @score-2-and-reset
+        [쌍] 한 쌍은 2점, 3점은 6점 @score-2-for-a-pair-6-for-three
+        [달리다] 한 번에 점수를 매기세요 @score-the-run-at-once
+      두 선수 모두 카드가 부족합니까? @out
+        [예] --> @hands
+        [아니요] 다음 플레이어가 카드를 놓는다. @the-next-player-lays-a-card --> @card
+  손을 세어보세요 @hands
+    비딜러 손, 그다음 딜러 손, 그 다음 침대 @score
+      15점, 페어, 런 그리고 플러시 점수 @points
+        121에 있는 사람 있나요? @win
+          [예] --> @end
+          [아니요] 다음 거래가 시작됩니다 @the-next-deal-starts --> @deal
+  게임 종료 @end
+    [새로운 게임] --> @deal

@@ -1,0 +1,32 @@
+---
+title: Fiddlefoo
+start: card
+theme: pandaqi
+direction: down
+slug: fiddlefoo-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: kartu, keluarga, pandaqi
+source: "https://pandaqi.com/fiddlefoo/"
+cover: "https://pandaqi.com/fiddlefoo/assets/fiddlefoo-header.webp"
+---
+
+Tambahkan satu kartu ke peta @card
+  Itu harus terhubung ke kartu lain @connect
+    Bagikan satu baris dengan kartu yang warnanya? @row
+      [Ya] Itu tidak boleh berada di sebelah warna itu @it-must-not-sit-next-to-that-col --> @pair
+      [TIDAK] Coba kartu atau tempat lain @try-another-card-or-place --> @card
+  Pasangan baru ini menetapkan rentang dan perbedaan nada @pair
+    Semua orang mungkin memberi Anda kartu @give
+      Kartu dengan warna tersebut di dalam rentang @a-card-of-that-colour-inside-the
+      Atau kartu dengan perbedaan nada itu @or-a-card-with-that-note-differe
+        Kartu-kartu itu masuk ke tangan Anda @the-cards-go-into-your-hand --> @end
+  Akhiri giliran Anda @end
+    Tanganmu kosong? @win
+      [Ya] Permainan berakhir dan Anda menang @the-game-ends-and-you-win --> @score
+      [TIDAK] Pemain berikutnya menambahkan kartu @the-next-player-adds-a-card --> @card
+  Hitung not musik yang tersisa @score
+    Catatan paling sedikit menang dalam beberapa pertandingan @fewest-notes-wins-over-several-g --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @card

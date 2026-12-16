@@ -1,0 +1,43 @@
+---
+title: Chiptales
+start: choose
+theme: pandaqi
+direction: down
+slug: chiptales-round
+players: 2-9
+time: 30
+complexity: medium
+tags: ベット, カード, pandaqi
+source: "https://pandaqi.com/chiptales/"
+---
+
+ゲームを選択してください @choose
+  [雀の六] カードの絵柄を入札する @bid-on-a-card-pattern --> @sparrows
+  [ノーブルフラッド] 契約を選択してマップを作成する @pick-contracts-and-build-the-map --> @flood
+  [ピーテンポーカー] スーツか数字に賭ける @bet-on-a-suit-or-a-number --> @pieten
+  雀の六 @sparrows
+    カードが到着次第受け取ります @arrive
+      最終パターンに入札する @bid
+        ちょうど？ @exact {kind: decision}
+          [はい] パターン値を入札額で割ったものをスコア化します @score-the-pattern-value-divided --> @check
+          [いいえ] 10点を失う @lose-10-points --> @check
+  ノーブルフラッド @flood
+    契約を選択してください @contract
+      最大5×5までの共有マップを構築 @build
+        契約は成立しましたか？ @met {kind: decision}
+          [はい] スコアプラス @score-plus --> @check
+          [いいえ] スコアマイナス @score-minus --> @check
+  ピーテンポーカー @pieten
+    同じスーツまたは同じ数字に賭ける @bet
+      明らかにして比較する @reveal
+        最も優れたハンドがポットを獲得します @the-best-hand-takes-the-pot --> @check
+  終わりを確認してください @check
+    [雀の六] 500ポイントに到達しましたか？ @n-500-points-reached {kind: decision}
+      --> @end
+    [ノーブルフラッド] 契約デッキが空ですか？ @contract-deck-empty {kind: decision}
+      --> @end
+    [ピーテンポーカー] 十分なカードを配ることができませんか? @cannot-deal-enough-cards --> @end
+    [いいえ] 別のラウンドをプレイする @play-another-round --> @choose
+  ゲームオーバー @end
+    最高の合計勝利数 @stop
+      [新しいゲーム] --> @choose

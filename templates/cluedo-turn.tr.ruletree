@@ -1,0 +1,32 @@
+---
+title: Cluedo
+start: roll
+theme: pandaqi
+direction: down
+slug: cluedo-turn
+players: 2-6
+time: 45
+complexity: light
+tags: tahta, çıkarım, aile
+source: "https://www.hasbro.com/en-us/product/clue"
+cover: "https://cf.geekdo-images.com/wNcbhLJGGjakYjjm1gV_kQ__itemrep@2x/img/3q2noy-bZN1m8iuIVDcTdLGGlXM=/fit-in/492x600/filters:strip_icc()/pic7563466.png"
+---
+
+Yuvarla ve hareket ettir @roll
+  Bir odaya mı gireceksiniz? @room
+    [Evet] O odada bir öneride bulunun @make-a-suggestion-in-that-room --> @suggest
+    [HAYIR] Sıranı sonlandır @end-your-turn --> @end
+  Bir öneride bulunun @suggest
+    Bu odadaki şüphelinin ve silahın adını verin @name
+      Her oyuncuya sırayla sorun @ask
+        Bir kart gösterebilen ilk oyuncu bir kart gösterir @show
+          Bu kartı sayfanıza işaretleyin @mark-that-card-on-your-sheet --> @end
+  Ya da suçlamada bulunun @accuse {note: Hareket etmek yerine suçlayabilirsiniz. Asılsız bir suçlama oyununuzu sona erdirir.}
+    Gerçek şüphelinin, silahın ve odanın adını verin @truth
+      Doğru? @correct
+        [Evet] Sen kazandın @you-win --> @stop
+        [HAYIR] Oyunun dışındasın @you-are-out-of-the-game --> @stop
+  Sıranı sonlandır @end
+    [Sonraki oyuncu] --> @roll
+  Oyun bitti @stop
+    [Yeni oyun] --> @roll

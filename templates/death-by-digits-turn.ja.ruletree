@@ -1,0 +1,36 @@
+---
+title: Death by Digits
+start: action
+theme: pandaqi
+direction: down
+slug: death-by-digits-turn
+players: 2-6
+time: 30
+complexity: light
+tags: カード, 推理, pandaqi
+source: "https://pandaqi.com/death-by-digits/"
+cover: "https://pandaqi.com/death-by-digits/assets/death-by-digits-header.webp"
+---
+
+アクションを 1 つ選択してください @action
+  [推測] プレイヤーの最高または最低のカードに名前を付けます @name-a-player-s-highest-or-lowes --> @guess
+  [コンボ] 証拠を得るために 1 枚、2 枚、または 3 枚のカードをプレイします @play-one-two-or-three-cards-to-t --> @combo
+  カードを推測する @guess
+    右？ @right {kind: decision}
+      [はい] カードを取ります @take-the-card --> @end
+      [いいえ] 何も起こらない @nothing-happens --> @end
+  コンボをプレイする @combo
+    何をして遊びましたか？ @kind {kind: decision}
+      [カード1枚] 誰かがストップを呼ばない限り、ランダムなカードを 3 枚盗む @steal-3-random-cards-unless-some --> @end
+      [カード2枚] ミッドナンバーに加算または減算し、証拠から 2 を取り出します。 @add-or-subtract-to-the-midnumber --> @end
+      [スリー・オブ・アカインド] 殺人カードを 1 枚見てください @look-at-one-murder-card --> @end
+  ターンを終了する @end
+    3 つの殺人番号に名前を付けますか? @optional
+      [はい] 大声で言ってください @say-them-out-loud --> @solve
+      [いいえ] 次のプレイヤーが行動します @the-next-player-acts --> @action
+  殺人事件に名前を付けてください @solve
+    正しい？ @correct {kind: decision}
+      [はい] 一気に勝ちますよ @you-win-at-once --> @stop
+      [いいえ] あなたはゲームから外れました @you-are-out-of-the-game --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @action

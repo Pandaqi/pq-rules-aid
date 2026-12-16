@@ -1,0 +1,29 @@
+---
+title: Spyfall
+start: question
+theme: pandaqi
+direction: down
+slug: spyfall-round
+players: 3-8
+time: 20
+complexity: light
+tags: パーティー, 推理, ブラフ
+source: "https://boardgamegeek.com/boardgame/166384/spyfall"
+cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnXRv8NnxohDUCpKAT26avDMCg=/fit-in/492x600/filters:strip_icc()/pic2453926.jpg"
+---
+
+プレイヤーの 1 人にその場所について質問する @question
+  彼らはまるで知っているかのように答える @answer
+    場所の名前を出さないでください @rule
+      次のプレイヤーが質問します @the-next-player-asks-a-question --> @question
+  誰でもいつでも投票できます @vote
+    テーブルは 1 人のプレイヤーを指します @point
+      あのプレイヤーはスパイですか？ @caught {kind: decision}
+        [はい] スパイはその場所を1つ推測する @the-spy-gets-one-guess-at-the-lo --> @guess
+        [いいえ] スパイが勝つ @the-spy-wins --> @stop
+  スパイは場所を推測する @guess
+    正しい？ @correct {kind: decision}
+      [はい] スパイが勝つ @the-spy-wins-2 --> @stop
+      [いいえ] 他の人が勝ちます @the-others-win --> @stop
+  ラウンドオーバー @stop
+    [新しいラウンド] --> @question

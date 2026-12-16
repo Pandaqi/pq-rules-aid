@@ -1,0 +1,30 @@
+---
+title: Rummy
+start: draw
+theme: pandaqi
+direction: down
+slug: rummy-turn
+players: 2-6
+time: 40
+complexity: light
+tags: 卡牌, 家庭
+source: "https://buddy.pandaqi.com/template/rummy/"
+cover: "https://cf.geekdo-images.com/0dNnQyrYWHp5U4yaHUh-1w__itemrep@2x/img/fqt8td1cIYESajNvYYy1dXQRC54=/fit-in/492x600/filters:strip_icc()/pic1287045.jpg"
+---
+
+画一张卡 @draw
+  [甲板] 从库存中提取 @draw-from-the-stock --> @meld
+  [丢弃] 取最上面的弃牌 @take-the-top-discard --> @meld
+  您可以合并或放弃卡片 @meld
+    一套是三个或四个一个等级 @set
+    一套花色中包含三件或三件以上 @run
+      如果现有的合并合适，则停止使用 @lay-off-on-an-existing-meld-if-i --> @discard
+  丢弃一张卡 @discard
+    手空着？ @empty {kind: decision}
+      [是的] 你赢得了这一轮 @you-win-the-round --> @score
+      [不] 下一位玩家抽牌 @the-next-player-draws --> @draw
+  本轮得分 @score
+    每个人都增加了枯木的价值 @points
+      第一个达到 100 分的玩家失败 @the-first-player-to-100-points-l --> @over
+  游戏结束 @over
+    [新游戏] --> @draw

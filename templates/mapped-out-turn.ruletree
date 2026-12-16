@@ -10,6 +10,7 @@ time: 30
 complexity: medium
 tags: board, pandaqi, tile
 source: https://pandaqi.com/mapped-out/
+cover: "https://pandaqi.com/mapped-out/assets/mapped-out-header.webp"
 ---
 
 Play one map tile @play

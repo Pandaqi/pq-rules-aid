@@ -1,0 +1,33 @@
+---
+title: Warhammer 40,000
+start: command
+theme: pandaqi
+direction: down
+slug: warhammer-40k-turn
+players: 2
+time: 180
+complexity: heavy
+tags: savaş, strateji
+source: "https://www.warhammer.com/"
+cover: "https://cf.geekdo-images.com/NE25h_eODlU3RMeHIDB6Gg__itemrep@2x/img/oEoaskfGF3TKblrPjTMKnukpBRU=/fit-in/492x600/filters:strip_icc()/pic9680285.jpg"
+---
+
+Komut aşaması @command
+  Komuta puanları kazanın ve savaş şokunu test edin @gain
+    İsterseniz bir strateji kullanın @use-a-stratagem-if-you-like --> @move
+  Hareket aşaması @move
+    Hareket edin, ilerleyin veya geri çekilin @maneuver
+      Rezervleri veya yeniden konumlandırmayı ayarlama @set-up-reserves-or-reposition --> @shoot
+  Çekim aşaması @shoot
+    Bir birim ve ardından bir hedef seçin @target
+      Vurmak, yaralamak ve kurtarmak için yuvarlanın @roll
+        Başarısız olan her kaydetme işlemi için modelleri kaldırın @remove-models-for-each-failed-sa --> @charge
+  Şarj aşaması @charge
+    Etkileşim aralığına geçin @dice
+      İki zar atın ve hedefe ulaşın @roll-two-dice-and-reach-the-targ --> @fight
+  Dövüş aşaması @fight
+    Menzildeki modeller saldırıyor, ardından birleşiyor @strike
+      Yakın dövüş saldırılarını her iki yönde de çözün @resolve-melee-attacks-both-ways --> @end
+  Sıranı sonlandır @end
+    Görev noktalarını ve hedeflerini kontrol edin @score
+      [Sonraki oyuncu] --> @command

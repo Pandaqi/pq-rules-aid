@@ -1,0 +1,33 @@
+---
+title: Dixit
+start: teller
+theme: pandaqi
+direction: down
+slug: dixit-round
+players: 3-6
+time: 30
+complexity: light
+tags: karty, imprezowa
+source: "https://www.libellud.com/"
+cover: "https://cf.geekdo-images.com/J0PlHArkZDJ57H-brXW2Fw__itemrep@2x/img/KLwExlTzRJJWirlhiyev9WV_pXQ=/fit-in/492x600/filters:strip_icc()/pic6738336.jpg"
+---
+
+Narrator daje wskazówkę @teller
+  Powiedz słowo, frazę lub dźwięk @clue
+    Każdy inny gracz dodaje pasującą kartę @others
+      Potasuj i odkryj wszystkie karty @reveal
+        Pozostali głosują na kartę gawędziarza @vote --> @score
+  Zliczaj głosy @score
+    Karta Narratora znaleziona przez niektórych, ale nie przez wszystkich? @normal
+      [Tak] Narrator i poprawni wyborcy uzyskują wynik 3 @storyteller-and-correct-voters-s --> @bonus
+      [NIE] Wszyscy pozostali otrzymują 2, a narrator 0 @everyone-else-scores-2-and-the-s --> @bonus
+    Karta gracza wygrywa głosy? @bonus
+      [NIE] --> @next
+      [Tak] Gracz ten otrzymuje 1 punkt za każdy głos @that-player-scores-1-per-vote --> @next
+  Rozpocznij następną rundę @next
+    Nowy gawędziarz, rozdaj sześć kart @deal
+      Pokład pusty? @empty
+        [NIE] --> @teller
+        [Tak] Najwyższy wynik wygrywa @highest-score-wins --> @end
+  Koniec gry @end
+    [Nowa gra] --> @teller

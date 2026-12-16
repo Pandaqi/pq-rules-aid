@@ -1,0 +1,43 @@
+---
+title: Throneless Games
+start: game
+theme: pandaqi
+direction: down
+slug: throneless-games-round
+players: 4-10
+time: 20-30
+complexity: medium
+tags: 카드, 추리, pandaqi, 파티
+source: "https://pandaqi.com/throneless-games/"
+cover: "https://pandaqi.com/throneless-games/assets/throneless-games-header.webp"
+---
+
+게임을 선택하세요 @game
+  [킹시트] 이웃에게 카드를 나눠주고 투표하세요 @give-a-card-to-your-neighbour-th --> @kingseat
+  [소형 좌석] 출납원은 동물 한 마리를 부릅니다. @the-teller-calls-one-animal --> @smallseat
+  [퀸시트] 투표가 끝나면 Queenseat를 지켜주세요 @hold-the-queenseat-when-voting-e --> @queenseat
+  [카이저시트] 가장 많은 표를 얻은 탐색자가 승리합니다. @the-seeker-with-the-most-votes-w --> @kaizerseat
+  킹시트: 카드 1장 제공 @kingseat {note: 승리한 Prince는 일치하는 모든 충성도에 따라 점수를 얻습니다.}
+    방향은 매 라운드마다 번갈아 가며 나타납니다. @give
+      다들 몰래 투표해 @vote
+        가장 많은 표를 얻은 왕자가 승리합니다. @the-prince-with-the-most-votes-w --> @actions
+  킹시트: 액션 @actions
+    승리한 카드는 Tell로 이동합니다. @tell
+      다른 플레이어는 자신의 액션을 사용하거나 좌석과 핸드 카드를 교환합니다. @other-players-use-their-action-o --> @end
+  소형 좌석 @smallseat
+    출납원은 카드 없이 시작하여 동물 한 마리를 부릅니다. @call
+      출납원의 손에 있는 비밀 카드만 계산합니다. @count
+        가장 흔한 동물이 승리합니다 @common
+          호출된 동물이라면 출납원이 단독으로 승리합니다. @alone
+  퀸시트 @queenseat
+    아무도 투표할 수 없을 때 퀸시트에 앉는 사람이 승리합니다 @seatwin
+      승리에도 올바른 충성심이 필요합니다 @the-win-needs-the-right-loyalty --> @end
+  카이저시트 @kaizerseat
+    가장 많은 표를 얻은 탐색자가 승리하며, 일치하는 충성도도 승리합니다. @seekerwin
+      승리에도 올바른 충성심이 필요합니다 @the-win-needs-the-right-loyalt-2 --> @end
+  반올림 @end
+    손이 비어 있나요? @over
+      [예] 해당 게임의 승리 조건을 확인하세요. @check-the-win-condition-for-that --> @stop
+      [아니요] 다음 플레이어가 투표하거나 행동합니다. @the-next-player-votes-or-acts --> @vote
+  게임 종료 @stop
+    [새로운 게임] --> @game

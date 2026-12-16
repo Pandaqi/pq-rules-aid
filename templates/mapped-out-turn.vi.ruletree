@@ -1,0 +1,33 @@
+---
+title: Mapped Out
+start: play
+theme: pandaqi
+direction: down
+slug: mapped-out-turn
+players: 2-5
+time: 30
+complexity: medium
+tags: bàn cờ, pandaqi, ô
+source: "https://pandaqi.com/mapped-out/"
+cover: "https://pandaqi.com/mapped-out/assets/mapped-out-header.webp"
+---
+
+Chơi một ô bản đồ @play
+  Đặt nó trên bản đồ được chia sẻ @place
+    Giải quyết hành động vị trí của ô xếp @action
+      [Tiết lộ] Tiết lộ một thẻ chuyển động @reveal-a-movement-card --> @draw
+      [Tráo đổi] Hoán đổi thẻ chuyển động này với thẻ chuyển động khác @swap-one-movement-card-with-anot --> @draw
+      [Học] Nhìn vào một số thẻ chuyển động @look-at-several-movement-cards --> @draw
+  Vẽ một ô mới @draw
+    Tất cả tám thẻ chuyển động được tiết lộ, hoặc hết ô? @over
+      [Đúng] Giai đoạn bản đồ kết thúc @the-map-phase-ends --> @walk
+      [KHÔNG] Người chơi tiếp theo đặt một ô @the-next-player-places-a-tile --> @play
+  Đi theo hàng chuyển động của bạn từ trái sang phải @walk
+    Tìm loại cá bạn ghé thăm nhiều nhất @fish
+      Số lượt truy cập lặp lại không được tính @repeat-visits-do-not-count --> @score
+  Chấm điểm loại cá đó @score
+    Một điểm cho mỗi con cá thuộc loại đó @one-point-per-fish-of-that-type
+      --> @winner
+      Điểm cao nhất sẽ thắng @highest-score-wins --> @winner
+  Trò chơi kết thúc @winner
+    [Trò chơi mới] --> @play

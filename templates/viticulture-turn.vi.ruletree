@@ -1,0 +1,35 @@
+---
+title: Viticulture
+start: worker
+theme: pandaqi
+direction: down
+slug: viticulture-turn
+players: 1-6
+time: 90
+complexity: medium
+tags: bàn cờ, nông trại, đặt người làm
+source: "https://boardgamegeek.com/boardgame/128621/viticulture"
+cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSYeYjiKWM23dd7AC8IBMOE8zw=/fit-in/492x600/filters:strip_icc()/pic2619743.jpg"
+---
+
+Đặt một công nhân vào một chỗ trống @worker
+  [Mùa hè] Trồng dây leo, xây dựng hoặc đón một vị khách mùa hè @plant-vines-build-or-take-a-summ --> @summer
+  [Mùa đông] Thu hoạch, làm rượu hoặc thực hiện đơn đặt hàng @harvest-make-wine-or-fill-an-ord --> @winter
+  Hành động mùa hè @summer
+    Nhận thẻ, tiền hoặc trồng cây nho @effect
+      Mọi người đều đã qua vào mùa hè? @winterStart
+        [KHÔNG] Người chơi tiếp theo đặt một công nhân @the-next-player-places-a-worker --> @worker
+        [Đúng] Mùa đông bắt đầu @winter-begins --> @winter
+  hành động mùa đông @winter
+    Thu hoạch một cánh đồng hoặc điền vào một đơn đặt hàng rượu @harvest
+      Thêm điểm chiến thắng @add-victory-points --> @yearEnd
+  Cuối năm @yearEnd
+    Mọi người đều đi qua vào mùa đông? @round
+      [Đúng] Thu hoạch, nâng cao lộ trình thức tỉnh và bắt đầu vào năm sau @harvest-advance-the-wake-up-trac --> @next
+      [KHÔNG] Người chơi tiếp theo đặt một công nhân @the-next-player-places-a-worke-2 --> @worker
+  năm mới @next
+    Hai mươi lăm điểm trở lên? @over
+      [KHÔNG] --> @worker
+      [Đúng] Điểm cao nhất sẽ thắng @the-highest-score-wins --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @worker

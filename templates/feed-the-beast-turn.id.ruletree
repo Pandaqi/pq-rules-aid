@@ -1,0 +1,27 @@
+---
+title: Feed the Beast
+start: place
+theme: pandaqi
+direction: down
+slug: feed-the-beast-turn
+players: 2-6
+time: 30
+complexity: light
+tags: papan, keluarga, pandaqi
+source: "https://pandaqi.com/feed-the-beast/"
+cover: "https://pandaqi.com/feed-the-beast/assets/feed-the-beast-header.webp"
+---
+
+Tempatkan satu token makanan pada binatang itu @place {note: Tingkat yang lebih tinggi dapat menggantikan tingkat yang lebih rendah. Periksa menu sebelum Anda menempatkannya.}
+  Apakah itu ada di menu? @menu
+    [Ya] Ambil hadiahnya atau tingkatkan token makanan @take-the-reward-or-upgrade-a-foo --> @reset
+    [TIDAK] Turunkan satu makanan dan gambarkan makanan Tingkat 1 @downgrade-one-food-and-draw-a-ti --> @reset
+  Beast mencapai 10 makanan? @reset
+    [TIDAK] --> @end
+    [Ya] Tukar menu baru, bersihkan makanan, dan isi ulang pasar @swap-in-a-new-menu-clear-the-foo --> @end
+  Akhiri giliran Anda @end
+    Penyimpanan makanan Anda kosong? @win
+      [Ya] Anda menang sekaligus @you-win-at-once --> @stop
+      [TIDAK] Tempat pemain berikutnya @the-next-player-places --> @place
+  Permainan selesai @stop
+    [Permainan baru] --> @place

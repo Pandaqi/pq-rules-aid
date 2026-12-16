@@ -1,0 +1,31 @@
+---
+title: Codenames
+start: clue
+theme: pandaqi
+direction: down
+slug: codenames-turn
+players: 4-8
+time: 20
+complexity: light
+tags: 派对, 文字
+source: "https://boardgamegeek.com/boardgame/178900/codenames"
+cover: "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__itemrep@2x/img/aunQPNKfQbrb3ok4ayEhC4osqkc=/fit-in/492x600/filters:strip_icc()/pic8907965.jpg"
+---
+
+间谍头子给出了线索 @clue
+  说出一个词和一个数字 @say
+    团队可能会猜测这个数字加一 @guess
+      哪个词？ @word {kind: decision}
+        [我们的代理] 盖上它并再次猜测或停止 @cover-it-and-guess-again-or-stop --> @again
+        [旁观者] 结束回合 @end-the-turn --> @end
+        [他们的经纪人] 结束转弯，他们更近了 @end-the-turn-they-are-closer --> @end
+        [刺客] 另一队获胜 @the-other-team-wins --> @stop
+  再猜一下？ @again {kind: decision}
+    [是的] --> @word
+    [不] 结束回合 @end-the-turn-2 --> @end
+  结束回合 @end
+    我们所有的代理人都涵盖了吗？ @win {kind: decision}
+      [是的] 我们赢了 @we-win --> @stop
+      [不] 另一位间谍头目给出了线索 @the-other-spymaster-gives-a-clue --> @clue
+  游戏结束 @stop
+    [新游戏] --> @clue

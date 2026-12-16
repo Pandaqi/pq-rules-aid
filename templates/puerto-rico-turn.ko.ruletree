@@ -1,0 +1,44 @@
+---
+title: Puerto Rico
+start: role
+theme: pandaqi
+direction: down
+slug: puerto-rico-turn
+players: 3-5
+time: 90
+complexity: heavy
+tags: 보드, 경제, 전략
+source: "https://boardgamegeek.com/boardgame/3076/puerto-rico"
+cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGhB4hILkmPU5nRak34ryHhSBU=/fit-in/492x600/filters:strip_icc()/pic158548.jpg"
+---
+
+현재 플레이어가 역할을 선택합니다. @role
+  누구나 역할 행동을 취할 수 있습니다. @choose
+    [식민자] 농장 타일을 가져가세요 @take-a-plantation-tile --> @place
+    [시장] 식민지 주민을 건물에 배치 @place-colonists-on-buildings --> @place
+    [빌더] 선택자는 할인된 가격으로 구매합니다. 다른 사람들은 전액을 지불 @the-chooser-buys-at-a-discount-o --> @place
+    [장인] 상품을 생산하다 @produce-goods --> @produce
+    [상인] 좋은 것을 팔다 @sell-a-good --> @sell
+    [선장] 포인트로 상품 배송 @ship-goods-for-points --> @ship
+    [광부] 한 더블룬을 가져가세요 @take-one-doubloon --> @end
+  역할 수행 @place
+    시계방향으로 풀어보세요 @resolve
+      역할 선택자가 권한을 얻습니다. @the-role-chooser-gets-the-privil --> @end
+  생산 또는 판매 @produce
+    농장에 상품을 추가하세요 @goods
+      선장이나 상인을 기다리는 물품 @goods-wait-for-the-captain-or-tr --> @end
+  좋은 것을 팔다 @sell
+    상인의 가격을 금화로 가져가세요. @take-the-trader-s-price-in-doubl --> @end
+  선박 물품 @ship
+    선박에 물품을 싣습니다. @load
+      배송된 상품에 대해 승점을 획득하세요 @earn-victory-points-for-shipped --> @end
+  라운드 종료 @end
+    모든 플레이어가 역할을 선택했습니까? @next
+      [예] 주지사를 통과 @pass-the-governor --> @governor
+      [아니요] 다음 플레이어가 역할을 선택합니다. @the-next-player-chooses-a-role --> @role
+  신임 주지사 @governor
+    마을회관이 비어 있거나 승점이 초과되었나요? @over
+      [아니요] --> @role
+      [예] 건물 및 보너스 포인트 추가 @add-building-and-bonus-points --> @score
+  최고 점수 승리 @score
+    [새로운 게임] --> @role

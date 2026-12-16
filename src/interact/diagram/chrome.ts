@@ -3,13 +3,14 @@ import { nodeById, visibleOutgoing } from "../../model/doc";
 import { formatDiagnostic } from "../../i18n/translate";
 import { LOCALES } from "../../i18n/registry";
 import { h } from "../dom";
-import { createOutline } from "../outline";
-import { DetailCard } from "../detail";
-import { SettingsPanel } from "../settings-panel";
-import { Toolbar, type ToolbarAction } from "../toolbar";
-import { WalkBar } from "../walk";
-import { ShortcutSheet } from "../help";
-import { SearchPanel } from "../search";
+import { createOutline } from "../ui/outline";
+import { DetailCard } from "../ui/detail";
+import { SettingsPanel } from "../ui/settings-panel";
+import { Toolbar, type ToolbarAction } from "../ui/toolbar";
+import { WalkBar } from "../ui/walk";
+import { ShortcutSheet } from "../ui/help";
+import { SearchPanel } from "../ui/search";
+import { VoiceSpeaker } from "../voice";
 import { edgeAriaLabel, nodeAriaLabel } from "../text";
 import type { ViewSettings } from "../types";
 import {
@@ -65,9 +66,13 @@ export function buildChrome(
   diagnosticsBox.hidden = true;
   diagnosticsBox.setAttribute("role", "alert");
 
+  const voice = new VoiceSpeaker(document.defaultView);
+  voice.setLocale(core.settings.locale);
+  voice.setEnabled(core.settings.voice);
   const toolbar = new Toolbar(document, core.messages, {
     walk: core.preset?.features?.walk === true,
     settings: core.settingsVisible,
+    voice: voice.available,
     onAction: (action) => handlers.onToolbar(action),
   });
   toolbar.element.hidden = !core.toolbarVisible;
@@ -154,6 +159,7 @@ export function buildChrome(
     walkBar,
     search,
     help,
+    voice,
   };
 }
 

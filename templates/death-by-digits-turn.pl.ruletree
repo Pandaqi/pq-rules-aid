@@ -1,0 +1,36 @@
+---
+title: Death by Digits
+start: action
+theme: pandaqi
+direction: down
+slug: death-by-digits-turn
+players: 2-6
+time: 30
+complexity: light
+tags: karty, dedukcja, pandaqi
+source: "https://pandaqi.com/death-by-digits/"
+cover: "https://pandaqi.com/death-by-digits/assets/death-by-digits-header.webp"
+---
+
+Wybierz jedną akcję @action
+  [Zgadywać] Nazwij najwyższą lub najniższą kartę gracza @name-a-player-s-highest-or-lowes --> @guess
+  [Kombinacja] Zagraj jedną, dwie lub trzy karty do Dowodów @play-one-two-or-three-cards-to-t --> @combo
+  Zgadnij kartę @guess
+    Prawidłowy? @right
+      [Tak] Weź kartę @take-the-card --> @end
+      [NIE] Nic się nie dzieje @nothing-happens --> @end
+  Zagraj w kombinację @combo
+    W co grałeś? @kind
+      [Jedna karta] Ukradnij 3 losowe karty, chyba że ktoś zawoła Stop @steal-3-random-cards-unless-some --> @end
+      [Dwie karty] Dodaj lub odejmij od liczby środkowej i odbierz 2 z dowodu @add-or-subtract-to-the-midnumber --> @end
+      [Trójka w swoim rodzaju] Spójrz na jedną kartę Morderstwa @look-at-one-murder-card --> @end
+  Zakończ swoją turę @end
+    Podaj trzy numery morderstw? @optional
+      [Tak] Wypowiedz je na głos @say-them-out-loud --> @solve
+      [NIE] Następny gracz wykonuje swoją czynność @the-next-player-acts --> @action
+  Nazwij morderstwo @solve
+    Prawidłowy? @correct
+      [Tak] Od razu wygrywasz @you-win-at-once --> @stop
+      [NIE] Wypadłeś z gry @you-are-out-of-the-game --> @stop
+  Koniec gry @stop
+    [Nowa gra] --> @action

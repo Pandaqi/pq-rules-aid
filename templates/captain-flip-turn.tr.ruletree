@@ -1,0 +1,32 @@
+---
+title: Captain Flip
+start: flip
+theme: pandaqi
+direction: down
+slug: captain-flip-turn
+players: 2-6
+time: 30
+complexity: light
+tags: hafıza, pandaqi, parça
+source: "https://pandaqi.com/captain-flip/"
+cover: "https://pandaqi.com/captain-flip/assets/captain-flip-header.webp"
+---
+
+Bir döşemeyi çevirin @flip
+  Hangi taraf yukarıda? @side
+    [Kalp] Kalp eylemini çalıştırın @run-the-heart-action --> @action
+    [Kafatası] Kafatası eylemini çalıştırın @run-the-skull-action --> @action
+  Eylemi çözümle @action
+    Kapalı bir karo mu puanladınız? @score
+      [Evet] Puan yığınınıza taşıyın @move-it-to-your-score-pile --> @refill
+      [HAYIR] Haritada bırakın @leave-it-on-the-map --> @clear
+  Boşluğu yukarı bakan bir döşemeyle doldurun @refill
+    Tam açık bir satır veya sütun mu? @clear
+      [HAYIR] --> @end
+      [Evet] Temizleyin ve yüz aşağı döşemelerle yeniden doldurun @clear-it-and-refill-with-facedow --> @end
+  Sıranı sonlandır @end
+    Harita boş mu? @empty
+      [Evet] Puan yığınınıza her kareyi ekleyin @add-every-tile-in-your-score-pil --> @winner
+      [HAYIR] Bir sonraki oyuncu döner @the-next-player-flips --> @flip
+  En yüksek puanlı galibiyet @winner
+    [Yeni oyun] --> @flip

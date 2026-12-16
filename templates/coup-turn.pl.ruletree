@@ -1,0 +1,42 @@
+---
+title: Coup
+start: turn
+theme: pandaqi
+direction: down
+slug: coup-turn
+players: 2-6
+time: 20
+complexity: light
+tags: blef, dedukcja, karty
+source: "https://indieboardsandcards.com/our-games/coup/"
+cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg"
+---
+
+Podejmij działanie @turn
+  Wybierz jedną akcję @choose {note: Możesz przejąć dowolną akcję postaci, nawet bez tej karty.}
+    [dochód] Weź jedną monetę @take-one-coin --> @end
+    [pomoc zagraniczna] Weź dwie monety @take-two-coins --> @aid
+    [wspaniały wyczyn] Zapłać siedem monet i usuń kartę @pay-seven-coins-and-remove-a-car --> @end
+    [charakter] Odbierz akcję postaci @claim-a-character-action --> @claim
+  Weź pomoc zagraniczną @aid
+    Czy ktoś blokuje księcia? @block
+      [Tak] Żadnych monet w tej turze @no-coins-this-turn --> @end
+      [NIE] Weź dwie monety @take-two-coins-2 --> @end
+  Zdobądź postać @claim
+    Ktoś rzuca wyzwanie? @challenge
+      [Tak] Odkryj kartę @reveal
+        Czy twierdzenie było prawdziwe? @truth
+          [Tak] Wyzywający traci kartę @the-challenger-loses-a-card --> @resolve
+          [NIE] Gubisz kartę @you-lose-a-card --> @end
+      [NIE] Rozpatrz akcję @resolve-the-action --> @resolve
+  Rozpatrz akcję @resolve
+    Czy można to zablokować? @canblock {note: Duke blokuje pomoc zagraniczną, Contessa blokuje zabójstwo, Kapitan lub Ambasador blokuje kradzież.}
+      [Tak] Ktoś blokuje? @blockit
+        [Tak] Blokujący odkrywa kartę @counter
+          Czy blokada była prawdziwa? @blocktrue
+            [Tak] Akcja kończy się niepowodzeniem @the-action-fails --> @end
+            [NIE] Blokujący traci kartę, akcja zostaje rozpatrzona @the-blocker-loses-a-card-the-act --> @end
+        [NIE] Akcja zostaje rozwiązana @the-action-resolves --> @end
+      [NIE] Akcja zostaje rozwiązana @the-action-resolves-2 --> @end
+  Zakończ swoją turę @end
+    [Następny gracz] --> @turn

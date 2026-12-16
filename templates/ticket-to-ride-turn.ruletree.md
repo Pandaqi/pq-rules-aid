@@ -10,6 +10,7 @@ time: 30-60
 complexity: light
 tags: trains, set-collection, routes
 source: https://www.daysofwonder.com/tickettoride/
+cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI08lHzxwXX2mVrNcBms4FEO_o=/fit-in/492x600/filters:strip_icc()/pic8937637.jpg"
 ---
 
 # turn: Take your turn

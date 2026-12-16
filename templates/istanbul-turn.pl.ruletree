@@ -1,0 +1,31 @@
+---
+title: Istanbul
+start: move
+theme: pandaqi
+direction: down
+slug: istanbul-turn
+players: 2-5
+time: 60
+complexity: medium
+tags: plansza, handel, rozstawianie robotników
+source: "https://boardgamegeek.com/boardgame/148949/istanbul"
+cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4DuykimLwk9ih0vhZchHmZRVw=/fit-in/492x600/filters:strip_icc()/pic1885326.jpg"
+---
+
+Przesuń swojego kupca o jedno lub dwa pola @move
+  Rozpatrz akcję kafelka, na którym lądujesz @action
+    [Rynek] Kupuj lub sprzedawaj towary @buy-or-sell-goods --> @goods
+    [Meczet lub fontanna] Zdobądź bonus @gain-a-bonus --> @bonus
+    [Poczta lub wainwright] Użyj akcji specjalnej @use-the-special-action --> @bonus
+  Kupuj lub sprzedawaj towary @goods
+    Wypełnij swój koszyk i zapłać cenę @trade
+      Należy pamiętać, że cena rynkowa ulega zmianie @note-that-the-market-price-chang --> @end
+  Użyj akcji specjalnej @bonus
+    Weź jego monety, karty lub ruch @effect
+      Zakończ swoją turę @end-your-turn --> @end
+  Zakończ swoją turę @end
+    Pięć rubinów? @rubies
+      [Tak] Wygrywasz @you-win --> @stop
+      [NIE] Następny kupiec porusza się @the-next-merchant-moves --> @move
+  Koniec gry @stop
+    [Nowa gra] --> @move

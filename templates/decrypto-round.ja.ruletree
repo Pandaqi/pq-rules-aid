@@ -1,0 +1,36 @@
+---
+title: Decrypto
+start: code
+theme: pandaqi
+direction: down
+slug: decrypto-round
+players: 3-8
+time: 30
+complexity: medium
+tags: 推理, パーティー
+source: "https://www.scorpionmasque.com/"
+cover: "https://cf.geekdo-images.com/hHZWXnUTMYDd_KTAM6Jwlw__itemrep@2x/img/PLfYCe9BTsXbYJvTSh57L-zgDe0=/fit-in/492x600/filters:strip_icc()/pic3759421.jpg"
+---
+
+手がかりを与える人は 3 つの数字のコードを書きます @code
+  これらのキーワードのヒントを 3 つ言ってください @clues
+    チームがコードを推測します @teamguess
+      正しい順序ですか？ @right {kind: decision}
+        [はい] トークンなし @no-token --> @intercept
+        [いいえ] ミスコミュニケーショントークンを取得する @take-a-miscommunication-token --> @intercept
+  他のチームがインターセプトする可能性があります @intercept
+    彼らは努力しますか？ @try {kind: decision}
+      [いいえ] --> @check
+      [はい] 彼らは自分の推測に名前を付けます @theirs
+        正しい？ @caught {kind: decision}
+          [はい] 彼らはインターセプトトークンを受け取ります @they-take-an-interception-token --> @check
+          [いいえ] 何も起こらない @nothing-happens --> @check
+  トークンを確認する @check
+    インターセプトトークンが2つ？ @win {kind: decision}
+      [はい] そのチームが勝ちます @that-team-wins --> @stop
+    コミュニケーション不足トークンが 2 つありますか? @lose
+      [はい] あのチームは負けます @that-team-loses --> @stop
+    まだ終わりはありませんか？ @next {kind: decision}
+      [はい] 手がかりを与える人を渡す @pass-the-clue-giver --> @code
+  ゲームオーバー @stop
+    [新しいゲーム] --> @code

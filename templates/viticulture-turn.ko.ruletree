@@ -1,0 +1,35 @@
+---
+title: Viticulture
+start: worker
+theme: pandaqi
+direction: down
+slug: viticulture-turn
+players: 1-6
+time: 90
+complexity: medium
+tags: 보드, 농사, 일꾼 배치
+source: "https://boardgamegeek.com/boardgame/128621/viticulture"
+cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSYeYjiKWM23dd7AC8IBMOE8zw=/fit-in/492x600/filters:strip_icc()/pic2619743.jpg"
+---
+
+빈 공간에 일꾼 하나를 배치합니다. @worker
+  [여름] 덩굴을 심고, 여름 방문객을 짓거나 데려가세요. @plant-vines-build-or-take-a-summ --> @summer
+  [겨울] 수확, 와인 만들기 또는 주문 처리 @harvest-make-wine-or-fill-an-ord --> @winter
+  여름 액션 @summer
+    카드나 돈을 얻거나 포도나무를 심으세요 @effect
+      다들 여름에 지나갔나요? @winterStart
+        [아니요] 다음 플레이어가 일꾼을 배치합니다. @the-next-player-places-a-worker --> @worker
+        [예] 겨울이 시작된다 @winter-begins --> @winter
+  겨울 액션 @winter
+    밭을 수확하거나 와인 주문을 완료하세요 @harvest
+      승점 추가 @add-victory-points --> @yearEnd
+  연말 @yearEnd
+    다들 겨울에 지나갔나요? @round
+      [예] 수확하고, 각성 트랙을 진행하고 다음 해를 시작하세요 @harvest-advance-the-wake-up-trac --> @next
+      [아니요] 다음 플레이어가 일꾼을 배치합니다. @the-next-player-places-a-worke-2 --> @worker
+  새해 @next
+    25점 이상인가요? @over
+      [아니요] --> @worker
+      [예] 가장 높은 점수가 승리합니다. @the-highest-score-wins --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @worker

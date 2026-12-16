@@ -1,0 +1,35 @@
+---
+title: Betrayal
+start: explore
+theme: pandaqi
+direction: down
+slug: betrayal-turn
+players: 3-6
+time: 60
+complexity: medium
+tags: bàn cờ, nhập vai
+source: "https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill"
+cover: "https://cf.geekdo-images.com/lqmt2Oti_qJS65XqHcB8AA__itemrep@2x/img/oDA3jWhBMIHKr1tEVkmmzTMXwi8=/fit-in/492x600/filters:strip_icc()/pic5146864.png"
+---
+
+Di chuyển theo tốc độ của bạn @explore
+  Khám phá một căn phòng mới @room
+    Vẽ gạch phòng và đặt nó @place
+      Phòng sự kiện, vật phẩm hay điềm báo? @symbol
+        [Sự kiện hoặc vật phẩm] Rút và giải quyết thẻ đó @draw-and-resolve-that-card --> @haunt
+        [Điềm báo] Vẽ điềm báo và làm cuộn ám ảnh @draw-the-omen-and-make-a-haunt-r --> @haunt
+  Tạo một cuộn ám ảnh @haunt
+    Sáu viên xúc xắc dưới số lượng điềm báo? @trigger
+      [Đúng] Sự ám ảnh bắt đầu @the-haunt-starts --> @hauntstart
+      [KHÔNG] Người chơi tiếp theo khám phá @the-next-player-explores --> @explore
+  Sự ám ảnh bắt đầu @hauntstart
+    Kẻ phản bội đọc kịch bản @scenario
+      Mọi người đảm nhận vai trò mới của mình @everyone-takes-their-new-role --> @play
+  Chơi kịch bản @play
+    Anh hùng hoàn thành mục tiêu của họ? @heroes
+      [Đúng] Anh hùng chiến thắng @heroes-win --> @end
+      [KHÔNG] Kẻ phản bội hoàn thành mục tiêu của họ? @traitor
+        [Đúng] Kẻ phản bội chiến thắng @the-traitor-wins --> @end
+        [KHÔNG] Tiếp tục chơi @keep-playing --> @play
+  Trò chơi kết thúc @end
+    [Trò chơi mới] --> @explore

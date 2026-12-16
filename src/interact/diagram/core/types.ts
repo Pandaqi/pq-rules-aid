@@ -1,10 +1,11 @@
 import type { Diagnostic, GraphDoc, NodeId } from "../../../model/types";
 import type { LayoutOptions, LayoutResult, Measure } from "../../../layout/contract";
 import type { Messages } from "../../../i18n/types";
-import type { Toolbar } from "../../toolbar";
-import type { SettingsPanel } from "../../settings-panel";
-import type { DetailCard } from "../../detail";
-import type { WalkBar } from "../../walk";
+import type { Toolbar } from "../../ui/toolbar";
+import type { SettingsPanel } from "../../ui/settings-panel";
+import type { DetailCard } from "../../ui/detail";
+import type { WalkBar } from "../../ui/walk";
+import type { VoiceSpeaker } from "../../voice";
 import type {
   DiagramEventName,
   DiagramPresetLike,
@@ -151,8 +152,9 @@ export interface DiagramChrome {
   settingsPanel: SettingsPanel;
   detail: DetailCard;
   walkBar: WalkBar;
-  search: import("../../search").SearchPanel;
-  help: import("../../help").ShortcutSheet;
+  search: import("../../ui/search").SearchPanel;
+  help: import("../../ui/help").ShortcutSheet;
+  voice: VoiceSpeaker;
 }
 
 /** One mutable object for state and chrome; feature modules take it explicitly. */

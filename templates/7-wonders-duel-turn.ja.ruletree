@@ -1,0 +1,29 @@
+---
+title: 7 Wonders Duel
+start: choose
+theme: pandaqi
+direction: down
+slug: 7-wonders-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: カード, 対決, 戦略
+source: "https://boardgamegeek.com/boardgame/173346/7-wonders-duel"
+cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm8FX7KX0xxieQowGXpPfJlh4=/fit-in/492x600/filters:strip_icc()/pic2576399.jpg"
+---
+
+利用可能なカードを選択してください @choose
+  [構築する] コストを支払ってあなたの都市に追加してください @pay-its-cost-and-add-it-to-your --> @resolve
+  [破棄] コイン2枚とイエローカード1枚につき1枚を受け取ります @take-2-coins-plus-1-per-yellow-c --> @end
+  [不思議] 不思議なことにそれを隠して、コストを支払います @tuck-it-under-a-wonder-and-pay-t --> @resolve
+  エフェクトを解決する @resolve
+    軍隊が首都に到着？ @military {kind: decision}
+      [はい] 一気に勝ちますよ @you-win-at-once --> @stop
+      [いいえ] 6 つの異なる科学記号? @science
+        [はい] 一気に勝ちますよ @you-win-at-once-2 --> @stop
+        [いいえ] ターンを渡す @pass-the-turn --> @end
+  ターンを終了する @end
+    次のカードを公開し、他のプレイヤーに選ばせます @turn
+      [次のプレイヤー] --> @choose
+  ゲームオーバー @stop
+    [新しいゲーム] --> @choose

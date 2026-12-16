@@ -1,0 +1,40 @@
+---
+title: Hanabi
+start: choice
+theme: pandaqi
+direction: down
+slug: hanabi-turn
+players: 2-5
+time: 25
+complexity: medium
+tags: 卡牌, 合作
+source: "https://boardgamegeek.com/boardgame/98778/hanabi"
+cover: "https://cf.geekdo-images.com/JDVksMwfcqoem1k_xtZrOA__itemrep@2x/img/LyLpjMu9OT3JXpx6wSMp5hlG7yg=/fit-in/492x600/filters:strip_icc()/pic2007286.jpg"
+---
+
+选择一项行动 @choice
+  [给个线索] 花费 1 个线索代币 @spend-one-clue-token --> @clue
+  [丢弃] 丢弃一张卡牌并获得线索令牌 @discard-a-card-and-gain-a-clue-t --> @discard
+  [玩] 打牌 @play-a-card --> @play
+  给个线索 @clue
+    指向一名玩家的牌 @point
+      说出颜色或数字以及每张匹配的卡片 @name
+        花费了一个线索令牌 @a-clue-token-is-spent --> @end
+  丢弃一张卡 @discard
+    任何卡牌都可能被丢弃 @safe {note: 最后一个副本可能会让烟花变得不可能。}
+      丢弃它并获得线索 @discard-it-and-gain-a-clue --> @end
+  打牌 @play
+    它是下一张同颜色的卡片吗？ @next {kind: decision}
+      [是的] 将其添加到烟花中 @add-it-to-the-fireworks --> @end
+      [不] 保险丝令牌丢失 @a-fuse-token-is-lost --> @fuse
+  检查保险丝令牌 @fuse
+    三输了？ @over {kind: decision}
+      [不] --> @end
+      [是的] 比赛以0分结束 @the-game-ends-with-0-points --> @stop
+  结束你的回合 @end
+    甲板空了？ @empty {kind: decision}
+      [是的] 最后一轮，然后得分 @one-final-round-then-score --> @score
+      [不] 下一个玩家行动 @the-next-player-acts --> @choice
+  最终成绩 @score
+    五朵完整烟花得分25 @five-complete-fireworks-score-25 --> @stop
+  游戏结束 @stop

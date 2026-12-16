@@ -1,0 +1,26 @@
+---
+title: Chess
+start: move
+theme: pandaqi
+direction: down
+slug: chess-blitz-turn
+players: 2
+time: 10-60
+complexity: heavy
+tags: 版图, 对决
+source: "https://www.fide.com/"
+cover: "https://cf.geekdo-images.com/0_RWFMNapgr5yCrdhvGi_Q__itemrep@2x/img/dF65ixtsL8DCBab1acUS71fBauo=/fit-in/492x600/filters:strip_icc()/pic8785991.jpg"
+---
+
+做出一项合法的举动 @move
+  移动一块 @piece
+    它给检查吗？ @check {kind: decision}
+      [是的] 对手必须回答检查 @the-opponent-must-answer-the-che --> @answer
+      [不] 对方动了 @the-opponent-moves --> @move
+  国王受到控制 @answer
+    移动国王，阻止或捕获攻击者 @out
+      没有合法的举动吗？ @mate {kind: decision}
+        [是的] 将死结束游戏 @checkmate-ends-the-game --> @end
+        [不] 对方动了 @the-opponent-moves-2 --> @move
+  游戏结束 @end {note: 僵局、重复或一致都是平局。}
+    [新游戏] --> @move

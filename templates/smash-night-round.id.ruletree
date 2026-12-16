@@ -1,0 +1,28 @@
+---
+title: Smash Night
+start: setup
+theme: pandaqi
+direction: down
+slug: smash-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: pesta, video game
+source: "https://buddy.pandaqi.com/template/smash-night/"
+---
+
+Tetapkan aturan dan panggung @setup
+  [Saham] Setiap orang mendapatkan kehidupan yang disepakati @everyone-gets-the-agreed-lives --> @match
+  [Waktu] Mainkan menit yang disepakati @play-the-agreed-minutes --> @match
+  [Mengurung] Atur pasangan pertama @set-the-first-pair --> @match
+  Mainkan pertandingannya @match
+    Berjuang sampai stok atau waktu habis @fight
+      KO lawanmu, pertahankan stokmu sendiri @ko-your-opponents-keep-your-own --> @result
+  Catat hasilnya @result
+    Pemenangnya maju atau mendapat poin @points
+      Pertandingan berikutnya? @next
+        [Ya] --> @setup
+        [TIDAK] --> @final
+  Terakhir @final
+    [Malam baru] --> @setup
+    Poin terbanyak atau pemenang braket mengambil malam itu @stop

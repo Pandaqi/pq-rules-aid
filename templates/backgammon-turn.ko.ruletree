@@ -1,0 +1,31 @@
+---
+title: Backgammon
+start: roll
+theme: pandaqi
+direction: down
+slug: backgammon-turn
+players: 2
+time: 30
+complexity: medium
+tags: 보드, 주사위, 결투
+source: "https://buddy.pandaqi.com/template/backgammon/"
+cover: "https://cf.geekdo-images.com/PournqDRZ4mb9yFpJvAc_Q__itemrep@2x/img/Z0pqM1UgkQkSRX-__da0UC3gr1c=/fit-in/492x600/filters:strip_icc()/pic9098768.jpg"
+---
+
+주사위 두 개를 굴려보세요 @roll
+  더블스? @doubles
+    [예] 각 주사위를 두 번씩 플레이하세요 @play-each-die-twice --> @move
+    [아니요] 각 주사위를 한 번씩 플레이하세요 @play-each-die-once --> @move
+  체커 이동 @move {note: 가능하면 두 주사위를 모두 사용하세요. 주사위 하나만 작동한다면 더 높은 주사위를 사용하세요.}
+    [오픈 포인트] 그곳으로 이동 @move-there --> @again
+    [얼룩] 쳐서 바에 보내 @hit-it-and-send-it-to-the-bar --> @bar
+    [집 전체] 체커를 꺼라 @bear-a-checker-off --> @again
+    [막힌] 다른 체커를 플레이하거나 패스하세요 @play-another-checker-or-pass --> @again
+  히트 체커가 바에서 다시 들어옵니다. @bar
+    다른 이동 전에 다시 입력하세요. @enter
+      그런 다음 나머지 주사위를 사용하십시오. @then-use-the-rest-of-the-dice --> @again
+  더 많은 움직임을 원하시나요? @again
+    [예] 다음 주사위를 사용하세요 @use-the-next-die --> @move
+    [아니요] 턴을 종료한다 @end-the-turn --> @end
+  턴을 종료한다 @end
+    [다음 플레이어] --> @roll

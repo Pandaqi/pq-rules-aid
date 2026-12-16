@@ -1,0 +1,32 @@
+---
+title: Cluedo
+start: roll
+theme: pandaqi
+direction: down
+slug: cluedo-turn
+players: 2-6
+time: 45
+complexity: light
+tags: 보드, 추리, 가족
+source: "https://www.hasbro.com/en-us/product/clue"
+cover: "https://cf.geekdo-images.com/wNcbhLJGGjakYjjm1gV_kQ__itemrep@2x/img/3q2noy-bZN1m8iuIVDcTdLGGlXM=/fit-in/492x600/filters:strip_icc()/pic7563466.png"
+---
+
+굴리고 움직여라 @roll
+  방에 들어가시겠습니까? @room
+    [예] 그 방에서 제안을 해보세요 @make-a-suggestion-in-that-room --> @suggest
+    [아니요] 차례를 종료하세요 @end-your-turn --> @end
+  제안하기 @suggest
+    이 방에 있는 용의자와 무기의 이름을 지정하세요 @name
+      각 플레이어에게 차례로 물어보세요. @ask
+        카드를 보여줄 수 있는 첫 번째 플레이어가 카드를 보여줍니다. @show
+          시트에 해당 카드를 표시하세요 @mark-that-card-on-your-sheet --> @end
+  아니면 고소를 하세요 @accuse {note: 움직이지 않고 비난할 수도 있습니다. 거짓 비난으로 게임이 종료됩니다.}
+    실제 용의자, 무기 및 방의 이름을 지정하십시오. @truth
+      옳은? @correct
+        [예] 당신이 승리 @you-win --> @stop
+        [아니요] 당신은 게임에서 나갔습니다 @you-are-out-of-the-game --> @stop
+  차례를 종료하세요 @end
+    [다음 플레이어] --> @roll
+  게임 종료 @stop
+    [새로운 게임] --> @roll

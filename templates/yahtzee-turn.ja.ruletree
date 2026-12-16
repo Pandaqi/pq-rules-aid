@@ -1,0 +1,33 @@
+---
+title: Yahtzee
+start: roll
+theme: pandaqi
+direction: down
+slug: yahtzee-turn
+players: 2-6
+time: 30
+complexity: light
+tags: ダイス, 家族
+source: "https://www.hasbro.com/en-us/product/yahtzee"
+cover: "https://cf.geekdo-images.com/dp-pJkUemCjhrwi9QItrPA__itemrep@2x/img/Yp66t1uvpr8lBELen49M2oJbuog=/fit-in/492x600/filters:strip_icc()/pic378237.jpg"
+---
+
+5 つのサイコロをすべて振る @roll
+  サイコロをすべて保持して振り直します @reroll
+    またロールしますか？ @again {kind: decision}
+      [はい] あと 2 ロールまで @up-to-two-more-rolls --> @reroll
+      [いいえ] カテゴリを選択してください @choose-a-category --> @score
+  カテゴリを選択してください @score
+    今すぐ得点するか、クロスアウトします @pick
+      [スコア] 開いたボックスに値を書き込みます @write-the-value-in-an-open-box --> @end
+      [取り消し線を引く] ゼロを書いてボックスをブロックする @write-zero-and-block-the-box --> @end
+  ターンを終了する @end
+    すべてのボックスが埋まりましたか？ @over {kind: decision}
+      [はい] 合計を加算します @add-the-totals --> @final
+      [いいえ] 次のプレイヤーがロールします @the-next-player-rolls --> @roll
+  最終スコア @final
+    上段63以上？ @bonus {kind: decision}
+      [いいえ] --> @winner
+      [はい] 35ポイントボーナスを追加 @add-the-35-point-bonus --> @winner
+  最も高いスコアが勝ち @winner
+    [新しいゲーム] --> @roll

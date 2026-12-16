@@ -1,0 +1,41 @@
+---
+title: Castles of Burgundy
+start: die
+theme: pandaqi
+direction: down
+slug: castles-of-burgundy-turn
+players: 2-4
+time: 90
+complexity: heavy
+tags: 보드, 주사위, 전략
+source: "https://boardgamegeek.com/boardgame/84876/castles-of-burgundy"
+cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0O2D2No1yQxb5YNSBKh3vgwU=/fit-in/492x600/filters:strip_icc()/pic8745814.jpg"
+---
+
+주사위 두 개 중 하나를 사용하세요. @die
+  [타일을 가져 가라.] 주사위와 일치하는 창고 타일을 가져옵니다. @take-a-depot-tile-that-matches-t --> @tile
+  [고정 타일 배치] 일치하는 육각형에 놓습니다. @place-it-on-a-matching-hex --> @place
+  [상품 판매] 한 종류의 모든 상품을 판매하세요. @sell-every-good-of-one-type --> @ship
+  타일을 가져 가라. @tile
+    당신의 재산에 추가하세요 @estate
+      지금 배치하거나 나중에 보관하세요 @place-it-now-or-keep-it-for-late --> @after
+  타일을 배치 @place
+    16진수는 타일과 일치해야 합니다. @match
+      그 효과를 해결 @resolve-its-effect --> @after
+  상품 판매 @ship
+    타일당 은화 1개와 포인트 2~4개를 받습니다. @bonus
+      총점에 포인트를 추가하세요. @add-the-points-to-your-total --> @after
+  당신의 행동 이후 @after
+    두 번째 주사위가 남았나요? @second
+      [예] 그것을 사용 @use-it --> @die
+      [아니요] 다음 플레이어가 굴립니다. @the-next-player-rolls --> @next
+  다음 선수 @next
+    모든 플레이어가 두 주사위를 모두 사용했습니까? @round
+      [아니요] --> @die
+      [예] 물품을 비우고 창고를 다시 채우세요 @clear-the-goods-and-refill-the-d --> @roundend
+  라운드 종료 @roundend
+    마지막 라운드는 끝났나요? @over
+      [아니요] --> @die
+      [예] 최고 점수 승리 @highest-score-wins --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @die

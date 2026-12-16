@@ -1,0 +1,30 @@
+---
+title: The Luck Legends
+start: roll
+theme: pandaqi
+direction: down
+slug: luck-legends-round
+players: 2-8
+time: 30
+complexity: light
+tags: 骰子, pandaqi, 策略
+source: "https://pandaqi.com/the-luck-legends/"
+cover: "https://pandaqi.com/the-luck-legends/assets/the-luck-legends-header.webp"
+---
+
+拿走你自己骰子牌组最上面的一张牌 @roll
+  秘密地查看它，或者如果游戏这么说则透露它 @result
+    解决您的游戏结果 @resolve
+      [机会冠军] 先把手空起来 @empty-your-hand-first --> @check
+      [一个小白死] 当有人用完时持有最多的牌 @hold-the-most-cards-when-someone --> @check
+      [幸运狮] 达到10分 @reach-10-points --> @check
+      [投掷老虎] 当某人的牌数低于 2 时，大多数牌 @most-cards-when-someone-drops-be --> @check
+      [愚蠢与财富] 当每只手都空着的时候最健康 @most-health-when-every-hand-is-e --> @check
+      [混沌契约] 达成6份合约 @reach-6-contracts --> @check
+      [欺骗] 当某人的牌数减少到 3 时，大多数牌 @most-cards-when-someone-is-down --> @check
+  检查一下结局 @check
+    游戏结束？ @over {kind: decision}
+      [是的] 那场比赛的胜负已定 @that-game-s-winner-is-decided --> @stop
+      [不] 轮到下一位玩家 @the-next-player-takes-their-turn --> @roll
+  游戏结束 @stop
+    [新游戏] --> @roll

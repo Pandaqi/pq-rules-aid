@@ -1,0 +1,29 @@
+---
+title: Dominion
+start: turn
+theme: pandaqi
+direction: right
+slug: dominion-turn
+players: 2-4
+time: 30
+complexity: medium
+tags: bangun dek, kartu, mesin
+source: "https://www.riograndegames.com/games/dominion/"
+cover: "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__itemrep@2x/img/6pTUe8e0xuNPTFgNMYabr7zg4ks=/fit-in/492x600/filters:strip_icc()/pic394356.jpg"
+---
+
+Apa yang ingin Anda lakukan pada giliran ini? @turn
+  Fase tindakan @actions {note: Anda mulai dengan satu tindakan. Kartu dapat memberi Anda lebih banyak.}
+    Mainkan kartu aksi @action
+      [lagi] Mainkan aksi lain @play-another-action --> @action
+      [Selesai] Pergi ke fase pembelian @go-to-the-buy-phase --> @buy
+Fase pembelian @buy
+  Mainkan kartu harta karun Anda @coins
+    Hitung koin Anda @money
+      Beli satu kartu @pick
+        [membeli] Bayar biayanya dan buang @pay-its-cost-and-discard-it --> @cleanup
+        [melewati] Simpan koin Anda @keep-your-coins --> @cleanup
+Membersihkan @cleanup
+  Buang tangan Anda dan gambar lima @discard-your-hand-and-draw-five --> @end
+Akhiri giliran Anda @end
+  [Pemain berikutnya] --> @turn

@@ -1,0 +1,37 @@
+---
+title: Hasty Accusations
+start: play
+theme: pandaqi
+direction: down
+slug: hasty-accusations-turn
+players: 2-7
+time: 30
+complexity: medium
+tags: 虚张声势, 卡牌, 推理, pandaqi
+source: "https://pandaqi.com/hasty-accusations/"
+cover: "https://pandaqi.com/hasty-accusations/assets/hasty-accusations-header.webp"
+---
+
+在活着的嫌疑人下面打牌 @play
+  面朝上还是面朝下？ @side {kind: decision}
+    [面朝上] 运行动作并向前移动放大镜 @run-the-action-and-move-the-loup --> @end
+    [面朝下] 将放大镜向后移动 @move-the-loupe-back --> @end
+  什么也不玩 @nothing
+    松开手并将放大镜向前移动 @discard-your-hand-and-move-the-l --> @end
+  结束你的回合 @end
+    每个玩家都有回合吗？ @every-player-has-had-a-turn {kind: decision}
+      [是的] 放大镜包装审查最大的证据堆 @the-loupe-wrap-reviews-the-large --> @wrap
+      [不] 下一个玩家行动 @the-next-player-acts --> @play
+  回顾最大的一堆 @wrap
+    从上到下显示它 @reveal
+      被谋杀的嫌疑人脸朝下 @a-murdered-suspect-is-turned-fac --> @eliminate
+  解决谋杀案 @eliminate
+    你的秘密嫌疑人死了？ @out {kind: decision}
+      [是的] 你出去了 @you-are-out --> @check
+      [不] 将你的手牌补充到4 @refill-your-hand-to-4 --> @check
+  检查球员 @check
+    还剩一名球员吗？ @win {kind: decision}
+      [不] --> @end
+      [是的] 该玩家获胜 @that-player-wins --> @stop
+  游戏结束 @stop
+    [新游戏] --> @play

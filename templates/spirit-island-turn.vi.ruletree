@@ -1,0 +1,31 @@
+---
+title: Spirit Island
+start: growth
+theme: pandaqi
+direction: down
+slug: spirit-island-turn
+players: 1-4
+time: 120
+complexity: heavy
+tags: hợp tác, chiến thuật
+source: "https://greaterthangames.com/product/spirit-island/"
+cover: "https://cf.geekdo-images.com/kjCm4ZvPjIZxS-mYgSPy1g__itemrep@2x/img/-avAay86cuC29LAZVlTE84r5SSA=/fit-in/492x600/filters:strip_icc()/pic7013651.jpg"
+---
+
+Giai đoạn tinh thần: chọn một tùy chọn tăng trưởng @growth
+  Đạt được năng lượng, thẻ hoặc sự hiện diện @gain
+    Đặt sự hiện diện trên đảo @presence
+      Nó mở ra nhiều năng lượng hơn và chơi bài @it-unlocks-more-energy-and-card --> @powers
+  Chọn và thanh toán thẻ điện @powers
+    Quyền hạn nhanh chóng giải quyết ngay bây giờ @fast
+      Sức mạnh chậm chờ giai đoạn xâm lược @slow-powers-wait-for-the-invader --> @invaders
+  Giai đoạn xâm lược @invaders
+    Tàn phá, xây dựng và khám phá @invade
+      Bảo vệ, tiêu diệt hoặc đẩy lùi kẻ xâm lược @defend
+        Bệnh bạc lá lây lan nếu đất không được bảo vệ @blight-spreads-if-the-land-is-no --> @fear
+  Kiểm tra nỗi sợ hãi và điều kiện thắng @fear
+    Tất cả các thành phố bị phá hủy, hay nỗi sợ hãi trống rỗng? @win
+      [Đúng] Tinh thần chiến thắng @the-spirits-win --> @stop
+      [KHÔNG] Giai đoạn tinh thần tiếp theo bắt đầu @the-next-spirit-phase-starts --> @growth
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @growth

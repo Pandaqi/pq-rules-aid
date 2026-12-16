@@ -1,0 +1,29 @@
+---
+title: Taboo
+start: clue
+theme: pandaqi
+direction: down
+slug: taboo-turn
+players: 4-12
+time: 30
+complexity: light
+tags: 计时, 回合, 派对
+source: "https://www.hasbro.com/en-us/product/taboo"
+cover: "https://cf.geekdo-images.com/TdOB9V-wTf0LenXk8QWo-A__itemrep@2x/img/HL-fbB54tu6F8zTzPeirD-MsGyg=/fit-in/492x600/filters:strip_icc()/pic8377520.jpg"
+---
+
+拿一张卡并启动计时器 @clue
+  描述该词而不使用禁用词 @describe
+    你的团队猜测 @guess
+      [正确的] 得一分 @score-one-point --> @next
+      [经过] 跳过卡，没有意义 @skip-the-card-no-point --> @next
+      [嗡嗡声] 丢弃卡，没有任何意义 @discard-the-card-no-point --> @next
+  下一张卡 @next
+    剩余时间？ @time {kind: decision}
+      [是的] --> @clue
+      [不] 轮到另一队 @the-other-team-takes-its-turn --> @other
+  结束回合 @other
+    对卡进行评分 @score
+      最先达到目标分数者获胜 @first-to-the-target-score-wins --> @stop
+  游戏结束 @stop
+    [新游戏] --> @clue

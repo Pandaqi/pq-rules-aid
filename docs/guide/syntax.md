@@ -40,7 +40,7 @@ Most lines need only text. Add the other parts when you need them.
 - Use spaces or tabs. A tab moves to the next 4-column stop.
 - Mixed indentation is fine.
 - The parser removes the common indent first.
-- Two spaces per level is a good default, but it is not a rule.
+- Two spaces per level is a good default. It is not a rule.
 - Steps at column 0 are roots. More than one root is allowed.
 
 ```text
@@ -50,7 +50,7 @@ Start
   Second child
 ```
 
-A dedent must return to an earlier indent level. If it does not, the parser reports `E_INDENT` and attaches the line to the nearest parent above it. The rest of the file still opens.
+A dedent must return to an earlier indent level. If it does not, the parser reports `E_INDENT`. It attaches the line to the nearest parent above it. The rest of the file still opens.
 
 ## Labels
 
@@ -99,7 +99,7 @@ Build
 - A target may appear later in the file.
 - An unknown target is an error. The message suggests close IDs.
 
-Jumps make loops, merges, and shared steps. Use a child line for a normal step, and a jump for a shortcut.
+Jumps make loops, merges, and shared steps. Use a child line for a normal step. Use a jump for a shortcut.
 
 ## Steps, decisions, and ends
 
@@ -119,11 +119,14 @@ Take one action @action {kind: decision}
 Put attributes in braces at the end of the line:
 
 ```text
-Take one action @act {kind: decision; shape: pill; note: "Exactly one action."; rule: gameplay}
+Take one action @act {kind: decision}
+Take one action @act {shape: pill}
+Take one action @act {note: "Exactly one action."}
+Take one action @act {rule: gameplay}
 ```
 
-- Separate pairs with `;`.
-- Quote a value that contains `;`, `}`, a quote, or leading or trailing spaces.
+- Separate multiple pairs with a semicolon.
+- Quote a value that contains a semicolon, `}`, a quote, or leading or trailing spaces.
 - An attribute block on a node also styles the edge that enters that node.
 - On a jump line, edge attributes apply to every edge on that line.
 - An unknown key is kept and reports `W_UNKNOWN_ATTR`.
@@ -140,7 +143,7 @@ Take one action @act {kind: decision; shape: pill; note: "Exactly one action."; 
 | `group` | Visual box label. Ranking does not change |
 | `rule` | ID of a pq-rulebook section |
 
-Built-in classes are `warn`, `tip`, and `muted`. The class name goes on the node directly, so you can style `.pq-node.warn` or your own `.pq-node.my-class`. Read [Themes](/guide/themes) for the selectors.
+Built-in classes are `warn`, `tip`, and `muted`. The class name goes on the node directly. You can style `.pq-node.warn` or your own `.pq-node.my-class`. Read [Themes](/guide/themes) for the selectors.
 
 ### Edge keys
 
@@ -160,7 +163,10 @@ Built-in classes are `warn`, `tip`, and `muted`. The class name goes on the node
 ### Images and icons
 
 ```text
-Add the banner @banner {image: "./banner.svg"; imageAlt: "Release banner"; media: top; imageWidth: 96; imageHeight: 32}
+Add the banner @banner {image: "./banner.svg"}
+Add the badge @badge {media: top}
+Add the caption @caption {imageAlt: "Release banner"}
+Add the icon @icon {imageWidth: 96}
 ```
 
 - `image` accepts `http:`, `https:`, a relative path, or a `data:image/...` URL.
@@ -169,6 +175,7 @@ Add the banner @banner {image: "./banner.svg"; imageAlt: "Release banner"; media
 - `imageWidth` and `imageHeight` are pixels. They reserve space before the image loads.
 - `imageAlt` describes the image for screen readers.
 - Any other URL scheme is dropped with `W_BAD_URL`.
+- Separate multiple attributes with a semicolon.
 
 Read [Images and icons](/guide/media) for the icon list and more examples.
 
@@ -315,7 +322,7 @@ Comments are not kept when the tree is written back.
 | `[yes]` shows up in the box | The label must be at the start of the line |
 | Text splits at `-->` | Quote the whole text |
 | `seven:` shows up in a heading | The part before `:` must be a valid ID |
-| An attribute is ignored | The key spelling and the `;` separators |
+| An attribute is ignored | The key spelling and the semicolon separators |
 | An image is blank | The URL scheme must be allowed |
 | A step is unreachable | It needs a child line or a jump from another step |
 

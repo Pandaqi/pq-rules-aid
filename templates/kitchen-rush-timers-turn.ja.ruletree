@@ -1,0 +1,34 @@
+---
+title: Kitchen Rush
+start: shift
+theme: pandaqi
+direction: down
+slug: kitchen-rush-timers-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: タイマー, カウンター
+source: "https://buddy.pandaqi.com/template/kitchen-rush-timers/"
+cover: "https://cf.geekdo-images.com/tNhxjR4AzMPY9WxOPS-gZQ__itemrep@2x/img/Q_nGJZ7PISwvQ9GAnANrtgYivLU=/fit-in/492x600/filters:strip_icc()/pic3559531.jpg"
+---
+
+シフトを開始する @shift
+  砂タイマーを回してください @timers
+    ワーカーを配置してアクションを実行する @worker
+      料理したり、洗ったり、ストックしたりする @action
+        アクションのタイマーと材料を支払う @pay-the-action-s-timer-and-ingre --> @order
+  注文を完了する @order
+    料理を届けてコインを受け取ります @deliver
+      注文が遅すぎますか? @late
+        [いいえ] --> @end
+        [はい] 注文とそのコインを失う @lose-the-order-and-its-coins --> @end
+  シフトを終了する @end
+    注文が完了する前にタイマーが切れてしまいますか? @fail
+      [はい] シフトが失敗する @the-shift-fails --> @next
+      [いいえ] 賃金を支払って得点する @pay-wages-and-score --> @next
+  次のシフト @next
+    最終シフト終わった？ @final {kind: decision}
+      [いいえ] --> @shift
+      [はい] 最も高いスコアが勝ちです @the-highest-score-wins --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @shift

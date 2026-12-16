@@ -1,0 +1,30 @@
+---
+title: Mario Kart Night
+start: pick
+theme: pandaqi
+direction: down
+slug: mario-kart-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: imprezowa, gra wideo
+source: "https://buddy.pandaqi.com/template/mario-kart-night/"
+---
+
+Wybierz silnik i gąsienicę @pick
+  Ustaw klasę CC i przedmioty @setup
+    Każdy wybiera postać i gokarta @choose
+      Rozpocznij wyścig @start-the-race --> @race
+  Wyścig @race
+    Ukończ każde okrążenie @lap
+      Korzystaj z przedmiotów i korzystaj ze skrótów @item
+        Przekrocz linię mety @cross-the-finish-line --> @tally
+  Podlicz wyniki @tally
+    Punkty trafiają do najlepszych zawodników @points
+      Zapisz punkty na tablicy wyników @write-the-points-on-the-scorepad --> @next
+  Następny wyścig @next
+    Cztery wyścigi ukończone? @cup
+      [Tak] Dodaj wszystkie punkty wyścigu @add-all-race-points --> @winner
+      [NIE] Wybierz następny utwór @pick-the-next-track --> @pick
+  Zdobywca Pucharu @winner
+    [Nowy kubek] --> @pick

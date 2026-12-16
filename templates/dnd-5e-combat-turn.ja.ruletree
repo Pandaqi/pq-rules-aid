@@ -1,0 +1,30 @@
+---
+title: D&D 5e
+start: turn
+theme: pandaqi
+direction: down
+slug: dnd-5e-combat-turn
+players: 3-7
+time: 60
+complexity: heavy
+tags: 戦闘, RPG
+source: "https://dnd.wizards.com/"
+---
+
+あなたの番が始まります @turn {note: ヒット ポイントが 0 のクリーチャーはデス セーヴィング スローを行います (成功または失敗が 3 回)。}
+  あなたのスピードに合わせて移動してください @move
+    一つの行動を起こす @action
+      [攻撃] ロールしてヒットする @roll-to-hit --> @attack
+      [呪文を唱える] 呪文を解く @resolve-the-spell --> @spell
+      [ダッシュ、離脱、非表示、ヘルプ、または準備完了] アクションを使用する @use-the-action --> @bonus
+  攻撃 @attack
+    ターゲットのアーマークラスを倒しますか？ @hit {kind: decision}
+      [はい] ロールダメージ @roll-damage --> @bonus
+      [いいえ] 攻撃が外れる @the-attack-misses --> @bonus
+  呪文を唱える @spell
+    この呪文はセーブを必要とするのでしょうか？ @save {kind: decision}
+      [はい] ターゲットは半分またはまったく効果をセーブしません @the-target-saves-for-half-or-no --> @bonus
+      [いいえ] エフェクト全体を解決する @resolve-the-full-effect --> @bonus
+  ボーナス アクションがある場合はそれを実行します @bonus
+    ターンを終了する @end
+      [次のイニシアチブ] --> @turn

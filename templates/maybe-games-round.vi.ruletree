@@ -1,0 +1,34 @@
+---
+title: Maybe Games
+start: propose
+theme: pandaqi
+direction: down
+slug: maybe-games-round
+players: 3-6
+time: 30-60
+complexity: light
+tags: pandaqi, tiệc, bỏ phiếu
+source: "https://pandaqi.com/maybe-games/"
+cover: "https://pandaqi.com/maybe-games/assets/maybe-games-header.webp"
+---
+
+Một người chơi đề xuất @propose
+  [Có lẽ Phim] Giới thiệu một bộ phim từ thị trường @pitch-a-film-from-the-market --> @vote
+  [Có lẽ nhiệm vụ] Chuẩn bị một sứ mệnh @prepare-a-mission --> @vote
+  [Có lẽ Bộ trưởng] Đề xuất 2 đến 5 thẻ luật @propose-2-to-5-law-cards --> @vote
+Mọi người bỏ phiếu cùng một lúc @vote
+  Có thêm, không trừ @tally
+    Có lẽ Phim: đạt ngân sách thành công @movies
+      [Đúng] Có cử tri thu phiếu bầu @yes-voters-collect-vote-cards --> @end
+      [KHÔNG] Không có khoản thanh toán @no-payout --> @end
+    Có thể là Nhiệm vụ: đa số quyết định @missions
+      [Đúng] Có cử tri lấy thẻ xanh @yes-voters-take-green-cards --> @end
+      [KHÔNG] Có cử tri nhận thẻ đỏ @yes-voters-take-red-cards --> @end
+    Có lẽ Bộ trưởng: luật được chấp nhận sẽ trở thành quy tắc vĩnh viễn @minister
+      Thắng 25 điểm đầu tiên @first-to-25-points-wins --> @end
+  Kết thúc vòng đấu @end
+    Hết phiếu bầu? @over
+      [Đúng] Tổng số trận thắng cao nhất @highest-total-wins --> @stop
+      [KHÔNG] Người chơi tiếp theo đề xuất @the-next-player-proposes --> @propose
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @propose

@@ -1,0 +1,30 @@
+---
+title: Escape Room
+start: read
+theme: pandaqi
+direction: down
+slug: escape-room-turn
+players: 2-6
+time: 60
+complexity: medium
+tags: pesta, waktu nyata
+source: "https://buddy.pandaqi.com/template/escape-room/"
+---
+
+Baca intro dan aturannya @read
+  Mulai pengatur waktunya @timer
+    Cari di ruangan itu @search
+      Buka kunci atau wadah @lock
+        Menemukan kode atau kunci? @found
+          [Ya] Buka dan ambil apa yang ada di dalamnya @open-it-and-take-what-is-inside --> @puzzle
+          [TIDAK] Lihat di tempat lain @look-somewhere-else --> @search
+  Pecahkan teka-teki utama @puzzle
+    Butuh petunjuk? @hint
+      [TIDAK] --> @solve
+      [Ya] Ambil petunjuk dan tambahkan penalti waktu @take-a-clue-and-add-a-time-penal --> @solve
+  Masukkan jawaban akhir @solve
+    Benar? @correct
+      [Ya] Melarikan diri sebelum penghitung waktu berakhir @escape-before-the-timer-ends --> @stop
+      [TIDAK] Teruslah bekerja @keep-working --> @search
+  Waktu sudah habis @stop
+    [Kamar baru] --> @read

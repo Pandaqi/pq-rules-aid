@@ -1,0 +1,28 @@
+---
+title: Root
+start: phase
+theme: pandaqi
+direction: down
+slug: root-turn
+players: 2-4
+time: 60
+complexity: heavy
+tags: bất đối xứng, bàn cờ, chiến thuật
+source: "https://boardgamegeek.com/boardgame/237182/root"
+cover: "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__itemrep@2x/img/ws8Cu10dtH9Dk0bzuc4xHmIKDEc=/fit-in/492x600/filters:strip_icc()/pic4254509.jpg"
+---
+
+Thực hiện theo thứ tự lần lượt của phe bạn @phase
+  Tiếng chim hót @birdsong
+    Đạt được tài nguyên hoặc mảnh địa điểm @gain-resources-or-place-pieces --> @daylight
+  Ánh sáng ban ngày @daylight
+    Hãy hành động và thủ công @act
+      Mỗi hành động đều có quy luật riêng @each-action-has-its-own-rule --> @evening
+  Buổi tối @evening
+    Rút một lá bài, loại bỏ xuống còn năm và ghi điểm @draw-a-card-discard-down-to-five --> @end
+  Kết thúc lượt của bạn @end
+    Một phe khác đạt 30 điểm? @over
+      [Đúng] Phe đó thắng @that-faction-wins --> @stop
+      [KHÔNG] Phe tiếp theo đến lượt mình @the-next-faction-takes-its-turn --> @phase
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @phase

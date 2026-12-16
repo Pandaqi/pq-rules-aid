@@ -1,0 +1,25 @@
+---
+title: Carcassonne
+start: draw
+theme: pandaqi
+direction: down
+slug: carcassonne-turn
+players: 2-5
+time: 45
+complexity: light
+tags: kafelki, rozmieszczanie, drogi
+source: "https://www.zmangames.com/en/games/carcassonne/"
+cover: "https://cf.geekdo-images.com/peUgu3A20LRmAXAMyDQfpQ__itemrep@2x/img/5X0usMdIui2cFTdbDSTBfCqNZr8=/fit-in/492x600/filters:strip_icc()/pic8621446.jpg"
+---
+
+Narysuj płytkę @draw
+  Umieść go tak, aby każda krawędź pasowała @place {note: Jeśli nie można go umieścić, odrzuć go i dobierz inny.}
+    Umieścić podwładnego? @meeple
+      [Tak] Zdobądź drogę, miasto, klasztor lub farmę @claim-a-road-city-cloister-or-fa --> @score
+      [NIE] Zostaw podwładnego w zasobach @leave-the-meeple-in-the-supply --> @score
+  Oceń ukończone funkcje @score
+    Czy ukończyłeś jakąś funkcję? @complete
+      [Tak] Zdobądź go i zabierz podwładnego z powrotem @score-it-and-take-the-meeple-bac --> @end
+      [NIE] Trzymaj podwładnego na miejscu @keep-the-meeple-in-place --> @end
+  Zakończ swoją turę @end
+    [Następny gracz] --> @draw

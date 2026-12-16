@@ -1,0 +1,34 @@
+---
+title: Bidding Blocks
+start: deal
+theme: pandaqi
+direction: right
+slug: bidding-blocks-round
+players: 3-6
+time: 30
+complexity: medium
+tags: đấu giá, mẹo, xây dựng
+source: "https://pandaqi.com/bidding-blocks/rules/"
+cover: "https://pandaqi.com/bidding-blocks/assets/bidding-blocks-header.webp"
+---
+
+Chia tám lá bài @deal
+  Trả giá hoặc vượt qua @bid {note: Viết BID / THẺ: dự đoán của bạn và số lượng thẻ bạn giữ.}
+    [giá thầu] Nói xem bạn sẽ chiến thắng bao nhiêu thử thách @say-how-many-challenges-you-will --> @play
+    [vượt qua] Người chơi tiếp theo đặt giá thầu @the-next-player-bids --> @bid
+  Chơi thử thách @play
+    [cùng nhau] Mọi người chơi úp mặt cùng một lúc @everyone-plays-facedown-at-once --> @win
+    [lần lượt] Chơi theo thứ tự trên thẻ cuối cùng @play-in-order-on-top-of-the-last --> @win
+  Ai chiến thắng thử thách? @win
+    [số cao nhất] Thẻ phù hợp cao nhất sẽ thắng @the-highest-matching-card-wins --> @next
+    [thẻ cuối cùng] Lá bài cuối cùng được chơi sẽ thắng @the-last-card-played-wins --> @next
+  Thử thách tiếp theo @next
+    Thẻ còn lại? @left
+      [Đúng] Người chiến thắng trở thành người chia bài @winner-becomes-the-dealer --> @play
+      [KHÔNG] Ghi điểm vòng đấu @score-the-round --> @score
+  Ghi điểm vòng đấu @score
+    Phù hợp với giá thầu của bạn? @match
+      [chính xác] 100 điểm, chia cho thẻ của bạn @n-100-points-divided-by-your-car --> @end
+      [tắt một cái] 50 điểm, chia cho thẻ của bạn @n-50-points-divided-by-your-card --> @end
+      [tệ hơn] Không có điểm @no-points --> @end
+  Kết thúc vòng đấu @end

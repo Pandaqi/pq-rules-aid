@@ -1,0 +1,36 @@
+---
+title: Decrypto
+start: code
+theme: pandaqi
+direction: down
+slug: decrypto-round
+players: 3-8
+time: 30
+complexity: medium
+tags: 推理, 派对
+source: "https://www.scorpionmasque.com/"
+cover: "https://cf.geekdo-images.com/hHZWXnUTMYDd_KTAM6Jwlw__itemrep@2x/img/PLfYCe9BTsXbYJvTSh57L-zgDe0=/fit-in/492x600/filters:strip_icc()/pic3759421.jpg"
+---
+
+线索提供者写下三位数代码 @code
+  说出这些关键词的三个线索 @clues
+    您的团队猜测代码 @teamguess
+      顺序正确吗？ @right {kind: decision}
+        [是的] 无令牌 @no-token --> @intercept
+        [不] 获取误传令牌 @take-a-miscommunication-token --> @intercept
+  其他队伍可能会拦截 @intercept
+    他们尝试吗？ @try {kind: decision}
+      [不] --> @check
+      [是的] 他们说出了自己的猜测 @theirs
+        正确的？ @caught {kind: decision}
+          [是的] 他们获取拦截令牌 @they-take-an-interception-token --> @check
+          [不] 什么也没发生 @nothing-happens --> @check
+  检查令牌 @check
+    两个拦截令牌？ @win {kind: decision}
+      [是的] 那支球队获胜 @that-team-wins --> @stop
+    两个沟通不畅的令牌？ @lose {kind: decision}
+      [是的] 那支球队输了 @that-team-loses --> @stop
+    还没有结束吗？ @next {kind: decision}
+      [是的] 通过线索提供者 @pass-the-clue-giver --> @code
+  游戏结束 @stop
+    [新游戏] --> @code

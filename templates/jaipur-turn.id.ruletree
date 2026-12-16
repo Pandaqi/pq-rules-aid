@@ -1,0 +1,35 @@
+---
+title: Jaipur
+start: action
+theme: pandaqi
+direction: down
+slug: jaipur-turn
+players: 2
+time: 30
+complexity: light
+tags: kartu, perdagangan
+source: "https://boardgamegeek.com/boardgame/54043/jaipur"
+cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegca8Y6LO7RuZFDYzRx89KjE6o=/fit-in/492x600/filters:strip_icc()/pic5100947.jpg"
+---
+
+Ambil satu tindakan @action
+  [Mengambil] Ambil satu kartu dari pasar atau dek @take-one-card-from-the-market-or --> @market
+  [Menjual] Jual satu atau lebih kartu dengan satu barang @sell-one-or-more-cards-of-one-go --> @sell
+  [Menukarkan] Tukar kartu dengan pasar @swap-cards-with-the-market --> @market
+  Ambil sebuah kartu @market
+    Tambahkan ke tangan Anda @hand
+      Pasar mengisi ulang dari dek @the-market-refills-from-the-deck --> @end
+  Jual barang @sell
+    Nilai jualnya tergantung berapa banyak yang terjual sebelumnya @value
+      Tiga kartu atau lebih? @bonuscards
+        [TIDAK] --> @coins
+        [Ya] Ambil token bonus @take-a-bonus-token --> @coins
+    Berlian, emas dan perak membutuhkan dua kartu untuk dijual @minimum
+  Tambahkan koin ke total Anda @coins
+    Akhiri giliran Anda @end-your-turn --> @end
+  Akhiri giliran Anda @end
+    Tiga jenis barang kosong, atau dek kosong? @over
+      [Ya] Hitung unta dan token bonus @count-the-camels-and-bonus-token --> @score
+      [TIDAK] Pemain lain mengambil tindakan @the-other-player-takes-an-action --> @action
+  Skor tertinggi menang @score
+    [Babak baru] --> @action

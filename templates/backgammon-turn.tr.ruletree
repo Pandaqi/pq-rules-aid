@@ -1,0 +1,31 @@
+---
+title: Backgammon
+start: roll
+theme: pandaqi
+direction: down
+slug: backgammon-turn
+players: 2
+time: 30
+complexity: medium
+tags: tahta, zar, düello
+source: "https://buddy.pandaqi.com/template/backgammon/"
+cover: "https://cf.geekdo-images.com/PournqDRZ4mb9yFpJvAc_Q__itemrep@2x/img/Z0pqM1UgkQkSRX-__da0UC3gr1c=/fit-in/492x600/filters:strip_icc()/pic9098768.jpg"
+---
+
+İki zar at @roll
+  Çiftler mi? @doubles
+    [Evet] Her zarı iki kez oyna @play-each-die-twice --> @move
+    [HAYIR] Her zarı bir kez oyna @play-each-die-once --> @move
+  Bir pulu hareket ettir @move {note: Mümkün olduğunda her iki zarı da kullanın. Yalnızca bir zar işe yararsa, yüksek olanı oynayın.}
+    Oraya taşın @move-there --> @again
+    [Leke] Vur ve bara gönder @hit-it-and-send-it-to-the-bar --> @bar
+    bear-a-checker-off --> @again
+    [Engellendi] Başka bir dama oyna veya pas ver @play-another-checker-or-pass --> @again
+  İsabet denetleyicisi çubuktan yeniden girer @bar
+    Başka bir hareketten önce tekrar girin @enter
+      Daha sonra zarların geri kalanını kullanın @then-use-the-rest-of-the-dice --> @again
+  again @again {kind: decision}
+    [Evet] use-the-next-die --> @move
+    [HAYIR] end-the-turn --> @end
+  end @end
+    [Sonraki oyuncu] --> @roll

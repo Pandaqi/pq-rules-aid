@@ -1,0 +1,33 @@
+---
+title: Yahtzee
+start: roll
+theme: pandaqi
+direction: down
+slug: yahtzee-turn
+players: 2-6
+time: 30
+complexity: light
+tags: zar, aile
+source: "https://www.hasbro.com/en-us/product/yahtzee"
+cover: "https://cf.geekdo-images.com/dp-pJkUemCjhrwi9QItrPA__itemrep@2x/img/Yp66t1uvpr8lBELen49M2oJbuog=/fit-in/492x600/filters:strip_icc()/pic378237.jpg"
+---
+
+Beş zarın hepsini yuvarlayın @roll
+  Herhangi bir zarı saklayın ve tekrar atın @reroll
+    Tekrar yuvarlanmak mı? @again
+      [Evet] En fazla iki rulo daha @up-to-two-more-rolls --> @reroll
+      [HAYIR] Bir kategori seçin @choose-a-category --> @score
+  Bir kategori seçin @score
+    Şimdi puan verin veya üzerini çizin @pick
+      [Gol] Değeri açık bir kutuya yazın @write-the-value-in-an-open-box --> @end
+      [Üzerini çiz] Sıfır yazıp kutuyu bloke edin @write-zero-and-block-the-box --> @end
+  Sıranı sonlandır @end
+    Her kutu doldu mu? @over
+      [Evet] Toplamları ekleyin @add-the-totals --> @final
+      [HAYIR] Bir sonraki oyuncu yuvarlanıyor @the-next-player-rolls --> @roll
+  Nihai puan @final
+    Üst bölüm 63 veya daha fazla mı? @bonus
+      [HAYIR] --> @winner
+      [Evet] 35 puanlık bonusu ekleyin @add-the-35-point-bonus --> @winner
+  En yüksek puanlı galibiyet @winner
+    [Yeni oyun] --> @roll

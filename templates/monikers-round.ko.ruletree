@@ -1,0 +1,32 @@
+---
+title: Monikers
+start: clue
+theme: pandaqi
+direction: down
+slug: monikers-round
+players: 4-12
+time: 45
+complexity: light
+tags: 파티, 단어
+source: "https://www.monikersgame.com/"
+cover: "https://cf.geekdo-images.com/XvWGuvDebUB5Vht9x00ZMg__itemrep@2x/img/EAlokov9-ti10KacqqrMqS6y8Eo=/fit-in/492x600/filters:strip_icc()/pic9147640.png"
+---
+
+팀이 이름을 추측합니다 @clue {note: 라운드는 60초 동안 지속됩니다.}
+  이름을 말하지 않고 단서를 제공하세요 @give
+    당신 팀의 추측이 맞나요? @right
+      [예] 카드를 유지하고 다른 카드를 추측 @keep-the-card-and-guess-another --> @next
+      [아니요] 통과하다; 카드는 버려진 곳으로 간다 @pass-the-card-goes-to-the-discar --> @next
+  다음 카드 @next
+    남은 시간은? @repeat
+      [예] --> @clue
+      [아니요] 카드 계산 @count-your-cards --> @tally
+  라운드 집계 @tally
+    보관된 카드당 1포인트 @score
+      세 가지 라운드를 플레이하세요: 무료 단서, 한 단어, 제스처 @play-three-rounds-free-clues-one --> @end
+  라운드 종료 @end
+    세 라운드가 모두 끝났나요? @over
+      [예] 총승수 최다 @highest-total-wins --> @stop
+      [아니요] 다음팀이 시작합니다 @the-next-team-starts --> @clue
+  게임 종료 @stop
+    [새로운 게임] --> @clue

@@ -1,0 +1,30 @@
+---
+title: Naivigation
+start: place
+theme: pandaqi
+direction: down
+slug: naivigation-round
+players: 2-10
+time: 60
+complexity: medium
+tags: kooperatif, pandaqi, pesta
+source: "https://pandaqi.com/naivigation/"
+cover: "https://pandaqi.com/naivigation/assets/naivigation-header.webp"
+---
+
+Putar searah jarum jam @place
+  Letakkan kartu kendaraan menghadap ke bawah di bawah token instruksi kosong @put
+    Setiap orang mengisi satu slot @fill
+      Ungkapkan instruksi dari kiri ke kanan @reveal
+        Pindahkan kendaraan seperti yang ditunjukkan @move-the-vehicle-as-shown --> @visit
+  Kunjungi kelima koleksi? @visit
+    [Ya] Tim menang @the-team-wins --> @stop
+    [TIDAK] Menerima kerusakan atau cacat? @damage
+      [TIDAK] --> @next
+      [Ya] Mengungkapkan kartu kesehatan berikutnya; cacatnya tetap ada @reveal-the-next-health-card-its --> @next
+  Pemain yang mengisi slot pertama memulai babak berikutnya @next
+    Dek kesehatan kosong? @lost
+      [TIDAK] --> @place
+      [Ya] Kendaraannya hilang @the-vehicle-is-lost --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @place

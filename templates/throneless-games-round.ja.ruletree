@@ -1,0 +1,43 @@
+---
+title: Throneless Games
+start: game
+theme: pandaqi
+direction: down
+slug: throneless-games-round
+players: 4-10
+time: 20-30
+complexity: medium
+tags: カード, 推理, pandaqi, パーティー
+source: "https://pandaqi.com/throneless-games/"
+cover: "https://pandaqi.com/throneless-games/assets/throneless-games-header.webp"
+---
+
+ゲームを選択してください @game
+  [キングシート] 近所の人にカードを渡して投票してください @give-a-card-to-your-neighbour-th --> @kingseat
+  [スモールシート] 窓口は動物を 1 匹呼びます @the-teller-calls-one-animal --> @smallseat
+  [クイーンシート] 投票終了後も女王の座を維持する @hold-the-queenseat-when-voting-e --> @queenseat
+  [カイザーシート] 最も多くの票を獲得したシーカーが勝利します @the-seeker-with-the-most-votes-w --> @kaizerseat
+  キングシート: カードを 1 枚与える @kingseat {note: 勝利したプリンスは、一致するすべての忠誠度でスコアを獲得します。}
+    ラウンドごとに方向が変わります @give
+      みんなこっそり投票してる @vote
+        最も多くの票を獲得した王子が勝ちます @the-prince-with-the-most-votes-w --> @actions
+  キングシート: アクション @actions
+    勝ったカードはテルに送られます @tell
+      他のプレイヤーは自分のアクションを使用するか、席と手札を交換します @other-players-use-their-action-o --> @end
+  スモールシート @smallseat
+    出納係はカードなしで開始し、動物を 1 匹呼び出します。 @call
+      テラーの手札にある秘密のカードだけを数える @count
+        最も一般的な動物が勝ちます @common
+          呼ばれた動物の場合はテラーが一人で勝ちます @alone
+  クイーンシート @queenseat
+    誰も投票できないときに女王の座に座った人が勝ちます @seatwin
+      勝利には適切な忠誠心も必要です @the-win-needs-the-right-loyalty --> @end
+  カイザーシート @kaizerseat
+    最も多くの票を獲得したシーカーが勝利し、一致する忠誠度も勝利します。 @seekerwin
+      勝利には適切な忠誠心も必要です @the-win-needs-the-right-loyalt-2 --> @end
+  ラウンドオーバー @end
+    手が空いていますか？ @over {kind: decision}
+      [はい] そのゲームの勝利条件を確認する @check-the-win-condition-for-that --> @stop
+      [いいえ] 次のプレイヤーが投票または行動します @the-next-player-votes-or-acts --> @vote
+  ゲームオーバー @stop
+    [新しいゲーム] --> @game

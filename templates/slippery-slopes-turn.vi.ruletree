@@ -1,0 +1,33 @@
+---
+title: Slippery Slopes
+start: word
+theme: pandaqi
+direction: down
+slug: slippery-slopes-turn
+players: 2-10
+time: 20
+complexity: light
+tags: đoán, pandaqi, tiệc
+source: "https://pandaqi.com/slippery-slopes/"
+cover: "https://pandaqi.com/slippery-slopes/assets/slippery-slopes-header.webp"
+---
+
+Vẽ một từ bí mật @word
+  Thay thế một hoặc nhiều thanh trượt, không bao giờ thay thế tất cả @sliders
+    Đánh dấu vị trí từ của bạn bằng thẻ nằm ngang @mark
+      Bắt đầu hẹn giờ @timer --> @show
+  Chỉ giao tiếp với thanh trượt @show
+    Bất cứ ai cũng có thể đoán hoặc đặt câu hỏi @guess
+      Chính xác? @correct
+        [Đúng] Ghi 5 điểm @score-5-points --> @end
+        [KHÔNG] Tiếp tục đoán cho đến khi hết giờ @keep-guessing-until-the-timer-en --> @guess
+  Kết thúc lượt @end
+    Đoán đúng không? @scored
+      [Đúng] Ghi 5 điểm @score-5-points-2 --> @next
+      [KHÔNG] Điểm 0 điểm @score-0-points --> @next
+  Lượt tiếp theo @next
+    Mười vòng chơi? @score
+      [Đúng] Thêm điểm của bảng @add-the-table-s-points --> @stop
+      [KHÔNG] Người chơi tiếp theo rút ra một từ @the-next-player-draws-a-word --> @word
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @word

@@ -1,0 +1,30 @@
+---
+title: D&D 5e
+start: turn
+theme: pandaqi
+direction: down
+slug: dnd-5e-combat-turn
+players: 3-7
+time: 60
+complexity: heavy
+tags: 战斗, RPG
+source: "https://dnd.wizards.com/"
+---
+
+轮到你了 @turn {note: 生命值为 0 的生物可以进行死亡豁免：成功或失败三次。}
+  按照您的速度移动 @move
+    采取一项行动 @action
+      [攻击] 滚动击中 @roll-to-hit --> @attack
+      [施展咒语] 解决咒语 @resolve-the-spell --> @spell
+      [冲刺、脱离、隐藏、帮助或准备] 使用动作 @use-the-action --> @bonus
+  攻击 @attack
+    击败目标的装甲等级？ @hit {kind: decision}
+      [是的] 滚动损坏 @roll-damage --> @bonus
+      [不] 攻击未命中 @the-attack-misses --> @bonus
+  施展咒语 @spell
+    该咒语需要豁免吗？ @save {kind: decision}
+      [是的] 目标豁免减半或无效 @the-target-saves-for-half-or-no --> @bonus
+      [不] 解决全效果 @resolve-the-full-effect --> @bonus
+  如果您有一项奖励行动，请采取一项奖励行动 @bonus
+    结束你的回合 @end
+      [接下来的倡议] --> @turn

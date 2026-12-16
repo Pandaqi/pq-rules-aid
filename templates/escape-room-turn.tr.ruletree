@@ -1,0 +1,30 @@
+---
+title: Escape Room
+start: read
+theme: pandaqi
+direction: down
+slug: escape-room-turn
+players: 2-6
+time: 60
+complexity: medium
+tags: parti, gerçek zamanlı
+source: "https://buddy.pandaqi.com/template/escape-room/"
+---
+
+Giriş bölümünü ve kuralları okuyun @read
+  Zamanlayıcıyı başlat @timer
+    Odayı arayın @search
+      Bir kilit veya konteyner açın @lock
+        Bir kod veya anahtar mı buldunuz? @found
+          [Evet] Aç ve içindekini al @open-it-and-take-what-is-inside --> @puzzle
+          [HAYIR] Başka bir yere bak @look-somewhere-else --> @search
+  Ana bulmacayı çözün @puzzle
+    Bir ipucuna mı ihtiyacınız var? @hint
+      [HAYIR] --> @solve
+      [Evet] Bir ipucu alın ve zaman cezası ekleyin @take-a-clue-and-add-a-time-penal --> @solve
+  Son cevabı girin @solve
+    Doğru? @correct
+      [Evet] Zamanlayıcı bitmeden kaçış @escape-before-the-timer-ends --> @stop
+      [HAYIR] Çalışmaya devam et @keep-working --> @search
+  Zaman doldu @stop
+    [Yeni oda] --> @read

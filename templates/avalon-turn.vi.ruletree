@@ -1,0 +1,38 @@
+---
+title: Avalon
+start: leader
+theme: pandaqi
+direction: down
+slug: avalon-turn
+players: 5-10
+time: 30
+complexity: medium
+tags: suy luận, tiệc, bỏ phiếu
+source: "https://www.indieboardsandcards.com/"
+cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho2GMg9S2-oZaC51J90YjPLxM=/fit-in/492x600/filters:strip_icc()/pic1398895.jpg"
+---
+
+Người lãnh đạo đề xuất một đội @leader
+  Thảo luận về đội @discuss
+    Bỏ phiếu tán thành hoặc từ chối @vote
+      [Tán thành] Đội đi thực hiện nhiệm vụ @the-team-goes-on-the-mission --> @mission
+      [Vật bị loại bỏ] Người lãnh đạo tiếp theo đề xuất @the-next-leader-proposes --> @leader
+  Nhiệm vụ diễn ra trong bí mật @mission
+    Có bao nhiêu thẻ thất bại? @fails
+      [Không có] Tốt chiến thắng nhiệm vụ @good-wins-the-mission --> @good
+      [Một] Cái ác chiến thắng, trừ khi nhiệm vụ bốn cần hai @evil-wins-unless-mission-four-ne --> @evil
+      [Hai hoặc nhiều hơn] Cái ác thắng @evil-wins --> @evil
+  Đếm các nhiệm vụ @good
+    Ba nhiệm vụ tốt? @goodwin
+      [Đúng] Cái ác có thể ám sát Merlin @evil-may-assassinate-merlin --> @assassin
+      [KHÔNG] Người lãnh đạo tiếp theo đề xuất @the-next-leader-proposes-2 --> @leader
+  Đếm các nhiệm vụ @evil
+    Ba nhiệm vụ tà ác? @evilwin
+      [Đúng] Cái ác chiến thắng ngay lập tức @evil-wins-at-once --> @end
+      [KHÔNG] Người lãnh đạo tiếp theo đề xuất @the-next-leader-proposes-3 --> @leader
+  Sát thủ nêu tên một người chơi @assassin
+    Có phải Merlin không? @merlin
+      [Đúng] Cái ác thắng @evil-wins-2 --> @end
+      [KHÔNG] Chiến thắng tốt @good-wins --> @end
+  Trò chơi kết thúc @end
+    [Trò chơi mới] --> @leader

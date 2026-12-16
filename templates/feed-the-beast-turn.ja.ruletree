@@ -1,0 +1,27 @@
+---
+title: Feed the Beast
+start: place
+theme: pandaqi
+direction: down
+slug: feed-the-beast-turn
+players: 2-6
+time: 30
+complexity: light
+tags: ボード, 家族, pandaqi
+source: "https://pandaqi.com/feed-the-beast/"
+cover: "https://pandaqi.com/feed-the-beast/assets/feed-the-beast-header.webp"
+---
+
+獣の上に食べ物トークンを1つ置きます @place {note: 上位のティアが下位のティアの代わりをすることができます。注文する前にメニューを確認してください。}
+  メニューにありますか？ @menu {kind: decision}
+    [はい] 報酬を受け取るか、食べ物トークンをアップグレードする @take-the-reward-or-upgrade-a-foo --> @reset
+    [いいえ] 食品を 1 つダウングレードし、Tier 1 食品を引く @downgrade-one-food-and-draw-a-ti --> @reset
+  野獣が食料10に到達？ @reset {kind: decision}
+    [いいえ] --> @end
+    [はい] 新しいメニューに切り替え、食べ物を片付け、市場に補充します @swap-in-a-new-menu-clear-the-foo --> @end
+  ターンを終了する @end
+    食料貯蔵庫が空になっていませんか？ @win {kind: decision}
+      [はい] 一気に勝ちますよ @you-win-at-once --> @stop
+      [いいえ] 次のプレイヤーが順位を決める @the-next-player-places --> @place
+  ゲームオーバー @stop
+    [新しいゲーム] --> @place

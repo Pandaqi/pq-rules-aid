@@ -1,0 +1,31 @@
+---
+title: Backgammon
+start: roll
+theme: pandaqi
+direction: down
+slug: backgammon-turn
+players: 2
+time: 30
+complexity: medium
+tags: bàn cờ, xúc xắc, đối đầu
+source: "https://buddy.pandaqi.com/template/backgammon/"
+cover: "https://cf.geekdo-images.com/PournqDRZ4mb9yFpJvAc_Q__itemrep@2x/img/Z0pqM1UgkQkSRX-__da0UC3gr1c=/fit-in/492x600/filters:strip_icc()/pic9098768.jpg"
+---
+
+Đổ hai con xúc xắc @roll
+  Nhân đôi? @doubles
+    [Đúng] Chơi mỗi xúc xắc hai lần @play-each-die-twice --> @move
+    [KHÔNG] Chơi mỗi xúc xắc một lần @play-each-die-once --> @move
+  Di chuyển một quân cờ @move {note: Sử dụng cả hai con xúc xắc khi bạn có thể. Nếu chỉ có một con súc sắc hoạt động, hãy chơi con xúc xắc cao hơn.}
+    [Điểm mở] Di chuyển tới đó @move-there --> @again
+    [vết mờ] Nhấn nó và gửi nó đến quán bar @hit-it-and-send-it-to-the-bar --> @bar
+    [Tất cả nhà] Chịu một kiểm tra đi @bear-a-checker-off --> @again
+    [Bị chặn] Chơi cờ khác hoặc vượt qua @play-another-checker-or-pass --> @again
+  Trình kiểm tra lần truy cập nhập lại từ thanh @bar
+    Nhập lại trước bất kỳ động thái nào khác @enter
+      Sau đó sử dụng phần còn lại của xúc xắc @then-use-the-rest-of-the-dice --> @again
+  Nhiều động thái hơn? @again
+    [Đúng] Sử dụng khuôn tiếp theo @use-the-next-die --> @move
+    [KHÔNG] Kết thúc lượt @end-the-turn --> @end
+  Kết thúc lượt @end
+    [Người chơi tiếp theo] --> @roll

@@ -1,0 +1,25 @@
+---
+title: Wingspan
+start: turn
+theme: pandaqi
+direction: right
+slug: wingspan-turn
+players: 1-5
+time: 40-70
+complexity: medium
+tags: 鳥, エンジン, ダイス
+source: "https://stonemaiergames.com/games/wingspan/"
+cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veohwKEtFpERbDq7xGMggHqLKX8=/fit-in/492x600/filters:strip_icc()/pic4458123.jpg"
+---
+
+このターンで何をしたいですか？ @turn {kind: decision}
+  鳥を演じる @played {note: コストを支払って生息地に置きます。}
+    茶色のパワーを解決する @resolve-its-brown-power --> @end
+  食べ物を得る @food {note: 鳥の餌箱からサイコロを取り出します。}
+    その生息地の列の茶色のパワーを解決する @resolve-the-brown-powers-in-that --> @end
+  卵を産む @eggs {note: 1つの生息地の列から卵を取り出します。}
+    その列の茶色のパワーを解決する @resolve-the-brown-powers-in-th-2 --> @end
+  カードを引く @draw {note: 表向きの 3 枚のカードのうち 1 枚、または山札から 2 枚を取り出します。}
+    その列の茶色のパワーを解決する @resolve-the-brown-powers-in-th-3 --> @end
+ターンを終了する @end
+  [次のプレイヤー] --> @turn

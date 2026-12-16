@@ -1,0 +1,29 @@
+---
+title: Magnetmen
+start: pick
+theme: pandaqi
+direction: down
+slug: magnetmen-turn
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, 紙, パズル
+source: "https://pandaqi.com/magnetmen/"
+cover: "https://pandaqi.com/magnetmen/assets/magnetmen-header.webp"
+---
+
+使用されていない正方形を選択します @pick
+  取り消し線を引いてアイコンを描きます @collect
+    すでに保持しているアイコンを確認してください @block
+      1 つのコピーが水平方向の隣をブロックする @one-copy-blocks-horizontal-neigh
+      2 つのコピーが水平および垂直の隣をブロックします @two-copies-block-horizontal-and
+      3 つ以上の場合、8 つの近隣すべてがブロックされます @three-or-more-block-all-eight-ne --> @full
+  在庫がいっぱいですか？ @full {kind: decision}
+    [はい] もうあなたの出番はありません @no-more-turns-for-you --> @end
+    [いいえ] 次のプレイヤーが選ぶ @the-next-player-picks --> @pick
+  ターンを終了する @end
+    誰も動けないの？ @over {kind: decision}
+      [はい] 収集したマグネットマンの価値を追加します @add-the-values-of-your-collected --> @score
+      [いいえ] 次のプレイヤーが選ぶ @the-next-player-picks-2 --> @pick
+  最も高いスコアが勝ち @score
+    [新しいゲーム] --> @pick

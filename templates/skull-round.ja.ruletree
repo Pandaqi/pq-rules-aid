@@ -1,0 +1,35 @@
+---
+title: Skull
+start: place
+theme: pandaqi
+direction: down
+slug: skull-round
+players: 3-6
+time: 20
+complexity: light
+tags: ブラフ, パーティー
+source: "https://boardgamegeek.com/boardgame/92415/skull"
+cover: "https://cf.geekdo-images.com/GVbKORueiHezUaLfVZKlfQ__itemrep@2x/img/uN8Fuy8hVCPa_3e3bYcwlx4if9Y=/fit-in/492x600/filters:strip_icc()/pic9315848.jpg"
+---
+
+1枚のディスクを裏向きに置きます @place
+  みんなもディスクを1枚置きます @others
+    初値入札が始まります @bid
+      最も高い入札額がフリップの権利を獲得します @flip
+        自分のスタックから始めて、その枚数のディスクを裏返します @attempt
+          頭蓋骨？ @skull {kind: decision}
+            [はい] ディスクを紛失した場合 @you-lose-a-disc --> @lose
+            [いいえ] すべてのディスクが裏返った？ @done {kind: decision}
+              [はい] あなたはラウンドに勝ちます @you-win-the-round --> @win
+              [いいえ] 別のディスクを裏返す @flip-another-disc --> @attempt
+  ラウンドに勝つ @win
+    2ラウンド勝ちましたか？ @over {kind: decision}
+      [はい] あなたはゲームに勝ちます @you-win-the-game --> @stop
+      [いいえ] 次のラウンドを開始する @start-the-next-round --> @place
+  ディスクを紛失する @lose
+    破棄する自分のディスクを 1 つ選択してください @discard
+      ディスクが残っていないのですが？ @out {kind: decision}
+        [はい] あなたは外出中です @you-are-out --> @stop
+        [いいえ] 次のラウンドを開始する @start-the-next-round-2 --> @place
+  ゲームオーバー @stop
+    [新しいゲーム] --> @place

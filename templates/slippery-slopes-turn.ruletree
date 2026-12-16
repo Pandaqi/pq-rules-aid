@@ -10,6 +10,7 @@ time: 20
 complexity: light
 tags: guessing, pandaqi, party
 source: https://pandaqi.com/slippery-slopes/
+cover: "https://pandaqi.com/slippery-slopes/assets/slippery-slopes-header.webp"
 ---
 
 Draw a secret word @word

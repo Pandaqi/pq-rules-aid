@@ -1,0 +1,36 @@
+---
+title: Gloomhaven
+start: cards
+theme: pandaqi
+direction: down
+slug: gloomhaven-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: 캠페인, rpg
+source: "https://cephalofair.com/"
+cover: "https://cf.geekdo-images.com/sZYp_3BTDGjh2unaZfZmuA__itemrep@2x/img/_5eoGwvQEYliktaChqOobdOkW2A=/fit-in/492x600/filters:strip_icc()/pic2437871.jpg"
+---
+
+두 장의 카드를 선택하고 주도권을 설정하십시오 @cards
+  가장 낮은 이니셔티브가 먼저 작동합니다. @order
+    한 카드의 맨 위 액션을 플레이하세요. @top {note: 어떤 순서로든 한 카드의 상단과 다른 카드의 하단을 플레이합니다.}
+      이동, 공격, 액션 사용 @act
+        공격: 수정자를 그려서 비교 @attack
+          대상에 피해를 주거나 null을 놓칩니다. @damage-the-target-or-miss-on-a-n --> @bottom
+  다른 카드의 맨 아래 액션을 실행합니다. @bottom
+    또는 최상위 작업의 대안을 사용하세요. @or-use-the-top-action-s-alternat
+      괴물이 다음에 행동한다 @monsters-act-next --> @monsters
+  괴물은 주도적으로 행동합니다. @monsters
+    집중해서 공격하세요 @monster
+      피해를 입거나 카드를 잃어버리면 무효화됩니다. @take-damage-or-lose-a-card-to-ne --> @end
+  차례를 종료하세요 @end
+    카드를 복구하기 위해 휴식을 취하시겠습니까? @rest
+      [아니요] --> @next
+      [예] 짧게 쉬면 카드 1장을 잃고, 길게 쉬면 카드 2장을 회복합니다. @short-rest-loses-one-card-long-r --> @next
+  반올림 @next
+    시나리오 목표가 달성되었나요? @goal
+      [예] 시나리오 승리 @win-the-scenario --> @stop
+      [아니요] 다시 두 장의 카드를 선택하세요 @choose-two-cards-again --> @cards
+  시나리오 종료 @stop
+    [다음 시나리오] --> @cards

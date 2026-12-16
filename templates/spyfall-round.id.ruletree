@@ -1,0 +1,29 @@
+---
+title: Spyfall
+start: question
+theme: pandaqi
+direction: down
+slug: spyfall-round
+players: 3-8
+time: 20
+complexity: light
+tags: pesta, deduksi, gertak
+source: "https://boardgamegeek.com/boardgame/166384/spyfall"
+cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnXRv8NnxohDUCpKAT26avDMCg=/fit-in/492x600/filters:strip_icc()/pic2453926.jpg"
+---
+
+Ajukan pertanyaan kepada satu pemain tentang tempat itu @question
+  Mereka menjawab seolah-olah mereka mengetahuinya @answer
+    Jangan sebutkan lokasinya @rule
+      Pemain berikutnya mengajukan pertanyaan @the-next-player-asks-a-question --> @question
+  Siapa pun dapat mengadakan pemungutan suara kapan saja @vote
+    Tabel menunjuk pada satu pemain @point
+      Apakah pemain itu mata-matanya? @caught
+        [Ya] Mata-mata itu mendapat satu tebakan di lokasinya @the-spy-gets-one-guess-at-the-lo --> @guess
+        [TIDAK] Mata-mata itu menang @the-spy-wins --> @stop
+  Mata-mata itu menebak lokasinya @guess
+    Benar? @correct
+      [Ya] Mata-mata itu menang @the-spy-wins-2 --> @stop
+      [TIDAK] Yang lain menang @the-others-win --> @stop
+  Berbalik @stop
+    [Babak baru] --> @question

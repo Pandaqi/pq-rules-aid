@@ -66,6 +66,7 @@
     "build": "bun run scripts/build-locales.mjs && bun run scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:size": "bun run scripts/check-size.mjs",
+    "check:without-rules-aid": "bun run scripts/check-without-rules-aid.mjs",
     "test": "bun run check:size && bun run scripts/build-locales.mjs --check && bun test tests/unit",
     "test:unit": "bun run check:size && bun run scripts/build-locales.mjs --check && bun test tests/unit",
     "test:e2e": "bun run build && bun test tests/e2e",

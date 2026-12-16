@@ -1,0 +1,29 @@
+---
+title: Magnetmen
+start: pick
+theme: pandaqi
+direction: down
+slug: magnetmen-turn
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, 종이, 퍼즐
+source: "https://pandaqi.com/magnetmen/"
+cover: "https://pandaqi.com/magnetmen/assets/magnetmen-header.webp"
+---
+
+사용하지 않은 사각형을 선택하세요 @pick
+  선을 그어 아이콘을 그립니다. @collect
+    이미 보유하고 있는 아이콘을 확인해보세요 @block
+      하나의 복사본이 수평 이웃을 차단합니다. @one-copy-blocks-horizontal-neigh
+      두 개의 복사본이 수평 및 수직 인접 항목을 차단합니다. @two-copies-block-horizontal-and
+      3개 이상이 8개의 이웃을 모두 차단합니다. @three-or-more-block-all-eight-ne --> @full
+  인벤토리가 꽉 찼나요? @full
+    [예] 더 이상 차례가 없습니다 @no-more-turns-for-you --> @end
+    [아니요] 다음 플레이어가 선택합니다. @the-next-player-picks --> @pick
+  차례를 종료하세요 @end
+    아무도 움직일 수 없나요? @over
+      [예] 수집한 Magnetmen의 값을 추가하세요. @add-the-values-of-your-collected --> @score
+      [아니요] 다음 플레이어가 선택합니다. @the-next-player-picks-2 --> @pick
+  최고 점수 승리 @score
+    [새로운 게임] --> @pick

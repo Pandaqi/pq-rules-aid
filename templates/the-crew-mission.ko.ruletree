@@ -1,0 +1,33 @@
+---
+title: The Crew
+start: lead
+theme: pandaqi
+direction: down
+slug: the-crew-mission
+players: 3-5
+time: 20
+complexity: medium
+tags: 카드, 협동, 트릭 테이킹
+source: "https://www.kosmos.de/"
+cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS88m5qgAXS-EN3F_4e07zwEc=/fit-in/492x600/filters:strip_icc()/pic5687013.jpg"
+---
+
+지휘관이 첫 번째 트릭을 이끈다 @lead
+  가능하다면 따라가세요 @follow
+    [예] LED 슈트의 카드를 플레이하세요 @play-a-card-of-the-led-suit --> @trick
+    [아니요] 아무 카드나 사용하세요 @play-any-card --> @trick
+  플레이어당 하나의 통신 @talk
+    카드 1장과 토큰 1장을 테이블 위에 올려놓습니다. @signal
+      카드에는 당신의 카드가 누구인지 나와 있습니다. @the-card-says-which-one-of-yours --> @trick
+  트릭이 끝납니다 @trick
+    가장 높은 트럼프 또는 가장 높은 수트가 승리합니다. @winner
+      카드가 남았나요? @cards
+        [아니요] --> @task
+        [예] 승자가 다음 트릭을 주도합니다. @the-winner-leads-the-next-trick --> @lead
+  작업을 확인하세요 @task
+    모든 작업을 올바른 플레이어가 이겼나요? @complete
+      [예] 임무가 완료되었습니다 @the-mission-is-complete --> @stop
+      [아니요] 임무가 실패하고 재시도됨 @the-mission-fails-and-is-retried --> @start
+  임무를 다시 시도하거나 변경하세요. @start
+    [새로운 임무] --> @lead
+  미션 승리 @stop

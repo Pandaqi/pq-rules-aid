@@ -1,0 +1,30 @@
+---
+title: Escape Room
+start: read
+theme: pandaqi
+direction: down
+slug: escape-room-turn
+players: 2-6
+time: 60
+complexity: medium
+tags: 派对, 实时
+source: "https://buddy.pandaqi.com/template/escape-room/"
+---
+
+阅读简介和规则 @read
+  启动计时器 @timer
+    搜查房间 @search
+      打开锁或容器 @lock
+        找到代码或密钥？ @found {kind: decision}
+          [是的] open-it-and-take-what-is-inside --> @puzzle
+          [不] 看看别的地方 @look-somewhere-else --> @search
+  解决主要谜题 @puzzle
+    需要提示吗？ @hint {kind: decision}
+      [不] --> @solve
+      [是的] take-a-clue-and-add-a-time-penal --> @solve
+  输入最终答案 @solve
+    正确的？ @correct {kind: decision}
+      [是的] escape-before-the-timer-ends --> @stop
+      [不] 继续工作 @keep-working --> @search
+  时间到了 @stop
+    [新房间] --> @read

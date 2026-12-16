@@ -1,0 +1,33 @@
+---
+title: Slippery Slopes
+start: word
+theme: pandaqi
+direction: down
+slug: slippery-slopes-turn
+players: 2-10
+time: 20
+complexity: light
+tags: 猜测, pandaqi, 派对
+source: "https://pandaqi.com/slippery-slopes/"
+cover: "https://pandaqi.com/slippery-slopes/assets/slippery-slopes-header.webp"
+---
+
+画一个秘密的词 @word
+  更换一个或多个滑块，而不是全部 @sliders
+    用横向卡片标记您的单词的排名 @mark
+      启动计时器 @timer --> @show
+  仅与滑块通信 @show
+    任何人都可以猜测或提出问题 @guess
+      正确的？ @correct {kind: decision}
+        [是的] 得分5分 @score-5-points --> @end
+        [不] 继续猜测，直到计时器结束 @keep-guessing-until-the-timer-en --> @guess
+  结束回合 @end
+    猜对了吗？ @scored {kind: decision}
+      [是的] 得分5分 @score-5-points-2 --> @next
+      [不] 得分 0 分 @score-0-points --> @next
+  下一回合 @next
+    打了十轮？ @score {kind: decision}
+      [是的] 添加表的点 @add-the-table-s-points --> @stop
+      [不] 下一位玩家画一个词 @the-next-player-draws-a-word --> @word
+  游戏结束 @stop
+    [新游戏] --> @word

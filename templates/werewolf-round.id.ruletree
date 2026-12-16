@@ -1,0 +1,32 @@
+---
+title: Werewolf
+start: night
+theme: pandaqi
+direction: down
+slug: werewolf-round
+players: 5-10
+time: 30
+complexity: light
+tags: deduksi, pesta
+source: "https://en.wikipedia.org/wiki/Mafia_(party_game)"
+cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-mBDtpo1QJglYROHFVIwrkbaE=/fit-in/492x600/filters:strip_icc()/pic2453810.jpg"
+---
+
+Malam tiba @night
+  Ikuti naskah malam @script
+    Manusia serigala bangun dan memilih korban @wolves
+    Pelihat memeriksa satu pemain @seer
+      Semua orang bangun @everyone-wakes --> @day
+  Diskusi hari @day
+    Bicaralah untuk waktu yang disepakati @talk
+      Kemudian pilih satu pemain @vote
+        Suara terbanyak keluar, dan hasil imbang ditentukan oleh tuan rumah @the-most-votes-is-out-with-ties --> @check
+  Periksa desa @check
+    Setiap manusia serigala keluar? @good
+      [Ya] Desa menang @the-village-wins --> @stop
+    Manusia serigala setara dengan penduduk desa? @evil
+      [Ya] Manusia serigala menang @the-werewolves-win --> @stop
+    Belum ada pemenang? @next
+      [Ya] Malam tiba lagi @night-falls-again --> @night
+  Permainan selesai @stop
+    [Permainan baru] --> @night

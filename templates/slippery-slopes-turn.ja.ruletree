@@ -1,0 +1,33 @@
+---
+title: Slippery Slopes
+start: word
+theme: pandaqi
+direction: down
+slug: slippery-slopes-turn
+players: 2-10
+time: 20
+complexity: light
+tags: 推測, pandaqi, パーティー
+source: "https://pandaqi.com/slippery-slopes/"
+cover: "https://pandaqi.com/slippery-slopes/assets/slippery-slopes-header.webp"
+---
+
+秘密の言葉を描く @word
+  1 つまたは複数のスライダーを交換します (すべてを交換することはありません) @sliders
+    横向きのカードで単語の順位をマークします @mark
+      タイマーを開始する @timer --> @show
+  スライダーのみで通信する @show
+    誰でも推測したり質問したりできます @guess
+      正しい？ @correct {kind: decision}
+        [はい] 5 ポイントを獲得する @score-5-points --> @end
+        [いいえ] タイマーが終了するまで推測し続けます @keep-guessing-until-the-timer-en --> @guess
+  ターンを終了する @end
+    正しい推測ですか？ @scored {kind: decision}
+      [はい] 5 ポイントを獲得する @score-5-points-2 --> @next
+      [いいえ] スコア0点 @score-0-points --> @next
+  次のターン @next
+    10ラウンドプレイしましたか？ @score {kind: decision}
+      [はい] テーブルのポイントを追加します @add-the-table-s-points --> @stop
+      [いいえ] 次のプレイヤーが単語を引く @the-next-player-draws-a-word --> @word
+  ゲームオーバー @stop
+    [新しいゲーム] --> @word

@@ -1,0 +1,41 @@
+---
+title: Chiptales
+start: choose
+theme: pandaqi
+direction: down
+slug: chiptales-round
+players: 2-9
+time: 30
+complexity: medium
+tags: bahis, kart, pandaqi
+source: "https://pandaqi.com/chiptales/"
+---
+
+Bir oyun seç @choose
+  [Serçelerin Altılısı] Bir kart modeli için teklif verin @bid-on-a-card-pattern --> @sparrows
+  [Asil Tufan] Sözleşmeleri seçin ve haritayı oluşturun @pick-contracts-and-build-the-map --> @flood
+  [Pietenpoker] Bir takım elbiseye veya bir sayıya bahis yapın @bet-on-a-suit-or-a-number --> @pieten
+  Serçelerin Altılısı @sparrows
+    Kartları geldikleri anda alın @arrive
+      Son model için teklif verin @bid
+        Bire bir aynı? @exact
+          [Evet] Desen değerinin teklifinize bölünmesiyle puanlayın @score-the-pattern-value-divided --> @check
+          [HAYIR] 10 puan kaybet @lose-10-points --> @check
+  Asil Tufan @flood
+    Bir sözleşme seçin @contract
+      Paylaşılan haritayı 5'e 5'e kadar oluşturun @build
+        Sözleşme karşılandı mı? @met
+          [Evet] Puan artı @score-plus --> @check
+          [HAYIR] Puan eksi @score-minus --> @check
+  Pietenpoker @pieten
+    Aynı takıma veya aynı numaraya bahis yapın @bet
+      Ortaya çıkarın ve karşılaştırın @reveal
+        En iyi el potu alır @the-best-hand-takes-the-pot --> @check
+  Sonunu kontrol et @check
+    [Serçelerin Altılısı] 500 puana ulaşıldı mı? @n-500-points-reached --> @end
+    [Asil Tufan] Sözleşme destesi boş mu? @contract-deck-empty --> @end
+    [Pietenpoker] Yeterince kart dağıtamıyor musunuz? @cannot-deal-enough-cards --> @end
+    [HAYIR] Bir tur daha oyna @play-another-round --> @choose
+  Oyun bitti @end
+    En yüksek toplam galibiyet @stop
+      [Yeni oyun] --> @choose

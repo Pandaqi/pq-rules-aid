@@ -1,0 +1,32 @@
+---
+title: Werewolf
+start: night
+theme: pandaqi
+direction: down
+slug: werewolf-round
+players: 5-10
+time: 30
+complexity: light
+tags: dedukcja, imprezowa
+source: "https://en.wikipedia.org/wiki/Mafia_(party_game)"
+cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-mBDtpo1QJglYROHFVIwrkbaE=/fit-in/492x600/filters:strip_icc()/pic2453810.jpg"
+---
+
+Zapada noc @night
+  Postępuj zgodnie ze scenariuszem nocnym @script
+    Wilkołaki budzą się i wybierają ofiarę @wolves
+    Widzący sprawdza jednego gracza @seer
+      Wszyscy się budzą @everyone-wakes --> @day
+  Dyskusja dzienna @day
+    Rozmawiaj przez ustalony czas @talk
+      Następnie zagłosuj na jednego gracza @vote
+        Najwięcej głosów odpada, a o remisie decyduje gospodarz @the-most-votes-is-out-with-ties --> @check
+  Sprawdź wioskę @check
+    Każdy wilkołak wyszedł? @good
+      [Tak] Wieś wygrywa @the-village-wins --> @stop
+    Wilkołaki są równe wieśniakom? @evil
+      [Tak] Wilkołaki wygrywają @the-werewolves-win --> @stop
+    Nie ma jeszcze zwycięzcy? @next
+      [Tak] Znów zapada noc @night-falls-again --> @night
+  Koniec gry @stop
+    [Nowa gra] --> @night

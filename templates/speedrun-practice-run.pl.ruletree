@@ -1,0 +1,33 @@
+---
+title: Speedrun Practice
+start: route
+theme: pandaqi
+direction: down
+slug: speedrun-practice-run
+players: 1
+time: 30
+complexity: light
+tags: imprezowa, gra wideo
+source: "https://buddy.pandaqi.com/template/speedrun-practice/"
+---
+
+Wybierz trasę i zestaw podzielony @route
+  Uruchom minutnik @start
+    Zagraj w pierwszą sekcję @section
+      Dotrzyj do rozłamu @split
+        Porównaj ze swoim najlepszym splitem @compare-with-your-best-split --> @next
+  Następna sekcja @next
+    Więcej sekcji? @more
+      [Tak] --> @section
+      [NIE] Zatrzymaj stoper @stop-the-timer --> @finish
+  Bieg zakończony @finish
+    Nowy rekord życiowy? @pb
+      [Tak] Oszczędzaj czas @save-the-time --> @review
+      [NIE] Sprawdź wolne sekcje @check-the-slow-sections --> @review
+  Przejrzyj przebieg @review
+    Zanotuj straty i zresetuj @reset
+      Kolejna próba? @again
+        [Tak] --> @route
+        [NIE] Zatrzymaj się na dzisiaj @stop-for-today --> @stop
+  Sesja skończona @stop
+    [Nowa sesja] --> @route

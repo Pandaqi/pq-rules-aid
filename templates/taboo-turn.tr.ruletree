@@ -1,0 +1,29 @@
+---
+title: Taboo
+start: clue
+theme: pandaqi
+direction: down
+slug: taboo-turn
+players: 4-12
+time: 30
+complexity: light
+tags: zamanlayıcı, turlar, parti
+source: "https://www.hasbro.com/en-us/product/taboo"
+cover: "https://cf.geekdo-images.com/TdOB9V-wTf0LenXk8QWo-A__itemrep@2x/img/HL-fbB54tu6F8zTzPeirD-MsGyg=/fit-in/492x600/filters:strip_icc()/pic8377520.jpg"
+---
+
+Bir kart alın ve zamanlayıcıyı başlatın @clue
+  Yasak kelimeleri kullanmadan kelimeyi açıklayın @describe
+    Ekibiniz tahmin ediyor @guess
+      [Doğru] Bir puan al @score-one-point --> @next
+      [Geçmek] Kartı atla, anlamı yok @skip-the-card-no-point --> @next
+      [Vızıltılı] Kartı atın, anlamı yok @discard-the-card-no-point --> @next
+  Sonraki kart @next
+    Kalan zaman? @time
+      [Evet] --> @clue
+      [HAYIR] Diğer takım da sırasını alır @the-other-team-takes-its-turn --> @other
+  other @other
+    Kartları puanlayın @score
+      Hedef puana ilk ulaşan kazanır @first-to-the-target-score-wins --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @clue

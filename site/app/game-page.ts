@@ -180,6 +180,11 @@ export function mountGame(): void {
     if (titleNode) titleNode.textContent = title;
     const crumb = byId("pq-game-crumb");
     if (crumb) crumb.textContent = title;
+    const coverImg = byId<HTMLImageElement>("pq-game-cover-img");
+    if (coverImg) coverImg.alt = t(next, "game.coverAlt", { title });
+    for (const trigger of document.querySelectorAll<HTMLElement>("[data-feedback-tree]")) {
+      trigger.dataset.feedbackTree = title;
+    }
     const printTitle = byId("print-title");
     if (printTitle) printTitle.textContent = title;
     const printSummary = byId("print-summary");

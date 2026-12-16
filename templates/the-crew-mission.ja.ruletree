@@ -1,0 +1,33 @@
+---
+title: The Crew
+start: lead
+theme: pandaqi
+direction: down
+slug: the-crew-mission
+players: 3-5
+time: 20
+complexity: medium
+tags: カード, 協力, トリックテイキング
+source: "https://www.kosmos.de/"
+cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS88m5qgAXS-EN3F_4e07zwEc=/fit-in/492x600/filters:strip_icc()/pic5687013.jpg"
+---
+
+指揮官が最初のトリックをリード @lead
+  可能であればそれに倣ってください @follow
+    [はい] 導かれたスーツのカードをプレイします @play-a-card-of-the-led-suit --> @trick
+    [いいえ] 任意のカードをプレイする @play-any-card --> @trick
+  プレイヤーごとに 1 つの通信 @talk
+    カード1枚とトークン1枚をテーブルに置きます @signal
+      カードにはそれがあなたのものであることが書かれています @the-card-says-which-one-of-yours --> @trick
+  トリックは終わります @trick
+    最も高い切り札、または最も高い主導訴訟が勝ちます @winner
+      カードは残っていますか？ @cards {kind: decision}
+        [いいえ] --> @task
+        [はい] 勝者が次のトリックをリードします @the-winner-leads-the-next-trick --> @lead
+  タスクを確認する @task
+    すべてのタスクは適切なプレイヤーによって獲得されましたか? @complete
+      [はい] ミッションは完了しました @the-mission-is-complete --> @stop
+      [いいえ] ミッションは失敗し、再試行されます @the-mission-fails-and-is-retried --> @start
+  ミッションを再試行または変更する @start
+    [新しいミッション] --> @lead
+  ミッション勝利 @stop

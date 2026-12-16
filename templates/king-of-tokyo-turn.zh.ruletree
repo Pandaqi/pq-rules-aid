@@ -1,0 +1,32 @@
+---
+title: King of Tokyo
+start: roll
+theme: pandaqi
+direction: down
+slug: king-of-tokyo-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 骰子, 派对
+source: "https://www.ienjoygames.com/"
+cover: "https://cf.geekdo-images.com/m_RzXpHURC0_xLkvRSR_sw__itemrep@2x/img/3e4Rf5u2trvxizg5sqJIzCCp9MM=/fit-in/492x600/filters:strip_icc()/pic3043734.jpg"
+---
+
+掷六个骰子 @roll
+  保留所有骰子并重新掷其余骰子 @reroll
+    又滚了？ @again {kind: decision}
+      [是的] 再滚动最多两次 @reroll-up-to-two-more-times --> @reroll
+      [不] 解决骰子 @resolve-the-dice --> @resolve
+  解决骰子 @resolve
+    利爪造成伤害，心灵治愈 @claw
+    数字获得胜利分数 @points
+    能源购买卡 @energy --> @tokyo
+  在东京？ @tokyo {kind: decision}
+    [是的] 利爪击中其他所有玩家；你无法治愈 @claws-hit-every-other-player-you --> @end
+    [不] 利爪只袭击了东京；进入东京结束你的回合 @claws-hit-tokyo-only-entering-to --> @end
+  结束你的回合 @end
+    二十分还是最后一个怪物？ @win {kind: decision}
+      [是的] 你赢了 @you-win --> @stop
+      [不] 下一个玩家滚动 @the-next-player-rolls --> @roll
+  游戏结束 @stop
+    [新游戏] --> @roll

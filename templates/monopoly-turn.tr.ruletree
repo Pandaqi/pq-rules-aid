@@ -1,0 +1,37 @@
+---
+title: Monopoly
+start: roll
+theme: pandaqi
+direction: down
+slug: monopoly-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: tahta, zar, aile
+source: "https://www.hasbro.com/en-us/product/monopoly"
+cover: "https://cf.geekdo-images.com/9nGoBZ0MRbi6rdH47sj2Qg__itemrep@2x/img/Zz16xaNMWZagI4qS2JrJmCTVsow=/fit-in/492x600/filters:strip_icc()/pic5786795.jpg"
+---
+
+Zarları yuvarla @roll
+  Bu kadar alanı hareket ettir @move
+    Hangi alan? @space
+      [Mülk] Satın alın veya açık artırmaya bırakın @buy-it-or-leave-it-for-auction --> @end
+      [Kira] Sahibine ödeme yapın @pay-the-owner --> @pay
+      [Vergi] Bankaya ödeme yap @pay-the-bank --> @pay
+      [Kart] Şans veya Topluluk Sandığını Çekin @draw-chance-or-community-chest --> @card
+      [Hapishaneye git] Oraya ilerleyin ve dönüşü sonlandırın @move-there-and-end-the-turn --> @end
+  Kartı çöz @card
+    Kart metnini takip edin @follow
+      end-the-turn --> @end
+  Borcunu öde @pay
+    Ödeyebilir misin? @afford
+      [Evet] --> @end
+      [HAYIR] --> @bankrupt
+  Sıranı sonlandır @end
+    Çiftler mi? @doubles {note: Art arda üç çift sizi hapse gönderir.}
+      [Evet] Yuvarla ve tekrar hareket et @roll-and-move-again --> @roll
+      [HAYIR] Bir sonraki oyuncu yuvarlanıyor @the-next-player-rolls --> @roll
+  İflas et @bankrupt
+    Sen dışarıdasın; mülkünüz bankaya veya alacaklıya gider @you-are-out-your-property-goes-t --> @stop
+  Ayakta kalan son oyuncu @stop
+    [Yeni oyun] --> @roll

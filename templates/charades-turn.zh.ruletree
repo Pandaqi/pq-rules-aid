@@ -1,0 +1,28 @@
+---
+title: Charades
+start: clue
+theme: pandaqi
+direction: down
+slug: charades-turn
+players: 4-16
+time: 30
+complexity: light
+tags: 绘画, 猜测, 派对, 实时
+source: "https://buddy.pandaqi.com/template/charades/"
+cover: "https://cf.geekdo-images.com/zf5iTlrYT-k191g__ipzBg__itemrep@2x/img/PsRZch7wOKCltLEdjsiyw10v-oA=/fit-in/492x600/filters:strip_icc()/pic141784.jpg"
+---
+
+拿一张卡并启动计时器 @clue
+  无言地表演出来 @act
+    你的团队猜测 @guess
+      时间之前正确吗？ @correct {kind: decision}
+        [是的] 得一分 @score-one-point --> @end
+        [不] 这回合没意义 @no-point-this-turn --> @end
+  结束回合 @end
+    达到目标分数了吗？ @target {kind: decision}
+      [是的] --> @win
+      [不] 再次同队还是轮换？ @rotate {kind: decision}
+        [旋转] 另一队行动 @the-other-team-acts --> @clue
+        [同一个团队] 新演员登场 @a-new-actor-acts --> @clue
+  最先到达目标的队伍获胜 @win
+    [新游戏] --> @clue

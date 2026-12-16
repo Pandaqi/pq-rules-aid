@@ -1,0 +1,36 @@
+---
+title: Decrypto
+start: code
+theme: pandaqi
+direction: down
+slug: decrypto-round
+players: 3-8
+time: 30
+complexity: medium
+tags: dedukcja, imprezowa
+source: "https://www.scorpionmasque.com/"
+cover: "https://cf.geekdo-images.com/hHZWXnUTMYDd_KTAM6Jwlw__itemrep@2x/img/PLfYCe9BTsXbYJvTSh57L-zgDe0=/fit-in/492x600/filters:strip_icc()/pic3759421.jpg"
+---
+
+Dawca wskazówki zapisuje trzycyfrowy kod @code
+  Podaj trzy wskazówki dotyczące tych słów kluczowych @clues
+    Twój zespół odgaduje kod @teamguess
+      Dobra kolejność? @right
+        [Tak] Brak tokena @no-token --> @intercept
+        [NIE] Weź żeton nieporozumienia @take-a-miscommunication-token --> @intercept
+  Druga drużyna może przechwycić @intercept
+    Czy próbują? @try
+      [NIE] --> @check
+      [Tak] Nazywają swoje przypuszczenia @theirs
+        Prawidłowy? @caught
+          [Tak] Biorą żeton przechwytywania @they-take-an-interception-token --> @check
+          [NIE] Nic się nie dzieje @nothing-happens --> @check
+  Sprawdź tokeny @check
+    Dwa żetony przechwytywania? @win
+      [Tak] Ta drużyna wygrywa @that-team-wins --> @stop
+    Dwa tokeny nieporozumień? @lose
+      [Tak] Ta drużyna przegrywa @that-team-loses --> @stop
+    To jeszcze nie koniec? @next
+      [Tak] Przekaż dawcę wskazówki @pass-the-clue-giver --> @code
+  Koniec gry @stop
+    [Nowa gra] --> @code

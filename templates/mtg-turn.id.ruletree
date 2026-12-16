@@ -1,0 +1,27 @@
+---
+title: Magic
+start: untap
+theme: pandaqi
+direction: down
+slug: mtg-turn
+players: 2-4
+time: 30
+complexity: heavy
+tags: kartu, duel
+source: "https://magic.wizards.com/"
+cover: "https://cf.geekdo-images.com/CxJmNl4wR4InjqyNrMdBTw__itemrep/img/kBqgXHgOkEqyADW3Fk9c8KcCJRk=/fit-in/246x300/filters:strip_icc()/pic163749.jpg"
+---
+
+Buka tap permanen Anda @untap
+  Gambarlah sebuah kartu @draw
+    Mainkan tanah jika Anda punya @land
+      Ketuk untuk melihat mana @tap-it-for-mana --> @cast
+  Ucapkan mantra @cast
+    Bayar biaya mana mereka @pay
+      Penyelesaian makhluk, instan atau sihir @creature-instant-or-sorcery-reso --> @combat
+  Pindah ke pertempuran @combat
+    Nyatakan penyerang @attack
+      Pembela memblokir, lalu kerusakan diberikan @damage
+        Seorang pemain dengan 0 nyawa kalah @a-player-at-0-life-loses --> @end
+  Akhiri giliran Anda @end
+    [Pemain berikutnya] --> @untap

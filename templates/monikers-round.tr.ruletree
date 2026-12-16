@@ -1,0 +1,32 @@
+---
+title: Monikers
+start: clue
+theme: pandaqi
+direction: down
+slug: monikers-round
+players: 4-12
+time: 45
+complexity: light
+tags: parti, kelimeler
+source: "https://www.monikersgame.com/"
+cover: "https://cf.geekdo-images.com/XvWGuvDebUB5Vht9x00ZMg__itemrep@2x/img/EAlokov9-ti10KacqqrMqS6y8Eo=/fit-in/492x600/filters:strip_icc()/pic9147640.png"
+---
+
+Ekibiniz adı tahmin ediyor @clue {note: Tur 60 saniye sürer.}
+  Adını söylemeden ipucu ver @give
+    Ekibiniz tahmin ediyor değil mi? @right
+      [Evet] Kartı sakla ve bir tane daha tahmin et @keep-the-card-and-guess-another --> @next
+      [HAYIR] Geçmek; kart çöpe gidiyor @pass-the-card-goes-to-the-discar --> @next
+  Sonraki kart @next
+    Kalan zaman? @repeat
+      [Evet] --> @clue
+      [HAYIR] Kartlarınızı sayın @count-your-cards --> @tally
+  Turu sayın @tally
+    Kart başına bir puan tutuldu @score
+      Üç tur oynayın: ücretsiz ipuçları, tek kelime, sessiz sinema @play-three-rounds-free-clues-one --> @end
+  Turu sonlandır @end
+    Üç tur da tamamlandı mı? @over
+      [Evet] En yüksek toplam galibiyet @highest-total-wins --> @stop
+      [HAYIR] Bir sonraki takım başlıyor @the-next-team-starts --> @clue
+  Oyun bitti @stop
+    [Yeni oyun] --> @clue

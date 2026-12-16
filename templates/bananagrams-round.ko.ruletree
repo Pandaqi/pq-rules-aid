@@ -1,0 +1,34 @@
+---
+title: Bananagrams
+start: split
+theme: pandaqi
+direction: down
+slug: bananagrams-round
+players: 2-8
+time: 15
+complexity: light
+tags: 실시간, 단어
+source: "https://en.wikipedia.org/wiki/Bananagrams"
+cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5uwOuTvWckl-KVidGD3uI=/fit-in/246x300/filters:strip_icc()/pic2463443.jpg"
+---
+
+모든 글자를 아래로 향하게 하세요. @split
+  각 플레이어는 시작 패를 가집니다. @take {note: 2~4인용 타일 21개, 5~6인용 타일 15개, 7~8인용 타일 11개.}
+    --> @race
+  "\"분할\"이라고 말하고 시작하세요." @race
+    나만의 단어 그리드 만들기 @build
+      모든 타일을 사용했나요? @stuck
+        [예] "\"껍질을 벗겨\"라고 말하세요" @say-peel --> @peel
+        [아니요] 타일 ​​1개를 3개로 교환 @swap-one-tile-for-three --> @dump
+  무리에서 타일을 껍질을 벗기다 @peel
+    무리가 다 떨어졌나요? @empty
+      [예] 모두가 그리드를 확인합니다 @everyone-checks-the-grids --> @check
+      [아니요] 모든 사람이 그리드에 타일을 추가합니다. @everyone-adds-the-tile-to-their --> @build
+  타일 ​​1개를 3개로 교환 @dump
+    타일을 뒤집어 놓습니다. @return-the-tile-face-down --> @race
+  모든 그리드를 확인하세요 @check
+    잘못된 단어가 있나요? @invalid
+      [예] 그 선수는 나갔어 @that-player-is-out --> @winner
+      [아니요] 첫 번째 유효한 그리드가 승리합니다. @the-first-valid-grid-wins --> @winner
+  승자는 첫 번째 유효한 그리드입니다. @winner
+    [새로운 라운드] --> @split

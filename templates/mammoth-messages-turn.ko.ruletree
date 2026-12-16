@@ -1,0 +1,30 @@
+---
+title: Mammoth Messages
+start: draw
+theme: pandaqi
+direction: down
+slug: mammoth-messages-turn
+players: 2-8
+time: 30
+complexity: light
+tags: 협동, 그리기, pandaqi, 파티
+source: "https://pandaqi.com/mammoth-messages/"
+cover: "https://pandaqi.com/mammoth-messages/assets/mammoth-messages-header.webp"
+---
+
+선택 타일을 그립니다. @draw
+  번호와 색상을 참고하세요 @choice
+    그게 당신의 두 가지 비밀 단어입니다 @words
+      최대 5개의 동굴 그림을 공개하세요 @reveal
+        60초 타이머 시작 @timer
+          테이블은 추측한다 @guess
+            두 단어를 모두 말하고 탭하세요. @answer
+              둘 다 맞나요? @correct
+                [예] 공개한 그림을 뺀 10점 @score-10-minus-the-drawings-you --> @end
+                [아니요] 이번 턴에는 0점을 얻습니다. @score-0-for-this-turn --> @end
+  턴을 종료한다 @end
+    10라운드 진행됐나요? @over
+      [예] 테이블의 포인트 추가 @add-the-table-s-points --> @score
+      [아니요] 다음 플레이어가 타일을 그립니다. @the-next-player-draws-a-tile --> @draw
+  테이블 점수 @score
+    [새로운 게임] --> @draw

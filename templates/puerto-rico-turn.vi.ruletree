@@ -1,0 +1,44 @@
+---
+title: Puerto Rico
+start: role
+theme: pandaqi
+direction: down
+slug: puerto-rico-turn
+players: 3-5
+time: 90
+complexity: heavy
+tags: bàn cờ, kinh tế, chiến thuật
+source: "https://boardgamegeek.com/boardgame/3076/puerto-rico"
+cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGhB4hILkmPU5nRak34ryHhSBU=/fit-in/492x600/filters:strip_icc()/pic158548.jpg"
+---
+
+Người chơi hiện tại chọn một vai trò @role
+  Mọi người đều có thể thực hiện vai trò hành động @choose
+    [người định cư] Lấy gạch đồn điền @take-a-plantation-tile --> @place
+    [Thị trưởng] Đặt thực dân trên các tòa nhà @place-colonists-on-buildings --> @place
+    [Người xây dựng] Người chọn mua với giá chiết khấu; những người khác trả đầy đủ @the-chooser-buys-at-a-discount-o --> @place
+    [thợ thủ công] Sản xuất hàng hóa @produce-goods --> @produce
+    [Thương nhân] Bán hàng tốt @sell-a-good --> @sell
+    [Đội trưởng] Vận chuyển hàng hóa để lấy điểm @ship-goods-for-points --> @ship
+    [Người thăm dò] Lấy một đồng xu @take-one-doubloon --> @end
+  Thực hiện vai trò hành động @place
+    Giải quyết theo chiều kim đồng hồ @resolve
+      Người chọn vai trò có được đặc quyền @the-role-chooser-gets-the-privil --> @end
+  Sản xuất hoặc bán @produce
+    Thêm hàng hóa vào đồn điền của bạn @goods
+      Hàng đợi thuyền trưởng hoặc thương lái @goods-wait-for-the-captain-or-tr --> @end
+  Bán hàng tốt @sell
+    Lấy giá của nhà giao dịch bằng tiền đôi @take-the-trader-s-price-in-doubl --> @end
+  Vận chuyển hàng hóa @ship
+    Bốc hàng lên tàu @load
+      Kiếm điểm chiến thắng cho hàng hóa được vận chuyển @earn-victory-points-for-shipped --> @end
+  Kết thúc vòng đấu @end
+    Mỗi người chơi đã chọn một vai trò? @next
+      [Đúng] Vượt qua thống đốc @pass-the-governor --> @governor
+      [KHÔNG] Người chơi tiếp theo chọn một vai trò @the-next-player-chooses-a-role --> @role
+  Thống đốc mới @governor
+    Tòa thị chính trống rỗng hay điểm chiến thắng đứng đầu? @over
+      [KHÔNG] --> @role
+      [Đúng] Thêm điểm xây dựng và điểm thưởng @add-building-and-bonus-points --> @score
+  Điểm cao nhất sẽ thắng @score
+    [Trò chơi mới] --> @role

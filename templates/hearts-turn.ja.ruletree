@@ -1,0 +1,38 @@
+---
+title: Hearts
+start: pass
+theme: pandaqi
+direction: down
+slug: hearts-turn
+players: 3-6
+time: 45
+complexity: light
+tags: カード, トリックテイキング
+source: "https://buddy.pandaqi.com/template/hearts/"
+cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFYIstcz18R4hI2eVVQI9Vk=/fit-in/246x300/filters:strip_icc()/pic1393547.jpg"
+---
+
+カードを3枚渡す @pass
+  2本のクラブを持っているプレーヤーがリードします @lead
+    可能であればそれに倣ってください @follow
+      [はい] クラブでプレーする @play-a-club --> @trick
+      [いいえ] 任意のカードをプレイする @play-any-card --> @trick
+    トリックは終わります @trick
+      リードされたスートの最も高いカードが勝ちます @win
+        最後のトリック？ @last {kind: decision}
+          [いいえ] --> @broken
+          [はい] ラウンドをカウントする @count-the-round --> @points
+        心が壊れてしまったのでしょうか？ @broken {kind: decision}
+          [はい] ハートとスペードの女王が導かれるかもしれない @hearts-and-the-queen-of-spades-m --> @lead
+          [いいえ] ハートではないカードをリードする @lead-a-card-that-is-not-a-heart --> @lead
+  ラウンドをカウントする @points
+    各ハートのスコアは 1、スペードのクイーンのスコアは 13 @score
+      月を撃った？ @moon {kind: decision}
+        [はい] あなたは 0 点、他の人は 26 点です @you-score-0-everyone-else-26 --> @next
+        [いいえ] カードのポイントを追加する @add-your-cards-points --> @next
+  ラウンドオーバー @next
+    100に到達した人はいますか？ @end {kind: decision}
+      [はい] スコアの低い方が勝ち @lowest-score-wins --> @stop
+      [いいえ] 新しいラウンドを扱う @deal-a-new-round --> @pass
+  ゲームオーバー @stop
+    [新しいゲーム] --> @pass

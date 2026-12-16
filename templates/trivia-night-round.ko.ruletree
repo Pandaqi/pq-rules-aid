@@ -1,0 +1,33 @@
+---
+title: Trivia Night
+start: ask
+theme: pandaqi
+direction: down
+slug: trivia-night-round
+players: 2-20
+time: 60
+complexity: light
+tags: 파티
+source: "https://buddy.pandaqi.com/template/trivia-night/"
+---
+
+질문하기 @ask
+  팀이 토론한 다음 통화하거나 응답합니다. @buzz
+    옳은? @correct
+      [예] 문제의 점수를 매기세요 @score-the-question-s-points --> @next
+      [아니요] 다른 팀은 도루를 할 수도 있다 @the-other-teams-may-steal --> @steal
+  훔치다 @steal
+    다른 팀이 답변합니다. @answer
+      옳은? @right
+        [예] 그들은 절반의 점수를 얻었습니다 @they-score-half --> @next
+        [아니요] 아무도 득점하지 못함 @nobody-scores --> @next
+  다음 질문 @next
+    질문이 끝났나요? @round
+      [아니요] --> @ask
+      [예] 라운드 점수를 매기고 카테고리를 변경하세요 @score-the-round-and-change-the-c --> @score
+  라운드 득점 @score
+    최종 라운드 끝났나요? @over
+      [아니요] --> @ask
+      [예] 최고 점수 승리 @highest-score-wins --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @ask

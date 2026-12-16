@@ -1,0 +1,32 @@
+---
+title: Lost Cities
+start: play
+theme: pandaqi
+direction: down
+slug: lost-cities-turn
+players: 2
+time: 30
+complexity: light
+tags: thẻ bài, đối đầu
+source: "https://boardgamegeek.com/boardgame/50/lost-cities"
+cover: "https://cf.geekdo-images.com/AL5D-dXabY-Lk3PqIFk_0g__itemrep@2x/img/w3OvRgmz974z6xE-DxSl9RbhMRI=/fit-in/492x600/filters:strip_icc()/pic4597095.jpg"
+---
+
+Chơi hoặc loại bỏ một thẻ @play
+  [Chơi] Thêm thẻ vào một chuyến thám hiểm @add-a-card-to-one-expedition --> @expedition
+  [Loại bỏ] Đặt một thẻ vào đống bỏ của nó @put-a-card-on-its-discard-pile --> @draw
+  Thêm vào cuộc thám hiểm @expedition
+    Thẻ phải tăng theo màu đó @ascend
+      Thẻ cược phải đến trước @a-wager-card-must-come-first --> @draw
+  Rút thẻ @draw {note: Không phải thẻ bạn vừa loại bỏ.}
+    [Bộ bài] Vẽ từ bộ bài úp xuống @draw-from-the-face-down-deck --> @end
+    [Loại bỏ] Lấy lá bài trên cùng của bất kỳ đống bỏ đi nào @take-the-top-card-of-any-discard --> @end
+  Kết thúc lượt của bạn @end
+    Sàn trống? @over
+      [Đúng] Điểm mỗi chuyến thám hiểm @score-each-expedition --> @score
+      [KHÔNG] Người chơi khác chơi @the-other-player-plays --> @play
+  Điểm các cuộc thám hiểm @score
+    Cộng các quân bài, trừ 20, cộng 20 cho 8 quân bài, nhân với số tiền cược cộng một @points
+      Tổng số trận thắng cao nhất @highest-total-wins --> @winner
+  Trò chơi kết thúc @winner
+    [Vòng mới] --> @play

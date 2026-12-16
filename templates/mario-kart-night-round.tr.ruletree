@@ -1,0 +1,30 @@
+---
+title: Mario Kart Night
+start: pick
+theme: pandaqi
+direction: down
+slug: mario-kart-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: parti, video oyunu
+source: "https://buddy.pandaqi.com/template/mario-kart-night/"
+---
+
+Motoru seçin ve parçayı seçin @pick
+  CC sınıfını ve öğelerini ayarlama @setup
+    Herkes bir karakter ve kart seçer @choose
+      Yarışı başlat @start-the-race --> @race
+  Irk @race
+    Her turu tamamlayın @lap
+      Öğeleri kullanın ve kısayollardan yararlanın @item
+        Bitiş çizgisini geç @cross-the-finish-line --> @tally
+  Sonuçları sayın @tally
+    Puanlar en üst sırada bitirenlere gider @points
+      Puanları puan tablosuna yazın @write-the-points-on-the-scorepad --> @next
+  Sonraki yarış @next
+    Dört yarış bitti mi? @cup
+      [Evet] Tüm yarış puanlarını ekle @add-all-race-points --> @winner
+      [HAYIR] Sonraki parçayı seç @pick-the-next-track --> @pick
+  Kupa kazananı @winner
+    [Yeni fincan] --> @pick

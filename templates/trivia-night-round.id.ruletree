@@ -1,0 +1,33 @@
+---
+title: Trivia Night
+start: ask
+theme: pandaqi
+direction: down
+slug: trivia-night-round
+players: 2-20
+time: 60
+complexity: light
+tags: pesta
+source: "https://buddy.pandaqi.com/template/trivia-night/"
+---
+
+Ajukan pertanyaan @ask
+  Tim berdiskusi, lalu berdengung atau menjawab @buzz
+    Benar? @correct
+      [Ya] Skor poin pertanyaannya @score-the-question-s-points --> @next
+      [TIDAK] Tim lain mungkin mencuri @the-other-teams-may-steal --> @steal
+  Mencuri @steal
+    Satu tim lain menjawab @answer
+      Benar? @right
+        [Ya] Mereka mencetak setengah @they-score-half --> @next
+        [TIDAK] Tidak ada yang mencetak gol @nobody-scores --> @next
+  Pertanyaan berikutnya @next
+    Serangkaian pertanyaan selesai? @round
+      [TIDAK] --> @ask
+      [Ya] Skor putarannya dan ubah kategorinya @score-the-round-and-change-the-c --> @score
+  Skor putarannya @score
+    Babak final selesai? @over
+      [TIDAK] --> @ask
+      [Ya] Skor tertinggi menang @highest-score-wins --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @ask

@@ -1,0 +1,28 @@
+---
+title: Boggle
+start: shake
+theme: pandaqi
+direction: down
+slug: boggle-round
+players: 2-8
+time: 15
+complexity: light
+tags: パーティー, 言葉
+source: "https://en.wikipedia.org/wiki/Boggle"
+cover: "https://cf.geekdo-images.com/dsI6-jUj8mzOuC6gL4e42w__itemrep@2x/img/aY-F7mJlSxH5aBFzl_yxfkRcrQE=/fit-in/492x600/filters:strip_icc()/pic7024967.jpg"
+---
+
+キューブトレイを振る @shake
+  3分間のタイマーを開始します @timer
+    隣接する文字から単語を書く @find
+      文字は順番に接触する必要があります @rule
+        1 つの単語内に文字キューブが 2 回存在しない @once --> @stop
+時間切れです @stop
+  リストを比較する @compare
+    2 つのリストに一言? @duplicate
+      [はい] 両方とも消してください @cross-it-off-both --> @score
+      [いいえ] 言葉を守ってください @keep-the-word --> @score
+単語を採点する @score {note: 3 文字または 4 文字の場合は 1、5 文字の場合は 2、6 文字の場合は 3、7 文字の場合は 5、8 文字以上の場合は 11 となります。}
+  --> @next
+ラウンドオーバー @next
+  [次のラウンド] --> @shake

@@ -1,0 +1,33 @@
+---
+title: Just One
+start: word
+theme: pandaqi
+direction: down
+slug: just-one-round
+players: 3-7
+time: 20
+complexity: light
+tags: imprezowa, słowa
+source: "https://boardgamegeek.com/boardgame/254640/just-one"
+cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_YnnbMx98OBEUCz7tq4aKts3-rg=/fit-in/492x600/filters:strip_icc()/pic8669313.png"
+---
+
+Zgadujący zamyka oczy @word
+  Pokaż innym tajemnicze słowo @show
+    Każdy pisze jedno słowo-wskazówkę @write
+      Porównaj na głos wskazówki @compare
+        Dwie wskazówki są identyczne? @same
+          [Tak] Anuluj oba @cancel-them-both --> @guess
+          [NIE] Zachowaj wskazówkę @keep-the-clue --> @guess
+  Zgadujący otwiera oczy @guess
+    Odgadnij raz tajemnicze słowo @answer
+      Prawidłowy? @correct
+        [Tak] Zdobądź jeden punkt @score-one-point --> @end
+        [NIE] Nie ma sensu w tej rundzie @no-point-this-round --> @end
+  Zakończ rundę @end
+    Przekaż zgadywacz zgodnie z ruchem wskazówek zegara @rotate
+      Rozegrano trzynaście rund? @over
+        [Tak] Ostateczny wynik to Twoje punkty @the-final-score-is-your-points --> @win
+        [NIE] "[Nowe słowo]" @new-word --> @word
+  Wynik końcowy @win
+    [Nowa gra] --> @word

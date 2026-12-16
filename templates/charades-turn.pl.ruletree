@@ -1,0 +1,28 @@
+---
+title: Charades
+start: clue
+theme: pandaqi
+direction: down
+slug: charades-turn
+players: 4-16
+time: 30
+complexity: light
+tags: rysowanie, zgadywanie, imprezowa, czas rzeczywisty
+source: "https://buddy.pandaqi.com/template/charades/"
+cover: "https://cf.geekdo-images.com/zf5iTlrYT-k191g__ipzBg__itemrep@2x/img/PsRZch7wOKCltLEdjsiyw10v-oA=/fit-in/492x600/filters:strip_icc()/pic141784.jpg"
+---
+
+Weź kartę i uruchom stoper @clue
+  Odegraj to bez słów @act
+    Twój zespół zgaduje @guess
+      Poprawne przed czasem? @correct
+        [Tak] Zdobądź jeden punkt @score-one-point --> @end
+        [NIE] Nie ma sensu w tym zakręcie @no-point-this-turn --> @end
+  Zakończ turę @end
+    Osiągnąłeś docelowy wynik? @target
+      [Tak] --> @win
+      [NIE] Znowu ten sam zespół czy zmiana? @rotate
+        [Obracać] Druga drużyna działa @the-other-team-acts --> @clue
+        [Ten sam zespół] Nowy aktor gra @a-new-actor-acts --> @clue
+  Zespół, który jako pierwszy dotrze do celu, wygrywa @win
+    [Nowa gra] --> @clue

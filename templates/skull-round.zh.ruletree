@@ -1,0 +1,35 @@
+---
+title: Skull
+start: place
+theme: pandaqi
+direction: down
+slug: skull-round
+players: 3-6
+time: 20
+complexity: light
+tags: 虚张声势, 派对
+source: "https://boardgamegeek.com/boardgame/92415/skull"
+cover: "https://cf.geekdo-images.com/GVbKORueiHezUaLfVZKlfQ__itemrep@2x/img/uN8Fuy8hVCPa_3e3bYcwlx4if9Y=/fit-in/492x600/filters:strip_icc()/pic9315848.jpg"
+---
+
+将一张光盘面朝下放置 @place
+  每个人也放置一张光盘 @others
+    开标开始 @bid
+      出价最高者赢得翻转权 @flip
+        翻转那么多的光盘，从你自己的堆栈开始 @attempt
+          头骨？ @skull {kind: decision}
+            [是的] 你丢失了一张光盘 @you-lose-a-disc --> @lose
+            [不] 全部盘都翻了？ @done {kind: decision}
+              [是的] 你赢得了这一轮 @you-win-the-round --> @win
+              [不] 翻转另一张光盘 @flip-another-disc --> @attempt
+  赢得本轮比赛 @win
+    赢了两局？ @over {kind: decision}
+      [是的] 你赢得了比赛 @you-win-the-game --> @stop
+      [不] 开始下一轮 @start-the-next-round --> @place
+  丢失一张光盘 @lose
+    选择您自己的一张光盘进行丢弃 @discard
+      没有光盘了？ @out {kind: decision}
+        [是的] 你出去了 @you-are-out --> @stop
+        [不] 开始下一轮 @start-the-next-round-2 --> @place
+  游戏结束 @stop
+    [新游戏] --> @place

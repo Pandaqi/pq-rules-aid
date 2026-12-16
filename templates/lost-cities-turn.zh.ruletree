@@ -1,0 +1,32 @@
+---
+title: Lost Cities
+start: play
+theme: pandaqi
+direction: down
+slug: lost-cities-turn
+players: 2
+time: 30
+complexity: light
+tags: 卡牌, 对决
+source: "https://boardgamegeek.com/boardgame/50/lost-cities"
+cover: "https://cf.geekdo-images.com/AL5D-dXabY-Lk3PqIFk_0g__itemrep@2x/img/w3OvRgmz974z6xE-DxSl9RbhMRI=/fit-in/492x600/filters:strip_icc()/pic4597095.jpg"
+---
+
+打出或弃掉一张牌 @play
+  [玩] 为一次探险添加一张卡 @add-a-card-to-one-expedition --> @expedition
+  [丢弃] 将一张牌放入其弃牌堆中 @put-a-card-on-its-discard-pile --> @draw
+  添加到探险队 @expedition
+    卡片必须以该颜色上升 @ascend
+      必须先有投注卡 @a-wager-card-must-come-first --> @draw
+  画一张卡 @draw {note: 不是你刚刚丢弃的卡。}
+    [甲板] 从面朝下的甲板上抽牌 @draw-from-the-face-down-deck --> @end
+    [丢弃] 取出任意弃牌堆的顶牌 @take-the-top-card-of-any-discard --> @end
+  结束你的回合 @end
+    甲板空了？ @over {kind: decision}
+      [是的] 每次探险得分 @score-each-expedition --> @score
+      [不] 另一位玩家玩 @the-other-player-plays --> @play
+  为探险评分 @score
+    加牌，减 20，八张牌加 20，乘以赌注加一 @points
+      最高总胜场数 @highest-total-wins --> @winner
+  游戏结束 @winner
+    [新一轮] --> @play

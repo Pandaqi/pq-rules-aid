@@ -1,0 +1,35 @@
+---
+title: Skull
+start: place
+theme: pandaqi
+direction: down
+slug: skull-round
+players: 3-6
+time: 20
+complexity: light
+tags: blöf, parti
+source: "https://boardgamegeek.com/boardgame/92415/skull"
+cover: "https://cf.geekdo-images.com/GVbKORueiHezUaLfVZKlfQ__itemrep@2x/img/uN8Fuy8hVCPa_3e3bYcwlx4if9Y=/fit-in/492x600/filters:strip_icc()/pic9315848.jpg"
+---
+
+Bir diski yüzü aşağı bakacak şekilde yerleştirin @place
+  Herkes de bir disk yerleştirir @others
+    Açılış teklifi başlıyor @bid
+      En yüksek teklif çevirme hakkını kazanır @flip
+        Kendi destenizden başlayarak o kadar çok diski çevirin @attempt
+          Bir kafatası mı? @skull
+            [Evet] Bir diski kaybedersiniz @you-lose-a-disc --> @lose
+            [HAYIR] Tüm diskler ters mi döndü? @done
+              [Evet] Turu kazandın @you-win-the-round --> @win
+              [HAYIR] Başka bir diski çevir @flip-another-disc --> @attempt
+  Turu kazan @win
+    İki galibiyet turu mu? @over
+      [Evet] Oyunu kazandın @you-win-the-game --> @stop
+      [HAYIR] Sonraki tura başla @start-the-next-round --> @place
+  Disk kaybetmek @lose
+    Atmak için kendi disklerinizden birini seçin @discard
+      Hiç disk kalmadı mı? @out
+        [Evet] dışarıdasın @you-are-out --> @stop
+        [HAYIR] Sonraki tura başla @start-the-next-round-2 --> @place
+  Oyun bitti @stop
+    [Yeni oyun] --> @place

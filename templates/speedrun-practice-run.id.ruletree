@@ -1,0 +1,33 @@
+---
+title: Speedrun Practice
+start: route
+theme: pandaqi
+direction: down
+slug: speedrun-practice-run
+players: 1
+time: 30
+complexity: light
+tags: pesta, video game
+source: "https://buddy.pandaqi.com/template/speedrun-practice/"
+---
+
+Pilih rute dan set terpisah @route
+  Mulai pengatur waktunya @start
+    Mainkan bagian pertama @section
+      Capai perpecahan @split
+        Bandingkan dengan split terbaik Anda @compare-with-your-best-split --> @next
+  Bagian selanjutnya @next
+    Lebih banyak bagian? @more
+      [Ya] --> @section
+      [TIDAK] Hentikan pengatur waktunya @stop-the-timer --> @finish
+  Jalankan selesai @finish
+    Pribadi baru yang terbaik? @pb
+      [Ya] Hemat waktu @save-the-time --> @review
+      [TIDAK] Periksa bagian yang lambat @check-the-slow-sections --> @review
+  Tinjau prosesnya @review
+    Catat kerugiannya dan reset @reset
+      Upaya lain? @again
+        [Ya] --> @route
+        [TIDAK] Berhenti untuk hari ini @stop-for-today --> @stop
+  Sesi selesai @stop
+    [Sesi baru] --> @route

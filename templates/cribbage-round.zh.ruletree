@@ -1,0 +1,38 @@
+---
+title: Cribbage
+start: deal
+theme: pandaqi
+direction: down
+slug: cribbage-round
+players: 2
+time: 30
+complexity: medium
+tags: 卡牌, 家庭
+source: "https://buddy.pandaqi.com/template/cribbage/"
+cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eeteiM-fWtYmrNbEUnegCq1k8qs=/fit-in/492x600/filters:strip_icc()/pic121093.jpg"
+---
+
+每人发六张牌 @deal
+  每个玩家将两个丢弃到婴儿床上 @crib
+    切割起始卡的牌组 @cut
+      他的高跟鞋？ @heels {kind: decision}
+        [其他] --> @play
+        [杰克] 庄家得2分 @the-dealer-scores-2 --> @play
+  玩挂钩回合 @play
+    放置一张牌，使计数保持在 31 或更少 @card
+      任意得分 @count
+        [15] 得分 2 @score-2
+        [31] 得分 2 并重置 @score-2-and-reset
+        [一对] 一对得 2 分，三人得 6 分 @score-2-for-a-pair-6-for-three
+        [跑步] 立即得分 @score-the-run-at-once
+      双方都没有牌了？ @out {kind: decision}
+        [是的] --> @hands
+        [不] 下一位玩家放下一张牌 @the-next-player-lays-a-card --> @card
+  数数双手 @hands
+    非庄家手牌，然后是庄家手牌，然后是婴儿床 @score
+      十五、双人、跑垒和同花分数 @points
+        有人打121吗？ @win {kind: decision}
+          [是的] --> @end
+          [不] 下一笔交易开始 @the-next-deal-starts --> @deal
+  游戏结束 @end
+    [新游戏] --> @deal

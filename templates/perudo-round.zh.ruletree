@@ -1,0 +1,32 @@
+---
+title: Perudo
+start: bid
+theme: pandaqi
+direction: down
+slug: perudo-round
+players: 2-6
+time: 30
+complexity: light
+tags: 骰子, 虚张声势
+source: "https://boardgamegeek.com/boardgame/45/perudo"
+cover: "https://cf.geekdo-images.com/wX4cTWNjTG7XiGHGgSpiiw__itemrep@2x/img/jqv6Ta_SNfKqP7v_ZBym4gROf7o=/fit-in/492x600/filters:strip_icc()/pic8630033.png"
+---
+
+出价或致电 @bid
+  [出价] 指定数量和面值 @name-a-quantity-and-a-face-value --> @raise
+  [怀疑] 挑战最后的出价 @challenge-the-last-bid --> @reveal
+  提高出价 @raise
+    数量较多，或相同数量且面值较高 @rule
+      A 在有人叫牌之前都是狂野的 @aces
+        下一个玩家出价或怀疑 @the-next-player-bids-or-doubts --> @bid
+  显示所有骰子 @reveal
+    计算面值，如果是百搭则加上 A @count
+      出价真实吗？ @true {kind: decision}
+        [是的] 怀疑者失去骰子 @the-doubter-loses-a-die --> @end
+        [不] 竞拍者失去骰子 @the-bidder-loses-a-die --> @end
+  结束回合 @end
+    只有一名玩家还剩下骰子吗？ @over {kind: decision}
+      [是的] 该玩家获胜 @that-player-wins --> @stop
+      [不] 新一轮开始 @a-new-round-starts --> @bid
+  游戏结束 @stop
+    [新游戏] --> @bid

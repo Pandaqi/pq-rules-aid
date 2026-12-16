@@ -1,0 +1,29 @@
+---
+title: Dominion
+start: turn
+theme: pandaqi
+direction: right
+slug: dominion-turn
+players: 2-4
+time: 30
+complexity: medium
+tags: xây bộ bài, thẻ bài, động cơ
+source: "https://www.riograndegames.com/games/dominion/"
+cover: "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__itemrep@2x/img/6pTUe8e0xuNPTFgNMYabr7zg4ks=/fit-in/492x600/filters:strip_icc()/pic394356.jpg"
+---
+
+Lần này bạn muốn làm gì? @turn
+  Giai đoạn hành động @actions {note: Bạn bắt đầu với một hành động. Thẻ có thể cung cấp cho bạn nhiều hơn nữa.}
+    Chơi một thẻ hành động @action
+      [hơn] Chơi một hành động khác @play-another-action --> @action
+      [xong] Chuyển sang giai đoạn mua @go-to-the-buy-phase --> @buy
+Giai đoạn mua @buy
+  Chơi thẻ kho báu của bạn @coins
+    Đếm tiền của bạn @money
+      Mua một thẻ @pick
+        [mua] Trả giá và loại bỏ nó @pay-its-cost-and-discard-it --> @cleanup
+        [nhảy] Giữ tiền của bạn @keep-your-coins --> @cleanup
+Dọn dẹp @cleanup
+  Bỏ tay của bạn và rút năm @discard-your-hand-and-draw-five --> @end
+Kết thúc lượt của bạn @end
+  [Người chơi tiếp theo] --> @turn

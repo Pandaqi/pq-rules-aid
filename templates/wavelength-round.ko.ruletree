@@ -1,0 +1,29 @@
+---
+title: Wavelength
+start: clue
+theme: pandaqi
+direction: down
+slug: wavelength-round
+players: 3-12
+time: 30
+complexity: light
+tags: 블러핑, 추측, 파티
+source: "https://www.wavelength.zone/"
+cover: "https://cf.geekdo-images.com/z4fbPdmJg_5yphJEvql4ZA__itemrep@2x/img/SCljMA8gcFjqE3K62EM-8gha20o=/fit-in/492x600/filters:strip_icc()/pic4552862.png"
+---
+
+심령술사는 목표와 스펙트럼을 그립니다. @clue
+  단서를 하나 주라 @say
+    당신의 팀은 목표를 향해 다이얼을 돌립니다. @dial
+      가까울수록 점수가 더 높습니다: 중앙에 4개, 가장자리에 2개 @score
+        다른 팀이 추측할 수도 있음 @the-other-team-may-guess --> @guess
+  다른 팀은 왼쪽 또는 오른쪽으로 추측할 수 있습니다. @guess
+    쪽이 맞나요? @side
+      [예] 보너스 포인트 1점을 얻습니다. @they-score-one-bonus-point --> @check
+      [아니요] 보너스 없음 @no-bonus --> @check
+  점수를 확인하세요 @check
+    10팀부터 10팀까지? @over
+      [예] 그들이 승리한다 @they-win --> @stop
+      [아니요] 다른 팀이 차례를 맡는다. @the-other-team-takes-a-turn --> @clue
+  게임 종료 @stop
+    [새로운 게임] --> @clue

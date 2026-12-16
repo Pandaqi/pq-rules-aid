@@ -1,0 +1,41 @@
+---
+title: Chiptales
+start: choose
+theme: pandaqi
+direction: down
+slug: chiptales-round
+players: 2-9
+time: 30
+complexity: medium
+tags: taruhan, kartu, pandaqi
+source: "https://pandaqi.com/chiptales/"
+---
+
+Pilih permainan @choose
+  [Enam Burung Pipit] Tawaran pada pola kartu @bid-on-a-card-pattern --> @sparrows
+  [Banjir Mulia] Pilih kontrak dan buat petanya @pick-contracts-and-build-the-map --> @flood
+  [Pietenpoker] Bertaruh pada setelan atau nomor @bet-on-a-suit-or-a-number --> @pieten
+  Enam Burung Pipit @sparrows
+    Terima kartu saat mereka tiba @arrive
+      Tawaran pada pola terakhir @bid
+        Akurat? @exact
+          [Ya] Skor nilai pola dibagi dengan tawaran Anda @score-the-pattern-value-divided --> @check
+          [TIDAK] Kalah 10 poin @lose-10-points --> @check
+  Banjir Mulia @flood
+    Pilih kontrak @contract
+      Bangun peta bersama hingga 5 kali 5 @build
+        Kontrak terpenuhi? @met
+          [Ya] Skor plus @score-plus --> @check
+          [TIDAK] Skor dikurangi @score-minus --> @check
+  Pietenpoker @pieten
+    Bertaruh pada jenis yang sama atau nomor yang sama @bet
+      Ungkapkan dan bandingkan @reveal
+        Tangan terbaik mengambil pot @the-best-hand-takes-the-pot --> @check
+  Periksa bagian akhir @check
+    [Enam Burung Pipit] 500 poin tercapai? @n-500-points-reached --> @end
+    [Banjir Mulia] Dek kontrak kosong? @contract-deck-empty --> @end
+    [Pietenpoker] Tidak dapat membagikan cukup banyak kartu? @cannot-deal-enough-cards --> @end
+    [TIDAK] Mainkan ronde lainnya @play-another-round --> @choose
+  Permainan selesai @end
+    Total kemenangan tertinggi @stop
+      [Permainan baru] --> @choose

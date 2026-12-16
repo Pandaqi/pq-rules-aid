@@ -1,0 +1,32 @@
+---
+title: Cluedo
+start: roll
+theme: pandaqi
+direction: down
+slug: cluedo-turn
+players: 2-6
+time: 45
+complexity: light
+tags: bàn cờ, suy luận, gia đình
+source: "https://www.hasbro.com/en-us/product/clue"
+cover: "https://cf.geekdo-images.com/wNcbhLJGGjakYjjm1gV_kQ__itemrep@2x/img/3q2noy-bZN1m8iuIVDcTdLGGlXM=/fit-in/492x600/filters:strip_icc()/pic7563466.png"
+---
+
+Cuộn và di chuyển @roll
+  Vào phòng? @room
+    [Đúng] Đưa ra gợi ý trong căn phòng đó @make-a-suggestion-in-that-room --> @suggest
+    [KHÔNG] Kết thúc lượt của bạn @end-your-turn --> @end
+  Đưa ra đề xuất @suggest
+    Kể tên nghi phạm và vũ khí trong phòng này @name
+      Lần lượt hỏi từng người chơi @ask
+        Người chơi đầu tiên có thể đưa một lá bài ra @show
+          Đánh dấu thẻ đó trên tờ giấy của bạn @mark-that-card-on-your-sheet --> @end
+  Hoặc tố cáo @accuse {note: Bạn có thể buộc tội thay vì di chuyển. Một lời buộc tội sai sẽ kết thúc trò chơi của bạn.}
+    Nêu tên nghi phạm thực sự, vũ khí và căn phòng @truth
+      Chính xác? @correct
+        [Đúng] Bạn thắng @you-win --> @stop
+        [KHÔNG] Bạn đã ra khỏi trò chơi @you-are-out-of-the-game --> @stop
+  Kết thúc lượt của bạn @end
+    [Người chơi tiếp theo] --> @roll
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @roll

@@ -1,8 +1,8 @@
-# M7 — Gallery and templates
+# M7: Gallery and templates
 
 > **Status:** done locally. The build makes 104 pages. The Cloudflare deploy and the custom domain are manual.
 
-**Goal:** a public gallery at `rulesaid.pandaqi.com` where someone picks their game, sees a clear tree, prints it, and plays tonight — in the same visual language as the rest of Pandaqi.
+**Goal:** a public gallery at `rulesaid.pandaqi.com` where someone picks their game, sees a clear tree, prints it, and plays tonight: in the same visual language as the rest of Pandaqi.
 
 **Time:** about two days. Most of that is writing good templates, not code. **Depends on:** [M3](03-renderer.md), [M5](05-integration.md), [M6](06-editor.md). **Unlocks:** [M8](08-generality.md).
 
@@ -23,8 +23,8 @@ No Vite, no framework, no extra dependency. Use `Bun.build`, template literals, 
 /<slug>/              One game: tree, Play, Print, Edit, Download, source, official rules
 /404.html             Friendly "Tree not found" with a link back
 /sitemap.xml          All pages
-/robots.txt           Allow all; point at the sitemap
-/app.js               App bundle (core + gallery UI); lazy editor chunks
+/robots.txt           Allow all, point at the sitemap
+/app.js               App bundle (core + gallery UI), lazy editor chunks
 /style.css            The whole site
 /trees/<slug>.ruletree  Downloadable source (or .ruletree.md)
 ```
@@ -34,10 +34,10 @@ copies the core `--pq-*` tokens from
 `pandaqi-studio/themes/pandaqi-woodland/assets/sass/_tokens.scss` (page, surface, text, primary,
 honey/fern/sky accents, Raleway/Dosis/Elsie, radii, shadows, spacing). Put a comment at the top
 pointing at that file so the values do not drift silently. The tree itself uses
-`data-theme="pandaqi"`; the gallery shell uses the same tokens. No gradients, no game cover images,
+`data-theme="pandaqi"`. the gallery shell uses the same tokens. No gradients, no game cover images,
 no glassmorphism. The tree is the visual.
 
-Dark mode: the site uses the same `data-display-mode="dark"` attributes and a small toggle; the
+Dark mode: the site uses the same `data-display-mode="dark"` attributes and a small toggle. the
 Pandaqi tokens flip, and the tree follows. Do not build a second tree theme for the gallery.
 
 ### Home
@@ -61,8 +61,8 @@ Sync the filter state to the URL (`?q=`, `?players=`, `?time=`, `?complexity=`) 
 
 - Breadcrumb, `<h1>`, meta row (players, time, complexity, syntax format).
 - One short line that says the tree covers one turn.
-- Buttons: Play, Print, Edit, Download .ruletree / .ruletree.md. Play calls `tree.play()`; Print
-  calls the M3 print path; Edit lazy-loads the editor entry and switches in place; Download serves
+- Buttons: Play, Print, Edit, Download .ruletree / .ruletree.md. Play calls `tree.play()`. Print
+  calls the M3 print path. Edit lazy-loads the editor entry and switches in place. Download serves
   the template.
 - The tree at a comfortable height (about 70vh) in `read` mode.
 - `<details>` "View the tree source" with a `<pre>`, Copy and a download link. This is how people
@@ -85,7 +85,7 @@ first-class:
 
 ```ruletree
 ---
-title: Catan — One Turn
+title: Catan - One Turn
 slug: catan
 format: outline
 players: 3-4
@@ -101,7 +101,7 @@ Your turn begins @turn
 
 ```ruletree.md
 ---
-title: Ticket to Ride — One Turn
+title: Ticket to Ride - One Turn
 slug: ticket-to-ride
 format: headings
 players: 2-5
@@ -117,21 +117,21 @@ source: https://www.daysofwonder.com/tickettoride/
 ```
 
 Required: `title`, `players`, `time`, `complexity`, `tags`, `source`. `slug` and `format` are
-optional; `format` is inferred from the extension, and a front-matter value wins. The build accepts
+optional. `format` is inferred from the extension, and a front-matter value wins. The build accepts
 both `.ruletree` and `.ruletree.md` under `templates/`.
 
 | Field | Format | Validation |
 | --- | --- | --- |
 | `title` | Game name plus what the tree covers | 3–60 chars |
-| `slug` | lowercase, `a-z0-9-` | unique; default from title |
-| `format` | `outline` or `headings` | matches the parser; extension is the fallback |
+| `slug` | lowercase, `a-z0-9-` | unique, default from title |
+| `format` | `outline` or `headings` | matches the parser, extension is the fallback |
 | `players` | `2`, `1-4`, `3-6` | number or number–number |
 | `time` | `30`, `30-60` (minutes) | number or number–number |
 | `complexity` | `light`, `medium`, `heavy` | one of the three |
 | `tags` | comma-separated | at least one |
 | `source` | rules source URL | starts with `https://` |
 
-The gallery parses these as strings; the build validates and fails with the file name and field.
+The gallery parses these as strings. the build validates and fails with the file name and field.
 A unit test runs the same validation, so CI catches a broken template before the site build.
 
 ## Where the game list comes from
@@ -140,7 +140,7 @@ The table below is the launch shortlist, not the full catalogue. The full backlo
 Buddy** tool at <https://buddy.pandaqi.com>: 86 templates as of December 2026, including 20
 Pandaqi games. Each template has a short original rules summary, a setup checklist, a source link
 and players/time/tags. The machine-readable catalogue is
-<https://buddy.pandaqi.com/templates.json>; the source is
+<https://buddy.pandaqi.com/templates.json>. the source is
 <https://github.com/Pandaqi/pq-game-buddy>.
 
 Use it in two ways:
@@ -152,17 +152,17 @@ Use it in two ways:
 
 Do not fetch Game Buddy at gallery build time. Treat it as a one-time research source. Copy the
 confirmed metadata (players, time, tags, source) into the template front matter. For a Pandaqi
-game, the Game Buddy template and the interactive rulebook are the first two sources; the rulebook
+game, the Game Buddy template and the interactive rulebook are the first two sources. the rulebook
 is the authority.
 
 The catalogue adds many games the launch list leaves out: Hanabi, Skull, Decrypto, Dixit,
 Codenames, Just One, Cascadia, Spirit Island, Terraforming Mars, Gloomhaven, D&D 5e, The Crew and
-more. Add them after launch; no code change is needed.
+more. Add them after launch. no code change is needed.
 
 ## The first templates
 
 Write one full turn (or round) per game, 8–20 nodes. Use notes only for the exceptions that change
-the decision; the tree is a guide, not the rulebook.
+the decision. the tree is a guide, not the rulebook.
 
 | Priority | Game | Format | Why it is in the set |
 | --- | --- | --- | --- |
@@ -194,14 +194,14 @@ library's normal settings.
 ### Template quality rules
 
 - Write every tree from scratch after reading the rules. Do not paste rulebook text. Link the
-  official rules. That is the whole copyright policy; spend no more time on it.
+  official rules. That is the whole copyright policy. spend no more time on it.
 - Nodes are short: aim for 60 characters or less. Put the exception in the note.
 - Label every decision edge with the word a player would say ("yes", "no", "7", "cannot pay").
-  In both formats use the `[label]` prefix; in a heading, put it before the text. Use an inline `-->`
+  In both formats use the `[label]` prefix. in a heading, put it before the text. Use an inline `-->`
   only when the jump has no extra attributes.
 - Every path ends at a real end or loops back. No dead ends that are not real ends.
 - Every node is reachable from the start. The build treats unreachable nodes as an error.
-- Use the `pandaqi` theme for the whole site. The tree component stays flexible; the gallery stays
+- Use the `pandaqi` theme for the whole site. The tree component stays flexible. the gallery stays
   consistent.
 - Use an image or icon only where it helps recognition (a die icon, a robber), never as decoration.
 - Read it aloud once. If a sentence needs a second breath, split the node or move it to a note.
@@ -223,7 +223,7 @@ library's normal settings.
    `site/tokens.css` and `site/style.css` and the static OG image. Link `tokens.css`, `tree.css`,
    then the site styles, so the tree inherits the Pandaqi tokens and print rules.
 7. Bundle `site/app/main.ts` with `Bun.build` to `dist-gallery/app.js`, with `splitting: true`. It
-   imports the core and the gallery UI; the editor is a dynamic `import("./editor")` loaded on the
+   imports the core and the gallery UI. the editor is a dynamic `import("./editor")` loaded on the
    first Edit click. Copy the emitted chunks.
 8. Write `index.html`, one page per slug, `404.html`, `sitemap.xml`, `robots.txt`, `manifest.json`.
 9. Print a summary: pages, errors, bundle size, format counts.
@@ -234,7 +234,7 @@ library's normal settings.
 - On a game page: read the embedded source, mount the tree with `theme="pandaqi"` and the manifest
   direction, wire Play/Print/Edit/Download, render the source block.
 - Edit: `import("./editor")` at click time, then `enableEditing(tree, { storage: true })`. A "Done"
-  button disables it. Editing is local only; the site says so.
+  button disables it. Editing is local only. the site says so.
 - No analytics, no external requests except the official rules link and the fonts if the site uses
   local font files.
 
@@ -254,19 +254,19 @@ library's normal settings.
 - Unit: every template parses, has valid metadata, a valid start, no unknown refs, no unreachable
   nodes, at least one outcome per decision, 4–60 nodes, an `https` source, a unique slug, and a
   format that matches the extension/front matter.
-- Build test: run the build in a temp folder; assert one page per template, `index.html`,
+- Build test: run the build in a temp folder. assert one page per template, `index.html`,
   `sitemap.xml`, `app.js`, `style.css`.
-- Both formats appear in the manifest; a `.ruletree.md` template renders the same classes as an
+- Both formats appear in the manifest. a `.ruletree.md` template renders the same classes as an
   outline template, and at least one heading template uses `[yes]`/`[no]` and an inline jump.
 - HTML escaping: a fixture template with `<`, `&` and `"` in the title cannot break the page.
-- Playwright: search narrows the grid; the players filter works; a card opens its page; Play walks
-  one step; Print adds the print class; the source block is present; Edit opens the panel and Done
+- Playwright: search narrows the grid. the players filter works. a card opens its page. Play walks
+  one step. Print adds the print class. the source block is present. Edit opens the panel and Done
   closes it.
 - axe on the index and one game page: no serious or critical issues.
 - No console errors and no failed requests for our own assets. The official rules link is external
   and only visited on click.
 - Mobile: 360 px wide, the grid is one column, the tree is usable, no horizontal scroll.
-- Dark mode: the toggle flips the shell and the tree; no unreadable text.
+- Dark mode: the toggle flips the shell and the tree. no unreadable text.
 - Architecture: `src/` imports nothing from `site/` or `templates/`.
 - Game Buddy is not a build dependency: the build succeeds with the network disabled and makes no
   request to `buddy.pandaqi.com`.
@@ -274,7 +274,7 @@ library's normal settings.
 ## Cut line
 
 - No game images, cover art, accounts, favorites, comments or server search.
-- No other languages in the gallery shell; the tree component's localization is not a gallery
+- No other languages in the gallery shell. the tree component's localization is not a gallery
   feature. (A Dutch demo lives in M8.)
 - No auto-written rules text.
 - No per-game themes or fonts.
@@ -283,7 +283,7 @@ library's normal settings.
 
 ## Done when
 
-- The minimum launch set (ten popular + three Pandaqi) validates and reads well; at least three use
+- The minimum launch set (ten popular + three Pandaqi) validates and reads well. at least three use
   the heading syntax. The Game Buddy catalogue is the backlog, not a launch requirement.
 - Every game has one page, a one-page print, a downloadable source and an official-rules link.
 - Filters, search, Play, Print, Edit and source view work on desktop and a 360 px screen.

@@ -1,0 +1,33 @@
+---
+title: Just One
+start: word
+theme: pandaqi
+direction: down
+slug: just-one-round
+players: 3-7
+time: 20
+complexity: light
+tags: パーティー, 言葉
+source: "https://boardgamegeek.com/boardgame/254640/just-one"
+cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_YnnbMx98OBEUCz7tq4aKts3-rg=/fit-in/492x600/filters:strip_icc()/pic8669313.png"
+---
+
+推測者は目を閉じる @word
+  謎の単語を他の人に見せる @show
+    全員がヒントとなる単語を 1 つ書きます @write
+      手がかりを声に出して比較する @compare
+        2つの手がかりは同一ですか? @same
+          [はい] 両方ともキャンセルしてください @cancel-them-both --> @guess
+          [いいえ] 手がかりを取っておく @keep-the-clue --> @guess
+  推測者は目を開ける @guess
+    謎の単語を一度当ててください @answer
+      正しい？ @correct {kind: decision}
+        [はい] 1点を獲得する @score-one-point --> @end
+        [いいえ] このラウンドでは意味がない @no-point-this-round --> @end
+  ラウンドを終了する @end
+    時計回りに推測者を通過させます @rotate
+      13ラウンドプレイした？ @over {kind: decision}
+        [はい] 最終スコアはあなたのポイントです @the-final-score-is-your-points --> @win
+        [いいえ] 【新しい言葉】 @new-word --> @word
+  最終スコア @win
+    [新しいゲーム] --> @word

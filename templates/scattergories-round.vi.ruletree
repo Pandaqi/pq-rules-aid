@@ -1,0 +1,29 @@
+---
+title: Scattergories
+start: letter
+theme: pandaqi
+direction: down
+slug: scattergories-round
+players: 2-6
+time: 30
+complexity: light
+tags: từ, đồng hồ, tiệc
+source: "https://www.hasbro.com/en-us/product/scattergories"
+cover: "https://cf.geekdo-images.com/eIL4hvMb7ZPgizc7BZOh-g__itemrep@2x/img/2IzmpOzkQM5CfUrAu5-cDcAZ_vQ=/fit-in/492x600/filters:strip_icc()/pic4994410.jpg"
+---
+
+Cuộn thư chết @letter
+  Bắt đầu hẹn giờ @timer
+    Viết một câu trả lời cho mỗi danh mục @write
+      Mọi câu trả lời đều phải bắt đầu bằng chữ cái @rule
+        Dừng khi đồng hồ hết giờ @stop-when-the-timer-ends --> @compare
+  So sánh các danh sách @compare
+    Gạch bỏ các câu trả lời phù hợp với người chơi khác @duplicate
+      [Nhân bản] Không có ý nghĩa gì cho câu trả lời đó @no-point-for-that-answer --> @score
+      [Độc nhất] Một điểm nếu câu trả lời được chấp nhận @one-point-if-the-answer-is-accep --> @score
+  Ghi điểm vòng đấu @score
+    Một điểm cho mỗi câu trả lời duy nhất @points
+      Chơi ba vòng với cùng loại @play-three-rounds-with-the-same --> @end
+  Trò chơi kết thúc @end
+    Tổng số trận thắng cao nhất @win
+      [Trò chơi mới] --> @letter

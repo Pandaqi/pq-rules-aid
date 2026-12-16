@@ -1,0 +1,40 @@
+---
+title: Hanabi
+start: choice
+theme: pandaqi
+direction: down
+slug: hanabi-turn
+players: 2-5
+time: 25
+complexity: medium
+tags: 카드, 협동
+source: "https://boardgamegeek.com/boardgame/98778/hanabi"
+cover: "https://cf.geekdo-images.com/JDVksMwfcqoem1k_xtZrOA__itemrep@2x/img/LyLpjMu9OT3JXpx6wSMp5hlG7yg=/fit-in/492x600/filters:strip_icc()/pic2007286.jpg"
+---
+
+하나의 작업을 선택하세요 @choice
+  [힌트를 주세요] 단서 토큰 1개를 사용하세요. @spend-one-clue-token --> @clue
+  [버리다] 카드를 버리고 단서 토큰을 얻습니다. @discard-a-card-and-gain-a-clue-t --> @discard
+  [놀다] 카드 놀이 @play-a-card --> @play
+  힌트를 주세요 @clue
+    한 플레이어의 카드를 가리키세요. @point
+      색상이나 숫자, 그리고 일치하는 모든 카드의 이름을 지정하세요. @name
+        단서 토큰이 사용되었습니다. @a-clue-token-is-spent --> @end
+  카드 버리기 @discard
+    어떤 카드든 버려질 수 있습니다 @safe {note: 마지막 사본은 불꽃 놀이를 불가능하게 만들 수 있습니다.}
+      버리고 단서를 얻으세요 @discard-it-and-gain-a-clue --> @end
+  카드 놀이 @play
+    다음 카드는 같은 색상인가요? @next
+      [예] 불꽃놀이에 더해 @add-it-to-the-fireworks --> @end
+      [아니요] 퓨즈 토큰이 손실되었습니다. @a-fuse-token-is-lost --> @fuse
+  퓨즈 토큰 확인 @fuse
+    세 개를 잃었나요? @over
+      [아니요] --> @end
+      [예] 게임은 0점으로 종료됩니다 @the-game-ends-with-0-points --> @stop
+  차례를 종료하세요 @end
+    데크가 비어 있나요? @empty
+      [예] 마지막 라운드 1라운드 후 득점 @one-final-round-then-score --> @score
+      [아니요] 다음 플레이어가 행동합니다. @the-next-player-acts --> @choice
+  최종 점수 @score
+    5개의 완전한 불꽃놀이 점수 25 @five-complete-fireworks-score-25 --> @stop
+  게임 종료 @stop

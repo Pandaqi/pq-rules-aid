@@ -1,0 +1,30 @@
+---
+title: Patchwork
+start: choose
+theme: pandaqi
+direction: down
+slug: patchwork-turn
+players: 2
+time: 30
+complexity: light
+tags: 解谜, 板块
+source: "https://boardgamegeek.com/boardgame/163412/patchwork"
+cover: "https://cf.geekdo-images.com/xNSaIHCKr_cc7Q2rQSSJPQ__itemrep@2x/img/3pWrlOfr-HmtB1Fq7QHMCXTfpUY=/fit-in/492x600/filters:strip_icc()/pic9273518.jpg"
+---
+
+选择补丁或通行证 @choose
+  [打个补丁] 支付其按钮并将其放置在您的棋盘上 @pay-its-buttons-and-place-it-on --> @fit
+  [经过] 获取与前面空格相等的按钮 @take-buttons-equal-to-the-spaces --> @advance
+  检查放置位置 @fit
+    它不能与另一个补丁重叠 @fitrule
+      盖住按钮？拿那么多按钮 @covering-a-button-take-that-many --> @advance
+  推进时间轨迹 @advance
+    传递一个按钮收入空间？ @income {kind: decision}
+      [不] --> @end
+      [是的] 选取与您覆盖的按钮相同的按钮 @take-buttons-equal-to-your-cover --> @end
+  结束你的回合 @end
+    两位选手连续通过？ @over {kind: decision}
+      [是的] 计分按钮减去空白 @score-buttons-minus-empty-spaces --> @score
+      [不] 其他玩家选择 @the-other-player-chooses --> @choose
+  最高分获胜 @score
+    [新游戏] --> @choose

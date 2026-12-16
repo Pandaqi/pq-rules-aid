@@ -1,0 +1,40 @@
+---
+title: Hanabi
+start: choice
+theme: pandaqi
+direction: down
+slug: hanabi-turn
+players: 2-5
+time: 25
+complexity: medium
+tags: thẻ bài, hợp tác
+source: "https://boardgamegeek.com/boardgame/98778/hanabi"
+cover: "https://cf.geekdo-images.com/JDVksMwfcqoem1k_xtZrOA__itemrep@2x/img/LyLpjMu9OT3JXpx6wSMp5hlG7yg=/fit-in/492x600/filters:strip_icc()/pic2007286.jpg"
+---
+
+Chọn một hành động @choice
+  [Đưa ra manh mối] Chi tiêu một mã thông báo đầu mối @spend-one-clue-token --> @clue
+  [Loại bỏ] Loại bỏ thẻ và nhận mã thông báo đầu mối @discard-a-card-and-gain-a-clue-t --> @discard
+  [Chơi] Chơi bài @play-a-card --> @play
+  Đưa ra manh mối @clue
+    Chỉ vào thẻ của một người chơi @point
+      Đặt tên cho một màu hoặc một số và mỗi thẻ phù hợp @name
+        Một mã thông báo đầu mối được sử dụng @a-clue-token-is-spent --> @end
+  Bỏ thẻ @discard
+    Bất kỳ thẻ nào cũng có thể bị loại bỏ @safe {note: Bản sao cuối cùng có thể khiến pháo hoa không thể bắn được.}
+      Vứt bỏ nó và thu được manh mối @discard-it-and-gain-a-clue --> @end
+  Chơi bài @play
+    Đây có phải là thẻ tiếp theo có màu của nó không? @next
+      [Đúng] Thêm nó vào pháo hoa @add-it-to-the-fireworks --> @end
+      [KHÔNG] Mã thông báo cầu chì bị mất @a-fuse-token-is-lost --> @fuse
+  Kiểm tra mã thông báo cầu chì @fuse
+    Ba mất? @over
+      [KHÔNG] --> @end
+      [Đúng] Trò chơi kết thúc với 0 điểm @the-game-ends-with-0-points --> @stop
+  Kết thúc lượt của bạn @end
+    Sàn trống? @empty
+      [Đúng] Một vòng cuối cùng, sau đó ghi bàn @one-final-round-then-score --> @score
+      [KHÔNG] Người chơi tiếp theo hành động @the-next-player-acts --> @choice
+  Điểm cuối cùng @score
+    Năm pháo hoa hoàn chỉnh đạt điểm 25 @five-complete-fireworks-score-25 --> @stop
+  Trò chơi kết thúc @stop

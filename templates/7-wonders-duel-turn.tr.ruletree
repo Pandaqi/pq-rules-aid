@@ -1,0 +1,29 @@
+---
+title: 7 Wonders Duel
+start: choose
+theme: pandaqi
+direction: down
+slug: 7-wonders-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: kart, düello, strateji
+source: "https://boardgamegeek.com/boardgame/173346/7-wonders-duel"
+cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm8FX7KX0xxieQowGXpPfJlh4=/fit-in/492x600/filters:strip_icc()/pic2576399.jpg"
+---
+
+Mevcut bir kartı seçin @choose
+  [inşa et] Bedelini ödeyip şehrinize ekleyin @pay-its-cost-and-add-it-to-your --> @resolve
+  [At] 2 jeton artı sarı kart başına 1 jeton alın @take-2-coins-plus-1-per-yellow-c --> @end
+  [Merak etmek] Onu bir mucizenin altına sok ve bedelini öde @tuck-it-under-a-wonder-and-pay-t --> @resolve
+  Efekti çöz @resolve
+    Ordu başkente ulaştı mı? @military
+      [Evet] Bir anda kazanırsın @you-win-at-once --> @stop
+      [HAYIR] Altı farklı bilim sembolü mü? @science
+        [Evet] Bir anda kazanırsın @you-win-at-once-2 --> @stop
+        [HAYIR] Dönüşü geç @pass-the-turn --> @end
+  Sıranı sonlandır @end
+    Bir sonraki kartı açın ve diğer oyuncunun seçmesine izin verin @turn
+      [Sonraki oyuncu] --> @choose
+  Oyun bitti @stop
+    [Yeni oyun] --> @choose

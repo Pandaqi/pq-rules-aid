@@ -9,13 +9,13 @@
   /* Neutral defaults: system colours follow the OS light/dark setting. */
   --pq-tree-surface: transparent;
   --pq-tree-surface-2: ButtonFace;
-  --pq-tree-overlay: color-mix(in srgb, CanvasText 40%, transparent);
+  --pq-tree-overlay: rgb(0 0 0 / 0.4);
   --pq-tree-ink: CanvasText;
   --pq-tree-muted: GrayText;
   --pq-tree-inverse: Canvas;
   --pq-tree-accent: Highlight;
   --pq-tree-accent-strong: Highlight;
-  --pq-tree-accent-soft: color-mix(in srgb, Highlight 16%, Canvas);
+  --pq-tree-accent-soft: rgb(0 120 215 / 0.16);
   --pq-tree-on-accent: HighlightText;
   --pq-tree-success: CanvasText;
   --pq-tree-warning: CanvasText;
@@ -75,7 +75,6 @@
   --pq-tree-duration: 180ms;
   --pq-tree-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 
-  container-type: inline-size;
   position: relative;
   box-sizing: border-box;
   color: var(--pq-tree-ink);
@@ -111,10 +110,10 @@
   --pq-tree-node-border: var(--pq-border, #ddcfb8);
   --pq-tree-node-border-strong: var(--pq-border-strong, #bfa98c);
   --pq-tree-node-shadow: 0 2px 0 rgb(143 112 58 / 0.12), 0 8px 18px -12px rgb(74 58 30 / 0.32);
-  --pq-tree-decision-bg: color-mix(in srgb, #e0a33a 20%, var(--pq-surface, #fffdf7));
-  --pq-tree-decision-border: color-mix(in srgb, #e0a33a 72%, var(--pq-text, #2f2a33));
-  --pq-tree-end-bg: color-mix(in srgb, #6aa878 18%, var(--pq-surface, #fffdf7));
-  --pq-tree-end-border: color-mix(in srgb, #6aa878 68%, var(--pq-text, #2f2a33));
+  --pq-tree-decision-bg: var(--pq-honey-soft, #fbf2de);
+  --pq-tree-decision-border: var(--pq-honey-strong, #b9863a);
+  --pq-tree-end-bg: #e5f1e6;
+  --pq-tree-end-border: var(--pq-success, #5e9a6c);
   --pq-tree-media-bg: var(--pq-surface-3, #e7dac2);
   --pq-tree-edge: var(--pq-text-muted, #9b8b74);
   --pq-tree-edge-muted: var(--pq-border-strong, #c4b7a3);

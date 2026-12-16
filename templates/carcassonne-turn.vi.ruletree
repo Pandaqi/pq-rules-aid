@@ -1,0 +1,25 @@
+---
+title: Carcassonne
+start: draw
+theme: pandaqi
+direction: down
+slug: carcassonne-turn
+players: 2-5
+time: 45
+complexity: light
+tags: ô, đặt quân, đường
+source: "https://www.zmangames.com/en/games/carcassonne/"
+cover: "https://cf.geekdo-images.com/peUgu3A20LRmAXAMyDQfpQ__itemrep@2x/img/5X0usMdIui2cFTdbDSTBfCqNZr8=/fit-in/492x600/filters:strip_icc()/pic8621446.jpg"
+---
+
+Vẽ một ô @draw
+  Đặt nó sao cho mọi cạnh đều khớp @place {note: Nếu không thể đặt được, hãy loại bỏ nó và vẽ một cái khác.}
+    Đặt một meeple? @meeple
+      [Đúng] Yêu cầu một con đường, thành phố, tu viện hoặc trang trại @claim-a-road-city-cloister-or-fa --> @score
+      [KHÔNG] Để lại mee trong nguồn cung cấp @leave-the-meeple-in-the-supply --> @score
+  Điểm tính năng hoàn thành @score
+    Bạn đã hoàn thành một tính năng? @complete
+      [Đúng] Ghi bàn và lấy lại meeple @score-it-and-take-the-meeple-bac --> @end
+      [KHÔNG] Giữ meeple tại chỗ @keep-the-meeple-in-place --> @end
+  Kết thúc lượt của bạn @end
+    [Người chơi tiếp theo] --> @draw

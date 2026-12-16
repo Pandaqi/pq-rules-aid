@@ -1,0 +1,33 @@
+---
+title: Yahtzee
+start: roll
+theme: pandaqi
+direction: down
+slug: yahtzee-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 주사위, 가족
+source: "https://www.hasbro.com/en-us/product/yahtzee"
+cover: "https://cf.geekdo-images.com/dp-pJkUemCjhrwi9QItrPA__itemrep@2x/img/Yp66t1uvpr8lBELen49M2oJbuog=/fit-in/492x600/filters:strip_icc()/pic378237.jpg"
+---
+
+주사위 5개를 모두 굴려보세요 @roll
+  주사위를 유지하고 다시 굴립니다. @reroll
+    또 롤? @again
+      [예] 최대 2개의 롤 추가 @up-to-two-more-rolls --> @reroll
+      [아니요] 카테고리를 선택하세요 @choose-a-category --> @score
+  카테고리를 선택하세요 @score
+    지금 점수를 매기거나 취소하세요 @pick
+      [점수] 열린 상자에 값을 쓰세요 @write-the-value-in-an-open-box --> @end
+      [줄을 그어 지우세요] 0을 쓰고 상자를 차단하세요 @write-zero-and-block-the-box --> @end
+  차례를 종료하세요 @end
+    모든 상자가 채워졌나요? @over
+      [예] 합계를 더하세요 @add-the-totals --> @final
+      [아니요] 다음 플레이어가 굴립니다. @the-next-player-rolls --> @roll
+  최종 점수 @final
+    상단 섹션 63 이상? @bonus
+      [아니요] --> @winner
+      [예] 35포인트 보너스 추가 @add-the-35-point-bonus --> @winner
+  최고 점수 승리 @winner
+    [새로운 게임] --> @roll

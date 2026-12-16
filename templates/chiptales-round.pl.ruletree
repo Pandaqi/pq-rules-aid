@@ -1,0 +1,41 @@
+---
+title: Chiptales
+start: choose
+theme: pandaqi
+direction: down
+slug: chiptales-round
+players: 2-9
+time: 30
+complexity: medium
+tags: zakłady, karty, pandaqi
+source: "https://pandaqi.com/chiptales/"
+---
+
+Wybierz grę @choose
+  [Sześć Wróbli] Licytuj wzór karty @bid-on-a-card-pattern --> @sparrows
+  [Szlachetna Powódź] Wybieraj kontrakty i twórz mapę @pick-contracts-and-build-the-map --> @flood
+  [Pietenpoker] Postaw na kolor lub liczbę @bet-on-a-suit-or-a-number --> @pieten
+  Sześć Wróbli @sparrows
+    Otrzymuj karty, gdy tylko dotrą @arrive
+      Licytuj ostateczny wzór @bid
+        Dokładny? @exact
+          [Tak] Oceń wartość wzoru podzieloną przez Twoją ofertę @score-the-pattern-value-divided --> @check
+          [NIE] Stracić 10 punktów @lose-10-points --> @check
+  Szlachetna Powódź @flood
+    Wybierz umowę @contract
+      Zbuduj udostępnioną mapę w formacie do 5 na 5 @build
+        Umowa dotrzymana? @met
+          [Tak] Ocena plusowa @score-plus --> @check
+          [NIE] Ocena na minusie @score-minus --> @check
+  Pietenpoker @pieten
+    Postaw zakład na ten sam kolor lub ten sam numer @bet
+      Odkryj i porównaj @reveal
+        Najlepszy układ zgarnia pulę @the-best-hand-takes-the-pot --> @check
+  Sprawdź koniec @check
+    [Sześć Wróbli] Zdobyłeś 500 punktów? @n-500-points-reached --> @end
+    [Szlachetna Powódź] Talia kontraktów pusta? @contract-deck-empty --> @end
+    [Pietenpoker] Nie możesz rozdać wystarczającej liczby kart? @cannot-deal-enough-cards --> @end
+    [NIE] Zagraj w kolejną rundę @play-another-round --> @choose
+  Koniec gry @end
+    Najwyższe łączne wygrane @stop
+      [Nowa gra] --> @choose

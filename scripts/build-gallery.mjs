@@ -31,7 +31,29 @@ if (!existsSync(templatesDir)) {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-const { records, entries, problems } = buildManifest(templatesDir);
+function selectedLanguages() {
+  const raw = String(process.env.GALLERY_LANGS ?? "").trim();
+  if (!raw) return undefined;
+  const codes = raw
+    .split(",")
+    .map((code) => code.trim().toLowerCase())
+    .filter(Boolean);
+  return new Set(["en", ...codes]);
+}
+
+const languages = selectedLanguages();
+const manifest = buildManifest(templatesDir);
+const { problems } = manifest;
+let { records, entries } = manifest;
+if (languages) {
+  records = records.filter((record) => !record.locale || languages.has(record.locale));
+  entries = entries.map((entry) => ({
+    ...entry,
+    variants: Object.fromEntries(
+      Object.entries(entry.variants ?? {}).filter(([code]) => languages.has(code)),
+    ),
+  }));
+}
 if (problems.length) {
   console.error(`The gallery build found ${problems.length} problem(s):\n`);
   for (const problem of problems) console.error(`  ${problem}`);
@@ -154,6 +176,7 @@ const chunks = bundle.outputs
 console.log(`Gallery built in ${out}`);
 console.log(`  pages: ${entries.length + 2} (${entries.length} games, home, 404)`);
 console.log(`  formats: ${formats.headings ?? 0} headings, ${formats.outline ?? 0} outline`);
+console.log(`  tree languages: ${languages ? [...languages].join(", ") : "all available"}`);
 console.log(`  app.js: ${(appSize / 1024).toFixed(1)} KB (${(gzipped / 1024).toFixed(1)} KB gzipped)`);
 for (const chunk of chunks.filter((name) => name !== "app.js")) {
   const size = statSync(join(out, chunk)).size;

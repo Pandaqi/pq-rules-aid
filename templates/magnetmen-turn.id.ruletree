@@ -1,0 +1,29 @@
+---
+title: Magnetmen
+start: pick
+theme: pandaqi
+direction: down
+slug: magnetmen-turn
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, kertas, teka-teki
+source: "https://pandaqi.com/magnetmen/"
+cover: "https://pandaqi.com/magnetmen/assets/magnetmen-header.webp"
+---
+
+Pilih kotak yang tidak digunakan @pick
+  Coret dan gambar ikonnya @collect
+    Periksa ikon yang sudah Anda pegang @block
+      Satu salinan memblokir tetangga horizontal @one-copy-blocks-horizontal-neigh
+      Dua salinan memblokir tetangga horizontal dan vertikal @two-copies-block-horizontal-and
+      Tiga atau lebih memblokir kedelapan tetangganya @three-or-more-block-all-eight-ne --> @full
+  Persediaan Anda penuh? @full
+    [Ya] Tidak ada lagi giliran untuk Anda @no-more-turns-for-you --> @end
+    [TIDAK] Pemain berikutnya memilih @the-next-player-picks --> @pick
+  Akhiri giliran Anda @end
+    Tidak ada yang bisa bergerak? @over
+      [Ya] Tambahkan nilai Magnetmen yang Anda kumpulkan @add-the-values-of-your-collected --> @score
+      [TIDAK] Pemain berikutnya memilih @the-next-player-picks-2 --> @pick
+  Skor tertinggi menang @score
+    [Permainan baru] --> @pick

@@ -1,0 +1,31 @@
+---
+title: Waterfall
+start: play
+theme: pandaqi
+direction: down
+slug: waterfall-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, ryzyko, kafelek
+source: "https://pandaqi.com/waterfall/"
+cover: "https://pandaqi.com/waterfall/assets/waterfall-header.webp"
+---
+
+Zagraj dowolną liczbę kart z ręki @play
+  Ich liczba sumuje się do odległości upadku @sum
+    Dla każdej spacji wybierz lewy dół lub prawy dół @fall
+      Wykonaj kafelek, na którym wylądujesz @execute-the-tile-you-land-on --> @tile
+  Wykonaj płytkę @tile
+    [Pusty] Wyjdź z wodospadu i wróć na górę @exit-the-waterfall-and-reset-to --> @end
+    [Kamień szlachetny] Możesz przelać je później @you-may-bank-it-later --> @score
+    [Zajęty] Nie możesz wejść, chyba że obie możliwości są zablokowane @you-may-not-enter-unless-both-ch --> @fall
+  Punktuj z ręki @score
+    Zgromadź maksymalnie 2 płytki dłoni pasujące do odwiedzonego kamienia szlachetnego @bank
+      Ich wartości zdobywają punkty na końcu @their-values-score-at-the-end --> @end
+  Zakończ swoją turę @end
+    Talia pusta czy ułożona 20 płytek? @over
+      [Tak] Dodaj swoje punktowane wartości płytek @add-your-scored-tile-values --> @final
+      [NIE] Następny gracz zagrywa karty @the-next-player-plays-cards --> @play
+  Najwyższy wynik wygrywa @final
+    [Nowa gra] --> @play

@@ -1,0 +1,33 @@
+---
+title: The Crew
+start: lead
+theme: pandaqi
+direction: down
+slug: the-crew-mission
+players: 3-5
+time: 20
+complexity: medium
+tags: thẻ bài, hợp tác, ăn mẹo
+source: "https://www.kosmos.de/"
+cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS88m5qgAXS-EN3F_4e07zwEc=/fit-in/492x600/filters:strip_icc()/pic5687013.jpg"
+---
+
+Người chỉ huy dẫn đầu chiêu trò đầu tiên @lead
+  Hãy làm theo nếu bạn có thể @follow
+    [Đúng] Chơi bài của bộ đồ dẫn đầu @play-a-card-of-the-led-suit --> @trick
+    [KHÔNG] Chơi bất kỳ thẻ nào @play-any-card --> @trick
+  Một giao tiếp cho mỗi người chơi @talk
+    Đặt một thẻ và một mã thông báo lên bàn @signal
+      Tấm thẻ cho biết đó là ai trong số bạn @the-card-says-which-one-of-yours --> @trick
+  Thủ thuật kết thúc @trick
+    Con át chủ bài cao nhất, hoặc bộ đồ dẫn đầu cao nhất, sẽ thắng @winner
+      Thẻ còn lại? @cards
+        [KHÔNG] --> @task
+        [Đúng] Người chiến thắng dẫn đầu thủ thuật tiếp theo @the-winner-leads-the-next-trick --> @lead
+  Kiểm tra nhiệm vụ @task
+    Mọi nhiệm vụ đều do người chơi phù hợp giành được? @complete
+      [Đúng] Nhiệm vụ đã hoàn thành @the-mission-is-complete --> @stop
+      [KHÔNG] Nhiệm vụ thất bại và được thử lại @the-mission-fails-and-is-retried --> @start
+  Thử lại hoặc thay đổi nhiệm vụ @start
+    [Nhiệm vụ mới] --> @lead
+  Nhiệm vụ đã thắng @stop

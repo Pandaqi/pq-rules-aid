@@ -1,0 +1,30 @@
+---
+title: Exploding Kittens
+start: action
+theme: pandaqi
+direction: down
+slug: exploding-kittens-turn
+players: 2-5
+time: 15
+complexity: light
+tags: kart, parti
+source: "https://boardgamegeek.com/boardgame/172225/exploding-kittens"
+cover: "https://cf.geekdo-images.com/N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png"
+---
+
+Kart oynayın veya çizin @action
+  Kart oyna @play
+    Kimse buna hayır diyebilir mi? @nope
+      [Evet] Hayır bunu iptal eder @the-nope-cancels-it --> @action
+      [HAYIR] Kartı çöz @resolve-the-card --> @action
+  Bir kart çiz @draw
+    Patlayan bir kedi yavrusu mu? @kitten
+      [Evet] Etkisizleştirmeniz var mı? @do-you-have-a-defuse --> @defuse
+      [HAYIR] Elinize ekleyin @add-it-to-your-hand --> @end
+  Yavru kediyi etkisiz hale getirin @defuse
+    [Evet] Güvertede gizli bir noktaya geri koyun @place-it-back-in-the-deck-at-a-s --> @end
+    [HAYIR] Oyunun dışındasın @you-are-out-of-the-game --> @end
+  Sıranı sonlandır @end
+    [Sonraki oyuncu] --> @action
+    Bir oyuncu kaldı @win
+      [Yeni oyun] --> @action

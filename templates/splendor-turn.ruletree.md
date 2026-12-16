@@ -10,6 +10,7 @@ time: 30
 complexity: light
 tags: engine, gems, set-collection
 source: https://www.spacecowboys.fr/splendor
+cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjpnPQ6u7oROPU9dS3c_opVIFc=/fit-in/492x600/filters:strip_icc()/pic8234167.png"
 ---
 
 # turn: Take your turn

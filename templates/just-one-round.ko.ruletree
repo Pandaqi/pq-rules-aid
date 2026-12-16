@@ -1,0 +1,33 @@
+---
+title: Just One
+start: word
+theme: pandaqi
+direction: down
+slug: just-one-round
+players: 3-7
+time: 20
+complexity: light
+tags: 파티, 단어
+source: "https://boardgamegeek.com/boardgame/254640/just-one"
+cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_YnnbMx98OBEUCz7tq4aKts3-rg=/fit-in/492x600/filters:strip_icc()/pic8669313.png"
+---
+
+추측하는 사람은 눈을 감는다 @word
+  수수께끼의 단어를 다른 사람에게 보여주세요 @show
+    다들 하나의 힌트 단어를 쓴다 @write
+      단서를 소리내어 비교해 보세요 @compare
+        두 단서가 동일합니까? @same
+          [예] 둘 다 취소해 @cancel-them-both --> @guess
+          [아니요] 단서를 유지하세요 @keep-the-clue --> @guess
+  추측하는 사람은 눈을 뜨고 @guess
+    수수께끼의 단어를 한 번 맞춰보세요 @answer
+      옳은? @correct
+        [예] 1점을 획득하세요 @score-one-point --> @end
+        [아니요] 이번 라운드에는 의미가 없습니다 @no-point-this-round --> @end
+  라운드 종료 @end
+    추측자를 시계 방향으로 전달 @rotate
+      13라운드가 진행됐나요? @over
+        [예] 최종 점수는 당신의 포인트입니다 @the-final-score-is-your-points --> @win
+        [아니요] "[새말]" @new-word --> @word
+  최종 점수 @win
+    [새로운 게임] --> @word

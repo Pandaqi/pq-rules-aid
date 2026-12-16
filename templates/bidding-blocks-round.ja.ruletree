@@ -1,0 +1,34 @@
+---
+title: Bidding Blocks
+start: deal
+theme: pandaqi
+direction: right
+slug: bidding-blocks-round
+players: 3-6
+time: 30
+complexity: medium
+tags: 入札, トリック, 建設
+source: "https://pandaqi.com/bidding-blocks/rules/"
+cover: "https://pandaqi.com/bidding-blocks/assets/bidding-blocks-header.webp"
+---
+
+8枚のカードを配る @deal
+  入札または合格 @bid {note: BID / CARDS を書きます: あなたの推測と持っているカードの枚数。}
+    [入札] 何回チャレンジしたら勝てるかを言ってください @say-how-many-challenges-you-will --> @play
+    [合格] 次のプレイヤーが入札します @the-next-player-bids --> @bid
+  チャレンジをプレイする @play
+    [一緒に] 全員が同時に裏向きでプレイします @everyone-plays-facedown-at-once --> @win
+    [順番に] 最後のカードの上から順番にプレイします @play-in-order-on-top-of-the-last --> @win
+  誰がチャレンジに勝ちますか？ @win {kind: decision}
+    [最高の数字] 最も一致したカードが勝ちです @the-highest-matching-card-wins --> @next
+    [最後のカード] 最後にプレイされたカードが勝ちとなります @the-last-card-played-wins --> @next
+  次の挑戦 @next
+    カードは残っていますか？ @left {kind: decision}
+      [はい] 勝者がディーラーになります @winner-becomes-the-dealer --> @play
+      [いいえ] ラウンドを得点する @score-the-round --> @score
+  ラウンドを得点する @score
+    入札額と一致しますか？ @match {kind: decision}
+      [その通り] 100 ポイントをカードで割ります @n-100-points-divided-by-your-car --> @end
+      [一つずれる] 50 ポイント、カードで分割 @n-50-points-divided-by-your-card --> @end
+      [悪い] ポイントなし @no-points --> @end
+  ラウンドを終了する @end

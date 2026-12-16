@@ -1,0 +1,28 @@
+---
+title: Charades
+start: clue
+theme: pandaqi
+direction: down
+slug: charades-turn
+players: 4-16
+time: 30
+complexity: light
+tags: 그리기, 추측, 파티, 실시간
+source: "https://buddy.pandaqi.com/template/charades/"
+cover: "https://cf.geekdo-images.com/zf5iTlrYT-k191g__ipzBg__itemrep@2x/img/PsRZch7wOKCltLEdjsiyw10v-oA=/fit-in/492x600/filters:strip_icc()/pic141784.jpg"
+---
+
+카드를 받고 타이머를 시작하세요 @clue
+  말없이 행동해 보세요 @act
+    당신의 팀은 추측합니다 @guess
+      시간이 되기 전에 맞나요? @correct
+        [예] 1점을 획득하세요 @score-one-point --> @end
+        [아니요] 이번 턴엔 아무 의미 없어 @no-point-this-turn --> @end
+  턴을 종료한다 @end
+    목표 점수에 도달했나요? @target
+      [예] --> @win
+      [아니요] 다시 같은 팀이 되나요, 아니면 순환되나요? @rotate
+        [회전] 다른 팀이 행동합니다. @the-other-team-acts --> @clue
+        [같은 팀] 새로운 배우가 연기한다 @a-new-actor-acts --> @clue
+  목표물에 먼저 도달한 팀이 승리합니다. @win
+    [새로운 게임] --> @clue

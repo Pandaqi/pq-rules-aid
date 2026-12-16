@@ -1,0 +1,28 @@
+---
+title: Smash Night
+start: setup
+theme: pandaqi
+direction: down
+slug: smash-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: 派对, 电子游戏
+source: "https://buddy.pandaqi.com/template/smash-night/"
+---
+
+设定规则和舞台 @setup
+  [库存] 每个人都有约定的生活 @everyone-gets-the-agreed-lives --> @match
+  [时间] 播放约定的分钟数 @play-the-agreed-minutes --> @match
+  [括号] 设置第一对 @set-the-first-pair --> @match
+  参加比赛 @match
+    战斗直到库存或时间耗尽 @fight
+      KO你的对手，保住自己的股票 @ko-your-opponents-keep-your-own --> @result
+  记录结果 @result
+    获胜者晋级或得分 @points
+      下一场比赛？ @next {kind: decision}
+        [是的] --> @setup
+        [不] --> @final
+  最终的 @final
+    [新的夜晚] --> @setup
+    得分最高或获胜者获胜 @stop

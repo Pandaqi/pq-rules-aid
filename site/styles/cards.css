@@ -100,7 +100,7 @@
 
 .game-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(112px, 165px) minmax(0, 1fr) minmax(0, 0.95fr);
   align-items: start;
   gap: var(--pq-space-3);
   margin-block-end: var(--pq-space-2);

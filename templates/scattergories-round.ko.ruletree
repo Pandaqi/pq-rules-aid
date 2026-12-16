@@ -1,0 +1,29 @@
+---
+title: Scattergories
+start: letter
+theme: pandaqi
+direction: down
+slug: scattergories-round
+players: 2-6
+time: 30
+complexity: light
+tags: 단어, 타이머, 파티
+source: "https://www.hasbro.com/en-us/product/scattergories"
+cover: "https://cf.geekdo-images.com/eIL4hvMb7ZPgizc7BZOh-g__itemrep@2x/img/2IzmpOzkQM5CfUrAu5-cDcAZ_vQ=/fit-in/492x600/filters:strip_icc()/pic4994410.jpg"
+---
+
+편지 주사위를 굴려 @letter
+  타이머 시작 @timer
+    카테고리당 하나의 답변을 작성하세요. @write
+      모든 답변은 문자로 시작해야 합니다. @rule
+        타이머가 끝나면 중지 @stop-when-the-timer-ends --> @compare
+  목록 비교 @compare
+    다른 플레이어와 일치하는 답변을 지우세요 @duplicate
+      [복제하다] 그 대답은 의미가 없어 @no-point-for-that-answer --> @score
+      [고유한] 답변이 승인되면 1점 @one-point-if-the-answer-is-accep --> @score
+  라운드 득점 @score
+    고유한 답변당 1포인트 @points
+      동일한 카테고리로 3라운드 플레이 @play-three-rounds-with-the-same --> @end
+  게임 종료 @end
+    총승수 최다 @win
+      [새로운 게임] --> @letter

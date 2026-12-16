@@ -1,0 +1,29 @@
+---
+title: Scattergories
+start: letter
+theme: pandaqi
+direction: down
+slug: scattergories-round
+players: 2-6
+time: 30
+complexity: light
+tags: 文字, 计时, 派对
+source: "https://www.hasbro.com/en-us/product/scattergories"
+cover: "https://cf.geekdo-images.com/eIL4hvMb7ZPgizc7BZOh-g__itemrep@2x/img/2IzmpOzkQM5CfUrAu5-cDcAZ_vQ=/fit-in/492x600/filters:strip_icc()/pic4994410.jpg"
+---
+
+将字母卷成模具 @letter
+  启动计时器 @timer
+    每个类别写一个答案 @write
+      每个答案都必须以字母开头 @rule
+        计时器结束时停止 @stop-when-the-timer-ends --> @compare
+  比较列表 @compare
+    划掉与其他玩家匹配的答案 @duplicate
+      [复制] 这个答案没有意义 @no-point-for-that-answer --> @score
+      [独特的] 如果答案被接受则加一分 @one-point-if-the-answer-is-accep --> @score
+  本轮得分 @score
+    每个独特答案得一分 @points
+      进行三轮相同类别的比赛 @play-three-rounds-with-the-same --> @end
+  游戏结束 @end
+    最高总胜场数 @win
+      [新游戏] --> @letter

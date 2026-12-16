@@ -181,7 +181,7 @@ export function renderIndex({ entries, heroSource = "", heroEntry }) {
   <script type="application/json" id="pq-gallery-data">${embedJSON(data)}</script>
 </main>`;
   return page({
-    title: "Pandaqi Rules Aid — friendly decision trees",
+    title: "Pandaqi Rules Aid - friendly decision trees",
     description:
       "Friendly, printable decision trees for board games. Read one turn, print it, and play tonight. Free and open source.",
     path: "/",

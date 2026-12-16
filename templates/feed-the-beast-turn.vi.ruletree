@@ -1,0 +1,27 @@
+---
+title: Feed the Beast
+start: place
+theme: pandaqi
+direction: down
+slug: feed-the-beast-turn
+players: 2-6
+time: 30
+complexity: light
+tags: bàn cờ, gia đình, pandaqi
+source: "https://pandaqi.com/feed-the-beast/"
+cover: "https://pandaqi.com/feed-the-beast/assets/feed-the-beast-header.webp"
+---
+
+Đặt một mã thông báo thức ăn lên con thú @place {note: Cấp cao hơn có thể thay thế cho cấp thấp hơn. Kiểm tra menu trước khi bạn đặt.}
+  Nó có trong thực đơn không? @menu
+    [Đúng] Nhận phần thưởng hoặc nâng cấp mã thông báo thực phẩm @take-the-reward-or-upgrade-a-foo --> @reset
+    [KHÔNG] Hạ cấp một loại thực phẩm và rút một loại thực phẩm Cấp 1 @downgrade-one-food-and-draw-a-ti --> @reset
+  Quái thú đạt tới 10 thức ăn? @reset
+    [KHÔNG] --> @end
+    [Đúng] Thay đổi thực đơn mới, dọn đồ ăn và nạp lại thị trường @swap-in-a-new-menu-clear-the-foo --> @end
+  Kết thúc lượt của bạn @end
+    Kho thực phẩm của bạn trống rỗng? @win
+      [Đúng] Bạn thắng ngay lập tức @you-win-at-once --> @stop
+      [KHÔNG] Vị trí của người chơi tiếp theo @the-next-player-places --> @place
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @place

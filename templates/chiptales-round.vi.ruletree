@@ -1,0 +1,41 @@
+---
+title: Chiptales
+start: choose
+theme: pandaqi
+direction: down
+slug: chiptales-round
+players: 2-9
+time: 30
+complexity: medium
+tags: cược, thẻ bài, pandaqi
+source: "https://pandaqi.com/chiptales/"
+---
+
+Chọn một trò chơi @choose
+  [Sáu con chim sẻ] Đấu giá theo mẫu thẻ @bid-on-a-card-pattern --> @sparrows
+  [Lũ lụt cao quý] Chọn hợp đồng và xây dựng bản đồ @pick-contracts-and-build-the-map --> @flood
+  [Pietenpoker] Đặt cược vào bộ đồ hoặc một con số @bet-on-a-suit-or-a-number --> @pieten
+  Sáu con chim sẻ @sparrows
+    Nhận thẻ khi chúng đến @arrive
+      Đấu thầu mẫu cuối cùng @bid
+        Chính xác? @exact
+          [Đúng] Tính điểm giá trị mẫu chia cho giá thầu của bạn @score-the-pattern-value-divided --> @check
+          [KHÔNG] Mất 10 điểm @lose-10-points --> @check
+  Lũ lụt cao quý @flood
+    Chọn hợp đồng @contract
+      Xây dựng bản đồ được chia sẻ lên tới 5 x 5 @build
+        Hợp đồng đã đáp ứng? @met
+          [Đúng] Điểm cộng @score-plus --> @check
+          [KHÔNG] Điểm trừ @score-minus --> @check
+  Pietenpoker @pieten
+    Cược cùng chất hoặc cùng số @bet
+      Tiết lộ và so sánh @reveal
+        Tay tốt nhất sẽ lấy pot @the-best-hand-takes-the-pot --> @check
+  Kiểm tra phần cuối @check
+    [Sáu con chim sẻ] Đạt được 500 điểm? @n-500-points-reached --> @end
+    [Lũ lụt cao quý] Sàn hợp đồng trống rỗng? @contract-deck-empty --> @end
+    [Pietenpoker] Không thể chia đủ thẻ? @cannot-deal-enough-cards --> @end
+    [KHÔNG] Chơi một vòng khác @play-another-round --> @choose
+  Trò chơi kết thúc @end
+    Tổng số trận thắng cao nhất @stop
+      [Trò chơi mới] --> @choose

@@ -1,0 +1,31 @@
+---
+title: Exploding Kittens
+start: action
+theme: pandaqi
+direction: down
+slug: exploding-kittens-turn
+players: 2-5
+time: 15
+complexity: light
+tags: 卡牌, 派对
+source: "https://boardgamegeek.com/boardgame/172225/exploding-kittens"
+cover: "https://cf.geekdo-images.com/N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png"
+---
+
+打牌或抽奖 @action
+  打牌 @play
+    有人可以不吗？ @nope {kind: decision}
+      [是的] Nope取消了它 @the-nope-cancels-it --> @action
+      [不] 解决卡 @resolve-the-card --> @action
+  画一张卡 @draw
+    这是一只会爆炸的小猫吗？ @kitten {kind: decision}
+      [是的] 你有化解吗？ @do-you-have-a-defuse {kind: decision}
+        --> @defuse
+      [不] 将其添加到您的手牌中 @add-it-to-your-hand --> @end
+  化解小猫的情绪 @defuse
+    [是的] 将其放回甲板上的秘密地点 @place-it-back-in-the-deck-at-a-s --> @end
+    [不] 你已退出游戏 @you-are-out-of-the-game --> @end
+  结束你的回合 @end
+    [下一位玩家] --> @action
+    还剩一名球员 @win
+      [新游戏] --> @action

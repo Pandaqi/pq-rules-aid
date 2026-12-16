@@ -1,0 +1,25 @@
+---
+title: Wingspan
+start: turn
+theme: pandaqi
+direction: right
+slug: wingspan-turn
+players: 1-5
+time: 40-70
+complexity: medium
+tags: 새, 엔진, 주사위
+source: "https://stonemaiergames.com/games/wingspan/"
+cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veohwKEtFpERbDq7xGMggHqLKX8=/fit-in/492x600/filters:strip_icc()/pic4458123.jpg"
+---
+
+이번 차례에는 무엇을 하고 싶나요? @turn
+  새 놀이 @played {note: 비용을 지불하고 서식지에 놓으십시오.}
+    브라운 파워를 해결하세요 @resolve-its-brown-power --> @end
+  식량 확보 @food {note: 새 모이통에서 주사위를 가져옵니다.}
+    해당 서식지 열의 브라운 파워를 해결하세요. @resolve-the-brown-powers-in-that --> @end
+  알을 낳다 @eggs {note: 한 서식지 행에서 알을 가져옵니다.}
+    해당 행의 브라운 파워를 해결하세요. @resolve-the-brown-powers-in-th-2 --> @end
+  카드 뽑기 @draw {note: 앞면이 보이는 카드 세 장 중 하나를 가져오거나 덱에서 두 장을 가져옵니다.}
+    해당 행의 브라운 파워를 해결하세요. @resolve-the-brown-powers-in-th-3 --> @end
+차례를 종료하세요 @end
+  [다음 플레이어] --> @turn

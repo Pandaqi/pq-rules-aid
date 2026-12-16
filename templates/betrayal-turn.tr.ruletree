@@ -1,0 +1,35 @@
+---
+title: Betrayal
+start: explore
+theme: pandaqi
+direction: down
+slug: betrayal-turn
+players: 3-6
+time: 60
+complexity: medium
+tags: tahta, rpg
+source: "https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill"
+cover: "https://cf.geekdo-images.com/lqmt2Oti_qJS65XqHcB8AA__itemrep@2x/img/oDA3jWhBMIHKr1tEVkmmzTMXwi8=/fit-in/492x600/filters:strip_icc()/pic5146864.png"
+---
+
+Hızınıza göre ilerleyin @explore
+  Yeni bir odayı keşfedin @room
+    Oda döşemesini çizin ve yerleştirin @place
+      Etkinlik mi, eşya mı yoksa alamet odası mı? @symbol
+        [Etkinlik veya öğe] Bu kartı çizin ve çözün @draw-and-resolve-that-card --> @haunt
+        [alamet] Alâmeti çizin ve hayalet rulosu yapın @draw-the-omen-and-make-a-haunt-r --> @haunt
+  Bir hayalet rulosu yap @haunt
+    Alametin altındaki altı zar sayılıyor mu? @trigger
+      [Evet] Uğursuzluk başlıyor @the-haunt-starts --> @hauntstart
+      [HAYIR] Bir sonraki oyuncu keşfediyor @the-next-player-explores --> @explore
+  Uğursuzluk başlıyor @hauntstart
+    Hain senaryoyu okuyor @scenario
+      Herkes yeni rolünü üstleniyor @everyone-takes-their-new-role --> @play
+  Senaryoyu oyna @play
+    Kahramanlar hedeflerine ulaşır mı? @heroes
+      [Evet] Kahramanlar kazanır @heroes-win --> @end
+      [HAYIR] Hain amacına ulaşıyor mu? @traitor
+        [Evet] Hain kazanır @the-traitor-wins --> @end
+        [HAYIR] Oynamaya devam et @keep-playing --> @play
+  Oyun bitti @end
+    [Yeni oyun] --> @explore

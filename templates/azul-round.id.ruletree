@@ -1,0 +1,29 @@
+---
+title: Azul
+start: turn
+theme: pandaqi
+direction: down
+slug: azul-round
+players: 2-4
+time: 45
+complexity: medium
+tags: draf, ubin, pola
+source: "https://www.planbgames.com/en/azul"
+cover: "https://cf.geekdo-images.com/aPSHJO0d0XOpQR5X-wJonw__itemrep@2x/img/PH6uta5QGxUHg7aZ609yifJQrhY=/fit-in/492x600/filters:strip_icc()/pic6973671.png"
+---
+
+Pilih ubin @turn
+  Pilih pabrik atau pusatnya @pick
+    Ambil semua ubin dengan warna yang sama @take {note: Pengambilan pertama dari tengah juga mengambil marker dan kehilangan 1 poin.}
+      Tempatkan mereka pada satu garis pola @line
+        Apakah salurannya penuh? @full
+          [Ya] Ia mencetak gol di akhir ronde @it-scores-at-the-end-of-the-roun --> @round
+          [TIDAK] Ubin ekstra masuk ke tutupnya @extra-tiles-go-to-the-lid --> @round
+  Semua pabrik dan pusat kosong? @round
+    [Ya] Skor dinding @score-the-wall --> @score
+    [TIDAK] Pemain berikutnya memilih @the-next-player-picks --> @turn
+  Skor dinding @score
+    Pindahkan satu ubin dari setiap garis penuh ke dinding @wall
+      Skor setiap baris, kolom, dan warna yang telah selesai @score-each-completed-row-column --> @refill
+  Isi ulang pabrik @refill
+    [Babak baru] --> @turn

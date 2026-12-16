@@ -1,0 +1,32 @@
+---
+title: Monikers
+start: clue
+theme: pandaqi
+direction: down
+slug: monikers-round
+players: 4-12
+time: 45
+complexity: light
+tags: 派对, 文字
+source: "https://www.monikersgame.com/"
+cover: "https://cf.geekdo-images.com/XvWGuvDebUB5Vht9x00ZMg__itemrep@2x/img/EAlokov9-ti10KacqqrMqS6y8Eo=/fit-in/492x600/filters:strip_icc()/pic9147640.png"
+---
+
+你的团队猜出名字 @clue {note: 该回合持续 60 秒。}
+  提供线索但不说出名字 @give
+    你的团队猜对了吗？ @right {kind: decision}
+      [是的] 保留卡片并猜另一张 @keep-the-card-and-guess-another --> @next
+      [不] 经过;该卡将被丢弃 @pass-the-card-goes-to-the-discar --> @next
+  下一张卡 @next
+    剩余时间？ @repeat {kind: decision}
+      [是的] --> @clue
+      [不] 数数你的牌 @count-your-cards --> @tally
+  统计本轮 @tally
+    每张卡保留一分 @score
+      玩三轮：免费线索、单字、字谜游戏 @play-three-rounds-free-clues-one --> @end
+  结束回合 @end
+    三轮都打完了吗？ @over {kind: decision}
+      [是的] 最高总胜场数 @highest-total-wins --> @stop
+      [不] 下一组开始 @the-next-team-starts --> @clue
+  游戏结束 @stop
+    [新游戏] --> @clue

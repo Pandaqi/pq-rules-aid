@@ -1,0 +1,32 @@
+---
+title: Keebble
+start: word
+theme: pandaqi
+direction: down
+slug: keebble-turn
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, giấy, từ
+source: "https://pandaqi.com/keebble-games/"
+cover: "https://pandaqi.com/keebble-games/assets/keebble-games-header.webp"
+---
+
+Chơi một từ từ bàn tay của bạn @word
+  Theo dõi vị trí Scrabble trên lưới @place
+    Nguyên âm 1, phụ âm 3 @score
+      Một lá thư không ai khác nắm giữ điểm 5 @a-letter-nobody-else-holds-score --> @call
+  Gọi hai chữ cái @call
+    Thêm cả hai vào tay bạn @hand
+      Mọi người chơi khác lấy một hoặc vẽ một bức tường @every-other-player-takes-one-or --> @others
+  Những người khác trả lời @others
+    Vẽ một bức tường trên một cạnh trống @wall
+      Mười ô cạnh chứa chữ cái? @late
+        [KHÔNG] --> @end
+        [Đúng] Từ giờ chỉ chơi chữ thôi @only-play-words-from-now-on --> @end
+  Kết thúc lượt của bạn @end
+    Tay bạn trống không? @empty
+      [Đúng] Trò chơi kết thúc @the-game-ends --> @winner
+      [KHÔNG] Người chơi tiếp theo chơi một từ @the-next-player-plays-a-word --> @word
+  Điểm cao nhất sẽ thắng @winner
+    [Trò chơi mới] --> @word

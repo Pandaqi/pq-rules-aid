@@ -1,0 +1,32 @@
+---
+title: Perudo
+start: bid
+theme: pandaqi
+direction: down
+slug: perudo-round
+players: 2-6
+time: 30
+complexity: light
+tags: kości, blef
+source: "https://boardgamegeek.com/boardgame/45/perudo"
+cover: "https://cf.geekdo-images.com/wX4cTWNjTG7XiGHGgSpiiw__itemrep@2x/img/jqv6Ta_SNfKqP7v_ZBym4gROf7o=/fit-in/492x600/filters:strip_icc()/pic8630033.png"
+---
+
+Złóż ofertę lub zadzwoń @bid
+  [Oferta] Nazwij ilość i wartość nominalną @name-a-quantity-and-a-face-value --> @raise
+  [Wątpliwość] Podważ ostatnią ofertę @challenge-the-last-bid --> @reveal
+  Podnieś stawkę @raise
+    Większa ilość lub ta sama ilość i wyższa twarz @rule
+      Asy są dzikie, dopóki ktoś ich nie zalicytuje @aces
+        Następny gracz licytuje lub ma wątpliwości @the-next-player-bids-or-doubts --> @bid
+  Odkryj wszystkie kości @reveal
+    Policz wartość nominalną plus asy, jeśli są dzikie @count
+      Oferta jest prawdziwa? @true
+        [Tak] Wątpiący traci kość @the-doubter-loses-a-die --> @end
+        [NIE] Licytujący traci kość @the-bidder-loses-a-die --> @end
+  Zakończ rundę @end
+    Zostały tylko jednemu graczowi kości? @over
+      [Tak] Ten gracz wygrywa @that-player-wins --> @stop
+      [NIE] Rozpoczyna się nowa runda @a-new-round-starts --> @bid
+  Koniec gry @stop
+    [Nowa gra] --> @bid

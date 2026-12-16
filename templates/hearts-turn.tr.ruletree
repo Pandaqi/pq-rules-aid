@@ -1,0 +1,38 @@
+---
+title: Hearts
+start: pass
+theme: pandaqi
+direction: down
+slug: hearts-turn
+players: 3-6
+time: 45
+complexity: light
+tags: kart, löve
+source: "https://buddy.pandaqi.com/template/hearts/"
+cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFYIstcz18R4hI2eVVQI9Vk=/fit-in/246x300/filters:strip_icc()/pic1393547.jpg"
+---
+
+Üç kartı geç @pass
+  İki sopaya sahip olan oyuncu liderlik eder @lead
+    Yapabiliyorsan davayı takip et @follow
+      [Evet] Kulüp oyna @play-a-club --> @trick
+      [HAYIR] Herhangi bir kartı oyna @play-any-card --> @trick
+    Hile biter @trick
+      Led takımın en yüksek kartı kazanır @win
+        Son numara mı? @last
+          [HAYIR] --> @broken
+          [Evet] Turu say @count-the-round --> @points
+        Kalpler mi kırıldı? @broken
+          [Evet] Kupalar ve maça kızı yönlendirilebilir @hearts-and-the-queen-of-spades-m --> @lead
+          [HAYIR] Kalp olmayan bir kartı yönet @lead-a-card-that-is-not-a-heart --> @lead
+  Turu say @points
+    Her kalp 1, maça kızı 13 puan alır @score
+      Ayı mı vurdun? @moon
+        [Evet] Sen 0 puan aldın, diğer herkes 26 @you-score-0-everyone-else-26 --> @next
+        [HAYIR] Kartlarınızın puanlarını ekleyin @add-your-cards-points --> @next
+  Yuvarla @next
+    100'e ulaşan var mı? @end
+      [Evet] En düşük puanlı galibiyet @lowest-score-wins --> @stop
+      [HAYIR] Yeni bir tur dağıt @deal-a-new-round --> @pass
+  Oyun bitti @stop
+    [Yeni oyun] --> @pass

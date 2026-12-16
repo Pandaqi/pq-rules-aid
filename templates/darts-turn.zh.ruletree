@@ -1,0 +1,34 @@
+---
+title: Darts
+start: throw
+theme: pandaqi
+direction: down
+slug: darts-turn
+players: 2-8
+time: 30
+complexity: light
+tags: 下注, 派对
+source: "https://buddy.pandaqi.com/template/darts/"
+---
+
+扔三支飞镖 @throw
+  对每个飞镖进行评分 @score
+    它降落在哪里？ @land {kind: decision}
+      [三倍] 三倍段 @three-times-the-segment --> @total
+      [双倍的] 两倍的段 @twice-the-segment --> @total
+      [单身的] 面值 @face-value --> @total
+      [公牛] 25，或50（内牛） @n-25-or-50-for-the-inner-bull --> @total
+  添加访问总数 @total
+    玩501？ @count {kind: decision}
+      [是的] 从你的分数中减去 @subtract-from-your-score --> @bust
+      [不] 添加到您的分数 @add-to-your-score --> @end
+  检查分数 @bust
+    低于零还是剩下 1？ @reset {kind: decision}
+      [是的] 这次访问没有任何收获 @the-visit-scores-nothing --> @end
+      [不] 零加双？ @win {kind: decision}
+        [是的] 你赢了腿 @you-win-the-leg --> @stop
+        [不] 下一个玩家投掷 @the-next-player-throws --> @throw
+  结束访问 @end
+    [下一位玩家] --> @throw
+  游戏结束 @stop
+    [新腿] --> @throw

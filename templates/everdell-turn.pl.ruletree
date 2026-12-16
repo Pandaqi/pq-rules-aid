@@ -1,0 +1,35 @@
+---
+title: Everdell
+start: action
+theme: pandaqi
+direction: down
+slug: everdell-turn
+players: 1-4
+time: 60
+complexity: medium
+tags: plansza, silnik, strategia
+source: "https://boardgamegeek.com/boardgame/199792/everdell"
+cover: "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__itemrep@2x/img/rCk5yWDLA7IBpIqBw8Sc0OOh7aE=/fit-in/492x600/filters:strip_icc()/pic3918905.png"
+---
+
+Wykonaj jedną akcję @action
+  [Umieść pracownika] Wyślij zwierzaka w określone miejsce @send-a-critter-to-a-location --> @worker
+  [Zagraj w kartę] Zapłać jego koszt i dodaj go do swojego miasta @pay-its-cost-and-add-it-to-your --> @card
+  [Przygotuj się na sezon] Awans do następnego sezonu @advance-to-the-next-season --> @season
+  Umieść pracownika @worker
+    Zdobądź zasoby lub dobierz karty @gain
+      Lokalizacje mogą być zajęte @locations-may-be-occupied --> @end
+  Zagraj w kartę @card
+    Może uruchomić produkcję lub miejsce docelowe @trigger
+      Twoje miasto ma miejsce? @room
+        [Tak] Zachowaj to @keep-it --> @end
+        [NIE] Wybierz inną akcję @choose-another-action --> @action
+  Przygotuj się na sezon @season
+    Odzyskaj swoich pracowników i zyskaj premię @bonus
+      Zachowaj swoje miasto i karty @keep-your-city-and-cards --> @end
+  Zakończ swoją turę @end
+    Wszyscy gracze przygotowani na zimę? @over
+      [Tak] Oceń swoje miasto, wydarzenia i podróż @score-your-city-events-and-journ --> @score
+      [NIE] Następny gracz wykonuje swoją czynność @the-next-player-acts --> @action
+  Najwyższy wynik wygrywa @score
+    [Nowa gra] --> @action

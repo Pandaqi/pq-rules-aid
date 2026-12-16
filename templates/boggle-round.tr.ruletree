@@ -1,0 +1,28 @@
+---
+title: Boggle
+start: shake
+theme: pandaqi
+direction: down
+slug: boggle-round
+players: 2-8
+time: 15
+complexity: light
+tags: parti, kelimeler
+source: "https://en.wikipedia.org/wiki/Boggle"
+cover: "https://cf.geekdo-images.com/dsI6-jUj8mzOuC6gL4e42w__itemrep@2x/img/aY-F7mJlSxH5aBFzl_yxfkRcrQE=/fit-in/492x600/filters:strip_icc()/pic7024967.jpg"
+---
+
+Küp tepsisini sallayın @shake
+  Üç dakikalık zamanlayıcıyı başlat @timer
+    Bitişik harflerden kelimeler yazın @find
+      Harfler sırayla dokunmalıdır @rule
+        Bir kelimede iki harf küpü yok @once --> @stop
+Zaman doldu @stop
+  Listeleri karşılaştırın @compare
+    İki listede bir kelime mi var? @duplicate
+      [Evet] İkisini de çaprazla @cross-it-off-both --> @score
+      [HAYIR] Sözünü tut @keep-the-word --> @score
+Kelimeleri puanlayın @score {note: Üç veya dört harf 1 puan verir. Beş puan 2, altı puan 3. Yedi puan 5, sekiz veya daha fazlası 11 puan alır.}
+  --> @next
+Yuvarla @next
+  [Sonraki tur] --> @shake

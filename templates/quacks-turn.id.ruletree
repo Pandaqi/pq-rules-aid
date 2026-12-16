@@ -1,0 +1,35 @@
+---
+title: Quacks of Quedlinburg
+start: draw
+theme: pandaqi
+direction: down
+slug: quacks-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: bangun kantong, coba keberuntungan
+source: "https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg"
+cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pCgJKI_O0UOz1_lM49Z7N_rxw=/fit-in/492x600/filters:strip_icc()/pic8780293.png"
+---
+
+Ambil satu bahan dari tas Anda @draw
+  Tambahkan nilainya ke kuali Anda @cauldron
+    Nilai total di atas tujuh? @boom
+      [Ya] Panci Anda meledak; berhenti menggambar @your-pot-explodes-stop-drawing --> @buy
+      [TIDAK] Simpan bahannya dan pilih lagi @keep-the-ingredient-and-choose-a --> @choice
+  Menggambar lagi? @choice
+    [Ya] --> @draw
+    [TIDAK] Berhenti dan cetak skor @stop-and-score --> @buy
+  Beli bahan-bahan @buy
+    Habiskan koin untuk ubin baru @shop
+      Tempatkan mereka di tas Anda untuk putaran berikutnya @place-them-in-your-bag-for-the-n --> @end
+  Akhiri giliran Anda @end
+    Setiap pemain telah menyeduhnya? @round
+      [Ya] Skor putarannya dan ungkapkan kartu peramal @score-the-round-and-reveal-the-f --> @next
+      [TIDAK] Pemain berikutnya menggambar @the-next-player-draws --> @draw
+  Berbalik @next
+    Putaran kesembilan selesai? @over
+      [TIDAK] --> @draw
+      [Ya] Skor tertinggi menang @highest-score-wins --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @draw

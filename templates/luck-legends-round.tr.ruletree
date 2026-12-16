@@ -1,0 +1,30 @@
+---
+title: The Luck Legends
+start: roll
+theme: pandaqi
+direction: down
+slug: luck-legends-round
+players: 2-8
+time: 30
+complexity: light
+tags: zar, pandaqi, strateji
+source: "https://pandaqi.com/the-luck-legends/"
+cover: "https://pandaqi.com/the-luck-legends/assets/the-luck-legends-header.webp"
+---
+
+Kendi kalıp destenizin üst kartını alın @roll
+  Gizlice bakın veya oyun öyle diyorsa açıklayın @result
+    Oyununuzun sonucunu çözümleyin @resolve
+      [Şans Şampiyonları] Önce elini boşalt @empty-your-hand-first --> @check
+      [Küçük Beyaz Bir Ölüm] Birisi bittiğinde en fazla kartı elinde tutun @hold-the-most-cards-when-someone --> @check
+      [Şanslı Aslanlar] 10 puana ulaşın @reach-10-points --> @check
+      [Kaplan fırlatma] Birisi 2'nin altına düştüğünde çoğu kart @most-cards-when-someone-drops-be --> @check
+      [Delilik ve Şans] Her el boş olduğunda en fazla sağlık @most-health-when-every-hand-is-e --> @check
+      [Kaos Sözleşmesi] 6 sözleşmeye ulaşın @reach-6-contracts --> @check
+      [Aldatmaca] Birisi 3'e düştüğünde çoğu kart @most-cards-when-someone-is-down --> @check
+  Sonu kontrol edin @check
+    Oyun bitti? @over
+      [Evet] O oyunun galibi belli oldu @that-game-s-winner-is-decided --> @stop
+      [HAYIR] Sıradaki oyuncu sırasını alır @the-next-player-takes-their-turn --> @roll
+  Oyun bitti @stop
+    [Yeni oyun] --> @roll

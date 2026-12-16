@@ -1,0 +1,30 @@
+---
+title: Rummy
+start: draw
+theme: pandaqi
+direction: down
+slug: rummy-turn
+players: 2-6
+time: 40
+complexity: light
+tags: kartu, keluarga
+source: "https://buddy.pandaqi.com/template/rummy/"
+cover: "https://cf.geekdo-images.com/0dNnQyrYWHp5U4yaHUh-1w__itemrep@2x/img/fqt8td1cIYESajNvYYy1dXQRC54=/fit-in/492x600/filters:strip_icc()/pic1287045.jpg"
+---
+
+Gambarlah sebuah kartu @draw
+  [Dek] Gambar dari stok @draw-from-the-stock --> @meld
+  [Membuang] Ambil buangan paling atas @take-the-top-discard --> @meld
+  Anda dapat menggabungkan atau memberhentikan kartu @meld
+    Satu set adalah tiga atau empat dari satu peringkat @set
+    Lari adalah tiga atau lebih dalam satu setelan @run
+      Hentikan perpaduan yang ada jika cocok @lay-off-on-an-existing-meld-if-i --> @discard
+  Buang satu kartu @discard
+    Tangan kosong? @empty
+      [Ya] Anda memenangkan putaran tersebut @you-win-the-round --> @score
+      [TIDAK] Pemain berikutnya menggambar @the-next-player-draws --> @draw
+  Skor putarannya @score
+    Setiap orang menambah nilai kayu mati mereka @points
+      Pemain pertama yang mencapai 100 poin kalah @the-first-player-to-100-points-l --> @over
+  Permainan selesai @over
+    [Permainan baru] --> @draw

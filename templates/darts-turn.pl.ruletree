@@ -1,0 +1,34 @@
+---
+title: Darts
+start: throw
+theme: pandaqi
+direction: down
+slug: darts-turn
+players: 2-8
+time: 30
+complexity: light
+tags: zakłady, imprezowa
+source: "https://buddy.pandaqi.com/template/darts/"
+---
+
+Rzuć trzema rzutkami @throw
+  Zdobądź każdą strzałkę @score
+    Gdzie wylądował? @land
+      [Potroić] Trzykrotność segmentu @three-times-the-segment --> @total
+      [Podwójnie] Dwa razy segment @twice-the-segment --> @total
+      [Pojedynczy] Wartość nominalna @face-value --> @total
+      [Byk] 25 lub 50 dla wewnętrznego byka @n-25-or-50-for-the-inner-bull --> @total
+  Dodaj sumę odwiedzin @total
+    Grasz w 501? @count
+      [Tak] Odejmij od swojego wyniku @subtract-from-your-score --> @bust
+      [NIE] Dodaj do swojego wyniku @add-to-your-score --> @end
+  Sprawdź wynik @bust
+    Spadłeś poniżej zera czy opuściłeś 1? @reset
+      [Tak] Wizyta nic nie daje @the-visit-scores-nothing --> @end
+      [NIE] Zero z dubletem? @win
+        [Tak] Wygrywasz nogę @you-win-the-leg --> @stop
+        [NIE] Następny gracz rzuca @the-next-player-throws --> @throw
+  Zakończ wizytę @end
+    [Następny gracz] --> @throw
+  Koniec gry @stop
+    [Nowa noga] --> @throw

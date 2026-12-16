@@ -1,0 +1,33 @@
+---
+title: The Game of Dilemmas
+start: turn
+theme: pandaqi
+direction: down
+slug: the-game-of-dilemmas-round
+players: 3-6
+time: 30
+complexity: light
+tags: tiệc, bỏ phiếu, tiến thoái lưỡng nan
+source: "https://pandaqi.com/the-game-of-dilemmas/rules/"
+cover: "https://pandaqi.com/the-game-of-dilemmas/assets/the-game-of-dilemmas-header.webp"
+---
+
+Bắt đầu một vòng @turn
+  Rút bài @draw
+    Lấy một thẻ tích cực và tiêu cực @hand
+      Xây dựng một vấn đề nan giải từ bàn tay của bạn @build-one-dilemma-from-your-hand --> @reveal
+  Tiết lộ những vấn đề nan giải @reveal
+    Bỏ phiếu bằng mã thông báo có và không @vote
+      Cộng số phiếu @count
+        Có sự hòa nào cho vị trí đầu tiên không? @tie
+          [Đúng] Người chơi bị ràng buộc chia sẻ điểm @tied-players-share-the-points --> @score
+          [KHÔNG] Người chơi hàng đầu sẽ nhận được điểm @the-top-player-takes-the-points --> @score
+  Ghi điểm vòng đấu @score
+    Vấn đề nan giải của bạn có nhận được nhiều phiếu bầu nhất không? @most
+      [Đúng] Bạn ghi điểm trong vòng đấu @you-score-the-round --> @next
+      [KHÔNG] Bạn không ghi được gì ở vòng này @you-score-nothing-this-round --> @next
+  Bắt đầu vòng tiếp theo @next
+    Năm vòng chơi? @rounds
+      [KHÔNG] --> @turn
+      [Đúng] Điểm cao nhất sẽ thắng @highest-score-wins --> @end
+  Kết thúc trò chơi @end

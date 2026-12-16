@@ -1,0 +1,27 @@
+---
+title: Magic
+start: untap
+theme: pandaqi
+direction: down
+slug: mtg-turn
+players: 2-4
+time: 30
+complexity: heavy
+tags: カード, 対決
+source: "https://magic.wizards.com/"
+cover: "https://cf.geekdo-images.com/CxJmNl4wR4InjqyNrMdBTw__itemrep/img/kBqgXHgOkEqyADW3Fk9c8KcCJRk=/fit-in/246x300/filters:strip_icc()/pic163749.jpg"
+---
+
+パーマネントをアンタップする @untap
+  カードを引く @draw
+    土地を持っている場合はそれをプレイします @land
+      タップしてマナを獲得 @tap-it-for-mana --> @cast
+  呪文を唱える @cast
+    マナコストを支払う @pay
+      クリーチャー、インスタント、またはソーサリーの解決 @creature-instant-or-sorcery-reso --> @combat
+  戦闘に移行する @combat
+    攻撃者を宣言する @attack
+      ディフェンダーがブロックするとダメージが与えられる @damage
+        ライフが0になったプレイヤーは負けます @a-player-at-0-life-loses --> @end
+  ターンを終了する @end
+    [次のプレイヤー] --> @untap

@@ -1,0 +1,28 @@
+---
+title: Charades
+start: clue
+theme: pandaqi
+direction: down
+slug: charades-turn
+players: 4-16
+time: 30
+complexity: light
+tags: çizim, tahmin, parti, gerçek zamanlı
+source: "https://buddy.pandaqi.com/template/charades/"
+cover: "https://cf.geekdo-images.com/zf5iTlrYT-k191g__ipzBg__itemrep@2x/img/PsRZch7wOKCltLEdjsiyw10v-oA=/fit-in/492x600/filters:strip_icc()/pic141784.jpg"
+---
+
+Bir kart alın ve zamanlayıcıyı başlatın @clue
+  Kelimeler olmadan harekete geçin @act
+    Ekibiniz tahmin ediyor @guess
+      Zamanından önce doğru mu? @correct
+        [Evet] Bir puan al @score-one-point --> @end
+        [HAYIR] Bu dönüşün anlamı yok @no-point-this-turn --> @end
+  end @end
+    Hedef puana ulaştınız mı? @target
+      [Evet] --> @win
+      [HAYIR] Yine aynı takım mı yoksa rotasyon mu? @rotate
+        [Döndür] Diğer takım harekete geçiyor @the-other-team-acts --> @clue
+        [Aynı takım] Yeni bir aktör sahneye çıkıyor @a-new-actor-acts --> @clue
+  Hedefe ilk ulaşan takım kazanır @win
+    [Yeni oyun] --> @clue

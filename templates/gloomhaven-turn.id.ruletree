@@ -1,0 +1,36 @@
+---
+title: Gloomhaven
+start: cards
+theme: pandaqi
+direction: down
+slug: gloomhaven-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: kampanye, rpg
+source: "https://cephalofair.com/"
+cover: "https://cf.geekdo-images.com/sZYp_3BTDGjh2unaZfZmuA__itemrep@2x/img/_5eoGwvQEYliktaChqOobdOkW2A=/fit-in/492x600/filters:strip_icc()/pic2437871.jpg"
+---
+
+Pilih dua kartu dan tetapkan inisiatif @cards
+  Inisiatif terendah bertindak terlebih dahulu @order
+    Mainkan aksi teratas dari satu kartu @top {note: Mainkan bagian atas satu kartu dan bagian bawah kartu lainnya, dalam urutan apa pun.}
+      Pindahkan, serang, atau gunakan aksinya @act
+        Serangan: gambar pengubah dan bandingkan @attack
+          Merusak target, atau meleset pada null @damage-the-target-or-miss-on-a-n --> @bottom
+  Mainkan aksi terbawah dari kartu lainnya @bottom
+    Atau gunakan alternatif tindakan teratas @or-use-the-top-action-s-alternat
+      Monster bertindak selanjutnya @monsters-act-next --> @monsters
+  Monster bertindak atas inisiatif mereka @monsters
+    Bergerak menuju fokus dan menyerang @monster
+      Menerima kerusakan atau kehilangan kartu untuk meniadakannya @take-damage-or-lose-a-card-to-ne --> @end
+  Akhiri giliran Anda @end
+    Istirahat untuk memulihkan kartu? @rest
+      [TIDAK] --> @next
+      [Ya] Istirahat singkat kehilangan satu kartu, istirahat panjang menyembuhkan 2 @short-rest-loses-one-card-long-r --> @next
+  Berbalik @next
+    Tujuan skenario tercapai? @goal
+      [Ya] Menangkan skenarionya @win-the-scenario --> @stop
+      [TIDAK] Pilih dua kartu lagi @choose-two-cards-again --> @cards
+  Skenario selesai @stop
+    [Skenario berikutnya] --> @cards

@@ -1,0 +1,35 @@
+---
+title: Everdell
+start: action
+theme: pandaqi
+direction: down
+slug: everdell-turn
+players: 1-4
+time: 60
+complexity: medium
+tags: 보드, 엔진, 전략
+source: "https://boardgamegeek.com/boardgame/199792/everdell"
+cover: "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__itemrep@2x/img/rCk5yWDLA7IBpIqBw8Sc0OOh7aE=/fit-in/492x600/filters:strip_icc()/pic3918905.png"
+---
+
+한 가지 조치를 취하세요. @action
+  [일꾼 배치] 동물을 특정 위치로 보내기 @send-a-critter-to-a-location --> @worker
+  [카드 놀이] 비용을 지불하고 도시에 추가하세요 @pay-its-cost-and-add-it-to-your --> @card
+  [시즌 준비] 다음 시즌으로 진출 @advance-to-the-next-season --> @season
+  일꾼 배치 @worker
+    자원을 얻거나 카드를 뽑으세요 @gain
+      위치가 점유될 수 있음 @locations-may-be-occupied --> @end
+  카드 놀이 @card
+    생산이나 목적지를 유발할 수 있습니다. @trigger
+      당신의 도시에는 공간이 있나요? @room
+        [예] 유지하세요 @keep-it --> @end
+        [아니요] 다른 작업을 선택하세요 @choose-another-action --> @action
+  시즌 준비 @season
+    일꾼을 복구하고 보너스를 받으세요 @bonus
+      도시와 카드를 유지하세요 @keep-your-city-and-cards --> @end
+  차례를 종료하세요 @end
+    선수들 모두 겨울 준비는 됐나요? @over
+      [예] 도시, 이벤트, 여행에 점수를 매기세요 @score-your-city-events-and-journ --> @score
+      [아니요] 다음 플레이어가 행동합니다. @the-next-player-acts --> @action
+  최고 점수 승리 @score
+    [새로운 게임] --> @action

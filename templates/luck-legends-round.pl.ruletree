@@ -1,0 +1,30 @@
+---
+title: The Luck Legends
+start: roll
+theme: pandaqi
+direction: down
+slug: luck-legends-round
+players: 2-8
+time: 30
+complexity: light
+tags: kości, pandaqi, strategia
+source: "https://pandaqi.com/the-luck-legends/"
+cover: "https://pandaqi.com/the-luck-legends/assets/the-luck-legends-header.webp"
+---
+
+Weź wierzchnią kartę ze swojej talii kości @roll
+  Przyjrzyj się temu w tajemnicy lub ujawnij, jeśli gra tak mówi @result
+    Rozstrzygnij wynik swojej gry @resolve
+      [Mistrzowie szansy] Najpierw opróżnij rękę @empty-your-hand-first --> @check
+      [Mała biała kostka] Trzymaj najwięcej kart, gdy komuś się skończy @hold-the-most-cards-when-someone --> @check
+      [Szczęśliwe Lwy] Zdobądź 10 punktów @reach-10-points --> @check
+      [Rzucanie Tygrysa] Większość kart, gdy ktoś spadnie poniżej 2 @most-cards-when-someone-drops-be --> @check
+      [Szaleństwo i szczęście] Najwięcej zdrowia, gdy każda ręka jest pusta @most-health-when-every-hand-is-e --> @check
+      [Umowa Chaosu] Zdobądź 6 kontraktów @reach-6-contracts --> @check
+      [Oszustwo] Większość kart, gdy ktoś ma mniej niż 3 @most-cards-when-someone-is-down --> @check
+  Sprawdź zakończenie @check
+    Koniec gry? @over
+      [Tak] Zwycięzca tej gry został wyłoniony @that-game-s-winner-is-decided --> @stop
+      [NIE] Następny gracz wykonuje swoją turę @the-next-player-takes-their-turn --> @roll
+  Koniec gry @stop
+    [Nowa gra] --> @roll

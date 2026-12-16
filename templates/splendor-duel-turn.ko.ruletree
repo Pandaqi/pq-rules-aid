@@ -1,0 +1,37 @@
+---
+title: Splendor Duel
+start: action
+theme: pandaqi
+direction: down
+slug: splendor-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: 카드, 결투, 엔진
+source: "https://boardgamegeek.com/boardgame/363641/splendor-duel"
+cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcAU4QBrEe_aa45DdzHcivR5P0=/fit-in/492x600/filters:strip_icc()/pic6929347.jpg"
+---
+
+한 가지 조치를 취하세요. @action
+  [토큰을 가져가세요] 최대 3개의 토큰을 가져가세요. @take-up-to-three-tokens --> @tokens
+  [카드 구매] 비용을 지불하고 가져가세요 @pay-its-cost-and-take-it --> @card
+  [예약하다] 카드를 들고 금을 가져 가라. @hold-a-card-and-take-a-gold --> @reserve
+  토큰을 가져가세요 @tokens
+    보드는 가방에서 리필됩니다. @refill
+      차례를 종료하세요 @end-your-turn --> @end
+  카드 구매 @card
+    보너스와 포인트를 줍니다 @bonus
+      크라운 또는 보너스 파워가 트리거됩니다. @a-crown-or-bonus-power-triggers --> @end
+  카드 예약 @reserve
+    다른 플레이어가 나중에 구매할 수 있습니다. @the-other-player-may-buy-it-late --> @end
+  차례를 종료하세요 @end
+    20점? @points
+      [예] 당신이 승리 @you-win --> @stop
+    10크라운? @crowns
+      [예] 당신이 승리 @you-win-2 --> @stop
+    한 가지 색상에 10포인트가 있나요? @colour
+      [예] 당신이 승리 @you-win-3 --> @stop
+    아직 승리하지 못하셨나요? @next
+      [아니요] 다른 플레이어가 행동합니다. @the-other-player-acts --> @action
+  게임 종료 @stop
+    [새로운 게임] --> @action

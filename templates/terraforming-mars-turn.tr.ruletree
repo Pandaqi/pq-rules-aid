@@ -1,0 +1,37 @@
+---
+title: Terraforming Mars
+start: actions
+theme: pandaqi
+direction: down
+slug: terraforming-mars-turn
+players: 1-5
+time: 120
+complexity: heavy
+tags: tahta, motor, strateji
+source: "https://fryxgames.se/product/terraforming-mars/"
+cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5xzO_pYlyq6hadbgf16utc28=/fit-in/492x600/filters:strip_icc()/pic3536616.jpg"
+---
+
+Bir veya iki eylem gerçekleştirin @actions
+  [Kart oyna] Bir projeyi ödeyin ve çözün @pay-and-resolve-a-project --> @card
+  [Mavi kart kullan] Eylemini çalıştır @run-its-action --> @effect
+  [Bir kilometre taşı veya ödül talep edin] Kaynakları harca @spend-resources --> @end
+  [Geçmek] Bu nesil için işiniz bitti @you-are-done-for-this-generation --> @end
+  Projeyi çöz @card
+    Küresel bir parametreyi yükseltin veya Mars'ta inşa edin @raise
+      Sıcaklık, oksijen veya okyanuslar ilerliyor @temperature-oxygen-or-oceans-adv --> @end
+  Mavi kart kullan @effect
+    Eylemini çözümleyin, ardından tekrar harekete geçin veya geçin @resolve-its-action-then-act-agai --> @end
+  İşlemlerinizi sonlandırın @end
+    Her oyuncu geçti mi? @allpassed
+      [Evet] --> @production
+      [HAYIR] Bir sonraki oyuncu harekete geçer @the-next-player-acts --> @actions
+  Üretim aşaması @production
+    Enerjiyi, bitkileri, çeliği, titanyumu ve ısıyı toplayın @produce
+      İmkanınız varsa ısıyı ve bitkileri dönüştürün @convert-heat-and-plants-if-you-c --> @over
+  Gezegeni kontrol edin @over
+    Her üç parametre de maksimumda mı? @win
+      [Evet] Terraform derecelendirmenizi ve puanınızı ekleyin @add-your-terraform-rating-and-sc --> @score
+      [HAYIR] Yeni nesil başlıyor @the-next-generation-starts --> @actions
+  En yüksek puanlı galibiyet @score
+    [Yeni oyun] --> @actions

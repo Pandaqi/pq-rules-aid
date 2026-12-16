@@ -1,0 +1,27 @@
+---
+title: Magic
+start: untap
+theme: pandaqi
+direction: down
+slug: mtg-turn
+players: 2-4
+time: 30
+complexity: heavy
+tags: kart, düello
+source: "https://magic.wizards.com/"
+cover: "https://cf.geekdo-images.com/CxJmNl4wR4InjqyNrMdBTw__itemrep/img/kBqgXHgOkEqyADW3Fk9c8KcCJRk=/fit-in/246x300/filters:strip_icc()/pic163749.jpg"
+---
+
+Kalıcılarınızın dokunuşunu kaldırın @untap
+  Bir kart çiz @draw
+    Eğer varsa bir arazide oynayın @land
+      Mana için ona dokunun @tap-it-for-mana --> @cast
+  Büyü yap @cast
+    Mana bedelini ödeyin @pay
+      Yaratık, anlık veya büyücülük çözer @creature-instant-or-sorcery-reso --> @combat
+  Savaşmak için hareket edin @combat
+    Saldırganları bildirin @attack
+      Savunmacılar blok yapar, ardından hasar verilir @damage
+        Canı 0 olan oyuncu kaybeder @a-player-at-0-life-loses --> @end
+  Sıranı sonlandır @end
+    [Sonraki oyuncu] --> @untap

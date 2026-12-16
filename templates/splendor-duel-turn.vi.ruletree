@@ -1,0 +1,37 @@
+---
+title: Splendor Duel
+start: action
+theme: pandaqi
+direction: down
+slug: splendor-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: thẻ bài, đối đầu, động cơ
+source: "https://boardgamegeek.com/boardgame/363641/splendor-duel"
+cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcAU4QBrEe_aa45DdzHcivR5P0=/fit-in/492x600/filters:strip_icc()/pic6929347.jpg"
+---
+
+Thực hiện một hành động @action
+  [Lấy token] Lấy tối đa ba token @take-up-to-three-tokens --> @tokens
+  [Mua thẻ] Trả giá và nhận nó @pay-its-cost-and-take-it --> @card
+  [Dự trữ] Giữ một thẻ và lấy vàng @hold-a-card-and-take-a-gold --> @reserve
+  Lấy token @tokens
+    Bảng nạp lại từ túi @refill
+      Kết thúc lượt của bạn @end-your-turn --> @end
+  Mua thẻ @card
+    Nó mang lại tiền thưởng và điểm @bonus
+      Vương miện hoặc phần thưởng kích hoạt sức mạnh @a-crown-or-bonus-power-triggers --> @end
+  Đặt trước một thẻ @reserve
+    Người chơi khác có thể mua nó sau @the-other-player-may-buy-it-late --> @end
+  Kết thúc lượt của bạn @end
+    Hai mươi điểm? @points
+      [Đúng] Bạn thắng @you-win --> @stop
+    Mười vương miện? @crowns
+      [Đúng] Bạn thắng @you-win-2 --> @stop
+    Mười điểm trong một màu? @colour
+      [Đúng] Bạn thắng @you-win-3 --> @stop
+    Chưa có chiến thắng? @next
+      [KHÔNG] Người chơi khác hành động @the-other-player-acts --> @action
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @action

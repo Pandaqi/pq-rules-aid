@@ -1,0 +1,33 @@
+---
+title: Warhammer 40,000
+start: command
+theme: pandaqi
+direction: down
+slug: warhammer-40k-turn
+players: 2
+time: 180
+complexity: heavy
+tags: chiến đấu, chiến thuật
+source: "https://www.warhammer.com/"
+cover: "https://cf.geekdo-images.com/NE25h_eODlU3RMeHIDB6Gg__itemrep@2x/img/oEoaskfGF3TKblrPjTMKnukpBRU=/fit-in/492x600/filters:strip_icc()/pic9680285.jpg"
+---
+
+Giai đoạn lệnh @command
+  Giành được điểm chỉ huy và thử nghiệm khả năng sốc chiến đấu @gain
+    Sử dụng một mưu kế nếu bạn thích @use-a-stratagem-if-you-like --> @move
+  Giai đoạn chuyển động @move
+    Di chuyển, tiến lên hoặc lùi lại @maneuver
+      Thiết lập dự trữ hoặc tái định vị @set-up-reserves-or-reposition --> @shoot
+  Giai đoạn bắn súng @shoot
+    Chọn một đơn vị, sau đó là mục tiêu @target
+      Lăn để đánh, làm bị thương và cứu @roll
+        Xóa mô hình cho mỗi lần lưu không thành công @remove-models-for-each-failed-sa --> @charge
+  Pha sạc @charge
+    Di chuyển vào phạm vi tương tác @dice
+      Lăn hai con xúc xắc và đạt được mục tiêu @roll-two-dice-and-reach-the-targ --> @fight
+  Giai đoạn chiến đấu @fight
+    Các mô hình trong phạm vi tấn công, sau đó hợp nhất @strike
+      Giải quyết các cuộc tấn công cận chiến theo cả hai cách @resolve-melee-attacks-both-ways --> @end
+  Kết thúc lượt của bạn @end
+    Kiểm tra điểm nhiệm vụ và mục tiêu @score
+      [Người chơi tiếp theo] --> @command

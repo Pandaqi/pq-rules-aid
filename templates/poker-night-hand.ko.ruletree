@@ -1,0 +1,32 @@
+---
+title: Poker
+start: deal
+theme: pandaqi
+direction: down
+slug: poker-night-hand
+players: 2-9
+time: 180
+complexity: medium
+tags: 베팅, 카드
+source: "https://buddy.pandaqi.com/template/poker-night/"
+cover: "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__itemrep/img/IIsS7i2vl6oxHijl8GrGzIc7SHM=/fit-in/246x300/filters:strip_icc()/pic186610.jpg"
+---
+
+두 개의 홀 카드를 딜하십시오 @deal
+  블라인드 게시 @blinds
+    베팅은 빅블라인드 왼쪽에서 시작됩니다. @bet
+      [겹] 당신은 손을 떠나 @you-leave-the-hand --> @end
+      [부르다] 현재 베팅과 일치 @match-the-current-bet --> @flop
+      [들어올리다] 칩을 더 추가하세요 @add-more-chips --> @flop
+  실패: 커뮤니티 카드 3장 @flop
+    다시 베팅한 다음 차례입니다. @turn
+      카드 한 장 더, 다시 베팅해 @one-more-card-bet-again --> @river
+  강: 마지막 카드 @river
+    최종 베팅 라운드 @final-betting-round --> @showdown
+  발표 @showdown
+    최고의 파이브 카드 핸드 승리 @best
+      묶인 경우 냄비를 나눕니다. @split-the-pot-if-tied --> @win
+  냄비 수여 @win
+    [다음 손] --> @deal
+  넘겨주세요 @end
+    [다음 손] --> @deal

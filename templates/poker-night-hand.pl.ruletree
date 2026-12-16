@@ -1,0 +1,32 @@
+---
+title: Poker
+start: deal
+theme: pandaqi
+direction: down
+slug: poker-night-hand
+players: 2-9
+time: 180
+complexity: medium
+tags: zakłady, karty
+source: "https://buddy.pandaqi.com/template/poker-night/"
+cover: "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__itemrep/img/IIsS7i2vl6oxHijl8GrGzIc7SHM=/fit-in/246x300/filters:strip_icc()/pic186610.jpg"
+---
+
+Rozdaj dwie karty własne @deal
+  Opublikuj rolety @blinds
+    Obstawianie rozpoczyna się po lewej stronie dużej ciemnej @bet
+      [Zginać] Opuszczasz rękę @you-leave-the-hand --> @end
+      [Dzwonić] Dopasuj aktualny zakład @match-the-current-bet --> @flop
+      [Wznosić] Dodaj więcej żetonów @add-more-chips --> @flop
+  Flop: trzy karty wspólne @flop
+    Postaw ponownie, potem turn @turn
+      Jeszcze jedna karta, postaw ponownie @one-more-card-bet-again --> @river
+  River: ostatnia karta @river
+    Ostatnia runda licytacji @final-betting-round --> @showdown
+  Odkrycie kart @showdown
+    Wygrywa najlepszy układ pięciu kart @best
+      Podziel pulę, jeśli jest remis @split-the-pot-if-tied --> @win
+  Garnek nagrodzony @win
+    [Następne rozdanie] --> @deal
+  Oddać @end
+    [Następne rozdanie] --> @deal

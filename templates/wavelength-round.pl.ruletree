@@ -1,0 +1,29 @@
+---
+title: Wavelength
+start: clue
+theme: pandaqi
+direction: down
+slug: wavelength-round
+players: 3-12
+time: 30
+complexity: light
+tags: blef, zgadywanie, imprezowa
+source: "https://www.wavelength.zone/"
+cover: "https://cf.geekdo-images.com/z4fbPdmJg_5yphJEvql4ZA__itemrep@2x/img/SCljMA8gcFjqE3K62EM-8gha20o=/fit-in/492x600/filters:strip_icc()/pic4552862.png"
+---
+
+Wróżka rysuje cel i widmo @clue
+  Podaj jedną wskazówkę @say
+    Twój zespół ustawia tarczę na celu @dial
+      Closer zdobywa więcej: cztery w centrum, dwa na krawędzi @score
+        Druga drużyna może się domyślić @the-other-team-may-guess --> @guess
+  Druga drużyna może zgadywać w lewo lub w prawo @guess
+    Właściwa strona? @side
+      [Tak] Zdobywają jeden punkt bonusowy @they-score-one-bonus-point --> @check
+      [NIE] Brak bonusu @no-bonus --> @check
+  Sprawdź wynik @check
+    Pierwsza drużyna do dziesiątki? @over
+      [Tak] Wygrywają @they-win --> @stop
+      [NIE] Druga drużyna wykonuje turę @the-other-team-takes-a-turn --> @clue
+  Koniec gry @stop
+    [Nowa gra] --> @clue

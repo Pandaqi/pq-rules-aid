@@ -1,0 +1,38 @@
+---
+title: I Bid You Not
+start: add
+theme: pandaqi
+direction: down
+slug: i-bid-you-not-turn
+players: 3-6
+time: 45
+complexity: medium
+tags: penawaran, kartu, pandaqi, teka-teki
+source: "https://pandaqi.com/i-bid-you-not/"
+cover: "https://pandaqi.com/i-bid-you-not/assets/i-bid-you-not-header.webp"
+---
+
+Tambahkan kartu yang lebih tinggi atau lelang penawarannya @add
+  [Tambahkan kartu] Tempatkan angka yang lebih tinggi pada penawaran @place-a-higher-number-on-the-off --> @add
+  [Lelang] Semua orang diam-diam mengambil satu kartu @everyone-secretly-picks-one-card --> @bids
+  Ungkapkan tawarannya @bids
+    Urutkan yang tertinggi ke terendah @order
+      Setiap tawaran dalam rentang penawaran? @invert
+        [Ya] Balikkan urutannya @invert-the-order --> @ask
+        [TIDAK] Tanyakan dalam urutan penawaran @ask-in-bid-order --> @ask
+  Tanyakan: siapa yang menginginkan tawaran itu? @ask
+    [Ambillah] Tambahkan setiap kartu penawaran ke tumpukan skor Anda @add-every-offer-card-to-your-sco --> @next
+    [Lulus] Buang kartu yang dicetak secara acak, tambahkan kartu tangan ke penawaran @pass
+      Pemain terakhir yang tersisa? @last
+        [Ya] --> @must
+        [TIDAK] Tanya pemain berikutnya @ask-the-next-player --> @ask
+  Pemain terakhir harus menerima tawaran itu @must
+    Tambahkan setiap kartu penawaran ke tumpukan skor mereka @add-every-offer-card-to-their-sc
+      Penawar terendah memulai penawaran berikutnya @the-lowest-bidder-starts-the-nex --> @next
+  Penawaran berikutnya @next
+    Setiap tawaran lainnya dibuang @discard
+      Semua pemain kehabisan kartu? @end
+        [TIDAK] --> @add
+        [Ya] Nilai tumpukan skor tertinggi menang @highest-score-pile-value-wins --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @add

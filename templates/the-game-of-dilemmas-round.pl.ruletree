@@ -1,0 +1,33 @@
+---
+title: The Game of Dilemmas
+start: turn
+theme: pandaqi
+direction: down
+slug: the-game-of-dilemmas-round
+players: 3-6
+time: 30
+complexity: light
+tags: imprezowa, głosowanie, dylematy
+source: "https://pandaqi.com/the-game-of-dilemmas/rules/"
+cover: "https://pandaqi.com/the-game-of-dilemmas/assets/the-game-of-dilemmas-header.webp"
+---
+
+Rozpocznij rundę @turn
+  Dobieraj karty @draw
+    Weź kartę pozytywną i negatywną @hand
+      Zbuduj jeden dylemat z ręki @build-one-dilemma-from-your-hand --> @reveal
+  Ujawnij dylematy @reveal
+    Głosuj za pomocą tokenów „tak” i „nie”. @vote
+      Podsumuj głosy @count
+        Jakieś remisy na pierwszym miejscu? @tie
+          [Tak] Remisujący gracze dzielą się punktami @tied-players-share-the-points --> @score
+          [NIE] Najlepszy gracz zdobywa punkty @the-top-player-takes-the-points --> @score
+  Punktuj rundę @score
+    Czy Twój dylemat zdobył najwięcej głosów? @most
+      [Tak] Punktujesz rundę @you-score-the-round --> @next
+      [NIE] W tej rundzie nie zdobywasz żadnych punktów @you-score-nothing-this-round --> @next
+  Rozpocznij następną rundę @next
+    Rozegrano pięć rund? @rounds
+      [NIE] --> @turn
+      [Tak] Najwyższy wynik wygrywa @highest-score-wins --> @end
+  Zakończ grę @end

@@ -1,0 +1,33 @@
+---
+title: Speedrun Practice
+start: route
+theme: pandaqi
+direction: down
+slug: speedrun-practice-run
+players: 1
+time: 30
+complexity: light
+tags: パーティー, ビデオゲーム
+source: "https://buddy.pandaqi.com/template/speedrun-practice/"
+---
+
+ルートと分割セットを選択します @route
+  タイマーを開始する @start
+    最初のセクションを再生する @section
+      スプリットに到達する @split
+        あなたのベストスプリットと比較してください @compare-with-your-best-split --> @next
+  次のセクション @next
+    さらにセクションを追加しますか? @more
+      [はい] --> @section
+      [いいえ] タイマーを停止する @stop-the-timer --> @finish
+  実行が終了しました @finish
+    自己ベスト更新? @pb
+      [はい] 時間を節約しましょう @save-the-time --> @review
+      [いいえ] 遅い区間を確認する @check-the-slow-sections --> @review
+  実行をレビューする @review
+    損失に注意してリセットしてください @reset
+      別の試みですか？ @again {kind: decision}
+        [はい] --> @route
+        [いいえ] 今日はやめて @stop-for-today --> @stop
+  セッション終了 @stop
+    [新しいセッション] --> @route

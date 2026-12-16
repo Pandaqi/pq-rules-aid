@@ -1,0 +1,30 @@
+---
+title: Patchwork
+start: choose
+theme: pandaqi
+direction: down
+slug: patchwork-turn
+players: 2
+time: 30
+complexity: light
+tags: łamigłówka, kafelek
+source: "https://boardgamegeek.com/boardgame/163412/patchwork"
+cover: "https://cf.geekdo-images.com/xNSaIHCKr_cc7Q2rQSSJPQ__itemrep@2x/img/3pWrlOfr-HmtB1Fq7QHMCXTfpUY=/fit-in/492x600/filters:strip_icc()/pic9273518.jpg"
+---
+
+Wybierz łatkę lub przepustkę @choose
+  [Weź plaster] Zapłać za jego przyciski i umieść go na swojej planszy @pay-its-buttons-and-place-it-on --> @fit
+  [Przechodzić] Weź przyciski równe spacji dalej @take-buttons-equal-to-the-spaces --> @advance
+  Sprawdź umiejscowienie @fit
+    Nie może nakładać się na inny plaster @fitrule
+      Zakrywanie przycisku? Weź tyle przycisków @covering-a-button-take-that-many --> @advance
+  Przesuwaj ścieżkę czasu @advance
+    Przekaż przestrzeń dochodu przycisku? @income
+      [NIE] --> @end
+      [Tak] Weź guziki równe zakrytym guzikom @take-buttons-equal-to-your-cover --> @end
+  Zakończ swoją turę @end
+    Obaj gracze spasowali z rzędu? @over
+      [Tak] Przyciski punktacji minus puste spacje @score-buttons-minus-empty-spaces --> @score
+      [NIE] Drugi gracz wybiera @the-other-player-chooses --> @choose
+  Najwyższy wynik wygrywa @score
+    [Nowa gra] --> @choose

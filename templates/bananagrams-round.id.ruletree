@@ -1,0 +1,34 @@
+---
+title: Bananagrams
+start: split
+theme: pandaqi
+direction: down
+slug: bananagrams-round
+players: 2-8
+time: 15
+complexity: light
+tags: waktu nyata, kata
+source: "https://en.wikipedia.org/wiki/Bananagrams"
+cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5uwOuTvWckl-KVidGD3uI=/fit-in/246x300/filters:strip_icc()/pic2463443.jpg"
+---
+
+Balikkan semua huruf @split
+  Setiap pemain mengambil tangan awal @take {note: 21 ubin untuk 2-4 pemain, 15 untuk 5-6, 11 untuk 7-8.}
+    --> @race
+  Ucapkan "Pisahkan" dan mulai @race
+    Bangun jaringan kata Anda sendiri @build
+      Digunakan setiap ubin? @stuck
+        [Ya] Ucapkan "Kupas" @say-peel --> @peel
+        [TIDAK] Tukar satu ubin dengan tiga ubin @swap-one-tile-for-three --> @dump
+  Kupas ubin dari tumpukannya @peel
+    Apakah kelompoknya sudah habis? @empty
+      [Ya] Semua orang memeriksa jaringannya @everyone-checks-the-grids --> @check
+      [TIDAK] Semua orang menambahkan ubin ke grid mereka @everyone-adds-the-tile-to-their --> @build
+  Tukar satu ubin dengan tiga ubin @dump
+    Kembalikan ubin menghadap ke bawah @return-the-tile-face-down --> @race
+  Periksa setiap grid @check
+    Ada kata yang tidak valid? @invalid
+      [Ya] Pemain itu keluar @that-player-is-out --> @winner
+      [TIDAK] Grid valid pertama yang menang @the-first-valid-grid-wins --> @winner
+  Pemenangnya adalah grid valid pertama @winner
+    [Babak baru] --> @split

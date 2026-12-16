@@ -1,0 +1,29 @@
+---
+title: Magnetmen
+start: pick
+theme: pandaqi
+direction: down
+slug: magnetmen-turn
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, papier, łamigłówka
+source: "https://pandaqi.com/magnetmen/"
+cover: "https://pandaqi.com/magnetmen/assets/magnetmen-header.webp"
+---
+
+Wybierz niewykorzystany kwadrat @pick
+  Przekreśl go i narysuj jego ikonę @collect
+    Sprawdź ikony, które już posiadasz @block
+      Jedna kopia blokuje sąsiadów poziomych @one-copy-blocks-horizontal-neigh
+      Dwie kopie blokują sąsiadów poziomych i pionowych @two-copies-block-horizontal-and
+      Trzy lub więcej blokuje wszystkich ośmiu sąsiadów @three-or-more-block-all-eight-ne --> @full
+  Twój ekwipunek jest pełny? @full
+    [Tak] Nie ma już dla ciebie zakrętów @no-more-turns-for-you --> @end
+    [NIE] Wybiera następny gracz @the-next-player-picks --> @pick
+  Zakończ swoją turę @end
+    Nikt nie może się ruszyć? @over
+      [Tak] Dodaj wartości zebranych Magnetmenów @add-the-values-of-your-collected --> @score
+      [NIE] Wybiera następny gracz @the-next-player-picks-2 --> @pick
+  Najwyższy wynik wygrywa @score
+    [Nowa gra] --> @pick

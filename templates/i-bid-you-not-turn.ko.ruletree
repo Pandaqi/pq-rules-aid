@@ -1,0 +1,38 @@
+---
+title: I Bid You Not
+start: add
+theme: pandaqi
+direction: down
+slug: i-bid-you-not-turn
+players: 3-6
+time: 45
+complexity: medium
+tags: 입찰, 카드, pandaqi, 퍼즐
+source: "https://pandaqi.com/i-bid-you-not/"
+cover: "https://pandaqi.com/i-bid-you-not/assets/i-bid-you-not-header.webp"
+---
+
+더 높은 카드를 추가하거나 제안을 경매하세요. @add
+  [카드 추가] 제안에 더 높은 숫자를 붙이세요 @place-a-higher-number-on-the-off --> @add
+  [경매] 모두가 몰래 카드 한 장을 뽑는다 @everyone-secretly-picks-one-card --> @bids
+  입찰가 공개 @bids
+    내림차순으로 정렬 @order
+      제안 범위 내의 모든 입찰은 무엇입니까? @invert
+        [예] 순서를 거꾸로 하다 @invert-the-order --> @ask
+        [아니요] 입찰순으로 물어보세요 @ask-in-bid-order --> @ask
+  물어보세요: 누가 제안을 원하는가? @ask
+    [가져가] 점수 더미에 모든 제안 카드를 추가하세요 @add-every-offer-card-to-your-sco --> @next
+    [통과하다] 무작위로 득점된 카드를 버리고 제안에 핸드 카드를 추가하십시오. @pass
+      마지막 플레이어가 남았나요? @last
+        [예] --> @must
+        [아니요] 다음 플레이어에게 물어보세요 @ask-the-next-player --> @ask
+  마지막 플레이어가 제안을 받아야 합니다. @must
+    점수 더미에 모든 제안 카드를 추가합니다. @add-every-offer-card-to-their-sc
+      최저 입찰자가 다음 제안을 시작합니다. @the-lowest-bidder-starts-the-nex --> @next
+  다음 제안 @next
+    다른 모든 입찰은 폐기됩니다. @discard
+      모든 플레이어의 카드가 부족합니까? @end
+        [아니요] --> @add
+        [예] 가장 높은 점수 더미 값이 승리합니다. @highest-score-pile-value-wins --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @add

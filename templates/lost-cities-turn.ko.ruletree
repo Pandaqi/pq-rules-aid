@@ -1,0 +1,32 @@
+---
+title: Lost Cities
+start: play
+theme: pandaqi
+direction: down
+slug: lost-cities-turn
+players: 2
+time: 30
+complexity: light
+tags: 카드, 결투
+source: "https://boardgamegeek.com/boardgame/50/lost-cities"
+cover: "https://cf.geekdo-images.com/AL5D-dXabY-Lk3PqIFk_0g__itemrep@2x/img/w3OvRgmz974z6xE-DxSl9RbhMRI=/fit-in/492x600/filters:strip_icc()/pic4597095.jpg"
+---
+
+카드 한 장을 사용하거나 버리세요 @play
+  [놀다] 하나의 탐사에 카드 추가 @add-a-card-to-one-expedition --> @expedition
+  [버리다] 카드를 버리는 더미에 놓습니다. @put-a-card-on-its-discard-pile --> @draw
+  탐사에 추가 @expedition
+    카드는 해당 색상으로 올라가야 합니다. @ascend
+      베팅 카드가 먼저 와야 합니다. @a-wager-card-must-come-first --> @draw
+  카드 뽑기 @draw {note: 방금 버린 카드가 아닙니다.}
+    [갑판] 뒷면이 아래로 향하는 데크에서 뽑기 @draw-from-the-face-down-deck --> @end
+    [버리다] 버려진 더미의 맨 위 카드를 가져옵니다. @take-the-top-card-of-any-discard --> @end
+  차례를 종료하세요 @end
+    데크가 비어 있나요? @over
+      [예] 각 탐험에 점수를 매기세요 @score-each-expedition --> @score
+      [아니요] 다른 플레이어가 플레이합니다. @the-other-player-plays --> @play
+  탐험 점수를 매기세요 @score
+    카드를 더하고, 20을 빼고, 8장의 카드에 20을 더하고, 베팅에 1을 더한 값을 곱하세요 @points
+      총승수 최다 @highest-total-wins --> @winner
+  게임 종료 @winner
+    [새로운 라운드] --> @play

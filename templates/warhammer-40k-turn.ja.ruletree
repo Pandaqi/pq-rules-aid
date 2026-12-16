@@ -1,0 +1,33 @@
+---
+title: Warhammer 40,000
+start: command
+theme: pandaqi
+direction: down
+slug: warhammer-40k-turn
+players: 2
+time: 180
+complexity: heavy
+tags: 戦闘, 戦略
+source: "https://www.warhammer.com/"
+cover: "https://cf.geekdo-images.com/NE25h_eODlU3RMeHIDB6Gg__itemrep@2x/img/oEoaskfGF3TKblrPjTMKnukpBRU=/fit-in/492x600/filters:strip_icc()/pic9680285.jpg"
+---
+
+コマンドフェーズ @command
+  コマンドポイントを獲得し、バトルショックをテストしてください @gain
+    必要に応じて戦略を使用してください @use-a-stratagem-if-you-like --> @move
+  移動フェーズ @move
+    移動、前進、後退 @maneuver
+      リザーブを設定または再配置する @set-up-reserves-or-reposition --> @shoot
+  射撃フェーズ @shoot
+    ユニットを選択してからターゲットを選択してください @target
+      ロールして打って、巻いて、セーブする @roll
+        保存に失敗するたびにモデルを削除します @remove-models-for-each-failed-sa --> @charge
+  充電フェーズ @charge
+    交戦範囲内に移動する @dice
+      2 つのサイコロを振ってターゲットに到達する @roll-two-dice-and-reach-the-targ --> @fight
+  戦闘フェイズ @fight
+    範囲内のモデルが攻撃し、その後統合する @strike
+      近接攻撃を双方向で解決する @resolve-melee-attacks-both-ways --> @end
+  ターンを終了する @end
+    ミッションポイントと目的を確認する @score
+      [次のプレイヤー] --> @command

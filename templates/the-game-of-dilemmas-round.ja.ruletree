@@ -1,0 +1,33 @@
+---
+title: The Game of Dilemmas
+start: turn
+theme: pandaqi
+direction: down
+slug: the-game-of-dilemmas-round
+players: 3-6
+time: 30
+complexity: light
+tags: パーティー, 投票, ジレンマ
+source: "https://pandaqi.com/the-game-of-dilemmas/rules/"
+cover: "https://pandaqi.com/the-game-of-dilemmas/assets/the-game-of-dilemmas-header.webp"
+---
+
+ラウンドを開始する @turn
+  カードを引く @draw
+    ポジティブカードとネガティブカードを一枚取ります @hand
+      手札からジレンマを 1 つ構築する @build-one-dilemma-from-your-hand --> @reveal
+  ジレンマを明らかにする @reveal
+    「はい」と「いいえ」のトークンを使用して投票します @vote
+      投票を合計してください @count
+        同点1位はあるのか？ @tie {kind: decision}
+          [はい] 同点のプレイヤーはポイントを共有します @tied-players-share-the-points --> @score
+          [いいえ] 上位プレイヤーがポイントを獲得します @the-top-player-takes-the-points --> @score
+  ラウンドを得点する @score
+    あなたのジレンマが最も多くの票を獲得しましたか? @most
+      [はい] あなたがラウンドを得点します @you-score-the-round --> @next
+      [いいえ] このラウンドでは何も得点しません @you-score-nothing-this-round --> @next
+  次のラウンドを開始する @next
+    5ラウンドプレイした？ @rounds {kind: decision}
+      [いいえ] --> @turn
+      [はい] 最も高いスコアが勝ち @highest-score-wins --> @end
+  ゲームを終了する @end

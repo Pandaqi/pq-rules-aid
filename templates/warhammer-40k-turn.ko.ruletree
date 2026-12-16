@@ -1,0 +1,33 @@
+---
+title: Warhammer 40,000
+start: command
+theme: pandaqi
+direction: down
+slug: warhammer-40k-turn
+players: 2
+time: 180
+complexity: heavy
+tags: 전투, 전략
+source: "https://www.warhammer.com/"
+cover: "https://cf.geekdo-images.com/NE25h_eODlU3RMeHIDB6Gg__itemrep@2x/img/oEoaskfGF3TKblrPjTMKnukpBRU=/fit-in/492x600/filters:strip_icc()/pic9680285.jpg"
+---
+
+명령 단계 @command
+  명령 포인트를 획득하고 전투 충격을 테스트하세요 @gain
+    원한다면 전략을 사용하라 @use-a-stratagem-if-you-like --> @move
+  이동 단계 @move
+    이동, 전진 또는 후퇴 @maneuver
+      예비 설정 또는 재배치 @set-up-reserves-or-reposition --> @shoot
+  촬영 단계 @shoot
+    단위를 선택한 다음 목표를 선택하세요. @target
+      굴러서 맞고 상처를 입히고 저장하세요 @roll
+        저장이 실패할 때마다 모델 제거 @remove-models-for-each-failed-sa --> @charge
+  충전 단계 @charge
+    참여 범위로 이동 @dice
+      주사위 두 개를 굴려 목표물에 도달하세요 @roll-two-dice-and-reach-the-targ --> @fight
+  전투 단계 @fight
+    범위 내 모델이 파업한 후 통합됩니다. @strike
+      근접 공격을 양방향으로 해결 @resolve-melee-attacks-both-ways --> @end
+  차례를 종료하세요 @end
+    미션포인트와 목표를 확인하세요 @score
+      [다음 플레이어] --> @command

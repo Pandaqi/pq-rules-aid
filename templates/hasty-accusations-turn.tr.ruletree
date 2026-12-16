@@ -1,0 +1,37 @@
+---
+title: Hasty Accusations
+start: play
+theme: pandaqi
+direction: down
+slug: hasty-accusations-turn
+players: 2-7
+time: 30
+complexity: medium
+tags: blöf, kart, çıkarım, pandaqi
+source: "https://pandaqi.com/hasty-accusations/"
+cover: "https://pandaqi.com/hasty-accusations/assets/hasty-accusations-header.webp"
+---
+
+Yaşayan şüphelilerin altında kart oynamak @play
+  Yüzü yukarı mı yoksa yüzü aşağı mı? @side
+    [Yüzü yukarı] Eylemi çalıştırın ve büyüteci ileri doğru hareket ettirin @run-the-action-and-move-the-loup --> @end
+    [Yüzüstü] Büyüteci geri taşı @move-the-loupe-back --> @end
+  Hiçbir şey çalma @nothing
+    Elinizi atın ve büyüteci ileri doğru hareket ettirin @discard-your-hand-and-move-the-l --> @end
+  Sıranı sonlandır @end
+    Her oyuncunun bir sırası var mı? @every-player-has-had-a-turn
+      [Evet] Büyüteç sargısı en büyük kanıt yığınını inceler @the-loupe-wrap-reviews-the-large --> @wrap
+      [HAYIR] Bir sonraki oyuncu harekete geçer @the-next-player-acts --> @play
+  En büyük yığını inceleyin @wrap
+    Yukarıdan aşağıya ortaya çıkarın @reveal
+      Öldürülen zanlı yüz üstü döndü @a-murdered-suspect-is-turned-fac --> @eliminate
+  Cinayeti çözün @eliminate
+    Gizli şüphelin öldü mü? @out
+      [Evet] dışarıdasın @you-are-out --> @check
+      [HAYIR] Elinizi 4'e kadar doldurun @refill-your-hand-to-4 --> @check
+  Oyuncuları kontrol edin @check
+    Bir oyuncu kaldı mı? @win
+      [HAYIR] --> @end
+      [Evet] O oyuncu kazanır @that-player-wins --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @play

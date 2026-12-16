@@ -1,0 +1,34 @@
+---
+title: Risk
+start: reinforce
+theme: pandaqi
+direction: down
+slug: risk-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: tahta, zar, strateji
+source: "https://www.hasbro.com/en-us/product/risk"
+cover: "https://cf.geekdo-images.com/Oem1TTtSgxOghRFCoyWRPw__itemrep@2x/img/ukgjDD8MPf6qub_hYYp4z3PTHlw=/fit-in/492x600/filters:strip_icc()/pic4916782.jpg"
+---
+
+Bölgelerinizi güçlendirin @reinforce
+  Ekstra ordular için ticaret kartları @trade
+    Ordularınızı yerleştirin @place
+      Komşu bir bölgeye saldırın @attack
+        Saldırgan ve savunmacı zarlarını yuvarlayın @roll
+          En yüksek zarları karşılaştırın @compare
+            Alt kalıp bir orduyu kaybeder, savunmacıya bağlanır @loss
+              Savunucunun ordusu kalmadı mı? @defender
+                [Evet] Bölgeyi alın ve içeri girin @take-the-territory-and-move-in --> @move
+                [HAYIR] Tekrar saldır ya da dur @attack-again-or-stop --> @attack
+  Birlikleri yeni bölgeye taşıyın @move
+    En azından kullandığınız zar sayısı @rule
+      Dönüşün sonunda bir sınırı güçlendirin @fortify-one-border-at-the-end-of --> @end
+  Sıranı sonlandır @end
+    Bir bölgeyi mi fethettiniz? Bir kart çiz @card
+      Her bölgeyi kontrol etmek mi? @win
+        [Evet] Sen kazandın @you-win --> @stop
+        [HAYIR] Bir sonraki oyuncu pekiştirir @the-next-player-reinforces --> @reinforce
+  Oyun bitti @stop
+    [Yeni oyun] --> @reinforce

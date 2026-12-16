@@ -1,0 +1,33 @@
+---
+title: Just One
+start: word
+theme: pandaqi
+direction: down
+slug: just-one-round
+players: 3-7
+time: 20
+complexity: light
+tags: parti, kelimeler
+source: "https://boardgamegeek.com/boardgame/254640/just-one"
+cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_YnnbMx98OBEUCz7tq4aKts3-rg=/fit-in/492x600/filters:strip_icc()/pic8669313.png"
+---
+
+Tahminci gözlerini kapatır @word
+  Diğerlerine gizemli bir kelime göster @show
+    Herkes bir ipucu kelimesi yazar @write
+      İpuçlarını yüksek sesle karşılaştırın @compare
+        İki ipucu aynı mı? @same
+          [Evet] ikisini de iptal et @cancel-them-both --> @guess
+          [HAYIR] İpucunu sakla @keep-the-clue --> @guess
+  Tahminci gözlerini açar @guess
+    Gizemli kelimeyi bir kez tahmin et @answer
+      Doğru? @correct
+        [Evet] Bir puan al @score-one-point --> @end
+        [HAYIR] Bu turun bir anlamı yok @no-point-this-round --> @end
+  Turu sonlandır @end
+    Tahminciyi saat yönünde geçirin @rotate
+      On üç tur oynandı mı? @over
+        [Evet] Son puan sizin puanlarınızdır @the-final-score-is-your-points --> @win
+        [HAYIR] "[Yeni kelime]" @new-word --> @word
+  Nihai puan @win
+    [Yeni oyun] --> @word

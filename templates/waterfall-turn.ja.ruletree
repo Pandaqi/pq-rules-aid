@@ -1,0 +1,31 @@
+---
+title: Waterfall
+start: play
+theme: pandaqi
+direction: down
+slug: waterfall-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, 運試し, タイル
+source: "https://pandaqi.com/waterfall/"
+cover: "https://pandaqi.com/waterfall/assets/waterfall-header.webp"
+---
+
+任意の枚数の手札をプレイする @play
+  それらの数値の合計が落下距離となります @sum
+    スペースごとに、左下または右下を選択します @fall
+      着地したタイルを実行します @execute-the-tile-you-land-on --> @tile
+  タイルを実行する @tile
+    [空の] 滝を抜けて頂上に戻る @exit-the-waterfall-and-reset-to --> @end
+    [宝石] 後で銀行に預けることもできます @you-may-bank-it-later --> @score
+    [占領されました] 両方の選択肢がブロックされない限り入場できません @you-may-not-enter-unless-both-ch --> @fall
+  手札から得点する @score
+    訪問した宝石と一致するハンド タイルを 2 つまでバンクします @bank
+      それらの値は最後に得点されます @their-values-score-at-the-end --> @end
+  ターンを終了する @end
+    デッキは空ですか、それともタイルが 20 枚置かれていますか? @over
+      [はい] スコアリングされたタイル値を追加します @add-your-scored-tile-values --> @final
+      [いいえ] 次のプレイヤーがカードをプレイします @the-next-player-plays-cards --> @play
+  最も高いスコアが勝ち @final
+    [新しいゲーム] --> @play

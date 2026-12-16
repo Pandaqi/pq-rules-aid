@@ -1,0 +1,28 @@
+---
+title: Charades
+start: clue
+theme: pandaqi
+direction: down
+slug: charades-turn
+players: 4-16
+time: 30
+complexity: light
+tags: お絵かき, 推測, パーティー, リアルタイム
+source: "https://buddy.pandaqi.com/template/charades/"
+cover: "https://cf.geekdo-images.com/zf5iTlrYT-k191g__ipzBg__itemrep@2x/img/PsRZch7wOKCltLEdjsiyw10v-oA=/fit-in/492x600/filters:strip_icc()/pic141784.jpg"
+---
+
+カードを取り出してタイマーをスタートさせます @clue
+  言葉を使わずに演じてみる @act
+    あなたのチームは推測します @guess
+      時間内に修正しますか？ @correct {kind: decision}
+        [はい] 1点を獲得する @score-one-point --> @end
+        [いいえ] このターンでは意味がない @no-point-this-turn --> @end
+  ターンを終了する @end
+    目標スコアに到達しましたか？ @target {kind: decision}
+      [はい] --> @win
+      [いいえ] また同じチームになるのか、それともローテーションするのか？ @rotate {kind: decision}
+        [回転] 他のチームが行動する @the-other-team-acts --> @clue
+        [同じチーム] 新人俳優が出演 @a-new-actor-acts --> @clue
+  先に目標に到達したチームが勝ち @win
+    [新しいゲーム] --> @clue

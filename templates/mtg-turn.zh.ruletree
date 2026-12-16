@@ -1,0 +1,27 @@
+---
+title: Magic
+start: untap
+theme: pandaqi
+direction: down
+slug: mtg-turn
+players: 2-4
+time: 30
+complexity: heavy
+tags: 卡牌, 对决
+source: "https://magic.wizards.com/"
+cover: "https://cf.geekdo-images.com/CxJmNl4wR4InjqyNrMdBTw__itemrep/img/kBqgXHgOkEqyADW3Fk9c8KcCJRk=/fit-in/246x300/filters:strip_icc()/pic163749.jpg"
+---
+
+重置你的永久物 @untap
+  画一张卡 @draw
+    玩一块地（如果你有的话） @land
+      点击它以获得法力 @tap-it-for-mana --> @cast
+  施展法术 @cast
+    支付他们的法力费用 @pay
+      生物、即时或法术结算 @creature-instant-or-sorcery-reso --> @combat
+  转移到战斗中 @combat
+    宣布攻击者 @attack
+      防御者格挡，然后造成伤害 @damage
+        生命为 0 的玩家失败 @a-player-at-0-life-loses --> @end
+  结束你的回合 @end
+    [下一位玩家] --> @untap

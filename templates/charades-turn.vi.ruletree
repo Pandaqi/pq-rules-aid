@@ -1,0 +1,28 @@
+---
+title: Charades
+start: clue
+theme: pandaqi
+direction: down
+slug: charades-turn
+players: 4-16
+time: 30
+complexity: light
+tags: vẽ, đoán, tiệc, thời gian thực
+source: "https://buddy.pandaqi.com/template/charades/"
+cover: "https://cf.geekdo-images.com/zf5iTlrYT-k191g__ipzBg__itemrep@2x/img/PsRZch7wOKCltLEdjsiyw10v-oA=/fit-in/492x600/filters:strip_icc()/pic141784.jpg"
+---
+
+Lấy thẻ và bắt đầu hẹn giờ @clue
+  Hành động mà không cần lời nói @act
+    Nhóm của bạn đoán @guess
+      Đúng trước thời gian? @correct
+        [Đúng] Ghi một điểm @score-one-point --> @end
+        [KHÔNG] Lượt này không có ý nghĩa gì @no-point-this-turn --> @end
+  Kết thúc lượt @end
+    Đạt được số điểm mục tiêu? @target
+      [Đúng] --> @win
+      [KHÔNG] Cùng một đội một lần nữa hoặc xoay vòng? @rotate
+        [Quay] Đội kia hành động @the-other-team-acts --> @clue
+        [Cùng một đội] Diễn viên mới đóng @a-new-actor-acts --> @clue
+  Đội đầu tiên về đích sẽ giành chiến thắng @win
+    [Trò chơi mới] --> @clue

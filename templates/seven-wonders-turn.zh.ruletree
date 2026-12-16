@@ -1,0 +1,42 @@
+---
+title: 7 Wonders
+start: turn
+theme: pandaqi
+direction: right
+slug: seven-wonders-turn
+players: 3-7
+time: 45
+complexity: medium
+tags: 轮抽, 卡牌, 文明
+source: "https://www.rprod.com/en/games/7-wonders"
+cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2lgN2URAqsAtanK5XI72phN8=/fit-in/492x600/filters:strip_icc()/pic7149798.jpg"
+---
+
+这个回合你想做什么？ @turn {kind: decision}
+  看看你的手 @look
+    您想用您的卡做什么？ @choose {kind: decision}
+      [建造] --> @build
+      [丢弃] --> @coins
+      [想知道] --> @wonder
+构建卡片 @build
+  向银行支付成本，并向邻居支付资源 @pay
+    [可以支付] 放置卡 @place-the-card --> @pass
+    [无法付款] 选择另一张卡 @choose-another-card --> @choose
+丢弃三枚硬币 @coins
+  拿走硬币 @take-the-coins --> @pass
+搭建奇迹舞台 @wonder
+  支付舞台费用 @pay-the-stage-cost --> @pass
+递过手 @pass
+  [1 岁] 向左超车 @pass-left --> @end
+  [2岁] 右转 @pass-right --> @end
+  [3岁] 向左超车 @pass-left-2 --> @end
+回合结束 @end
+  这个时代打出的第六张牌？ @age {kind: decision}
+    [是的] 解决军事冲突 @resolve-military-conflict --> @ageend
+    [不] 下一个玩家选择 @the-next-player-chooses --> @turn
+解决年龄问题 @ageend
+  三岁？ @last {kind: decision}
+    [是的] 为军事、硬币、奇迹、民用、科学和行会评分 @score-military-coins-wonders-civ --> @score
+    [不] 处理下一个时代 @deal-the-next-age --> @turn
+最终成绩 @score
+  [新游戏] --> @turn

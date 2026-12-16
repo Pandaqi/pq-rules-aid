@@ -1,0 +1,32 @@
+---
+title: Cluedo
+start: roll
+theme: pandaqi
+direction: down
+slug: cluedo-turn
+players: 2-6
+time: 45
+complexity: light
+tags: papan, deduksi, keluarga
+source: "https://www.hasbro.com/en-us/product/clue"
+cover: "https://cf.geekdo-images.com/wNcbhLJGGjakYjjm1gV_kQ__itemrep@2x/img/3q2noy-bZN1m8iuIVDcTdLGGlXM=/fit-in/492x600/filters:strip_icc()/pic7563466.png"
+---
+
+Gulung dan gerakkan @roll
+  Masuk ruangan? @room
+    [Ya] Buatlah saran di ruangan itu @make-a-suggestion-in-that-room --> @suggest
+    [TIDAK] Akhiri giliran Anda @end-your-turn --> @end
+  Berikan saran @suggest
+    Sebutkan tersangka dan senjata di ruangan ini @name
+      Tanya setiap pemain secara bergantian @ask
+        Pemain pertama yang dapat menunjukkan kartu menunjukkannya @show
+          Tandai kartu itu di lembar Anda @mark-that-card-on-your-sheet --> @end
+  Atau membuat tuduhan @accuse {note: Anda mungkin akan menuduh alih-alih pindah. Tuduhan palsu mengakhiri permainan Anda.}
+    Sebutkan tersangka sebenarnya, senjata dan ruangan @truth
+      Benar? @correct
+        [Ya] kamu menang @you-win --> @stop
+        [TIDAK] Anda keluar dari permainan @you-are-out-of-the-game --> @stop
+  Akhiri giliran Anda @end
+    [Pemain berikutnya] --> @roll
+  Permainan selesai @stop
+    [Permainan baru] --> @roll

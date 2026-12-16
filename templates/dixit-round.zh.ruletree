@@ -1,0 +1,33 @@
+---
+title: Dixit
+start: teller
+theme: pandaqi
+direction: down
+slug: dixit-round
+players: 3-6
+time: 30
+complexity: light
+tags: 卡牌, 派对
+source: "https://www.libellud.com/"
+cover: "https://cf.geekdo-images.com/J0PlHArkZDJ57H-brXW2Fw__itemrep@2x/img/KLwExlTzRJJWirlhiyev9WV_pXQ=/fit-in/492x600/filters:strip_icc()/pic6738336.jpg"
+---
+
+故事讲述者给出了线索 @teller
+  说一个单词、短语或声音 @clue
+    其他每个玩家都添加一张适合的牌 @others
+      洗牌并展示所有牌 @reveal
+        其他人都投票给说书人的卡片 @vote --> @score
+  给票数打分 @score
+    说书人的卡片被一些人但不是全部人找到了？ @normal {kind: decision}
+      [是的] 讲故事的人和正确的选民得分 3 @storyteller-and-correct-voters-s --> @bonus
+      [不] 其他人得2分，讲故事的人得0分 @everyone-else-scores-2-and-the-s --> @bonus
+    玩家的卡可以赢得选票？ @bonus {kind: decision}
+      [不] --> @next
+      [是的] 该玩家每票得 1 分 @that-player-scores-1-per-vote --> @next
+  开始下一轮 @next
+    新的讲故事者，发回六张牌 @deal
+      甲板空了？ @empty {kind: decision}
+        [不] --> @teller
+        [是的] 最高分获胜 @highest-score-wins --> @end
+  游戏结束 @end
+    [新游戏] --> @teller

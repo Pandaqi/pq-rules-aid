@@ -1,0 +1,26 @@
+---
+title: Chess
+start: move
+theme: pandaqi
+direction: down
+slug: chess-blitz-turn
+players: 2
+time: 10-60
+complexity: heavy
+tags: papan, duel
+source: "https://www.fide.com/"
+cover: "https://cf.geekdo-images.com/0_RWFMNapgr5yCrdhvGi_Q__itemrep@2x/img/dF65ixtsL8DCBab1acUS71fBauo=/fit-in/492x600/filters:strip_icc()/pic8785991.jpg"
+---
+
+Lakukan satu langkah hukum @move
+  Pindahkan sepotong @piece
+    Apakah itu memberi cek? @check
+      [Ya] Lawan harus menjawab cek tersebut @the-opponent-must-answer-the-che --> @answer
+      [TIDAK] Lawan bergerak @the-opponent-moves --> @move
+  Raja sudah terkendali @answer
+    Pindahkan raja, blokir atau tangkap penyerang @out
+      Tidak ada langkah hukum? @mate
+        [Ya] Skakmat mengakhiri permainan @checkmate-ends-the-game --> @end
+        [TIDAK] Lawan bergerak @the-opponent-moves-2 --> @move
+  Permainan selesai @end {note: Kebuntuan, pengulangan atau kesepakatan adalah seri.}
+    [Permainan baru] --> @move

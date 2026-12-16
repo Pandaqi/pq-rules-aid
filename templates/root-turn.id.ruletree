@@ -1,0 +1,28 @@
+---
+title: Root
+start: phase
+theme: pandaqi
+direction: down
+slug: root-turn
+players: 2-4
+time: 60
+complexity: heavy
+tags: asimetris, papan, strategi
+source: "https://boardgamegeek.com/boardgame/237182/root"
+cover: "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__itemrep@2x/img/ws8Cu10dtH9Dk0bzuc4xHmIKDEc=/fit-in/492x600/filters:strip_icc()/pic4254509.jpg"
+---
+
+Ikuti urutan giliran faksi Anda @phase
+  Kicau burung @birdsong
+    Dapatkan sumber daya atau tempatkan potongan @gain-resources-or-place-pieces --> @daylight
+  Siang hari @daylight
+    Ambil tindakan dan kerajinan @act
+      Setiap tindakan mempunyai aturannya masing-masing @each-action-has-its-own-rule --> @evening
+  Malam @evening
+    Gambarlah sebuah kartu, buang hingga lima dan beri skor @draw-a-card-discard-down-to-five --> @end
+  Akhiri giliran Anda @end
+    Faksi lain mencapai 30 poin? @over
+      [Ya] Fraksi itu menang @that-faction-wins --> @stop
+      [TIDAK] Faksi berikutnya mengambil gilirannya @the-next-faction-takes-its-turn --> @phase
+  Permainan selesai @stop
+    [Permainan baru] --> @phase

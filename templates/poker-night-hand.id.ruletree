@@ -1,0 +1,32 @@
+---
+title: Poker
+start: deal
+theme: pandaqi
+direction: down
+slug: poker-night-hand
+players: 2-9
+time: 180
+complexity: medium
+tags: taruhan, kartu
+source: "https://buddy.pandaqi.com/template/poker-night/"
+cover: "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__itemrep/img/IIsS7i2vl6oxHijl8GrGzIc7SHM=/fit-in/246x300/filters:strip_icc()/pic186610.jpg"
+---
+
+Bagikan dua kartu hole @deal
+  Pasang tirai @blinds
+    Taruhan dimulai di sebelah kiri big blind @bet
+      [Melipat] Anda meninggalkan tangan itu @you-leave-the-hand --> @end
+      [Panggilan] Cocokkan dengan taruhan saat ini @match-the-current-bet --> @flop
+      [Mengangkat] Tambahkan lebih banyak chip @add-more-chips --> @flop
+  Kegagalan: tiga kartu komunitas @flop
+    Taruhan lagi, lalu giliran @turn
+      Satu kartu lagi, bertaruh lagi @one-more-card-bet-again --> @river
+  Sungai: kartu terakhir @river
+    Putaran pertaruhan terakhir @final-betting-round --> @showdown
+  Pertikaian @showdown
+    Kemenangan lima kartu terbaik @best
+      Belah pot jika diikat @split-the-pot-if-tied --> @win
+  Pot diberikan @win
+    [Tangan selanjutnya] --> @deal
+  Menyerahkan @end
+    [Tangan selanjutnya] --> @deal

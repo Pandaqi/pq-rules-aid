@@ -1,0 +1,32 @@
+---
+title: Cluedo
+start: roll
+theme: pandaqi
+direction: down
+slug: cluedo-turn
+players: 2-6
+time: 45
+complexity: light
+tags: plansza, dedukcja, rodzinna
+source: "https://www.hasbro.com/en-us/product/clue"
+cover: "https://cf.geekdo-images.com/wNcbhLJGGjakYjjm1gV_kQ__itemrep@2x/img/3q2noy-bZN1m8iuIVDcTdLGGlXM=/fit-in/492x600/filters:strip_icc()/pic7563466.png"
+---
+
+Rzuć i ruszaj @roll
+  Wejść do pokoju? @room
+    [Tak] Zaproponuj coś w tym pokoju @make-a-suggestion-in-that-room --> @suggest
+    [NIE] Zakończ swoją turę @end-your-turn --> @end
+  Zasugeruj @suggest
+    Wymień podejrzanego i broń w tym pokoju @name
+      Zapytaj po kolei każdego gracza @ask
+        Pierwszy gracz, który może pokazać kartę, pokazuje ją @show
+          Zaznacz tę kartę na swoim arkuszu @mark-that-card-on-your-sheet --> @end
+  Albo złóż oskarżenie @accuse {note: Zamiast się ruszać, możesz oskarżać. Fałszywe oskarżenie kończy twoją grę.}
+    Podaj prawdziwego podejrzanego, broń i pomieszczenie @truth
+      Prawidłowy? @correct
+        [Tak] Wygrywasz @you-win --> @stop
+        [NIE] Wypadłeś z gry @you-are-out-of-the-game --> @stop
+  Zakończ swoją turę @end
+    [Następny gracz] --> @roll
+  Koniec gry @stop
+    [Nowa gra] --> @roll

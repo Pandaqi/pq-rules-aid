@@ -1,0 +1,31 @@
+---
+title: Istanbul
+start: move
+theme: pandaqi
+direction: down
+slug: istanbul-turn
+players: 2-5
+time: 60
+complexity: medium
+tags: 版图, 交易, 工人放置
+source: "https://boardgamegeek.com/boardgame/148949/istanbul"
+cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4DuykimLwk9ih0vhZchHmZRVw=/fit-in/492x600/filters:strip_icc()/pic1885326.jpg"
+---
+
+将你的商人移动一到两块 @move
+  解决您所执行的图块操作 @action
+    [市场] 购买或出售商品 @buy-or-sell-goods --> @goods
+    [清真寺或喷泉] 获得奖金 @gain-a-bonus --> @bonus
+    [邮局或温赖特] 使用特殊动作 @use-the-special-action --> @bonus
+  购买或出售商品 @goods
+    填满您的购物车并支付价格 @trade
+      注意市场价格变化 @note-that-the-market-price-chang --> @end
+  使用特殊动作 @bonus
+    拿走它的硬币、卡片或运动 @effect
+      结束你的回合 @end-your-turn --> @end
+  结束你的回合 @end
+    五颗红宝石？ @rubies {kind: decision}
+      [是的] 你赢了 @you-win --> @stop
+      [不] 下一个商家动作 @the-next-merchant-moves --> @move
+  游戏结束 @stop
+    [新游戏] --> @move

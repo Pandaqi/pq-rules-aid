@@ -1,6 +1,6 @@
 # pq-rulebook
 
-The adapter connects a tree to a pq-rulebook page. It uses the documented pq-rulebook API and a small DOM contract. It has no dependency on the pq-rulebook package.
+The adapter connects a tree to a pq-rulebook page. It uses the public pq-rulebook API and a small DOM contract. It does not import the pq-rulebook package.
 
 ## Mount a tree
 
@@ -20,7 +20,7 @@ loadRulebook({
 - Put the call inside `onReady`.
 - Do not call the adapter directly after `loadRulebook()`. The rulebook is not ready yet.
 - Call `loadRulebook()` once per page.
-- The adapter returns the trees it mounted, or an empty array.
+- The adapter returns the trees it mounted. It returns an empty array when there are none.
 
 For the full pandaqi.com setup, read [pq-rulebook and pandaqi.com](/guide/pandaqi).
 
@@ -45,12 +45,13 @@ What do you want to do? @turn
   Take one action @act {rule: gameplay}
 ```
 
-- Click a node with a `rule`: the section opens, scrolls into view and flashes.
-- Click a section header: every node with that `rule` flashes. With `follow: true`, the first match also scrolls into view in the tree.
+- Click a node with a `rule`. The section opens, scrolls into view and flashes.
+- Click a section header. Every node with that `rule` flashes.
+- With `follow: true`, the first match also scrolls into view in the tree.
 - A folded parent section opens before the target section scrolls in.
 - A URL hash such as `#gameplay` highlights that section after the tree loads.
 
-Use the exact section ID from the rulebook. In the DOM it is the `data-section-id` on the header or its section. The adapter only compares strings; it does not derive an ID.
+Use the exact section ID from the rulebook. In the DOM it is the `data-section-id` on the header or its section. The adapter compares strings only. It does not derive an ID.
 
 With `autoBind: true`, a node also binds when its own ID equals a section ID:
 
@@ -58,15 +59,22 @@ With `autoBind: true`, a node also binds when its own ID equals a section ID:
 Set up the board @setup
 ```
 
-The node ID `setup` binds to the section `setup`. This is opt-in, because a coincidental section with the same name should not link without your choice.
+The node ID `setup` binds to the section `setup`. This is opt-in. A coincidental section with the same name should not link without your choice.
 
 ## The API surface
 
 ```ts
 interface RulebookAPI {
   node: HTMLElement
-  getSections?: () => { id?: string; node: HTMLElement; headingNode?: HTMLElement }[]
-  getSection?: (id: string) => { node: HTMLElement; headingNode?: HTMLElement } | null
+  getSections?: () => {
+    id?: string
+    node: HTMLElement
+    headingNode?: HTMLElement
+  }[]
+  getSection?: (id: string) => {
+    node: HTMLElement
+    headingNode?: HTMLElement
+  } | null
 }
 ```
 

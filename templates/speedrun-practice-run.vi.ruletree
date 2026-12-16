@@ -1,0 +1,33 @@
+---
+title: Speedrun Practice
+start: route
+theme: pandaqi
+direction: down
+slug: speedrun-practice-run
+players: 1
+time: 30
+complexity: light
+tags: tiệc, trò chơi điện tử
+source: "https://buddy.pandaqi.com/template/speedrun-practice/"
+---
+
+Chọn một tuyến đường và một tập hợp phân chia @route
+  Bắt đầu hẹn giờ @start
+    Chơi phần đầu tiên @section
+      Đạt đến sự phân chia @split
+        So sánh với phần chia tốt nhất của bạn @compare-with-your-best-split --> @next
+  Phần tiếp theo @next
+    Nhiều phần hơn? @more
+      [Đúng] --> @section
+      [KHÔNG] Dừng bộ hẹn giờ @stop-the-timer --> @finish
+  Chạy xong @finish
+    Cá nhân mới tốt nhất? @pb
+      [Đúng] Tiết kiệm thời gian @save-the-time --> @review
+      [KHÔNG] Kiểm tra các phần chậm @check-the-slow-sections --> @review
+  Xem lại quá trình chạy @review
+    Lưu ý những tổn thất và thiết lập lại @reset
+      Một nỗ lực khác? @again
+        [Đúng] --> @route
+        [KHÔNG] Dừng lại cho ngày hôm nay @stop-for-today --> @stop
+  Phiên kết thúc @stop
+    [Phiên mới] --> @route

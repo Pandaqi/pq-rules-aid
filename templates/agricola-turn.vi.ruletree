@@ -1,0 +1,37 @@
+---
+title: Agricola
+start: place
+theme: pandaqi
+direction: down
+slug: agricola-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: bàn cờ, nông trại, chiến thuật
+source: "https://boardgamegeek.com/boardgame/31260/agricola"
+cover: "https://cf.geekdo-images.com/3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLllK6HGLr406rykMMFimUQ=/fit-in/246x300/filters:strip_icc()/pic1899157.jpg"
+---
+
+Đặt một thành viên trong gia đình vào một không gian hành động trống @place
+  Hãy hành động @action
+    [Tập trung] Gỗ, đất sét, sậy, đá hoặc thực phẩm @wood-clay-reed-stone-or-food --> @again
+    [Xây dựng] Phòng, hàng rào hoặc cải tiến @rooms-fences-or-improvements --> @again
+    [Cày hoặc gieo] Chuẩn bị ruộng và ngũ cốc @prepare-fields-and-grain --> @again
+    [Gia đình hoặc động vật] Phát triển gia đình của bạn hoặc nuôi động vật @grow-your-family-or-take-animals --> @again
+  Thêm thành viên gia đình để đặt? @again
+    [Đúng] Người chơi tiếp theo đặt một công nhân @the-next-player-places-a-worker --> @place
+    [KHÔNG] Mùa gặt @harvest-2 --> @harvest
+  Mùa gặt @harvest
+    Hãy thu hoạch rồi nuôi sống gia đình bạn @feed
+      Trả 2 suất ăn cho mỗi người lớn và 1 suất cho trẻ sơ sinh @enough
+        [Đủ] Không có thẻ ăn xin @no-begging-card --> @breed
+        [Không đủ] Lấy thẻ ăn xin, trừ 3 điểm @take-a-begging-card-minus-3-poin --> @breed
+  Giống vật nuôi @breed
+    Mỗi cặp con vật giống nhau sẽ sinh ra một con non @young
+      Tiết lộ thẻ hành động của vòng tiếp theo @reveal-the-next-round-s-action-c --> @round
+  Vòng tiếp theo @round
+    Mười bốn vòng chơi? @over
+      [KHÔNG] --> @place
+      [Đúng] Điểm các lĩnh vực, đồng cỏ, động vật, gia đình và cải tiến @score-fields-pastures-animals-fa --> @score
+  Điểm cao nhất sẽ thắng @score
+    [Trò chơi mới] --> @place

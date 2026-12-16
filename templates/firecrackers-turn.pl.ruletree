@@ -1,0 +1,33 @@
+---
+title: Firecrackers
+start: reveal
+theme: pandaqi
+direction: down
+slug: firecrackers-turn
+players: 2-10
+time: 60
+complexity: medium
+tags: karty, budowanie talii, pandaqi, ryzyko
+source: "https://pandaqi.com/firecrackers/"
+cover: "https://pandaqi.com/firecrackers/assets/firecrackers-header.webp"
+---
+
+Odkryj wierzchnią kartę lub zatrzymaj się @reveal
+  Odkryj kartę @card
+    Rozpatrz jego akcję, a następnie dodaj liczby tego samego koloru @sum
+      Całkowita liczba kolorów sięga 10? @boom
+        [Tak] Eksplodujesz i opuszczasz rundę @you-explode-and-leave-the-round --> @end
+        [NIE] Odkryj ponownie lub przestań @reveal-again-or-stop --> @reveal
+  Zatrzymaj się i weź monety @stop
+    Każda odkryta karta jest warta 1 monetę @coins
+      Kup karty ze sklepu i umieść je na swoich kartach odrzuconych @buy-cards-from-the-shop-into-you --> @end
+  Zakończ swoją turę @end
+    Wszyscy zatrzymali się czy eksplodowali? @round
+      [Tak] Ostatni gracz, który pozostał, zostaje Mistrzem Straży @the-last-player-left-becomes-fir --> @next
+      [NIE] Następny gracz odkrywa @the-next-player-reveals --> @reveal
+  Zaokrąglić @next
+    Sklep pusty? @shop
+      [Tak] Zakończ rundę, a następnie dodaj numery wszystkich talii @finish-the-round-then-add-all-de --> @score
+      [NIE] Rozpoczyna się nowa runda @a-new-round-starts --> @reveal
+  Najwyższy wynik wygrywa @score
+    [Nowa gra] --> @reveal

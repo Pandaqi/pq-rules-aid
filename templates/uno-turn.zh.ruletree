@@ -1,0 +1,36 @@
+---
+title: UNO
+start: turn
+theme: pandaqi
+direction: right
+slug: uno-turn
+players: 2-10
+time: 30
+complexity: light
+tags: 家庭, 卡牌, 配对
+source: "https://www.mattelgames.com/en-us/cards/uno"
+cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg"
+---
+
+你想玩什么？ @turn {kind: decision}
+  匹配最上面的牌 @match
+    [数字] 玩同一个号码 @play-the-same-number --> @action
+    [颜色] 玩同一个颜色 @play-the-same-colour --> @action
+    [荒野] 打出外卡 @play-a-wild-card --> @wild
+    [没有任何] 改为绘制 @draw-instead --> @draw
+打出外卡 @wild
+  命名一种颜色 @name-a-colour --> @action
+打牌 @action
+  它有力量吗？ @power {kind: decision}
+    [是的] 应用效果 @apply-the-effect --> @end
+    [不] 下一位玩家 @next-player --> @end
+抽一张牌 @draw
+  可以玩吗？ @playable {kind: decision}
+    [是的] 立即播放 @play-it-now --> @action
+    [不] 保留它并结束你的回合 @keep-it-and-end-your-turn --> @end
+结束你的回合 @end
+  没有卡了？ @win {kind: decision}
+    [不] --> @turn
+    [是的] 你赢得了这一轮 @you-win-the-round --> @stop
+游戏结束 @stop
+  [新游戏] --> @turn

@@ -1,0 +1,44 @@
+---
+title: Puerto Rico
+start: role
+theme: pandaqi
+direction: down
+slug: puerto-rico-turn
+players: 3-5
+time: 90
+complexity: heavy
+tags: tahta, ekonomi, strateji
+source: "https://boardgamegeek.com/boardgame/3076/puerto-rico"
+cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGhB4hILkmPU5nRak34ryHhSBU=/fit-in/492x600/filters:strip_icc()/pic158548.jpg"
+---
+
+Mevcut oyuncu bir rol seçer @role
+  Herkes rol eylemini üstlenebilir @choose
+    [Yerleşimci] Bir plantasyon kiremitini alın @take-a-plantation-tile --> @place
+    [Belediye Başkanı] Kolonistleri binalara yerleştirin @place-colonists-on-buildings --> @place
+    [İnşaatçı] Seçen kişi indirimli olarak satın alır; diğerleri tam ödeme yapar @the-chooser-buys-at-a-discount-o --> @place
+    [Zanaatkar] Mal üretmek @produce-goods --> @produce
+    [Tüccar] İyi bir şey sat @sell-a-good --> @sell
+    [Kaptan] Puan karşılığında mal gönderin @ship-goods-for-points --> @ship
+    [Arayıcı] Bir doblon al @take-one-doubloon --> @end
+  Rol eylemini gerçekleştirin @place
+    Sorunu saat yönünde çözün @resolve
+      Rol seçen ayrıcalığa sahip olur @the-role-chooser-gets-the-privil --> @end
+  Üretmek veya satmak @produce
+    Plantasyonlarınıza ürün ekleyin @goods
+      Mallar kaptanı veya tüccarı bekler @goods-wait-for-the-captain-or-tr --> @end
+  İyi bir şey sat @sell
+    Tüccarın fiyatını doblon olarak alın @take-the-trader-s-price-in-doubl --> @end
+  Malları gönderin @ship
+    Malların gemilere yüklenmesi @load
+      Sevk edilen ürünler için zafer puanları kazanın @earn-victory-points-for-shipped --> @end
+  Turu sonlandır @end
+    Her oyuncu bir rol seçti mi? @next
+      [Evet] Valiyi geç @pass-the-governor --> @governor
+      [HAYIR] Bir sonraki oyuncu bir rol seçer @the-next-player-chooses-a-role --> @role
+  Yeni vali @governor
+    Belediye binası boş mu yoksa zafer puanları mı doldu? @over
+      [HAYIR] --> @role
+      [Evet] Bina ve bonus puanları ekleyin @add-building-and-bonus-points --> @score
+  En yüksek puanlı galibiyet @score
+    [Yeni oyun] --> @role

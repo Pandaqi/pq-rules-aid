@@ -1,0 +1,29 @@
+---
+title: 7 Wonders Duel
+start: choose
+theme: pandaqi
+direction: down
+slug: 7-wonders-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: thẻ bài, đối đầu, chiến thuật
+source: "https://boardgamegeek.com/boardgame/173346/7-wonders-duel"
+cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm8FX7KX0xxieQowGXpPfJlh4=/fit-in/492x600/filters:strip_icc()/pic2576399.jpg"
+---
+
+Chọn thẻ có sẵn @choose
+  [xây dựng] Trả chi phí của nó và thêm nó vào thành phố của bạn @pay-its-cost-and-add-it-to-your --> @resolve
+  [Loại bỏ] Lấy 2 xu cộng thêm 1 cho mỗi thẻ vàng @take-2-coins-plus-1-per-yellow-c --> @end
+  [Thắc mắc] Hãy giấu nó dưới sự ngạc nhiên và trả giá @tuck-it-under-a-wonder-and-pay-t --> @resolve
+  Giải quyết hiệu ứng @resolve
+    Quân đội tới thủ đô? @military
+      [Đúng] Bạn thắng ngay lập tức @you-win-at-once --> @stop
+      [KHÔNG] Sáu biểu tượng khoa học khác nhau? @science
+        [Đúng] Bạn thắng ngay lập tức @you-win-at-once-2 --> @stop
+        [KHÔNG] Vượt qua lượt @pass-the-turn --> @end
+  Kết thúc lượt của bạn @end
+    Tiết lộ lá bài tiếp theo và để người chơi khác chọn @turn
+      [Người chơi tiếp theo] --> @choose
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @choose

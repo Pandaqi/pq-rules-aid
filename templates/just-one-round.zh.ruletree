@@ -1,0 +1,33 @@
+---
+title: Just One
+start: word
+theme: pandaqi
+direction: down
+slug: just-one-round
+players: 3-7
+time: 20
+complexity: light
+tags: 派对, 文字
+source: "https://boardgamegeek.com/boardgame/254640/just-one"
+cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_YnnbMx98OBEUCz7tq4aKts3-rg=/fit-in/492x600/filters:strip_icc()/pic8669313.png"
+---
+
+猜测者闭上眼睛 @word
+  向其他人展示一个神秘的单词 @show
+    每个人都写一个线索词 @write
+      大声比较线索 @compare
+        两条线索相同？ @same {kind: decision}
+          [是的] 将它们都取消 @cancel-them-both --> @guess
+          [不] 保留线索 @keep-the-clue --> @guess
+  猜谜者睁开眼睛 @guess
+    猜一次神秘词 @answer
+      正确的？ @correct {kind: decision}
+        [是的] 得一分 @score-one-point --> @end
+        [不] 本轮没有意义 @no-point-this-round --> @end
+  结束回合 @end
+    顺时针通过猜测者 @rotate
+      打了十三轮？ @over {kind: decision}
+        [是的] 最后的分数就是你的分数 @the-final-score-is-your-points --> @win
+        [不] "[生词]" @new-word --> @word
+  最终成绩 @win
+    [新游戏] --> @word

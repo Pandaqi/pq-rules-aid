@@ -1,0 +1,31 @@
+---
+title: Istanbul
+start: move
+theme: pandaqi
+direction: down
+slug: istanbul-turn
+players: 2-5
+time: 60
+complexity: medium
+tags: bàn cờ, giao thương, đặt người làm
+source: "https://boardgamegeek.com/boardgame/148949/istanbul"
+cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4DuykimLwk9ih0vhZchHmZRVw=/fit-in/492x600/filters:strip_icc()/pic1885326.jpg"
+---
+
+Di chuyển thương gia của bạn một hoặc hai ô @move
+  Giải quyết hành động xếp ô mà bạn thực hiện @action
+    [Chợ] Mua hoặc bán hàng hóa @buy-or-sell-goods --> @goods
+    [Nhà thờ Hồi giáo hoặc đài phun nước] Nhận tiền thưởng @gain-a-bonus --> @bonus
+    [Bưu điện hoặc wainwright] Sử dụng hành động đặc biệt @use-the-special-action --> @bonus
+  Mua hoặc bán hàng hóa @goods
+    Điền vào giỏ hàng của bạn và trả giá @trade
+      Lưu ý giá thị trường thay đổi @note-that-the-market-price-chang --> @end
+  Sử dụng hành động đặc biệt @bonus
+    Lấy tiền xu, thẻ hoặc chuyển động của nó @effect
+      Kết thúc lượt của bạn @end-your-turn --> @end
+  Kết thúc lượt của bạn @end
+    Năm viên hồng ngọc? @rubies
+      [Đúng] Bạn thắng @you-win --> @stop
+      [KHÔNG] Người bán tiếp theo di chuyển @the-next-merchant-moves --> @move
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @move

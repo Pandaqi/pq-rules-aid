@@ -1,0 +1,29 @@
+---
+title: Spyfall
+start: question
+theme: pandaqi
+direction: down
+slug: spyfall-round
+players: 3-8
+time: 20
+complexity: light
+tags: 派对, 推理, 虚张声势
+source: "https://boardgamegeek.com/boardgame/166384/spyfall"
+cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnXRv8NnxohDUCpKAT26avDMCg=/fit-in/492x600/filters:strip_icc()/pic2453926.jpg"
+---
+
+向一名玩家询问有关该地点的问题 @question
+  他们的回答就好像他们知道一样 @answer
+    请勿命名地点 @rule
+      下一位玩家提问 @the-next-player-asks-a-question --> @question
+  任何人都可以随时发起投票 @vote
+    桌子指向一名玩家 @point
+      那个玩家是间谍吗？ @caught {kind: decision}
+        [是的] 间谍对地点进行了猜测 @the-spy-gets-one-guess-at-the-lo --> @guess
+        [不] 间谍获胜 @the-spy-wins --> @stop
+  间谍猜测位置 @guess
+    正确的？ @correct {kind: decision}
+      [是的] 间谍获胜 @the-spy-wins-2 --> @stop
+      [不] 其他人赢了 @the-others-win --> @stop
+  回合结束 @stop
+    [新一轮] --> @question

@@ -1,0 +1,25 @@
+---
+title: Wingspan
+start: turn
+theme: pandaqi
+direction: right
+slug: wingspan-turn
+players: 1-5
+time: 40-70
+complexity: medium
+tags: kuşlar, motor, zar
+source: "https://stonemaiergames.com/games/wingspan/"
+cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veohwKEtFpERbDq7xGMggHqLKX8=/fit-in/492x600/filters:strip_icc()/pic4458123.jpg"
+---
+
+Bu dönüşte ne yapmak istiyorsunuz? @turn
+  Bir kuş oyna @played {note: Bedelini ödeyin ve bir yaşam alanına yerleştirin.}
+    Kahverengi gücünü çöz @resolve-its-brown-power --> @end
+  Yiyecek kazan @food {note: Kuş besleyiciden bir zar alın.}
+    O habitat sırasındaki kahverengi güçleri çözün @resolve-the-brown-powers-in-that --> @end
+  Yumurta bırak @eggs {note: Yumurtaları bir habitat sırasından alın.}
+    Bu satırdaki kahverengi güçleri çözümleyin @resolve-the-brown-powers-in-th-2 --> @end
+  Kart çek @draw {note: Üç açık karttan birini veya desteden ikisini alın.}
+    Bu satırdaki kahverengi güçleri çözümleyin @resolve-the-brown-powers-in-th-3 --> @end
+Sıranı sonlandır @end
+  [Sonraki oyuncu] --> @turn

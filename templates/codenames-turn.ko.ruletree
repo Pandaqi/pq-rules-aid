@@ -1,0 +1,31 @@
+---
+title: Codenames
+start: clue
+theme: pandaqi
+direction: down
+slug: codenames-turn
+players: 4-8
+time: 20
+complexity: light
+tags: 파티, 단어
+source: "https://boardgamegeek.com/boardgame/178900/codenames"
+cover: "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__itemrep@2x/img/aunQPNKfQbrb3ok4ayEhC4osqkc=/fit-in/492x600/filters:strip_icc()/pic8907965.jpg"
+---
+
+스파이마스터가 힌트를 줍니다 @clue
+  한 단어와 하나의 숫자를 말하세요 @say
+    팀은 그 숫자에 1을 더한 숫자까지 추측할 수 있습니다. @guess
+      어떤 단어? @word
+        [우리 대리인] 덮고 다시 추측하거나 멈추세요 @cover-it-and-guess-again-or-stop --> @again
+        [방관자] 턴을 종료한다 @end-the-turn --> @end
+        [그들의 대리인] 턴을 종료하면 더 가까워집니다. @end-the-turn-they-are-closer --> @end
+        [암살자] 다른 팀이 승리한다 @the-other-team-wins --> @stop
+  다시 추측해볼까요? @again
+    [예] --> @word
+    [아니요] 턴을 종료한다 @end-the-turn-2 --> @end
+  턴을 종료한다 @end
+    모든 상담원이 대상인가요? @win
+      [예] 우리가 이겼다 @we-win --> @stop
+      [아니요] 다른 스파이마스터가 단서를 제공합니다. @the-other-spymaster-gives-a-clue --> @clue
+  게임 종료 @stop
+    [새로운 게임] --> @clue

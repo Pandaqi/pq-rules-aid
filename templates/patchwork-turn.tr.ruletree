@@ -1,0 +1,30 @@
+---
+title: Patchwork
+start: choose
+theme: pandaqi
+direction: down
+slug: patchwork-turn
+players: 2
+time: 30
+complexity: light
+tags: bulmaca, parça
+source: "https://boardgamegeek.com/boardgame/163412/patchwork"
+cover: "https://cf.geekdo-images.com/xNSaIHCKr_cc7Q2rQSSJPQ__itemrep@2x/img/3pWrlOfr-HmtB1Fq7QHMCXTfpUY=/fit-in/492x600/filters:strip_icc()/pic9273518.jpg"
+---
+
+Bir yama veya geçiş seçin @choose
+  [Bir yama al] Düğmelerini ödeyin ve tahtanıza yerleştirin @pay-its-buttons-and-place-it-on --> @fit
+  [Geçmek] İlerideki boşluklara eşit düğmeleri alın @take-buttons-equal-to-the-spaces --> @advance
+  Yerleşimi kontrol edin @fit
+    Başka bir yamanın üstüne binmemelidir @fitrule
+      Bir düğmeyi mi kapatıyorsunuz? Bu kadar düğmeyi al @covering-a-button-take-that-many --> @advance
+  Zaman yolunu ilerlet @advance
+    Bir düğme gelir alanı mı aktarıyorsunuz? @income
+      [HAYIR] --> @end
+      [Evet] Kapalı düğmelerinize eşit düğmeleri alın @take-buttons-equal-to-your-cover --> @end
+  Sıranı sonlandır @end
+    Her iki oyuncu da arka arkaya mı geçti? @over
+      [Evet] Puan düğmeleri eksi boş alanlar @score-buttons-minus-empty-spaces --> @score
+      [HAYIR] Diğer oyuncu seçer @the-other-player-chooses --> @choose
+  En yüksek puanlı galibiyet @score
+    [Yeni oyun] --> @choose

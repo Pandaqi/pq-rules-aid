@@ -1,0 +1,34 @@
+---
+title: Farkle
+start: roll
+theme: pandaqi
+direction: down
+slug: farkle-turn
+players: 2-6
+time: 30
+complexity: light
+tags: ダイス, パーティー, 運試し
+source: "https://buddy.pandaqi.com/template/farkle/"
+cover: "https://cf.geekdo-images.com/CKRu4CRpDan3G2tgvEEVrA__itemrep@2x/img/gsbfXZKqJD1fa7uAbDsCAqgtRNE=/fit-in/492x600/filters:strip_icc()/pic3624966.jpg"
+---
+
+サイコロを転がす @roll
+  少なくとも 1 つの得点ダイスを脇に置きます @set
+    ワン アンド ファイブ スコア、スリー カード スコア @score
+      どのサイコロのスコア? @pick
+        [ひとつ] 100点 @n-100-points --> @bank
+        [5] 50点 @n-50-points --> @bank
+        [スリー・オブ・アカインド] 1の場合は1000、それ以外の場合は額面×100 @n-1000-for-ones-face-value-x100 --> @bank
+        [ストレート] 1500ポイント @n-1500-points --> @bank
+    もう一度バンクするかロールするか? @bank
+      [ロール] 残りのサイコロを振る @reroll
+        得点ダイスはありませんか？ @bust {kind: decision}
+          [いいえ] --> @set
+          [はい] このターンのポイントを失います @you-lose-this-turn-s-points --> @end
+      [銀行] ポイントを守ってください @keep-the-points --> @end
+  ターンを終了する @end
+    10,000に達しましたか？ @win {kind: decision}
+      [はい] あなたが勝ちます @you-win --> @stop
+      [いいえ] 次のプレイヤーがロールします @the-next-player-rolls --> @roll
+  ゲームオーバー @stop
+    [新しいゲーム] --> @roll

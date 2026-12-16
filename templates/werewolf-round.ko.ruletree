@@ -1,0 +1,32 @@
+---
+title: Werewolf
+start: night
+theme: pandaqi
+direction: down
+slug: werewolf-round
+players: 5-10
+time: 30
+complexity: light
+tags: 추리, 파티
+source: "https://en.wikipedia.org/wiki/Mafia_(party_game)"
+cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-mBDtpo1QJglYROHFVIwrkbaE=/fit-in/492x600/filters:strip_icc()/pic2453810.jpg"
+---
+
+밤이 찾아오다 @night
+  밤의 대본을 따르세요 @script
+    늑대인간은 깨어나 희생자를 선택한다 @wolves
+    선견자는 플레이어 한 명을 검사합니다. @seer
+      모두 깨어나 @everyone-wakes --> @day
+  일일 토론 @day
+    약속된 시간에 대화하기 @talk
+      그런 다음 한 명의 플레이어에게 투표하세요. @vote
+        최다 득표자가 나가고, 동점은 주최측에서 결정됩니다. @the-most-votes-is-out-with-ties --> @check
+  마을을 확인해보세요 @check
+    늑대인간은 다 나왔나요? @good
+      [예] 마을이 승리한다 @the-village-wins --> @stop
+    늑대인간은 마을 사람들과 동등하다? @evil
+      [예] 늑대인간이 승리한다 @the-werewolves-win --> @stop
+    아직 승자가 없나요? @next
+      [예] 다시 밤이 찾아온다 @night-falls-again --> @night
+  게임 종료 @stop
+    [새로운 게임] --> @night

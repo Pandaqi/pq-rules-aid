@@ -10,6 +10,7 @@ time: 20
 complexity: light
 tags: bluff, deduction, cards
 source: https://www.zmangames.com/en/games/love-letter/
+cover: "https://cf.geekdo-images.com/T1ltXwapFUtghS9A7_tf4g__itemrep@2x/img/RuIYzxY90UFXkgth8B5Gq-rP1bo=/fit-in/492x600/filters:strip_icc()/pic1401448.jpg"
 ---
 
 # turn: Take your turn

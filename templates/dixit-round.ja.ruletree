@@ -1,0 +1,33 @@
+---
+title: Dixit
+start: teller
+theme: pandaqi
+direction: down
+slug: dixit-round
+players: 3-6
+time: 30
+complexity: light
+tags: カード, パーティー
+source: "https://www.libellud.com/"
+cover: "https://cf.geekdo-images.com/J0PlHArkZDJ57H-brXW2Fw__itemrep@2x/img/KLwExlTzRJJWirlhiyev9WV_pXQ=/fit-in/492x600/filters:strip_icc()/pic6738336.jpg"
+---
+
+語り手はヒントを与える @teller
+  単語、フレーズ、音を発声します @clue
+    他のプレイヤーはすべて、適合するカードを追加します @others
+      すべてのカードをシャッフルして公開します @reveal
+        他の人は全員がストーリーテラーのカードに投票します @vote --> @score
+  投票を採点する @score
+    ストーリーテラーのカードは一部の人に見つかりましたが、全員ではありませんか? @normal
+      [はい] ストーリーテラーと正しい投票者のスコアは 3 @storyteller-and-correct-voters-s --> @bonus
+      [いいえ] 他の全員が 2 点を獲得し、語り手は 0 点を獲得します @everyone-else-scores-2-and-the-s --> @bonus
+    選手のカードが票を獲得しますか？ @bonus {kind: decision}
+      [いいえ] --> @next
+      [はい] そのプレイヤーは投票ごとに 1 点を獲得します @that-player-scores-1-per-vote --> @next
+  次のラウンドを開始する @next
+    新しいストーリーテラー、6 枚のカードを配る @deal
+      デッキが空ですか？ @empty {kind: decision}
+        [いいえ] --> @teller
+        [はい] 最も高いスコアが勝ち @highest-score-wins --> @end
+  ゲームオーバー @end
+    [新しいゲーム] --> @teller

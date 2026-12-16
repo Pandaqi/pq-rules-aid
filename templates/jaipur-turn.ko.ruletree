@@ -1,0 +1,35 @@
+---
+title: Jaipur
+start: action
+theme: pandaqi
+direction: down
+slug: jaipur-turn
+players: 2
+time: 30
+complexity: light
+tags: 카드, 거래
+source: "https://boardgamegeek.com/boardgame/54043/jaipur"
+cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegca8Y6LO7RuZFDYzRx89KjE6o=/fit-in/492x600/filters:strip_icc()/pic5100947.jpg"
+---
+
+한 가지 조치를 취하세요. @action
+  [가져가다] 마켓이나 덱에서 카드 한 장을 가져옵니다. @take-one-card-from-the-market-or --> @market
+  [팔다] 하나의 상품에 대해 하나 이상의 카드를 판매합니다. @sell-one-or-more-cards-of-one-go --> @sell
+  [교환] 시장과 카드 교환 @swap-cards-with-the-market --> @market
+  카드를 받아 @market
+    손에 추가하세요 @hand
+      시장은 데크에서 다시 채워집니다. @the-market-refills-from-the-deck --> @end
+  상품 판매 @sell
+    판매 가치는 이전에 판매된 수량에 따라 달라집니다. @value
+      카드가 3개 이상인가요? @bonuscards
+        [아니요] --> @coins
+        [예] 보너스 토큰을 받으세요 @take-a-bonus-token --> @coins
+    다이아몬드, 금, 은을 판매하려면 두 장의 카드가 필요합니다. @minimum
+  총액에 동전을 추가하세요 @coins
+    차례를 종료하세요 @end-your-turn --> @end
+  차례를 종료하세요 @end
+    세 가지 상품 유형이 비어 있습니까, 아니면 데크가 비어 있습니까? @over
+      [예] 낙타와 보너스 토큰을 세어보세요 @count-the-camels-and-bonus-token --> @score
+      [아니요] 다른 플레이어가 행동을 취합니다. @the-other-player-takes-an-action --> @action
+  최고 점수 승리 @score
+    [새로운 라운드] --> @action

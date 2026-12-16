@@ -1,7 +1,8 @@
 import type { NodeId } from "../../model/types";
 import { nodeById } from "../../model/doc";
 import { h } from "../dom";
-import type { ToolbarAction } from "../toolbar";
+import { plainText } from "../text";
+import type { ToolbarAction } from "../ui/toolbar";
 import {
   closePanels,
   getRule as ruleFor,
@@ -15,7 +16,7 @@ import { setSettings } from "./settings/update";
 import { afterResize, renderState, setView } from "./present";
 import { fit, zoomBy } from "./viewport";
 import { openDetail } from "./selection";
-import { play, stop } from "./walk";
+import { play, speakWalk, stop } from "./walk";
 import { print } from "./export";
 
 export function setMode(core: DiagramCore, mode: "read" | "walk" | "edit"): void {
@@ -40,6 +41,7 @@ export function setMode(core: DiagramCore, mode: "read" | "walk" | "edit"): void
     core.toolbar?.setPlaying(false);
   }
   core.state.mode = mode;
+  core.voice.stop();
   core.detailPinned = false;
   core.detail.close();
   core.stage.classList.remove("has-detail");
@@ -159,6 +161,20 @@ export function onToolbarAction(core: DiagramCore, action: ToolbarAction): void 
     case "settings":
       setSettingsOpen(core, !core.state.settingsOpen);
       break;
+    case "voice": {
+      const enabled = !core.settings.voice;
+      setSettings(core, { voice: enabled });
+      if (enabled) {
+        if (core.state.mode === "walk") speakWalk(core);
+        else {
+          const node = core.state.selected
+            ? nodeById(core.doc, core.state.selected)
+            : undefined;
+          if (node) core.voice.speak(plainText(node.text) || node.id);
+        }
+      }
+      break;
+    }
     case "play":
       if (core.state.mode === "walk") stop(core);
       else play(core);

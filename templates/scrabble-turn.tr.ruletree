@@ -1,0 +1,34 @@
+---
+title: Scrabble
+start: play
+theme: pandaqi
+direction: down
+slug: scrabble-turn
+players: 2-4
+time: 60
+complexity: medium
+tags: kelimeler, aile
+source: "https://en.wikipedia.org/wiki/Scrabble"
+cover: "https://cf.geekdo-images.com/mVmmntn2oQd0PfFrWBvwIQ__itemrep@2x/img/vcGsi6l6XMyjIGctlmK9TVd6pQQ=/fit-in/492x600/filters:strip_icc()/pic404651.jpg"
+---
+
+Rafınızdan bir kelime çalın @play
+  Tahtadaki bir kelimeye bağlanmalıdır @connect
+    Başka bir oyuncu buna meydan okuyor mu? @challenge
+      [Evet] Sözlüğü kontrol edin @check-the-dictionary --> @check
+      [HAYIR] Kelimeyi puanla @score-the-word --> @score
+  Sözlüğü kontrol edin @check
+    Geçerli mi? @valid
+      [Evet] Rakip bir sırayı kaybeder @the-challenger-loses-a-turn --> @score
+      [HAYIR] Bir dönüşü kaybedersiniz ve taşları geri alırsınız @you-lose-a-turn-and-take-back-th --> @end
+  Kelimeyi puanla @score
+    Harf değerlerini ve premium kareleri ekleyin @points
+      Yedi parçanın tümü kullanılsın mı? 50 ekle @use-all-seven-tiles-add-50 --> @end
+  Sıranı sonlandır @end
+    Yedi kareye geri dönün @draw
+      Çanta boş ve bir oyuncu her taşı mı kullandı? @bag
+        [Evet] Oyun biter @the-game-ends --> @final
+        [HAYIR] Bir sonraki oyuncu oynuyor @the-next-player-plays --> @play
+  Nihai puanlar @final
+    Elinizde kalan taşları çıkarın @win
+      En yüksek puanlı galibiyet @highest-score-wins --> @win

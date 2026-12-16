@@ -1,0 +1,37 @@
+---
+title: Monopoly
+start: roll
+theme: pandaqi
+direction: down
+slug: monopoly-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: ボード, ダイス, 家族
+source: "https://www.hasbro.com/en-us/product/monopoly"
+cover: "https://cf.geekdo-images.com/9nGoBZ0MRbi6rdH47sj2Qg__itemrep@2x/img/Zz16xaNMWZagI4qS2JrJmCTVsow=/fit-in/492x600/filters:strip_icc()/pic5786795.jpg"
+---
+
+サイコロを転がす @roll
+  同じ数のスペースを移動します @move
+    どのスペースですか？ @space {kind: decision}
+      [財産] 買うかオークションに出すか @buy-it-or-leave-it-for-auction --> @end
+      [家賃] 所有者に支払います @pay-the-owner --> @pay
+      [税] 銀行に支払う @pay-the-bank --> @pay
+      [カード] 抽選会または共同募金 @draw-chance-or-community-chest --> @card
+      [刑務所に行く] そこに移動してターンを終了する @move-there-and-end-the-turn --> @end
+  カードを解決する @card
+    カードのテキストに従ってください @follow
+      ターンを終了する @end-the-turn --> @end
+  借りているものを支払います @pay
+    支払ってもらえますか？ @afford {kind: decision}
+      [はい] --> @end
+      [いいえ] --> @bankrupt
+  ターンを終了する @end
+    ダブルス？ @doubles {note: ダブルを3回連続ですると刑務所に送られます。; kind: decision}
+      [はい] 転がってまた移動する @roll-and-move-again --> @roll
+      [いいえ] 次のプレイヤーがロールします @the-next-player-rolls --> @roll
+  破産する @bankrupt
+    あなたは外出中です。あなたの財産は銀行または債権者に渡されます @you-are-out-your-property-goes-t --> @stop
+  最後に立っているプレイヤー @stop
+    [新しいゲーム] --> @roll

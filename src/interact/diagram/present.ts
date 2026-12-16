@@ -37,6 +37,7 @@ export function applyDoc(core: DiagramCore, withEvent: boolean, mode: Mode = "re
   core.state.userZoomed = false;
   core.state.zoom = 1;
   core.state.pan = { x: 0, y: 0 };
+  core.voice.stop();
   core.detail.close();
   core.walkBar.hide();
   core.toolbar?.setPlaying(false);

@@ -1,0 +1,26 @@
+---
+title: Cascadia
+start: pair
+theme: pandaqi
+direction: down
+slug: cascadia-turn
+players: 1-4
+time: 45
+complexity: medium
+tags: papan, teka-teki, strategi
+source: "https://www.alderac.com/cascadia/"
+cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk2bo_VuQ6kgX2bH9gFI9j0AM=/fit-in/492x600/filters:strip_icc()/pic5100691.jpg"
+---
+
+Ambil ubin habitat dan token satwa liar @pair
+  Tempatkan ubin habitat @tile {note: Itu harus menyentuh ubin lain. Medannya tidak harus cocok.}
+    Tempatkan token satwa liar @wildlife
+      Habitat sah hewan itu? @legal
+        [Ya] Tambahkan ke ubin @add-it-to-the-tile --> @end
+        [TIDAK] Buang tokennya, atau belanjakan token alamnya @discard-the-token-or-spend-a-nat --> @end
+  Akhiri giliran Anda @end
+    Tas kosong? @empty
+      [Ya] Skor habitat, satwa liar, dan bonus @score-habitats-wildlife-and-bonu --> @score
+      [TIDAK] Pemain berikutnya memilih @the-next-player-chooses --> @pair
+  Skor tertinggi menang @score
+    [Permainan baru] --> @pair

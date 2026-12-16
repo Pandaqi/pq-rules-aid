@@ -1,0 +1,38 @@
+---
+title: Cribbage
+start: deal
+theme: pandaqi
+direction: down
+slug: cribbage-round
+players: 2
+time: 30
+complexity: medium
+tags: karty, rodzinna
+source: "https://buddy.pandaqi.com/template/cribbage/"
+cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eeteiM-fWtYmrNbEUnegCq1k8qs=/fit-in/492x600/filters:strip_icc()/pic121093.jpg"
+---
+
+Rozdaj po sześć kart każdemu @deal
+  Każdy gracz odrzuca dwa do łóżeczka @crib
+    Wytnij talię na kartę startową @cut
+      Jego szpilki? @heels
+        [Inny] --> @play
+        [Podnośnik] Krupier zdobywa 2 @the-dealer-scores-2 --> @play
+  Zagraj w rundę ustalania @play
+    Połóż kartę, która utrzymuje liczbę na poziomie 31 lub mniej @card
+      Zdobądź dowolne punkty @count
+        [15] Wynik 2 @score-2
+        [31] Zdobądź 2 punkty i zresetuj @score-2-and-reset
+        [Para] Ocena 2 dla pary, 6 dla trzech @score-2-for-a-pair-6-for-three
+        [Uruchomić] Oceń bieg od razu @score-the-run-at-once
+      Obaj gracze nie mają kart? @out
+        [Tak] --> @hands
+        [NIE] Następny gracz wykłada kartę @the-next-player-lays-a-card --> @card
+  Policz ręce @hands
+    Rozdanie niebędące rozdającym, następnie rozdanie rozdającego, a następnie łóżeczko @score
+      Piętnastki, pary, runy i wynik do koloru @points
+        Jest ktoś w 121? @win
+          [Tak] --> @end
+          [NIE] Rozpoczyna się następna transakcja @the-next-deal-starts --> @deal
+  Koniec gry @end
+    [Nowa gra] --> @deal

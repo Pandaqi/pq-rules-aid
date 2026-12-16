@@ -1,0 +1,35 @@
+---
+title: Quacks of Quedlinburg
+start: draw
+theme: pandaqi
+direction: down
+slug: quacks-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: バッグビルディング, 運試し
+source: "https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg"
+cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pCgJKI_O0UOz1_lM49Z7N_rxw=/fit-in/492x600/filters:strip_icc()/pic8780293.png"
+---
+
+バッグから材料を1つ取り出す @draw
+  大釜にその価値を加えましょう @cauldron
+    合計値が 7 を超えていますか? @boom
+      [はい] ポットが爆発します。絵を描くのをやめる @your-pot-explodes-stop-drawing --> @buy
+      [いいえ] 材料を保持して再度選択してください @keep-the-ingredient-and-choose-a --> @choice
+  また描きますか？ @choice {kind: decision}
+    [はい] --> @draw
+    [いいえ] 止めて得点する @stop-and-score --> @buy
+  材料を買う @buy
+    新しいタイルにコインを使う @shop
+      次のラウンドのためにバッグに入れておいてください @place-them-in-your-bag-for-the-n --> @end
+  ターンを終了する @end
+    すべてのプレイヤーはビールを醸造しましたか？ @round {kind: decision}
+      [はい] ラウンドを得点して占い師カードを公開します @score-the-round-and-reveal-the-f --> @next
+      [いいえ] 次のプレイヤーが引く @the-next-player-draws --> @draw
+  ラウンドオーバー @next
+    9ラウンド終わった？ @over {kind: decision}
+      [いいえ] --> @draw
+      [はい] 最も高いスコアが勝ち @highest-score-wins --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @draw

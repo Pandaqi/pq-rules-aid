@@ -10,6 +10,7 @@ time: 20
 complexity: light
 tags: drafting, family, cards
 source: https://www.gamewright.com/sushi-go/
+cover: "https://cf.geekdo-images.com/Fn3PSPZVxa3YurlorITQ1Q__itemrep@2x/img/_-D1tAyUWTc7vRaezai6r2ddn4Q=/fit-in/492x600/filters:strip_icc()/pic1900075.jpg"
 ---
 
 # turn: Pick one card

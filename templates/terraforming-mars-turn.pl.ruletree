@@ -1,0 +1,37 @@
+---
+title: Terraforming Mars
+start: actions
+theme: pandaqi
+direction: down
+slug: terraforming-mars-turn
+players: 1-5
+time: 120
+complexity: heavy
+tags: plansza, silnik, strategia
+source: "https://fryxgames.se/product/terraforming-mars/"
+cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5xzO_pYlyq6hadbgf16utc28=/fit-in/492x600/filters:strip_icc()/pic3536616.jpg"
+---
+
+Wykonaj jedną lub dwie akcje @actions
+  [Zagraj w kartę] Zapłać i rozwiąż projekt @pay-and-resolve-a-project --> @card
+  [Użyj niebieskiej karty] Uruchom jego akcję @run-its-action --> @effect
+  [Odbierz kamień milowy lub nagrodę] Wydaj zasoby @spend-resources --> @end
+  [Przechodzić] Jesteś skończony dla tego pokolenia @you-are-done-for-this-generation --> @end
+  Rozwiąż projekt @card
+    Podnieś parametr globalny lub zbuduj na Marsie @raise
+      Temperatura, tlen lub oceany postępują @temperature-oxygen-or-oceans-adv --> @end
+  Użyj niebieskiej karty @effect
+    Rozpatrz jego akcję, a następnie wykonaj ponownie lub spasuj @resolve-its-action-then-act-agai --> @end
+  Zakończ swoje działania @end
+    Każdy gracz zdał? @allpassed
+      [Tak] --> @production
+      [NIE] Następny gracz wykonuje swoją czynność @the-next-player-acts --> @actions
+  Faza produkcji @production
+    Zbieraj energię, rośliny, stal, tytan i ciepło @produce
+      Zamień ciepło i rośliny, jeśli możesz @convert-heat-and-plants-if-you-c --> @over
+  Sprawdź planetę @over
+    Wszystkie trzy parametry maksymalnie? @win
+      [Tak] Dodaj swoją ocenę terraformy i wynik @add-your-terraform-rating-and-sc --> @score
+      [NIE] Rozpoczyna się następna generacja @the-next-generation-starts --> @actions
+  Najwyższy wynik wygrywa @score
+    [Nowa gra] --> @actions

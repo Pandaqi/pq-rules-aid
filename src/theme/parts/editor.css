@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
   border-color: var(--pq-tree-accent);
-  background: color-mix(in srgb, var(--pq-tree-accent) 8%, transparent);
+  background: var(--pq-tree-accent-soft);
   color: var(--pq-tree-ink);
 }
 
@@ -32,7 +32,7 @@
   color: var(--pq-tree-panel-ink);
   border: 1px solid var(--pq-tree-panel-border);
   border-radius: var(--pq-tree-radius);
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--pq-tree-ink) 16%, transparent);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.16);
   font-size: 0.92em;
 }
 
@@ -42,7 +42,7 @@
 
 /* Above 720px the panel is a left rail: the canvas shrinks, so no node or
    handle hides under the panel, and Display settings keeps the right side. */
-@container (min-width: 721px) {
+@media (min-width: 721px) {
   .pq-stage.has-editor {
     grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
   }
@@ -224,7 +224,7 @@
 .pq-chip.is-active,
 .pq-chip[aria-pressed="true"] {
   border-color: var(--pq-tree-accent);
-  background: color-mix(in srgb, var(--pq-tree-accent) 16%, transparent);
+  background: var(--pq-tree-accent-soft);
   color: var(--pq-tree-accent-strong);
 }
 
@@ -343,7 +343,7 @@
   font-family: var(--pq-tree-font);
   font-weight: var(--pq-tree-font-weight);
   resize: none;
-  box-shadow: 0 4px 18px color-mix(in srgb, var(--pq-tree-ink) 18%, transparent);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.18);
 }
 
 .pq-editor-resize-preview {
@@ -351,7 +351,7 @@
   z-index: 11;
   border: 2px dashed var(--pq-tree-accent);
   border-radius: var(--pq-tree-radius-sm);
-  background: color-mix(in srgb, var(--pq-tree-accent) 10%, transparent);
+  background: var(--pq-tree-accent-soft);
   pointer-events: none;
 }
 
@@ -445,7 +445,7 @@
   stroke-dasharray: 4 3;
 }
 
-@container (max-width: 720px) {
+@media (max-width: 720px) {
   .pq-editor {
     position: fixed;
     inset-inline: 0;

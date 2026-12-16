@@ -1,6 +1,7 @@
 /** Shared HTML shell, icons and escaping for the gallery pages. */
 import { BASE_URL, humanRange } from "../manifest.mjs";
 import { PAGE_LOCALES } from "../../../site/app/locales.generated.ts";
+import { treeBannerSvg } from "../../../site/app/ui/cover-banner.ts";
 
 export const NOTE = "These trees are original summaries, not official rules. Check the official rulebook.";
 
@@ -30,10 +31,24 @@ export const ICONS = {
   arrowRight: '<path d="M5 12h14m0 0-6-6m6 6-6 6"/>',
   shuffle: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
+  feedback: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
 };
 
 export function icon(name, className = "icon") {
   return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name] ?? ""}</svg>`;
+}
+
+/** A small tree drawing used when a game has no cover or the remote image fails. */
+export function treeBanner(className = "tree-banner") {
+  return treeBannerSvg(className);
+}
+
+/** A cover thumbnail with the tree banner as its no-script fallback. */
+export function coverThumb(cover, className = "cover-thumb") {
+  const inner = cover
+    ? `<img src="${escapeHTML(cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cover-fallback>`
+    : treeBanner();
+  return `<span class="${className}" data-cover-wrap>${inner}</span>`;
 }
 
 function languageOptions() {
@@ -79,7 +94,7 @@ export function summaryLine(entry) {
   return `${humanRange(entry.players)} players · ${humanRange(entry.time)} min · ${titleCase(entry.complexity)}`;
 }
 
-export function page({ title, description, path, content, bodyClass = "", head = "" }) {
+export function page({ title, description, path, content, bodyClass = "", head = "", image = "" }) {
   const canonical = canonicalFor(path);
   return `<!doctype html>
 <html lang="en" data-lang="en">
@@ -94,7 +109,7 @@ export function page({ title, description, path, content, bodyClass = "", head =
 <meta property="og:title" content="${escapeHTML(title)}">
 <meta property="og:description" content="${escapeHTML(description)}">
 <meta property="og:url" content="${escapeHTML(canonical)}">
-<meta property="og:image" content="${BASE_URL}/og.svg">
+<meta property="og:image" content="${escapeHTML(image || `${BASE_URL}/og.svg`)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,6 +129,7 @@ ${head}</head>
     <a href="/#syntax">${icon("code")}<span data-i18n="nav.syntax">Syntax</span></a>
     <a href="https://github.com/Pandaqi/pq-rules-aid" rel="noopener">${icon("github")}<span>GitHub</span></a>
     <a href="https://pandaqi.github.io/pq-rules-aid/" rel="noopener">${icon("book")}<span data-i18n="nav.docs">Docs</span></a>
+    <a href="mailto:harmonize@pandaqi.com?subject=Rules%20Aid%20feedback" data-feedback-open>${icon("feedback")}<span data-i18n="nav.feedback">Feedback</span></a>
     <div class="nav-tools">
       <label class="nav-control">
         ${icon("globe")}
@@ -137,11 +153,44 @@ ${content}
     <a href="/" data-i18n="nav.gallery">Gallery</a>
     <a href="https://github.com/Pandaqi/pq-rules-aid" rel="noopener">GitHub</a>
     <a href="${BASE_URL}/sitemap.xml" data-i18n="footer.sitemap">Sitemap</a>
+    <a href="mailto:harmonize@pandaqi.com?subject=Rules%20Aid%20feedback" data-feedback-open data-i18n="nav.feedback">Feedback</a>
     <span>MIT</span>
   </nav>
   <p data-i18n="footer.note">${escapeHTML(NOTE)}</p>
 </footer>
+${feedbackDialog()}
 <script type="module" src="/app.js"></script>
 </body>
 </html>`;
+}
+
+function feedbackDialog() {
+  return `<dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title">
+  <div class="feedback-card">
+    <button class="feedback-close" type="button" data-feedback-close aria-label="Close" data-i18n-aria-label="feedback.close">×</button>
+    <h2 id="feedback-title" data-i18n="feedback.title">Help improve Rules Aid</h2>
+    <p class="feedback-lede" data-i18n="feedback.lede">Found a wrong rule, a bad translation, or a missing game? Tell us. No GitHub account needed.</p>
+    <label class="feedback-field">
+      <span data-i18n="feedback.kind">What is this about?</span>
+      <select id="feedback-kind">
+        <option value="problem" data-i18n="feedback.kind.problem">Wrong or unclear rule</option>
+        <option value="translation" data-i18n="feedback.kind.translation">Mistranslation</option>
+        <option value="game" data-i18n="feedback.kind.game">Game request</option>
+        <option value="other" data-i18n="feedback.kind.other">Something else</option>
+      </select>
+    </label>
+    <label class="feedback-field">
+      <span data-i18n="feedback.message">Your message</span>
+      <textarea id="feedback-message" rows="5" required placeholder="Tell us what is wrong or what game you want. Add details that help us find it." data-i18n-placeholder="feedback.placeholder"></textarea>
+    </label>
+    <p class="feedback-context" data-i18n="feedback.context">This page, the current language and the tree title are added to your message.</p>
+    <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+    <div class="feedback-actions">
+      <button class="button button--primary" id="feedback-send" type="button" data-i18n="feedback.send">Send by email</button>
+      <button class="button" id="feedback-copy" type="button" data-i18n="feedback.copy">Copy message</button>
+      <a class="button" id="feedback-github" href="https://github.com/Pandaqi/pq-rules-aid/issues/new" target="_blank" rel="noopener" data-i18n="feedback.github">Open a GitHub issue</a>
+    </div>
+    <p class="feedback-note" data-i18n="feedback.emailNote">This opens your email app. You can also write to harmonize@pandaqi.com directly.</p>
+  </div>
+</dialog>`;
 }

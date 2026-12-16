@@ -1,0 +1,35 @@
+---
+title: Viticulture
+start: worker
+theme: pandaqi
+direction: down
+slug: viticulture-turn
+players: 1-6
+time: 90
+complexity: medium
+tags: plansza, gospodarstwo, rozstawianie robotników
+source: "https://boardgamegeek.com/boardgame/128621/viticulture"
+cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSYeYjiKWM23dd7AC8IBMOE8zw=/fit-in/492x600/filters:strip_icc()/pic2619743.jpg"
+---
+
+Umieść jednego robotnika na pustym polu @worker
+  [Lato] Sadź winorośl, buduj lub zabierz letniego gościa @plant-vines-build-or-take-a-summ --> @summer
+  [Zima] Zbierz plony, zrób wino lub zrealizuj zamówienie @harvest-make-wine-or-fill-an-ord --> @winter
+  Letnia akcja @summer
+    Zdobądź karty, pieniądze lub zasadź winorośl @effect
+      Wszyscy zdali egzamin latem? @winterStart
+        [NIE] Następny gracz umieszcza robotnika @the-next-player-places-a-worker --> @worker
+        [Tak] Zaczyna się zima @winter-begins --> @winter
+  Akcja zimowa @winter
+    Zbierz plony z pola lub złóż zamówienie na wino @harvest
+      Dodaj punkty zwycięstwa @add-victory-points --> @yearEnd
+  Zakończ rok @yearEnd
+    Wszyscy zdali w zimie? @round
+      [Tak] Zbierz plony, przejdź ścieżkę pobudki i rozpocznij następny rok @harvest-advance-the-wake-up-trac --> @next
+      [NIE] Następny gracz umieszcza robotnika @the-next-player-places-a-worke-2 --> @worker
+  Nowy rok @next
+    Dwadzieścia pięć punktów czy więcej? @over
+      [NIE] --> @worker
+      [Tak] Najwyższy wynik wygrywa @the-highest-score-wins --> @stop
+  Koniec gry @stop
+    [Nowa gra] --> @worker

@@ -1,0 +1,37 @@
+---
+title: Monopoly
+start: roll
+theme: pandaqi
+direction: down
+slug: monopoly-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: 보드, 주사위, 가족
+source: "https://www.hasbro.com/en-us/product/monopoly"
+cover: "https://cf.geekdo-images.com/9nGoBZ0MRbi6rdH47sj2Qg__itemrep@2x/img/Zz16xaNMWZagI4qS2JrJmCTVsow=/fit-in/492x600/filters:strip_icc()/pic5786795.jpg"
+---
+
+주사위를 굴려 @roll
+  그 만큼의 공간을 옮겨라 @move
+    어떤 공간? @space
+      [재산] 구매하거나 경매에 맡겨보세요. @buy-it-or-leave-it-for-auction --> @end
+      [임차료] 주인에게 돈을 지불하세요 @pay-the-owner --> @pay
+      [세] 은행에 지불하세요 @pay-the-bank --> @pay
+      [카드] 추첨 기회 또는 커뮤니티 상자 @draw-chance-or-community-chest --> @card
+      [감옥에 가세요] 그곳으로 이동하여 턴을 종료합니다. @move-there-and-end-the-turn --> @end
+  카드 문제 해결 @card
+    카드 텍스트를 따르세요. @follow
+      턴을 종료한다 @end-the-turn --> @end
+  빚진 만큼 갚으세요 @pay
+    지불할 수 있나요? @afford
+      [예] --> @end
+      [아니요] --> @bankrupt
+  차례를 종료하세요 @end
+    더블스? @doubles {note: 연속으로 세 번의 복식을 하면 감옥에 갇히게 됩니다.}
+      [예] 굴리고 다시 움직여 @roll-and-move-again --> @roll
+      [아니요] 다음 플레이어가 굴립니다. @the-next-player-rolls --> @roll
+  파산하다 @bankrupt
+    당신은 아웃되었습니다. 귀하의 재산이 은행이나 채권자에게 귀속됩니다. @you-are-out-your-property-goes-t --> @stop
+  마지막 플레이어 서 @stop
+    [새로운 게임] --> @roll

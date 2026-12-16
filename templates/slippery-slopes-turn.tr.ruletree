@@ -1,0 +1,33 @@
+---
+title: Slippery Slopes
+start: word
+theme: pandaqi
+direction: down
+slug: slippery-slopes-turn
+players: 2-10
+time: 20
+complexity: light
+tags: tahmin, pandaqi, parti
+source: "https://pandaqi.com/slippery-slopes/"
+cover: "https://pandaqi.com/slippery-slopes/assets/slippery-slopes-header.webp"
+---
+
+Gizli bir kelime çiz @word
+  Bir veya daha fazla kaydırıcıyı değiştirin; asla hepsini değiştirin @sliders
+    Kelimenizin sırasını yan kartla işaretleyin @mark
+      Zamanlayıcıyı başlat @timer --> @show
+  Yalnızca kaydırıcılarla iletişim kurun @show
+    Herkes tahmin edebilir veya soru sorabilir @guess
+      Doğru? @correct
+        [Evet] 5 puan toplayın @score-5-points --> @end
+        [HAYIR] Zamanlayıcı bitene kadar tahmin etmeye devam edin @keep-guessing-until-the-timer-en --> @guess
+  end @end
+    Doğru tahmin mi? @scored
+      [Evet] 5 puan toplayın @score-5-points-2 --> @next
+      [HAYIR] 0 puan topla @score-0-points --> @next
+  Sonraki dönüş @next
+    On tur oynandı mı? @score
+      [Evet] Tablonun noktalarını ekleyin @add-the-table-s-points --> @stop
+      [HAYIR] Bir sonraki oyuncu bir kelime çizer @the-next-player-draws-a-word --> @word
+  Oyun bitti @stop
+    [Yeni oyun] --> @word

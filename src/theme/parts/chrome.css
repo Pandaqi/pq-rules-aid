@@ -124,6 +124,6 @@
   color: var(--pq-tree-warning);
   border: 1px solid var(--pq-tree-warning);
   border-radius: var(--pq-tree-radius-sm);
-  background: color-mix(in srgb, var(--pq-tree-warning) 8%, transparent);
+  background: rgb(138 90 11 / 0.08);
 }
 

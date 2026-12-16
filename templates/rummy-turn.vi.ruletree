@@ -1,0 +1,30 @@
+---
+title: Rummy
+start: draw
+theme: pandaqi
+direction: down
+slug: rummy-turn
+players: 2-6
+time: 40
+complexity: light
+tags: thẻ bài, gia đình
+source: "https://buddy.pandaqi.com/template/rummy/"
+cover: "https://cf.geekdo-images.com/0dNnQyrYWHp5U4yaHUh-1w__itemrep@2x/img/fqt8td1cIYESajNvYYy1dXQRC54=/fit-in/492x600/filters:strip_icc()/pic1287045.jpg"
+---
+
+Rút thẻ @draw
+  [Bộ bài] Rút từ cổ phiếu @draw-from-the-stock --> @meld
+  [Loại bỏ] Lấy phần trên cùng loại bỏ @take-the-top-discard --> @meld
+  Bạn có thể ghép hoặc bỏ thẻ @meld
+    Một bộ là ba hoặc bốn của một cấp bậc @set
+    Một lần chạy từ ba lần trở lên trong một bộ đồ @run
+      Loại bỏ một meld hiện có nếu nó phù hợp @lay-off-on-an-existing-meld-if-i --> @discard
+  Bỏ đi một thẻ @discard
+    Tay trống? @empty
+      [Đúng] Bạn thắng vòng này @you-win-the-round --> @score
+      [KHÔNG] Người chơi tiếp theo rút bài @the-next-player-draws --> @draw
+  Ghi điểm vòng đấu @score
+    Mọi người đều thêm giá trị của gỗ chết của họ @points
+      Người chơi đầu tiên đạt 100 điểm sẽ thua @the-first-player-to-100-points-l --> @over
+  Trò chơi kết thúc @over
+    [Trò chơi mới] --> @draw

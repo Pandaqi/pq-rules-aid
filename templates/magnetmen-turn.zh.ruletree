@@ -1,0 +1,29 @@
+---
+title: Magnetmen
+start: pick
+theme: pandaqi
+direction: down
+slug: magnetmen-turn
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, 纸笔, 解谜
+source: "https://pandaqi.com/magnetmen/"
+cover: "https://pandaqi.com/magnetmen/assets/magnetmen-header.webp"
+---
+
+选择一个未使用的方块 @pick
+  划掉它并画出它的图标 @collect
+    检查您已经持有的图标 @block
+      一份副本会阻挡水平邻居 @one-copy-blocks-horizontal-neigh
+      两个副本会阻止水平和垂直邻居 @two-copies-block-horizontal-and
+      三个或更多阻挡所有八个邻居 @three-or-more-block-all-eight-ne --> @full
+  你的库存满了吗？ @full {kind: decision}
+    [是的] 不再为你轮流 @no-more-turns-for-you --> @end
+    [不] 下一位玩家选择 @the-next-player-picks --> @pick
+  结束你的回合 @end
+    没人能动吗？ @over {kind: decision}
+      [是的] 添加您收集的磁铁人的值 @add-the-values-of-your-collected --> @score
+      [不] 下一位玩家选择 @the-next-player-picks-2 --> @pick
+  最高分获胜 @score
+    [新游戏] --> @pick

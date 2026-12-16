@@ -1,0 +1,36 @@
+---
+title: Gloomhaven
+start: cards
+theme: pandaqi
+direction: down
+slug: gloomhaven-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: キャンペーン, RPG
+source: "https://cephalofair.com/"
+cover: "https://cf.geekdo-images.com/sZYp_3BTDGjh2unaZfZmuA__itemrep@2x/img/_5eoGwvQEYliktaChqOobdOkW2A=/fit-in/492x600/filters:strip_icc()/pic2437871.jpg"
+---
+
+カードを2枚選んでイニシアチブを設定する @cards
+  最も低いイニシアチブが最初に行動します @order
+    1 枚のカードの一番上のアクションをプレイする @top {note: どちらかの順序で、一方のカードの上部ともう一方のカードの下部をプレイします。}
+      移動、攻撃、またはアクションを使用する @act
+        攻撃: モディファイアを描画して比較します @attack
+          ターゲットにダメージを与えるか、ヌルを見逃す @damage-the-target-or-miss-on-a-n --> @bottom
+  他のカードの一番下のアクションをプレイします @bottom
+    または、トップアクションの代替手段を使用します @or-use-the-top-action-s-alternat
+      次にモンスターが行動します @monsters-act-next --> @monsters
+  モンスターは自らの意思で行動する @monsters
+    集中して攻撃する方向に移動する @monster
+      ダメージを受けるかカードを失うと無効化される @take-damage-or-lose-a-card-to-ne --> @end
+  ターンを終了する @end
+    カードを回復するために休憩しますか？ @rest {kind: decision}
+      [いいえ] --> @next
+      [はい] 短い休憩でカードが 1 枚失われ、長い休憩で 2 枚回復します @short-rest-loses-one-card-long-r --> @next
+  ラウンドオーバー @next
+    シナリオの目標は達成されましたか? @goal
+      [はい] シナリオに勝つ @win-the-scenario --> @stop
+      [いいえ] もう一度カードを2枚選びます @choose-two-cards-again --> @cards
+  シナリオ終了 @stop
+    [次のシナリオ] --> @cards

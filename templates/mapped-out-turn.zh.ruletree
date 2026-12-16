@@ -1,0 +1,33 @@
+---
+title: Mapped Out
+start: play
+theme: pandaqi
+direction: down
+slug: mapped-out-turn
+players: 2-5
+time: 30
+complexity: medium
+tags: 版图, pandaqi, 板块
+source: "https://pandaqi.com/mapped-out/"
+cover: "https://pandaqi.com/mapped-out/assets/mapped-out-header.webp"
+---
+
+播放一张地图图块 @play
+  将其放置在共享地图上 @place
+    解决图块的放置动作 @action
+      [揭示] 展示一张移动卡 @reveal-a-movement-card --> @draw
+      [交换] 将一张移动卡与另一张交换 @swap-one-movement-card-with-anot --> @draw
+      [学习] 看几张动作卡 @look-at-several-movement-cards --> @draw
+  绘制一个新图块 @draw
+    八张移动卡全部亮出，还是方块用完？ @over {kind: decision}
+      [是的] 地图阶段结束 @the-map-phase-ends --> @walk
+      [不] 下一位玩家放置一块牌 @the-next-player-places-a-tile --> @play
+  从左到右移动您的运动行 @walk
+    查找您最常访问的鱼类类型 @fish
+      重复访问不算数 @repeat-visits-do-not-count --> @score
+  对该鱼的类型进行评分 @score
+    该类型的每条鱼得一分 @one-point-per-fish-of-that-type
+      --> @winner
+      最高分获胜 @highest-score-wins --> @winner
+  游戏结束 @winner
+    [新游戏] --> @play

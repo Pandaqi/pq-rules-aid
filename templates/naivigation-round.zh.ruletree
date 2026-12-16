@@ -1,0 +1,30 @@
+---
+title: Naivigation
+start: place
+theme: pandaqi
+direction: down
+slug: naivigation-round
+players: 2-10
+time: 60
+complexity: medium
+tags: 合作, pandaqi, 派对
+source: "https://pandaqi.com/naivigation/"
+cover: "https://pandaqi.com/naivigation/assets/naivigation-header.webp"
+---
+
+顺时针转一圈 @place
+  将车辆卡面朝下放在空指令令牌下 @put
+    每个人都填补一个空位 @fill
+      从左到右显示说明 @reveal
+        如图所示移动车辆 @move-the-vehicle-as-shown --> @visit
+  参观所有五个收藏品？ @visit {kind: decision}
+    [是的] 球队获胜 @the-team-wins --> @stop
+    [不] 受到伤害还是造成障碍？ @damage {kind: decision}
+      [不] --> @next
+      [是的] 亮出下一张健康卡；它的障碍依然存在 @reveal-the-next-health-card-its --> @next
+  填补第一个空位的玩家开始下一轮 @next
+    健康甲板空了？ @lost {kind: decision}
+      [不] --> @place
+      [是的] 车辆丢失 @the-vehicle-is-lost --> @stop
+  游戏结束 @stop
+    [新游戏] --> @place

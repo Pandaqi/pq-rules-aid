@@ -1,0 +1,29 @@
+---
+title: Jackbox Night
+start: pick
+theme: pandaqi
+direction: down
+slug: jackbox-night-round
+players: 2-8
+time: 45
+complexity: light
+tags: tiệc, trò chơi điện tử
+source: "https://buddy.pandaqi.com/template/jackbox-night/"
+---
+
+Chọn một trò chơi Jackbox @pick
+  Mở phòng trên màn hình chính @room
+    Mọi người tham gia bằng mã phòng @join
+      Bắt đầu trò chơi khi tất cả người chơi đã vào cuộc @start --> @round
+  Chơi các vòng @round
+    Làm theo lời nhắc trên điện thoại của bạn @prompt
+      Gửi câu trả lời, vẽ hoặc bỏ phiếu trước khi tính giờ @submit
+        Màn hình chính hiển thị kết quả @the-main-screen-shows-the-result --> @score
+  Ghi điểm vòng đấu @score
+    Điểm dành cho câu trả lời hay nhất và phiếu bầu @points
+      Một vòng nữa? @more
+        [Đúng] --> @round
+        [KHÔNG] --> @final
+  Kết quả cuối cùng @final
+    [Trò chơi mới] --> @pick
+    Điểm cao nhất sẽ thắng trong đêm @stop

@@ -1,0 +1,30 @@
+---
+title: Mario Kart Night
+start: pick
+theme: pandaqi
+direction: down
+slug: mario-kart-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: 파티, 비디오 게임
+source: "https://buddy.pandaqi.com/template/mario-kart-night/"
+---
+
+엔진을 선택하고 추적하세요 @pick
+  CC 클래스 및 아이템 설정 @setup
+    모두가 캐릭터와 카트를 선택합니다 @choose
+      경주를 시작하세요 @start-the-race --> @race
+  경주 @race
+    각 랩을 완료하세요 @lap
+      항목 사용 및 바로가기 사용 @item
+        결승선을 통과하세요 @cross-the-finish-line --> @tally
+  결과 집계 @tally
+    포인트는 상위권자에게 돌아갑니다. @points
+      점수판에 점수를 적으세요 @write-the-points-on-the-scorepad --> @next
+  다음 경주 @next
+    4개의 경주가 끝났나요? @cup
+      [예] 모든 레이스 포인트 추가 @add-all-race-points --> @winner
+      [아니요] 다음 트랙을 선택하세요 @pick-the-next-track --> @pick
+  컵 우승자 @winner
+    [새 컵] --> @pick

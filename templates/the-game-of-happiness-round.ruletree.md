@@ -10,6 +10,7 @@ time: 45
 complexity: light
 tags: co-op, ranking, party
 source: https://pandaqi.com/the-game-of-happiness/
+cover: "https://pandaqi.com/the-game-of-happiness/assets/the-game-of-happiness-header.webp"
 ---
 
 # turn: Take your turn

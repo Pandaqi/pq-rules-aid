@@ -1,0 +1,35 @@
+---
+title: Viticulture
+start: worker
+theme: pandaqi
+direction: down
+slug: viticulture-turn
+players: 1-6
+time: 90
+complexity: medium
+tags: tahta, çiftçilik, işçi yerleştirme
+source: "https://boardgamegeek.com/boardgame/128621/viticulture"
+cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSYeYjiKWM23dd7AC8IBMOE8zw=/fit-in/492x600/filters:strip_icc()/pic2619743.jpg"
+---
+
+Bir çalışanı boş bir alana yerleştirin @worker
+  [Yaz] Asma dikin, inşa edin veya yaz ziyaretçisi alın @plant-vines-build-or-take-a-summ --> @summer
+  [Kış] Hasat yapın, şarap yapın veya siparişi doldurun @harvest-make-wine-or-fill-an-ord --> @winter
+  Yaz eylemi @summer
+    Kartlar, para kazanın veya bir asma dikin @effect
+      Herkes yazın mı geçti? @winterStart
+        [HAYIR] Bir sonraki oyuncu bir işçiyi yerleştirir @the-next-player-places-a-worker --> @worker
+        [Evet] Kış başlıyor @winter-begins --> @winter
+  Kış eylemi @winter
+    Bir tarlayı hasat edin veya bir şarap siparişini doldurun @harvest
+      Zafer puanları ekleyin @add-victory-points --> @yearEnd
+  Yılı sonlandır @yearEnd
+    Herkes kışın mı geçti? @round
+      [Evet] Hasat yapın, uyanma yolunu ilerletin ve gelecek yıla başlayın @harvest-advance-the-wake-up-trac --> @next
+      [HAYIR] Bir sonraki oyuncu bir işçiyi yerleştirir @the-next-player-places-a-worke-2 --> @worker
+  Yılbaşı @next
+    Yirmi beş puan veya daha fazla mı? @over
+      [HAYIR] --> @worker
+      [Evet] En yüksek puanı alan kazanır @the-highest-score-wins --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @worker

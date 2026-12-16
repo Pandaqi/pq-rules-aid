@@ -1,0 +1,36 @@
+---
+title: UNO
+start: turn
+theme: pandaqi
+direction: right
+slug: uno-turn
+players: 2-10
+time: 30
+complexity: light
+tags: gia đình, thẻ bài, ghép cặp
+source: "https://www.mattelgames.com/en-us/cards/uno"
+cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg"
+---
+
+Bạn muốn chơi gì? @turn
+  Ghép thẻ trên cùng @match
+    [con số] Chơi cùng một số @play-the-same-number --> @action
+    [màu sắc] Chơi cùng màu @play-the-same-colour --> @action
+    [hoang dã] Chơi bài hoang dã @play-a-wild-card --> @wild
+    [không có] Thay vào đó hãy vẽ @draw-instead --> @draw
+Chơi bài hoang dã @wild
+  Đặt tên cho một màu @name-a-colour --> @action
+Chơi bài @action
+  Nó có sức mạnh không? @power
+    [Đúng] Áp dụng hiệu ứng @apply-the-effect --> @end
+    [KHÔNG] Người chơi tiếp theo @next-player --> @end
+Rút một thẻ @draw
+  Nó có thể chơi được không? @playable
+    [Đúng] Chơi ngay bây giờ @play-it-now --> @action
+    [KHÔNG] Giữ nó và kết thúc lượt của bạn @keep-it-and-end-your-turn --> @end
+Kết thúc lượt của bạn @end
+  Không còn thẻ? @win
+    [KHÔNG] --> @turn
+    [Đúng] Bạn thắng vòng này @you-win-the-round --> @stop
+Trò chơi kết thúc @stop
+  [Trò chơi mới] --> @turn

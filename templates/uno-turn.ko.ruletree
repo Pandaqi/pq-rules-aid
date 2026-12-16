@@ -1,0 +1,36 @@
+---
+title: UNO
+start: turn
+theme: pandaqi
+direction: right
+slug: uno-turn
+players: 2-10
+time: 30
+complexity: light
+tags: 가족, 카드, 짝 맞추기
+source: "https://www.mattelgames.com/en-us/cards/uno"
+cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg"
+---
+
+무엇을 하고 싶나요? @turn
+  위쪽 카드 맞추기 @match
+    [숫자] 같은 번호를 재생 @play-the-same-number --> @action
+    [색상] 같은 색깔을 재생 @play-the-same-colour --> @action
+    [야생의] 와일드카드 플레이 @play-a-wild-card --> @wild
+    [없음] 대신 그리기 @draw-instead --> @draw
+와일드카드 플레이 @wild
+  색상 이름 지정 @name-a-colour --> @action
+카드를 플레이하세요 @action
+  힘이 있나요? @power
+    [예] 효과 적용 @apply-the-effect --> @end
+    [아니요] 다음 플레이어 @next-player --> @end
+카드 한 장 뽑기 @draw
+  재생할 수 있나요? @playable
+    [예] 지금 플레이해 보세요 @play-it-now --> @action
+    [아니요] 그것을 유지하고 차례를 종료 @keep-it-and-end-your-turn --> @end
+차례를 종료하세요 @end
+  남은 카드가 없나요? @win
+    [아니요] --> @turn
+    [예] 당신이 라운드에서 승리했습니다 @you-win-the-round --> @stop
+게임 종료 @stop
+  [새로운 게임] --> @turn

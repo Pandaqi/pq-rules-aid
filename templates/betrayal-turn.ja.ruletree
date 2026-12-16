@@ -1,0 +1,35 @@
+---
+title: Betrayal
+start: explore
+theme: pandaqi
+direction: down
+slug: betrayal-turn
+players: 3-6
+time: 60
+complexity: medium
+tags: ボード, RPG
+source: "https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill"
+cover: "https://cf.geekdo-images.com/lqmt2Oti_qJS65XqHcB8AA__itemrep@2x/img/oDA3jWhBMIHKr1tEVkmmzTMXwi8=/fit-in/492x600/filters:strip_icc()/pic5146864.png"
+---
+
+あなたのスピードに合わせて移動してください @explore
+  新しい部屋を探索する @room
+    部屋のタイルを描いて配置する @place
+      イベント、アイテム、または予兆の部屋? @symbol
+        [イベントとかアイテムとか] そのカードを引いて解決する @draw-and-resolve-that-card --> @haunt
+        [前兆] 前兆を引いて出没ロールを作る @draw-the-omen-and-make-a-haunt-r --> @haunt
+  ホーントロールを作る @haunt
+    予兆の下にサイコロが 6 つありますか? @trigger
+      [はい] 幽霊が始まります @the-haunt-starts --> @hauntstart
+      [いいえ] 次のプレイヤーが探索します @the-next-player-explores --> @explore
+  幽霊が始まります @hauntstart
+    裏切り者はシナリオを読む @scenario
+      誰もが新しい役割を引き受けます @everyone-takes-their-new-role --> @play
+  シナリオをプレイする @play
+    英雄たちは目的を達成できるでしょうか？ @heroes {kind: decision}
+      [はい] ヒーローが勝つ @heroes-win --> @end
+      [いいえ] 裏切り者は目的を達成するのか？ @traitor {kind: decision}
+        [はい] 裏切り者が勝つ @the-traitor-wins --> @end
+        [いいえ] 遊び続けてください @keep-playing --> @play
+  ゲームオーバー @end
+    [新しいゲーム] --> @explore

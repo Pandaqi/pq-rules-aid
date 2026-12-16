@@ -1,0 +1,32 @@
+---
+title: Fiddlefoo
+start: card
+theme: pandaqi
+direction: down
+slug: fiddlefoo-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: 卡牌, 家庭, pandaqi
+source: "https://pandaqi.com/fiddlefoo/"
+cover: "https://pandaqi.com/fiddlefoo/assets/fiddlefoo-header.webp"
+---
+
+将一张卡添加到地图上 @card
+  它必须连接到另一张卡 @connect
+    与其颜色的卡片共享一行？ @row {kind: decision}
+      [是的] 它不能与该颜色相邻 @it-must-not-sit-next-to-that-col --> @pair
+      [不] 尝试另一张卡或地点 @try-another-card-or-place --> @card
+  新的一对设置了范围和音符差异 @pair
+    每个人都可能给你卡片 @give
+      范围内该颜色的卡片 @a-card-of-that-colour-inside-the
+      或者一张有那个音符差异的卡片 @or-a-card-with-that-note-differe
+        卡牌进入你的手中 @the-cards-go-into-your-hand --> @end
+  结束你的回合 @end
+    你的手空着吗？ @win {kind: decision}
+      [是的] 游戏结束，你赢了 @the-game-ends-and-you-win --> @score
+      [不] 下一位玩家添加一张牌 @the-next-player-adds-a-card --> @card
+  数一下剩下的音符 @score
+    最少的音符赢得几场比赛 @fewest-notes-wins-over-several-g --> @stop
+  游戏结束 @stop
+    [新游戏] --> @card

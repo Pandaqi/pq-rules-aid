@@ -1,0 +1,31 @@
+---
+title: Waterfall
+start: play
+theme: pandaqi
+direction: down
+slug: waterfall-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, coba keberuntungan, ubin
+source: "https://pandaqi.com/waterfall/"
+cover: "https://pandaqi.com/waterfall/assets/waterfall-header.webp"
+---
+
+Mainkan sejumlah kartu tangan @play
+  Jumlahnya sesuai dengan jarak jatuh Anda @sum
+    Untuk setiap ruang, pilih kiri bawah atau kanan bawah @fall
+      Jalankan ubin tempat Anda mendarat @execute-the-tile-you-land-on --> @tile
+  Jalankan ubin @tile
+    [Kosong] Keluar dari air terjun dan reset ke atas @exit-the-waterfall-and-reset-to --> @end
+    [Batu permata] Anda dapat menyimpannya di bank nanti @you-may-bank-it-later --> @score
+    [Sibuk] Anda tidak boleh masuk kecuali kedua pilihan diblokir @you-may-not-enter-unless-both-ch --> @fall
+  Skor dari tangan Anda @score
+    Simpan hingga 2 ubin tangan yang cocok dengan batu permata yang Anda kunjungi @bank
+      Nilai-nilai mereka mendapat skor pada akhirnya @their-values-score-at-the-end --> @end
+  Akhiri giliran Anda @end
+    Dek kosong atau 20 ubin ditempatkan? @over
+      [Ya] Tambahkan nilai ubin yang Anda cetak @add-your-scored-tile-values --> @final
+      [TIDAK] Pemain berikutnya memainkan kartu @the-next-player-plays-cards --> @play
+  Skor tertinggi menang @final
+    [Permainan baru] --> @play

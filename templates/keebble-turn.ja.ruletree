@@ -1,0 +1,32 @@
+---
+title: Keebble
+start: word
+theme: pandaqi
+direction: down
+slug: keebble-turn
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, 紙, 言葉
+source: "https://pandaqi.com/keebble-games/"
+cover: "https://pandaqi.com/keebble-games/assets/keebble-games-header.webp"
+---
+
+手から単語を再生します @word
+  グリッド上のスクラブルの配置に従ってください @place
+    母音スコア 1、子音スコア 3 @score
+      誰も持っていない手紙のスコアは 5 @a-letter-nobody-else-holds-score --> @call
+  2通の手紙に電話する @call
+    両方を手札に加える @hand
+      他のプレイヤーはすべて壁を 1 つ取るか、壁を描きます @every-other-player-takes-one-or --> @others
+  他の人は反応する @others
+    空のエッジに壁を描画します @wall
+      10 個の端のセルに文字が入っていますか? @late
+        [いいえ] --> @end
+        [はい] これからは言葉遊びだけ @only-play-words-from-now-on --> @end
+  ターンを終了する @end
+    手が空っぽですか？ @empty {kind: decision}
+      [はい] ゲームが終了します @the-game-ends --> @winner
+      [いいえ] 次のプレイヤーが単語をプレイします @the-next-player-plays-a-word --> @word
+  最も高いスコアが勝ち @winner
+    [新しいゲーム] --> @word

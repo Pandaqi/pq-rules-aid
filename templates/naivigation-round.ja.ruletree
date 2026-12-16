@@ -1,0 +1,30 @@
+---
+title: Naivigation
+start: place
+theme: pandaqi
+direction: down
+slug: naivigation-round
+players: 2-10
+time: 60
+complexity: medium
+tags: 協力, pandaqi, パーティー
+source: "https://pandaqi.com/naivigation/"
+cover: "https://pandaqi.com/naivigation/assets/naivigation-header.webp"
+---
+
+時計回りに回ってください @place
+  車両カードを裏向きにして空の指示トークンの下に置きます @put
+    全員が 1 つのスロットを埋めます @fill
+      指示を左から右に表示します @reveal
+        図のように車両を移動します @move-the-vehicle-as-shown --> @visit
+  5 つの収集品をすべて訪問しますか? @visit
+    [はい] チームが勝ちます @the-team-wins --> @stop
+    [いいえ] ダメージやハンディキャップを受けますか？ @damage {kind: decision}
+      [いいえ] --> @next
+      [はい] 次の健康カードを公開します。そのハンディキャップは残る @reveal-the-next-health-card-its --> @next
+  最初のスロットを埋めたプレイヤーが次のラウンドを開始します @next
+    ヘルスデッキが空ですか？ @lost {kind: decision}
+      [いいえ] --> @place
+      [はい] 車両が紛失した @the-vehicle-is-lost --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @place

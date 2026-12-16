@@ -1,0 +1,35 @@
+---
+title: Everdell
+start: action
+theme: pandaqi
+direction: down
+slug: everdell-turn
+players: 1-4
+time: 60
+complexity: medium
+tags: bàn cờ, động cơ, chiến thuật
+source: "https://boardgamegeek.com/boardgame/199792/everdell"
+cover: "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__itemrep@2x/img/rCk5yWDLA7IBpIqBw8Sc0OOh7aE=/fit-in/492x600/filters:strip_icc()/pic3918905.png"
+---
+
+Thực hiện một hành động @action
+  [Đặt một công nhân] Gửi sinh vật đến một địa điểm @send-a-critter-to-a-location --> @worker
+  [Chơi bài] Trả chi phí của nó và thêm nó vào thành phố của bạn @pay-its-cost-and-add-it-to-your --> @card
+  [Chuẩn bị cho mùa] Tiến tới mùa giải tiếp theo @advance-to-the-next-season --> @season
+  Đặt một công nhân @worker
+    Nhận tài nguyên hoặc rút thẻ @gain
+      Địa điểm có thể bị chiếm đóng @locations-may-be-occupied --> @end
+  Chơi bài @card
+    Nó có thể kích hoạt quá trình sản xuất hoặc đích đến @trigger
+      Thành phố của bạn có chỗ không? @room
+        [Đúng] Giữ nó @keep-it --> @end
+        [KHÔNG] Chọn hành động khác @choose-another-action --> @action
+  Chuẩn bị cho mùa @season
+    Phục hồi công nhân của bạn và nhận được tiền thưởng @bonus
+      Giữ thành phố và thẻ của bạn @keep-your-city-and-cards --> @end
+  Kết thúc lượt của bạn @end
+    Tất cả người chơi đã chuẩn bị cho mùa đông? @over
+      [Đúng] Ghi điểm thành phố, sự kiện và hành trình của bạn @score-your-city-events-and-journ --> @score
+      [KHÔNG] Người chơi tiếp theo hành động @the-next-player-acts --> @action
+  Điểm cao nhất sẽ thắng @score
+    [Trò chơi mới] --> @action

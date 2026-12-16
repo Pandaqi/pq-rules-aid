@@ -1,0 +1,29 @@
+---
+title: 7 Wonders Duel
+start: choose
+theme: pandaqi
+direction: down
+slug: 7-wonders-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: kartu, duel, strategi
+source: "https://boardgamegeek.com/boardgame/173346/7-wonders-duel"
+cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm8FX7KX0xxieQowGXpPfJlh4=/fit-in/492x600/filters:strip_icc()/pic2576399.jpg"
+---
+
+Pilih kartu tersedia @choose
+  [Bangun] Bayar biaya dan tambahkan ke kota @pay-its-cost-and-add-it-to-your --> @resolve
+  [Buang] Ambil 2 koin dan 1 per kartu kuning @take-2-coins-plus-1-per-yellow-c --> @end
+  [Keajaiban] Selipkan di bawah keajaiban dan bayar biayanya @tuck-it-under-a-wonder-and-pay-t --> @resolve
+  Atasi efeknya @resolve
+    Militer mencapai ibu kota? @military
+      [Ya] Anda menang sekaligus @you-win-at-once --> @stop
+      [TIDAK] Enam simbol sains berbeda? @science
+        [Ya] Anda menang sekaligus @you-win-at-once-2 --> @stop
+        [TIDAK] Lewati giliran @pass-the-turn --> @end
+  Akhiri giliran Anda @end
+    Buka kartu berikutnya, biarkan lawan memilih @turn
+      [Pemain berikutnya] --> @choose
+  Permainan selesai @stop
+    [Permainan baru] --> @choose

@@ -7,7 +7,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--pq-tree-ink) 32%, transparent);
+  background: rgb(0 0 0 / 0.32);
 }
 
 .pq-help[hidden] {
@@ -23,7 +23,7 @@
   color: var(--pq-tree-panel-ink);
   border: 1px solid var(--pq-tree-panel-border);
   border-radius: var(--pq-tree-radius);
-  box-shadow: 0 12px 36px color-mix(in srgb, var(--pq-tree-ink) 24%, transparent);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 0.24);
 }
 
 .pq-help-head {

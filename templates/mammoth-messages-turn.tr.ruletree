@@ -1,0 +1,30 @@
+---
+title: Mammoth Messages
+start: draw
+theme: pandaqi
+direction: down
+slug: mammoth-messages-turn
+players: 2-8
+time: 30
+complexity: light
+tags: iş birlikçi, çizim, pandaqi, parti
+source: "https://pandaqi.com/mammoth-messages/"
+cover: "https://pandaqi.com/mammoth-messages/assets/mammoth-messages-header.webp"
+---
+
+Seçim karosunu çizin @draw
+  Numarayı ve rengi not edin @choice
+    Bunlar senin iki gizli sözün @words
+      Beş adede kadar mağara çizimini ortaya çıkarın @reveal
+        60 saniyelik zamanlayıcıyı başlat @timer
+          Tablo tahmin ediyor @guess
+            Her iki kelimeyi de söyleyin ve dokunun @answer
+              Her ikisi de doğru mu? @correct
+                [Evet] Ortaya çıkardığınız çizimler çıkarılarak 10 puan alın @score-10-minus-the-drawings-you --> @end
+                [HAYIR] Bu tur için 0 puan @score-0-for-this-turn --> @end
+  end @end
+    On tur oynandı mı? @over
+      [Evet] Tablonun noktalarını ekleyin @add-the-table-s-points --> @score
+      [HAYIR] Bir sonraki oyuncu bir taş çizer @the-next-player-draws-a-tile --> @draw
+  Tablo puanı @score
+    [Yeni oyun] --> @draw

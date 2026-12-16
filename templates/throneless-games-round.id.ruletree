@@ -1,0 +1,43 @@
+---
+title: Throneless Games
+start: game
+theme: pandaqi
+direction: down
+slug: throneless-games-round
+players: 4-10
+time: 20-30
+complexity: medium
+tags: kartu, deduksi, pandaqi, pesta
+source: "https://pandaqi.com/throneless-games/"
+cover: "https://pandaqi.com/throneless-games/assets/throneless-games-header.webp"
+---
+
+Pilih permainan @game
+  [kursi raja] Berikan kartu kepada tetangga Anda, lalu pilih @give-a-card-to-your-neighbour-th --> @kingseat
+  [Kursi kecil] Teller memanggil satu Hewan @the-teller-calls-one-animal --> @smallseat
+  [Kursi Ratu] Tahan kursi Ratu saat pemungutan suara berakhir @hold-the-queenseat-when-voting-e --> @queenseat
+  [kursi kaizer] Seeker dengan suara terbanyak menang @the-seeker-with-the-most-votes-w --> @kaizerseat
+  Kingseat: berikan satu kartu @kingseat {note: Pangeran pemenang mencetak skor dengan setiap Loyalitas yang cocok.}
+    Arah bergantian setiap putaran @give
+      Semua orang diam-diam memilih @vote
+        Pangeran dengan suara terbanyak menang @the-prince-with-the-most-votes-w --> @actions
+  Kursi Raja: tindakan @actions
+    Kartu pemenang diberikan kepada Tell @tell
+      Pemain lain menggunakan aksi mereka atau menukar kursi dan kartu tangan @other-players-use-their-action-o --> @end
+  Kursi kecil @smallseat
+    Teller memulai tanpa kartu dan memanggil satu Hewan @call
+      Hitung saja kartu rahasia yang ada di tangan Teller @count
+        Hewan yang paling umum menang @common
+          Kalau yang disebut Hewan, Teller yang menang sendiri @alone
+  Kursi Ratu @queenseat
+    Siapa pun yang duduk di Queenseat ketika tidak ada yang bisa memilih, dialah pemenangnya @seatwin
+      Kemenangan perlu Loyalitas yang tepat juga @the-win-needs-the-right-loyalty --> @end
+  kursi kaizer @kaizerseat
+    Seeker dengan suara terbanyak menang, dan Loyalitas yang cocok juga menang @seekerwin
+      Kemenangan perlu Loyalitas yang tepat juga @the-win-needs-the-right-loyalt-2 --> @end
+  Berbalik @end
+    Tangan kosong? @over
+      [Ya] Periksa kondisi kemenangan untuk permainan itu @check-the-win-condition-for-that --> @stop
+      [TIDAK] Pemain berikutnya memberikan suara atau bertindak @the-next-player-votes-or-acts --> @vote
+  Permainan selesai @stop
+    [Permainan baru] --> @game

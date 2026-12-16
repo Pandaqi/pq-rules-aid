@@ -1,0 +1,38 @@
+---
+title: Avalon
+start: leader
+theme: pandaqi
+direction: down
+slug: avalon-turn
+players: 5-10
+time: 30
+complexity: medium
+tags: 추리, 파티, 투표
+source: "https://www.indieboardsandcards.com/"
+cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho2GMg9S2-oZaC51J90YjPLxM=/fit-in/492x600/filters:strip_icc()/pic1398895.jpg"
+---
+
+리더가 팀을 제안한다 @leader
+  팀에 대해 토론하세요 @discuss
+    투표 승인 또는 거부 @vote
+      [승인됨] 팀이 임무를 수행합니다. @the-team-goes-on-the-mission --> @mission
+      [거부됨] 차기 리더가 제안한다 @the-next-leader-proposes --> @leader
+  임무는 비밀리에 진행된다 @mission
+    실패 카드는 몇 장입니까? @fails
+      [없음] 좋은 임무를 승리 @good-wins-the-mission --> @good
+      [하나] 미션 4에 두 가지가 필요하지 않은 한 악마가 승리합니다. @evil-wins-unless-mission-four-ne --> @evil
+      [2개 이상] 악이 승리한다 @evil-wins --> @evil
+  임무를 세어보세요 @good
+    세 가지 좋은 임무가 있나요? @goodwin
+      [예] 악이 멀린을 암살할 수도 있다 @evil-may-assassinate-merlin --> @assassin
+      [아니요] 차기 리더가 제안한다 @the-next-leader-proposes-2 --> @leader
+  임무를 세어보세요 @evil
+    세 가지 사악한 임무? @evilwin
+      [예] 악은 단번에 승리한다 @evil-wins-at-once --> @end
+      [아니요] 차기 리더가 제안한다 @the-next-leader-proposes-3 --> @leader
+  암살자는 플레이어의 이름을 지정합니다. @assassin
+    멀린이었나? @merlin
+      [예] 악이 승리한다 @evil-wins-2 --> @end
+      [아니요] 좋은 승리 @good-wins --> @end
+  게임 종료 @end
+    [새로운 게임] --> @leader

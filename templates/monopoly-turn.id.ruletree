@@ -1,0 +1,37 @@
+---
+title: Monopoly
+start: roll
+theme: pandaqi
+direction: down
+slug: monopoly-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: papan, dadu, keluarga
+source: "https://www.hasbro.com/en-us/product/monopoly"
+cover: "https://cf.geekdo-images.com/9nGoBZ0MRbi6rdH47sj2Qg__itemrep@2x/img/Zz16xaNMWZagI4qS2JrJmCTVsow=/fit-in/492x600/filters:strip_icc()/pic5786795.jpg"
+---
+
+Gulung dadu @roll
+  Pindahkan ruang sebanyak itu @move
+    Ruang yang mana? @space
+      [Milik] Beli atau tinggalkan untuk dilelang @buy-it-or-leave-it-for-auction --> @end
+      [Menyewa] Bayar pemiliknya @pay-the-owner --> @pay
+      [Pajak] Bayar ke bank @pay-the-bank --> @pay
+      [Kartu] Gambar Peluang atau Peti Komunitas @draw-chance-or-community-chest --> @card
+      [Pergi ke Penjara] Pindah ke sana dan akhiri belokan @move-there-and-end-the-turn --> @end
+  Selesaikan kartunya @card
+    Ikuti teks kartu @follow
+      Akhiri giliran @end-the-turn --> @end
+  Bayar hutang Anda @pay
+    Bisakah kamu membayar? @afford
+      [Ya] --> @end
+      [TIDAK] --> @bankrupt
+  Akhiri giliran Anda @end
+    Ganda? @doubles {note: Tiga ganda berturut-turut mengirimmu ke penjara.}
+      [Ya] Gulung dan gerakkan lagi @roll-and-move-again --> @roll
+      [TIDAK] Pemain berikutnya berguling @the-next-player-rolls --> @roll
+  Bangkrut @bankrupt
+    Anda keluar; properti Anda masuk ke bank atau kreditur @you-are-out-your-property-goes-t --> @stop
+  Pemain terakhir yang bertahan @stop
+    [Permainan baru] --> @roll

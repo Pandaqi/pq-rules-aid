@@ -1,0 +1,29 @@
+---
+title: Wavelength
+start: clue
+theme: pandaqi
+direction: down
+slug: wavelength-round
+players: 3-12
+time: 30
+complexity: light
+tags: gertak, menebak, pesta
+source: "https://www.wavelength.zone/"
+cover: "https://cf.geekdo-images.com/z4fbPdmJg_5yphJEvql4ZA__itemrep@2x/img/SCljMA8gcFjqE3K62EM-8gha20o=/fit-in/492x600/filters:strip_icc()/pic4552862.png"
+---
+
+Paranormal menggambar target dan spektrum @clue
+  Berikan satu petunjuk @say
+    Tim Anda mengarahkan tombol ke target @dial
+      Closer mendapat skor lebih banyak: empat di tengah, dua di tepi @score
+        Tim lain mungkin menebak @the-other-team-may-guess --> @guess
+  Tim lain mungkin menebak ke kiri atau ke kanan @guess
+    Sisi yang benar? @side
+      [Ya] Mereka mencetak satu poin bonus @they-score-one-bonus-point --> @check
+      [TIDAK] Tidak ada bonus @no-bonus --> @check
+  Periksa skornya @check
+    Tim pertama sampai sepuluh? @over
+      [Ya] Mereka menang @they-win --> @stop
+      [TIDAK] Tim lain mengambil giliran @the-other-team-takes-a-turn --> @clue
+  Permainan selesai @stop
+    [Permainan baru] --> @clue

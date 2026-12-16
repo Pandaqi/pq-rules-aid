@@ -1,4 +1,4 @@
-# M2 — Layout
+# M2: Layout
 
 > **Status:** done. The layout tests and the line-separation test pass.
 
@@ -14,91 +14,91 @@ The core ships a layered engine (trees, DAGs, cycles, merges, components) and a 
 (pinned freeform diagrams). A host can pass its own function. There is no plugin registry.
 
 ```ts
-type Measure = (text: string, style: TextStyle) => number;
+type Measure = (text: string, style: TextStyle) => number
 
 interface TextStyle {
-  fontFamily: string;
-  fontSize: number;      // 15 by default, read from --pq-tree-font-size
-  fontWeight: number;    // 500
-  lineHeight: number;    // 1.35
-  padX: number;          // 14
-  padY: number;          // 12
+  fontFamily: string
+  fontSize: number // 15 by default, read from --pq-tree-font-size
+  fontWeight: number // 500
+  lineHeight: number // 1.35
+  padX: number // 14
+  padY: number // 12
 }
 
 interface LayoutOptions {
-  engine?: LayoutEngine | "layered" | "manual";
-  measure: Measure;
-  direction?: "down" | "right" | "up" | "left";
-  edgeStyle?: EdgeStyle;   // default for edges whose style is undefined
-  minNodeWidth?: number;   // 120
-  maxNodeWidth?: number;   // 240
-  rankGap?: number;        // 56
-  siblingGap?: number;     // 28
-  componentGap?: number;   // 80
-  padding?: number;        // 24
-  groupPadding?: number;   // 16, around a visual group box
-  edgeGap?: number;        // 12, ports spread along a side
-  labelGap?: number;       // 10
-  mediaGap?: number;       // 8
-  fontFamily?: string;     // read from --pq-tree-font
-  fontSize?: number;       // 15
-  fontWeight?: number;     // 500
-  lineHeight?: number;     // 1.35
-  padX?: number;           // 14
-  padY?: number;           // 12
+  engine?: LayoutEngine | "layered" | "manual"
+  measure: Measure
+  direction?: "down" | "right" | "up" | "left"
+  edgeStyle?: EdgeStyle // default for edges whose style is undefined
+  minNodeWidth?: number // 120
+  maxNodeWidth?: number // 240
+  rankGap?: number // 56
+  siblingGap?: number // 28
+  componentGap?: number // 80
+  padding?: number // 24
+  groupPadding?: number // 16, around a visual group box
+  edgeGap?: number // 12, ports spread along a side
+  labelGap?: number // 10
+  mediaGap?: number // 8
+  fontFamily?: string // read from --pq-tree-font
+  fontSize?: number // 15
+  fontWeight?: number // 500
+  lineHeight?: number // 1.35
+  padX?: number // 14
+  padY?: number // 12
 }
 
 interface LayoutContext {
-  measure: Measure;
-  options: Required<LayoutOptions>;
+  measure: Measure
+  options: Required<LayoutOptions>
 }
 
 interface LayoutEngine {
-  id: string;
-  layout(doc: GraphDoc, ctx: LayoutContext): LayoutResult;
+  id: string
+  layout(doc: GraphDoc, ctx: LayoutContext): LayoutResult
 }
 
-interface TextRun { text: string; bold: boolean; italic: boolean; }
+interface TextRun { text: string, bold: boolean, italic: boolean, }
 
 interface NodeBox {
-  id: NodeId;
-  x: number; y: number; w: number; h: number;   // top-left
-  lines: TextRun[][];
-  kind: string;
-  shape: Shape;
-  media?: Media;
-  pinned: boolean;
+  id: NodeId
+  x: number, y: number, w: number, h: number // top-left
+  lines: TextRun[][]
+  kind: string
+  shape: Shape
+  media?: Media
+  pinned: boolean
 }
 
 interface EdgeRoute {
-  id: string;
-  from: NodeId; to: NodeId;
-  points: { x: number; y: number }[];  // waypoints; the renderer turns them into a path
-  back: boolean;                       // drawn around the side: rank[to] <= rank[from]
-  label?: { x: number; y: number };
-  icon?: string;
-  style: EdgeStyle;
+  id: string
+  from: NodeId, to: NodeId
+  points: { x: number, y: number }[] // waypoints, the renderer turns them into a path
+  back: boolean // drawn around the side: rank[to] <= rank[from]
+  label?: { x: number, y: number }
+  icon?: string
+  style: EdgeStyle
 }
 
-interface GroupBox {                  // a visual box; it does not affect ranking
-  id: string; x: number; y: number; w: number; h: number; label: string;
+interface GroupBox {                  // a visual box, it does not affect ranking
+  id: string, x: number, y: number, w: number, h: number, label: string
 }
 
 interface LayoutResult {
-  boxes: Map<NodeId, NodeBox>;
-  routes: EdgeRoute[];
-  groups?: GroupBox[];                // visual boxes; a custom engine may omit them
-  bounds: { x: number; y: number; w: number; h: number };
+  boxes: Map<NodeId, NodeBox>
+  routes: EdgeRoute[]
+  groups?: GroupBox[] // visual boxes, a custom engine may omit them
+  bounds: { x: number, y: number, w: number, h: number }
 }
 
-function layout(doc: GraphDoc, options: LayoutOptions): LayoutResult;
+function layout(doc: GraphDoc, options: LayoutOptions): LayoutResult
 ```
 
 The controller builds a `TextStyle` from these fields and the computed font, and passes it to
-`measure`; the layout does not read CSS itself. `style` is not a separate object in the public
+`measure`. the layout does not read CSS itself. `style` is not a separate object in the public
 options.
 
-`edgeStyle` is the default for edges whose `style` is undefined; a per-edge style wins. The layout
+`edgeStyle` is the default for edges whose `style` is undefined. a per-edge style wins. The layout
 copies the resolved style and the edge icon into each `EdgeRoute`.
 
 The layout owns text wrapping and box sizes. The renderer only draws `lines`, media and paths. The
@@ -130,26 +130,27 @@ same values:
 
 Precedence: explicit JS option → computed CSS token on the host → theme default. The controller
 reads the computed values, so a theme or a host page can set them on `.pq-tree` or on one instance.
-The layout never calls `getComputedStyle`; the controller passes numbers. This keeps M2 testable in
+The layout never calls `getComputedStyle`. the controller passes numbers. This keeps M2 testable in
 Node.
 
 Container queries change the tokens on narrow hosts:
 
 ```css
-.pq-tree { --pq-tree-font-size: 15px; --pq-tree-rank-gap: 56px; }
+.pq-tree { --pq-tree-font-size: 15px }
+.pq-tree { --pq-tree-rank-gap: 56px }
 
 @container (max-width: 520px) {
   .pq-tree {
-    --pq-tree-font-size: 14px;
-    --pq-tree-max-node-width: 200px;
-    --pq-tree-rank-gap: 40px;
-    --pq-tree-sibling-gap: 20px;
-    --pq-tree-padding: 16px;
+    --pq-tree-font-size: 14px
+    --pq-tree-max-node-width: 200px
+    --pq-tree-rank-gap: 40px
+    --pq-tree-sibling-gap: 20px
+    --pq-tree-padding: 16px
   }
 }
 ```
 
-The controller re-reads the tokens on `ResizeObserver`; if a metric changed, it re-lays out and fits.
+The controller re-reads the tokens on `ResizeObserver`. if a metric changed, it re-lays out and fits.
 No second "mobile layout" code path. The user can override any token with the settings panel.
 
 ## Pipeline (layered)
@@ -159,8 +160,8 @@ Borrow the layered approach from dagre and ELK. Implement only this subset.
 ### 1. Graph and cycle edges
 
 Build outgoing and incoming maps from `doc.edges`. Run a depth-first search (DFS) from the start,
-then from every unvisited source (a node with no incoming edge; if a component is a pure cycle with
-no source, use its first node). An edge to a node that is still on the DFS stack closes a cycle;
+then from every unvisited source (a node with no incoming edge. if a component is a pure cycle with
+no source, use its first node). An edge to a node that is still on the DFS stack closes a cycle.
 ignore it for ranking. This DFS is for cycle removal only. Do not use its "back edge" label for
 drawing: route by rank after ranking, so a ranking change cannot send an upward edge across the
 boxes.
@@ -171,13 +172,13 @@ Disconnected components are laid out one after another along the rank axis, sepa
 ### 2. Ranks
 
 Longest-path ranking on the remaining DAG with Kahn's algorithm (repeatedly place a node whose
-parents are all placed). Rank 0 for every source (no incoming edge); if the start has a parent, its
+parents are all placed). Rank 0 for every source (no incoming edge). if the start has a parent, its
 rank follows that parent, not an artificial zero. A node takes `max(rank(parent)) + 1`. Place each
 disconnected component after the main graph by adding an offset.
 
-After ranking, classify routes by rank, not by DFS: `rank[to] > rank[from]` is a forward edge;
+After ranking, classify routes by rank, not by DFS: `rank[to] > rank[from]` is a forward edge.
 `rank[to] <= rank[from]` is upward and is drawn around the side. With longest-path ranking this is
-normally the cycle edge; the rule keeps drawing correct if the ranking changes.
+normally the cycle edge. the rule keeps drawing correct if the ranking changes.
 
 ### 3. Dummy nodes
 
@@ -197,15 +198,15 @@ position). Keep ties stable by first appearance, then by ID, so the output is de
 - Across ranks: place boxes left to right with `siblingGap`, centered on the graph.
 - Alignment: two passes (parent median, then child median) to pull children under parents and
   parents over children. Resolve collisions by pushing right, then recenter the rank.
-- A tall wide tree should stay readable. Do not optimize for perfect edge length; optimize for clear
+- A tall wide tree should stay readable. Do not optimize for perfect edge length. optimize for clear
   parent–child lines.
-- Text wrapping uses `maxNodeWidth`; a long word breaks at character boundaries rather than
+- Text wrapping uses `maxNodeWidth`. a long word breaks at character boundaries rather than
   overflowing. A node with media reserves the media box before wrapping the text.
 
 ### 6. Direction
 
 Run the whole algorithm in "down" space. For `right`, transpose the final coordinates and swap
-`w`/`h`. For `up`, mirror the rank axis and transpose; for `left`, transpose and mirror the cross
+`w`/`h`. For `up`, mirror the rank axis and transpose. for `left`, transpose and mirror the cross
 axis. One algorithm, four directions, no duplicated layout code. Ports map through the same
 transform: `top` in down-space becomes `right` in right-space, and so on.
 
@@ -220,9 +221,9 @@ editor, because a pinned node can overlap its neighbors.
 
 The `manual` engine uses only pinned positions. Unpinned nodes go into a simple grid to the right of
 the pinned bounds, so a half-finished freeform diagram still shows everything. Edges route with
-straight or orthogonal waypoints; no ranking, no dummies. `findOverlaps(boxes)` reports intersections
+straight or orthogonal waypoints. no ranking, no dummies. `findOverlaps(boxes)` reports intersections
 and the editor offers "Resolve overlaps" (push the later node along the smallest axis). Automatic
-layout never overlaps; manual layout is the user's choice and is flagged, not silently moved.
+layout never overlaps. manual layout is the user's choice and is flagged, not silently moved.
 
 ### 8. Edge routes
 
@@ -235,7 +236,7 @@ layout never overlaps; manual layout is the user's choice and is flagged, not si
   bounds, and enter the target's right side. Dashed by default. A self-loop is a small loop on the
   right side.
 - Labels: place the label at `labelPos` (default 0.5) along the route, offset by `labelGap`. The
-  renderer draws the background pill. Collision handling: only avoid the source and target boxes;
+  renderer draws the background pill. Collision handling: only avoid the source and target boxes.
   do not build a full label solver.
 - The route's `points` must already avoid node boxes. The renderer may round corners, but it may not
   create a new crossing through a box. For curves, the dummy points keep the Bézier corridor clear.
@@ -245,9 +246,9 @@ layout never overlaps; manual layout is the user's choice and is flagged, not si
 After node positions are final, group nodes by `node.group`. For each group, take the union of its
 member boxes, expand by `groupPadding`, and put the group name in the top padding. Emit a `GroupBox`
 with the group name. Do not move nodes and do not re-rank: this is a visual annotation, not a
-swimlane. Overlapping groups are allowed; draw them in first-node order and let the editor warn.
+swimlane. Overlapping groups are allowed. draw them in first-node order and let the editor warn.
 Groups with one member still draw. The manual engine computes the same boxes from its pinned
-positions; a custom engine may omit `groups`.
+positions. a custom engine may omit `groups`.
 
 ### 10. Bounds
 
@@ -263,9 +264,9 @@ change the graph. Responsiveness comes from three things:
 2. The controller's `fit()` on `ResizeObserver` and on font load.
 3. The layout's no-overlap guarantee and text wrapping at the current max width.
 
-At 320 px the toolbar collapses, the panel becomes a bottom sheet and the tree can be zoomed/panned;
-at 1440 px the same tree fills the space. The graph is not re-ranked for a phone; only its metrics
-change. A very wide tree can be viewed in landscape or printed on A3; the print warning in M3 covers
+At 320 px the toolbar collapses, the panel becomes a bottom sheet and the tree can be zoomed/panned.
+at 1440 px the same tree fills the space. The graph is not re-ranked for a phone. only its metrics
+change. A very wide tree can be viewed in landscape or printed on A3. the print warning in M3 covers
 that.
 
 ## A debug page first
@@ -279,26 +280,26 @@ not, fix the layout here. Polishing it after the renderer is much slower.
 ## Tests
 
 - No two node boxes overlap (allow 1 px for rounding) in automatic layout.
-- Box width is within `minNodeWidth..maxNodeWidth`; height fits `lines.length` plus media.
+- Box width is within `minNodeWidth..maxNodeWidth`. height fits `lines.length` plus media.
 - Every route starts at a source port and ends at a target port (within 1 px).
 - `bounds` contains every box, every route point and every label.
 - Deterministic: two runs on the same input give deep-equal output.
 - All four directions transpose/mirror the `down` result (dimensions swap, topology unchanged).
-- Explicit ports are honored; auto ports choose the expected side.
-- Curve, orthogonal and straight routes share the same waypoints; the renderer's path differs.
-- Manual positions are honored within 1 px; `findOverlaps` reports a deliberate overlap.
+- Explicit ports are honored. auto ports choose the expected side.
+- Curve, orthogonal and straight routes share the same waypoints. the renderer's path differs.
+- Manual positions are honored within 1 px. `findOverlaps` reports a deliberate overlap.
 - A cycle fixture terminates and places every node.
 - A cycle-closing edge that points to an earlier rank is routed around the side (`back: true`),
   not across the boxes.
 - Two disconnected components both get placed and separated by `componentGap`.
-- Every group box contains its member boxes plus `groupPadding`; group boxes do not change node
-  positions or ranks; overlapping groups are allowed; group boxes are in `bounds`.
-- Media reserves space: a node with a 64×64 left image is wider than the same node without it; a top
+- Every group box contains its member boxes plus `groupPadding`. group boxes do not change node
+  positions or ranks. overlapping groups are allowed. group boxes are in `bounds`.
+- Media reserves space: a node with a 64×64 left image is wider than the same node without it. a top
   image increases its height.
-- Changing `maxNodeWidth`, `fontSize`, `rankGap` or `padding` changes the result as expected; the
+- Changing `maxNodeWidth`, `fontSize`, `rankGap` or `padding` changes the result as expected. the
   no-overlap check still holds.
 - A custom `LayoutEngine` returning a fixed result is used verbatim by the controller contract.
-- A 200-node chain and a 200-node wide tree: no overlaps; print the layout time. Target is under
+- A 200-node chain and a 200-node wide tree: no overlaps. print the layout time. Target is under
   30 ms on the dev laptop. Do not fail CI on a slow runner.
 
 ## Steps
@@ -307,26 +308,26 @@ not, fix the layout here. Polishing it after the renderer is much slower.
       media reservation, box size. Test with a fake monospace measure.
 - [ ] Write the DFS back-edge pass and longest-path ranks.
 - [ ] Write dummies and the ordering sweeps. Print a crossing count in the debug page while
-      iterating; remove it before M3.
+      iterating. remove it before M3.
 - [ ] Write coordinates, alignment and collision resolution.
 - [ ] Write ports, waypoints, back routes and self-loops.
 - [ ] Write the four direction transforms and manual positions.
 - [ ] Write `findOverlaps` and the manual engine's grid fallback.
-- [ ] Compute group boxes from the final boxes in both engines; include them in `bounds`.
+- [ ] Compute group boxes from the final boxes in both engines. include them in `bounds`.
 - [ ] Build the debug page. Check all fixtures (including a grouped one) in four directions and
       three edge styles.
-- [ ] Freeze the output format: node boxes have `x, y, w, h, lines, media`; routes have `points`,
+- [ ] Freeze the output format: node boxes have `x, y, w, h, lines, media`. routes have `points`,
       `back`, `label`, `style`. M3 depends on it.
 
 ## Cut line
 
 - No crossing minimization beyond four barycenter sweeps.
 - No label collision solver, no edge bundling.
-- No incremental layout. Recompute on every change; these graphs are small.
+- No incremental layout. Recompute on every change. these graphs are small.
 - No force-directed or radial engine in core. M8 can add a 60-line radial example against the
   `LayoutEngine` interface.
-- No swimlane/cluster ranking. Group boxes are visual only; positions come from the same layout.
-- No arbitrary free rotation; four directions only.
+- No swimlane/cluster ranking. Group boxes are visual only. positions come from the same layout.
+- No arbitrary free rotation. four directions only.
 - No multi-page tiling. Print scales one page.
 
 ## Done when
@@ -337,4 +338,4 @@ not, fix the layout here. Polishing it after the renderer is much slower.
 - Changing the metrics visibly changes the layout and never causes an overlap.
 - A manual freeform fixture keeps its pins and reports deliberate overlaps.
 - A 200-node tree lays out fast enough to feel instant.
-- The layout module imports no DOM API; the measure callback is the only external input.
+- The layout module imports no DOM API. the measure callback is the only external input.

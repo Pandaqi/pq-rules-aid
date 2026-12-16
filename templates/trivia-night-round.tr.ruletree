@@ -1,0 +1,33 @@
+---
+title: Trivia Night
+start: ask
+theme: pandaqi
+direction: down
+slug: trivia-night-round
+players: 2-20
+time: 60
+complexity: light
+tags: parti
+source: "https://buddy.pandaqi.com/template/trivia-night/"
+---
+
+Bir soru sor @ask
+  Ekipler tartışır, ardından konuşur veya cevap verir @buzz
+    Doğru? @correct
+      [Evet] Sorunun puanlarını puanlayın @score-the-question-s-points --> @next
+      [HAYIR] Diğer takımlar çalabilir @the-other-teams-may-steal --> @steal
+  Hırsızlık yapmak @steal
+    Başka bir takım cevap veriyor @answer
+      Doğru? @right
+        [Evet] Yarı puan alıyorlar @they-score-half --> @next
+        [HAYIR] Kimse gol atmıyor @nobody-scores --> @next
+  Sonraki soru @next
+    Bir tur soru bitti mi? @round
+      [HAYIR] --> @ask
+      [Evet] Turu puanlayın ve kategoriyi değiştirin @score-the-round-and-change-the-c --> @score
+  Turu puanla @score
+    Final turu tamamlandı mı? @over
+      [HAYIR] --> @ask
+      [Evet] En yüksek puanlı galibiyet @highest-score-wins --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @ask

@@ -1,0 +1,32 @@
+---
+title: Fiddlefoo
+start: card
+theme: pandaqi
+direction: down
+slug: fiddlefoo-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: kart, aile, pandaqi
+source: "https://pandaqi.com/fiddlefoo/"
+cover: "https://pandaqi.com/fiddlefoo/assets/fiddlefoo-header.webp"
+---
+
+Haritaya bir kart ekleyin @card
+  Başka bir karta bağlanması gerekir @connect
+    Kendi rengindeki bir kartla bir satır paylaşılsın mı? @row
+      [Evet] O rengin yanına oturmamalı @it-must-not-sit-next-to-that-col --> @pair
+      [HAYIR] Başka bir kart veya yer deneyin @try-another-card-or-place --> @card
+  Yeni çift bir aralık ve nota farkı belirliyor @pair
+    Herkes sana kart verebilir @give
+      Aralık içinde o renkteki bir kart @a-card-of-that-colour-inside-the
+      Veya bu nota farkı olan bir kart @or-a-card-with-that-note-differe
+        Kartlar elinize geçiyor @the-cards-go-into-your-hand --> @end
+  Sıranı sonlandır @end
+    Elin boş mu? @win
+      [Evet] Oyun biter ve sen kazanırsın @the-game-ends-and-you-win --> @score
+      [HAYIR] Sonraki oyuncu bir kart ekler @the-next-player-adds-a-card --> @card
+  Kalan müzik notalarını sayın @score
+    Birkaç oyunda en az nota kazanır @fewest-notes-wins-over-several-g --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @card

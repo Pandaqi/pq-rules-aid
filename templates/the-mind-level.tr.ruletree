@@ -1,0 +1,34 @@
+---
+title: The Mind
+start: play
+theme: pandaqi
+direction: down
+slug: the-mind-level
+players: 2-4
+time: 20
+complexity: light
+tags: kart, iş birlikçi
+source: "https://www.pandasaurusgames.com/"
+cover: "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__itemrep@2x/img/MDdwMpfjxTZ8qKniSeChQRtQLEA=/fit-in/492x600/filters:strip_icc()/pic3979766.png"
+---
+
+Bir kart oynayın veya bekleyin @play
+  Kartlarınız hakkında konuşmayabilirsiniz @rule
+    En düşük kart ilk önce oynanmalıdır @order
+      Oynanan kart her elde en düşük kart mı? @lowest
+        [Evet] Masanın üzerinde kalıyor @it-stays-on-the-table --> @next
+        [HAYIR] Bir hayat kaybedildi @a-life-is-lost --> @life
+  Sonraki kart @next
+    Seviye bitti mi? @level
+      [Evet] Bir sonraki seviyeye ilerleyin @advance-to-the-next-level --> @advance
+      [HAYIR] Bir sonraki oyuncu bir kart oynar @the-next-player-plays-a-card --> @play
+  Bir hayat kaybetmek @life
+    Hiç can kalmadı mı? @lost
+      [Evet] Takım kaybeder @the-team-loses --> @stop
+      [HAYIR] Kurtarın ve oynamaya devam edin @recover-and-keep-playing --> @next
+  Sonraki seviye @advance
+    Tüm seviyeler tamamlandı mı? @win
+      [Evet] Takım kazanır @the-team-wins --> @stop
+      [HAYIR] Yeni seviyeyi dağıtın ve oynayın @deal-the-new-level-and-play --> @play
+  Oyun bitti @stop
+    [Yeni oyun] --> @play

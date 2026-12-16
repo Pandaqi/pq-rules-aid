@@ -1,0 +1,37 @@
+---
+title: Hasty Accusations
+start: play
+theme: pandaqi
+direction: down
+slug: hasty-accusations-turn
+players: 2-7
+time: 30
+complexity: medium
+tags: đánh lừa, thẻ bài, suy luận, pandaqi
+source: "https://pandaqi.com/hasty-accusations/"
+cover: "https://pandaqi.com/hasty-accusations/assets/hasty-accusations-header.webp"
+---
+
+Chơi bài theo nghi phạm còn sống @play
+  úp mặt hay úp mặt? @side
+    [đối mặt] Chạy hành động và di chuyển kính lúp về phía trước @run-the-action-and-move-the-loup --> @end
+    [úp mặt] Di chuyển kính lúp trở lại @move-the-loupe-back --> @end
+  Không chơi gì @nothing
+    Bỏ tay của bạn ra và di chuyển kính lúp về phía trước @discard-your-hand-and-move-the-l --> @end
+  Kết thúc lượt của bạn @end
+    Mỗi người chơi đã có một lượt? @every-player-has-had-a-turn
+      [Đúng] Kính lúp bọc lại đống bằng chứng lớn nhất @the-loupe-wrap-reviews-the-large --> @wrap
+      [KHÔNG] Người chơi tiếp theo hành động @the-next-player-acts --> @play
+  Xem lại đống lớn nhất @wrap
+    Tiết lộ nó từ trên xuống dưới @reveal
+      Nghi phạm bị sát hại bị lật mặt @a-murdered-suspect-is-turned-fac --> @eliminate
+  Giải quyết án mạng @eliminate
+    Nghi phạm bí mật của bạn đã chết? @out
+      [Đúng] bạn đã ra ngoài @you-are-out --> @check
+      [KHÔNG] Đổ đầy bàn tay của bạn lên 4 @refill-your-hand-to-4 --> @check
+  Kiểm tra các cầu thủ @check
+    Một người chơi còn lại? @win
+      [KHÔNG] --> @end
+      [Đúng] Người chơi đó thắng @that-player-wins --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @play

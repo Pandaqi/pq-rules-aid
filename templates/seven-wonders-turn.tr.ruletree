@@ -1,0 +1,42 @@
+---
+title: 7 Wonders
+start: turn
+theme: pandaqi
+direction: right
+slug: seven-wonders-turn
+players: 3-7
+time: 45
+complexity: medium
+tags: seçim, kartlar, medeniyet
+source: "https://www.rprod.com/en/games/7-wonders"
+cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2lgN2URAqsAtanK5XI72phN8=/fit-in/492x600/filters:strip_icc()/pic7149798.jpg"
+---
+
+Bu dönüşte ne yapmak istiyorsunuz? @turn
+  Eline bak @look
+    Kartınızla ne yapmak istiyorsunuz? @choose
+      [inşa etmek] --> @build
+      [atmak] --> @coins
+      [merak etmek] --> @wonder
+Kartı oluştur @build
+  Maliyetini bankaya ve komşularına kaynakları için ödeyin @pay
+    [ödeyebilirim] Kartı yerleştirin @place-the-card --> @pass
+    [ödeyemiyorum] Başka bir kart seç @choose-another-card --> @choose
+Üç madeni para karşılığında atın @coins
+  Paraları al @take-the-coins --> @pass
+Harika bir sahne inşa edin @wonder
+  Sahne ücretini ödeyin @pay-the-stage-cost --> @pass
+Elini geç @pass
+  [1 Yaş] Sola geç @pass-left --> @end
+  [2 yaş] Sağa geç @pass-right --> @end
+  [3 yaş] Sola geç @pass-left-2 --> @end
+Dönüşün sonu @end
+  Bu çağda oynanan altıncı kart mı? @age
+    [Evet] Askeri çatışmayı çözün @resolve-military-conflict --> @ageend
+    [HAYIR] Bir sonraki oyuncu seçer @the-next-player-chooses --> @turn
+Yaşı çöz @ageend
+  Üçüncü yaş mı? @last
+    [Evet] Askeri, madeni paralar, harikalar, sivil, bilim ve loncaları puanlayın @score-military-coins-wonders-civ --> @score
+    [HAYIR] Bir sonraki çağla ilgilen @deal-the-next-age --> @turn
+Nihai puan @score
+  [Yeni oyun] --> @turn

@@ -1,0 +1,34 @@
+---
+title: Kitchen Rush
+start: shift
+theme: pandaqi
+direction: down
+slug: kitchen-rush-timers-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: zamanlayıcı, sayaçlar
+source: "https://buddy.pandaqi.com/template/kitchen-rush-timers/"
+cover: "https://cf.geekdo-images.com/tNhxjR4AzMPY9WxOPS-gZQ__itemrep@2x/img/Q_nGJZ7PISwvQ9GAnANrtgYivLU=/fit-in/492x600/filters:strip_icc()/pic3559531.jpg"
+---
+
+Bir vardiya başlat @shift
+  Kum zamanlayıcılarınızı çevirin @timers
+    Bir işçiyi yerleştirin ve harekete geçin @worker
+      Pişirin, yıkayın veya stoklayın @action
+        Eylemin zamanlayıcısını ve içeriğini ödeyin @pay-the-action-s-timer-and-ingre --> @order
+  Bir siparişi tamamla @order
+    Yemeği teslim et ve paraları al @deliver
+      Sipariş çok mu yavaş? @late
+        [HAYIR] --> @end
+        [Evet] Siparişi ve paralarını kaybet @lose-the-order-and-its-coins --> @end
+  Vardiyayı sonlandır @end
+    Siparişler tamamlanmadan zamanlayıcılar bitiyor mu? @fail
+      [Evet] Vardiya başarısız oluyor @the-shift-fails --> @next
+      [HAYIR] Maaşları ve puanı ödeyin @pay-wages-and-score --> @next
+  Sonraki vardiya @next
+    Son vardiya bitti mi? @final
+      [HAYIR] --> @shift
+      [Evet] En yüksek puanı alan kazanır @the-highest-score-wins --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @shift

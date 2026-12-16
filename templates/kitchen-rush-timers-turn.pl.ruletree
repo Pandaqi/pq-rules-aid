@@ -1,0 +1,34 @@
+---
+title: Kitchen Rush
+start: shift
+theme: pandaqi
+direction: down
+slug: kitchen-rush-timers-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: timer, znaczniki
+source: "https://buddy.pandaqi.com/template/kitchen-rush-timers/"
+cover: "https://cf.geekdo-images.com/tNhxjR4AzMPY9WxOPS-gZQ__itemrep@2x/img/Q_nGJZ7PISwvQ9GAnANrtgYivLU=/fit-in/492x600/filters:strip_icc()/pic3559531.jpg"
+---
+
+Rozpocznij zmianę @shift
+  Włącz licznik czasu piasku @timers
+    Umieść robotnika i podejmij akcję @worker
+      Gotuj, myj lub przechowuj @action
+        Zapłać licznik czasu i składniki akcji @pay-the-action-s-timer-and-ingre --> @order
+  Zrealizuj zamówienie @order
+    Dostarcz naczynie i zabierz monety @deliver
+      Zamówienie jest zbyt wolne? @late
+        [NIE] --> @end
+        [Tak] Strać porządek i jego monety @lose-the-order-and-its-coins --> @end
+  Zakończ zmianę @end
+    Czasy upłyną, zanim zamówienia zostaną zrealizowane? @fail
+      [Tak] Przesunięcie kończy się niepowodzeniem @the-shift-fails --> @next
+      [NIE] Płać pensję i zdobywaj punkty @pay-wages-and-score --> @next
+  Następna zmiana @next
+    Ostatnia zmiana dobiegła końca? @final
+      [NIE] --> @shift
+      [Tak] Najwyższy wynik wygrywa @the-highest-score-wins --> @stop
+  Koniec gry @stop
+    [Nowa gra] --> @shift

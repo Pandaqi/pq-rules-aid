@@ -1,0 +1,33 @@
+---
+title: Trivia Night
+start: ask
+theme: pandaqi
+direction: down
+slug: trivia-night-round
+players: 2-20
+time: 60
+complexity: light
+tags: パーティー
+source: "https://buddy.pandaqi.com/template/trivia-night/"
+---
+
+質問する @ask
+  チームで話し合ってから、話したり答えたりする @buzz
+    正しい？ @correct {kind: decision}
+      [はい] 質問のポイントを採点する @score-the-question-s-points --> @next
+      [いいえ] 他のチームが盗むかもしれない @the-other-teams-may-steal --> @steal
+  窃盗 @steal
+    他のチームが答えます @answer
+      正しい？ @right {kind: decision}
+        [はい] 彼らは半分を得点します @they-score-half --> @next
+        [いいえ] 誰も得点しない @nobody-scores --> @next
+  次の質問 @next
+    一連の質問は終わりましたか? @round
+      [いいえ] --> @ask
+      [はい] ラウンドをスコアリングしてカテゴリーを変更する @score-the-round-and-change-the-c --> @score
+  ラウンドを得点する @score
+    最終回終わった？ @over {kind: decision}
+      [いいえ] --> @ask
+      [はい] 最も高いスコアが勝ち @highest-score-wins --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @ask

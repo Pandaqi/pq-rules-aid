@@ -1,0 +1,34 @@
+---
+title: Darts
+start: throw
+theme: pandaqi
+direction: down
+slug: darts-turn
+players: 2-8
+time: 30
+complexity: light
+tags: cược, tiệc
+source: "https://buddy.pandaqi.com/template/darts/"
+---
+
+Ném ba phi tiêu @throw
+  Điểm từng phi tiêu @score
+    Nó đã hạ cánh ở đâu? @land
+      [gấp ba] Ba lần đoạn @three-times-the-segment --> @total
+      [Gấp đôi] Hai lần phân khúc @twice-the-segment --> @total
+      [Đơn] Mệnh giá @face-value --> @total
+      [Bò] 25 hoặc 50 cho con bò bên trong @n-25-or-50-for-the-inner-bull --> @total
+  Thêm tổng số lượt truy cập @total
+    Chơi 501? @count
+      [Đúng] Trừ điểm của bạn @subtract-from-your-score --> @bust
+      [KHÔNG] Thêm vào điểm số của bạn @add-to-your-score --> @end
+  Kiểm tra điểm số @bust
+    Đã xuống dưới 0 hay sang trái 1? @reset
+      [Đúng] Chuyến thăm không mang lại kết quả gì @the-visit-scores-nothing --> @end
+      [KHÔNG] Không với một đôi? @win
+        [Đúng] Bạn thắng ở chân @you-win-the-leg --> @stop
+        [KHÔNG] Người chơi tiếp theo ném @the-next-player-throws --> @throw
+  Kết thúc chuyến thăm @end
+    [Người chơi tiếp theo] --> @throw
+  Trò chơi kết thúc @stop
+    [Chân mới] --> @throw

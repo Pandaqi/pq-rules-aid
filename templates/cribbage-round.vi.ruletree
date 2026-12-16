@@ -1,0 +1,38 @@
+---
+title: Cribbage
+start: deal
+theme: pandaqi
+direction: down
+slug: cribbage-round
+players: 2
+time: 30
+complexity: medium
+tags: thẻ bài, gia đình
+source: "https://buddy.pandaqi.com/template/cribbage/"
+cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eeteiM-fWtYmrNbEUnegCq1k8qs=/fit-in/492x600/filters:strip_icc()/pic121093.jpg"
+---
+
+Chia mỗi người sáu lá bài @deal
+  Mỗi người chơi vứt hai cái vào cũi @crib
+    Cắt bộ bài cho lá bài khởi đầu @cut
+      Gót chân của anh ấy? @heels
+        [Khác] --> @play
+        [Jack] Nhà cái đạt điểm 2 @the-dealer-scores-2 --> @play
+  Chơi vòng chốt @play
+    Đặt một thẻ giữ số đếm ở mức 31 hoặc ít hơn @card
+      Ghi điểm bất kỳ @count
+        [15] Điểm 2 @score-2
+        [31] Điểm 2 và đặt lại @score-2-and-reset
+        [Đôi] Điểm 2 cho một cặp, 6 cho ba @score-2-for-a-pair-6-for-three
+        [Chạy] Ghi điểm chạy cùng một lúc @score-the-run-at-once
+      Cả hai người chơi đều hết bài? @out
+        [Đúng] --> @hands
+        [KHÔNG] Người chơi tiếp theo đặt một lá bài @the-next-player-lays-a-card --> @card
+  Đếm tay @hands
+    Bàn tay không phải của người chia bài, rồi bàn tay của người chia bài, rồi bàn tay của người chia bài @score
+      Mười lăm, cặp, chạy và điểm số @points
+        Có ai ở 121 không? @win
+          [Đúng] --> @end
+          [KHÔNG] Thỏa thuận tiếp theo bắt đầu @the-next-deal-starts --> @deal
+  Trò chơi kết thúc @end
+    [Trò chơi mới] --> @deal

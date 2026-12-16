@@ -1,0 +1,35 @@
+---
+title: Skull
+start: place
+theme: pandaqi
+direction: down
+slug: skull-round
+players: 3-6
+time: 20
+complexity: light
+tags: đánh lừa, tiệc
+source: "https://boardgamegeek.com/boardgame/92415/skull"
+cover: "https://cf.geekdo-images.com/GVbKORueiHezUaLfVZKlfQ__itemrep@2x/img/uN8Fuy8hVCPa_3e3bYcwlx4if9Y=/fit-in/492x600/filters:strip_icc()/pic9315848.jpg"
+---
+
+Đặt một đĩa úp xuống @place
+  Mọi người cũng đặt một đĩa @others
+    Cuộc đấu giá mở đầu bắt đầu @bid
+      Người trả giá cao nhất sẽ giành được quyền lật @flip
+        Lật nhiều đĩa như vậy, bắt đầu với ngăn xếp của riêng bạn @attempt
+          Một hộp sọ? @skull
+            [Đúng] Bạn bị mất một chiếc đĩa @you-lose-a-disc --> @lose
+            [KHÔNG] Tất cả các đĩa đều bị lật? @done
+              [Đúng] Bạn thắng vòng này @you-win-the-round --> @win
+              [KHÔNG] Lật đĩa khác @flip-another-disc --> @attempt
+  Giành chiến thắng trong vòng đấu @win
+    Hai vòng thắng? @over
+      [Đúng] Bạn thắng trò chơi @you-win-the-game --> @stop
+      [KHÔNG] Bắt đầu vòng tiếp theo @start-the-next-round --> @place
+  Mất một đĩa @lose
+    Chọn một trong các đĩa của riêng bạn để loại bỏ @discard
+      Không còn đĩa à? @out
+        [Đúng] bạn đã ra ngoài @you-are-out --> @stop
+        [KHÔNG] Bắt đầu vòng tiếp theo @start-the-next-round-2 --> @place
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @place

@@ -1,0 +1,33 @@
+---
+title: Firecrackers
+start: reveal
+theme: pandaqi
+direction: down
+slug: firecrackers-turn
+players: 2-10
+time: 60
+complexity: medium
+tags: カード, デッキ構築, pandaqi, 運試し
+source: "https://pandaqi.com/firecrackers/"
+cover: "https://pandaqi.com/firecrackers/assets/firecrackers-header.webp"
+---
+
+一番上のカードを公開するか停止します @reveal
+  カードを公開する @card
+    アクションを解決し、同じ色の数字を追加します。 @sum
+      色の合計が10に達しますか? @boom
+        [はい] あなたは爆発してラウンドから離れます @you-explode-and-leave-the-round --> @end
+        [いいえ] もう一度明らかにするか、停止します @reveal-again-or-stop --> @reveal
+  立ち止まってコインを取る @stop
+    公開されたすべてのカードは 1 コインの価値があります @coins
+      ショップからカードを購入して捨て札に入れる @buy-cards-from-the-shop-into-you --> @end
+  ターンを終了する @end
+    みんな止まったのか爆発したのか？ @round {kind: decision}
+      [はい] 最後に残ったプレイヤーがファイアマスターになります @the-last-player-left-becomes-fir --> @next
+      [いいえ] 次のプレイヤーが明らかにします @the-next-player-reveals --> @reveal
+  ラウンドオーバー @next
+    お店空いてる？ @shop {kind: decision}
+      [はい] ラウンドを終了し、すべてのデッキ番号を追加します @finish-the-round-then-add-all-de --> @score
+      [いいえ] 新しいラウンドが始まります @a-new-round-starts --> @reveal
+  最も高いスコアが勝ち @score
+    [新しいゲーム] --> @reveal

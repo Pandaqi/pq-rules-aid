@@ -1,0 +1,28 @@
+---
+title: Catan
+start: turn
+theme: pandaqi
+direction: right
+slug: catan-turn
+players: 3-4
+time: 60-90
+complexity: medium
+tags: giao thương, xúc xắc, xây dựng
+source: "https://www.catan.com/board-games"
+cover: "https://cf.geekdo-images.com/0XODRpReiZBFUffEcqT5-Q__itemrep@2x/img/81lS9PRn2JwyE4br1l7Z5fgSyFo=/fit-in/492x600/filters:strip_icc()/pic9156909.png"
+---
+
+Bạn muốn làm gì đầu tiên? @turn
+  Đổ xúc xắc @roll
+    Cán được số 7? @seven
+      [Đúng] Vứt bỏ, di chuyển kẻ cướp, ăn trộm @discard-move-the-robber-steal --> @actions
+      [KHÔNG] Sản xuất tài nguyên @produce-resources --> @actions
+Bạn muốn làm gì bây giờ? @actions {note: Bất kỳ số lượng hành động, theo bất kỳ thứ tự nào. Một thẻ phát triển mỗi lượt.}
+  Xây dựng @build
+    Thanh toán chi phí và địa điểm @pay-the-cost-and-place --> @actions
+  Buôn bán @trade
+    Trao đổi thẻ với người chơi hoặc ngân hàng @swap-cards-with-players-or-the-b --> @actions
+  Chơi thẻ phát triển @card
+    Giải quyết thẻ @resolve-the-card --> @actions
+  Kết thúc lượt @end
+    [Người chơi tiếp theo] --> @turn

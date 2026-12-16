@@ -1,0 +1,37 @@
+---
+title: Splendor Duel
+start: action
+theme: pandaqi
+direction: down
+slug: splendor-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: karty, pojedynek, silnik
+source: "https://boardgamegeek.com/boardgame/363641/splendor-duel"
+cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcAU4QBrEe_aa45DdzHcivR5P0=/fit-in/492x600/filters:strip_icc()/pic6929347.jpg"
+---
+
+Wykonaj jedną akcję @action
+  [Weź żetony] Weź maksymalnie trzy żetony @take-up-to-three-tokens --> @tokens
+  [Kup kartę] Zapłać jego koszt i weź go @pay-its-cost-and-take-it --> @card
+  [Zarezerwować] Trzymaj kartę i weź złoto @hold-a-card-and-take-a-gold --> @reserve
+  Weź żetony @tokens
+    Deska uzupełnia się z torby @refill
+      Zakończ swoją turę @end-your-turn --> @end
+  Kup kartę @card
+    Daje bonusy i punkty @bonus
+      Uruchamia koronę lub dodatkową moc @a-crown-or-bonus-power-triggers --> @end
+  Zarezerwuj kartę @reserve
+    Inny gracz może go kupić później @the-other-player-may-buy-it-late --> @end
+  Zakończ swoją turę @end
+    Dwadzieścia punktów? @points
+      [Tak] Wygrywasz @you-win --> @stop
+    Dziesięć koron? @crowns
+      [Tak] Wygrywasz @you-win-2 --> @stop
+    Dziesięć punktów w jednym kolorze? @colour
+      [Tak] Wygrywasz @you-win-3 --> @stop
+    Jeszcze nie wygrałeś? @next
+      [NIE] Drugi gracz działa @the-other-player-acts --> @action
+  Koniec gry @stop
+    [Nowa gra] --> @action

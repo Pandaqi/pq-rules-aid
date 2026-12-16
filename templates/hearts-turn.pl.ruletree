@@ -1,0 +1,38 @@
+---
+title: Hearts
+start: pass
+theme: pandaqi
+direction: down
+slug: hearts-turn
+players: 3-6
+time: 45
+complexity: light
+tags: karty, zbieranie lew
+source: "https://buddy.pandaqi.com/template/hearts/"
+cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFYIstcz18R4hI2eVVQI9Vk=/fit-in/246x300/filters:strip_icc()/pic1393547.jpg"
+---
+
+Podaj trzy karty @pass
+  Gracz z dwójką trefl prowadzi @lead
+    Podążaj za tym przykładem, jeśli możesz @follow
+      [Tak] Graj w klubie @play-a-club --> @trick
+      [NIE] Zagraj dowolną kartę @play-any-card --> @trick
+    Trik się kończy @trick
+      Wygrywa najwyższa karta w kolorze prowadzącym @win
+        Ostatnia sztuczka? @last
+          [NIE] --> @broken
+          [Tak] Policz rundę @count-the-round --> @points
+        Serca zostały złamane? @broken
+          [Tak] Kiery i dama pik mogą być prowadzone @hearts-and-the-queen-of-spades-m --> @lead
+          [NIE] Poprowadź kartę, która nie jest sercem @lead-a-card-that-is-not-a-heart --> @lead
+  Policz rundę @points
+    Każde serce ma 1, a dama pik 13 @score
+      Strzał w księżyc? @moon
+        [Tak] Ty zdobywasz 0, wszyscy inni 26 @you-score-0-everyone-else-26 --> @next
+        [NIE] Dodaj punkty swoich kart @add-your-cards-points --> @next
+  Zaokrąglić @next
+    Ktoś osiągnął 100? @end
+      [Tak] Zwycięża najniższy wynik @lowest-score-wins --> @stop
+      [NIE] Rozdaj nową rundę @deal-a-new-round --> @pass
+  Koniec gry @stop
+    [Nowa gra] --> @pass

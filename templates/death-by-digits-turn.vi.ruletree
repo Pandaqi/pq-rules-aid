@@ -1,0 +1,36 @@
+---
+title: Death by Digits
+start: action
+theme: pandaqi
+direction: down
+slug: death-by-digits-turn
+players: 2-6
+time: 30
+complexity: light
+tags: thẻ bài, suy luận, pandaqi
+source: "https://pandaqi.com/death-by-digits/"
+cover: "https://pandaqi.com/death-by-digits/assets/death-by-digits-header.webp"
+---
+
+Chọn một hành động @action
+  [Đoán] Đặt tên thẻ cao nhất hoặc thấp nhất của người chơi @name-a-player-s-highest-or-lowes --> @guess
+  [kết hợp] Chơi một, hai hoặc ba lá bài để làm Bằng chứng @play-one-two-or-three-cards-to-t --> @combo
+  Đoán một thẻ @guess
+    Phải? @right
+      [Đúng] Lấy thẻ @take-the-card --> @end
+      [KHÔNG] Không có gì xảy ra @nothing-happens --> @end
+  Chơi kết hợp @combo
+    Bạn đã chơi gì? @kind
+      [Một thẻ] Ăn trộm 3 lá bài ngẫu nhiên, trừ khi có người gọi Stop @steal-3-random-cards-unless-some --> @end
+      [Hai thẻ] Cộng hoặc trừ số giữa và lấy 2 từ Bằng chứng @add-or-subtract-to-the-midnumber --> @end
+      [Ba loại] Nhìn vào một lá bài Giết người @look-at-one-murder-card --> @end
+  Kết thúc lượt của bạn @end
+    Kể tên ba số sát nhân? @optional
+      [Đúng] Nói chúng thật to @say-them-out-loud --> @solve
+      [KHÔNG] Người chơi tiếp theo hành động @the-next-player-acts --> @action
+  Đặt tên cho vụ giết người @solve
+    Chính xác? @correct
+      [Đúng] Bạn thắng ngay lập tức @you-win-at-once --> @stop
+      [KHÔNG] Bạn đã ra khỏi trò chơi @you-are-out-of-the-game --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @action

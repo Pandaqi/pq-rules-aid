@@ -1,0 +1,42 @@
+---
+title: Coup
+start: turn
+theme: pandaqi
+direction: down
+slug: coup-turn
+players: 2-6
+time: 20
+complexity: light
+tags: 블러핑, 추리, 카드
+source: "https://indieboardsandcards.com/our-games/coup/"
+cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg"
+---
+
+조치를 취하세요 @turn
+  하나의 작업을 선택하세요 @choose {note: 해당 카드가 없어도 캐릭터 행동을 요구할 수 있습니다.}
+    [소득] 동전 하나 가져가세요 @take-one-coin --> @end
+    [외국 원조] 동전 2개를 가져가세요 @take-two-coins --> @aid
+    [일격] 7개의 코인을 지불하고 카드를 제거하세요 @pay-seven-coins-and-remove-a-car --> @end
+    [성격] 캐릭터 행동 요구 @claim-a-character-action --> @claim
+  외국의 원조를 받아라 @aid
+    듀크랑 막는 사람 있어? @block
+      [예] 이번 턴에는 동전이 없습니다. @no-coins-this-turn --> @end
+      [아니요] 동전 2개를 가져가세요 @take-two-coins-2 --> @end
+  캐릭터 소유권 주장 @claim
+    도전하는 사람 있나요? @challenge
+      [예] 카드를 공개하세요 @reveal
+        그 주장이 사실이었나요? @truth
+          [예] 도전자는 카드를 잃습니다. @the-challenger-loses-a-card --> @resolve
+          [아니요] 카드를 분실했습니다. @you-lose-a-card --> @end
+      [아니요] 작업 해결 @resolve-the-action --> @resolve
+  작업 해결 @resolve
+    차단할 수 있나요? @canblock {note: Duke는 외국 원조를 차단하고, Contessa는 암살을 차단하고, Captain 또는 Ambassador는 도둑질을 차단합니다.}
+      [예] 차단하는 사람 있나요? @blockit
+        [예] 차단기가 카드를 공개합니다. @counter
+          차단이 사실이었나요? @blocktrue
+            [예] 작업이 실패합니다. @the-action-fails --> @end
+            [아니요] 차단자가 카드를 잃으면 행동이 해결됩니다. @the-blocker-loses-a-card-the-act --> @end
+        [아니요] 조치가 해결됩니다. @the-action-resolves --> @end
+      [아니요] 조치가 해결됩니다. @the-action-resolves-2 --> @end
+  차례를 종료하세요 @end
+    [다음 플레이어] --> @turn

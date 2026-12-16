@@ -1,0 +1,32 @@
+---
+title: Monikers
+start: clue
+theme: pandaqi
+direction: down
+slug: monikers-round
+players: 4-12
+time: 45
+complexity: light
+tags: pesta, kata
+source: "https://www.monikersgame.com/"
+cover: "https://cf.geekdo-images.com/XvWGuvDebUB5Vht9x00ZMg__itemrep@2x/img/EAlokov9-ti10KacqqrMqS6y8Eo=/fit-in/492x600/filters:strip_icc()/pic9147640.png"
+---
+
+Tim Anda menebak namanya @clue {note: Putaran ini berlangsung selama 60 detik.}
+  Berikan petunjuk tanpa menyebutkan namanya @give
+    Tim Anda menebak dengan benar? @right
+      [Ya] Simpan kartunya dan tebak yang lain @keep-the-card-and-guess-another --> @next
+      [TIDAK] Lulus; kartu itu dibuang @pass-the-card-goes-to-the-discar --> @next
+  Kartu berikutnya @next
+    Waktu tersisa? @repeat
+      [Ya] --> @clue
+      [TIDAK] Hitung kartu Anda @count-your-cards --> @tally
+  Hitung putarannya @tally
+    Satu poin per kartu disimpan @score
+      Mainkan tiga putaran: petunjuk gratis, satu kata, tebak-tebakan @play-three-rounds-free-clues-one --> @end
+  Akhiri putarannya @end
+    Ketiga putaran selesai? @over
+      [Ya] Total kemenangan tertinggi @highest-total-wins --> @stop
+      [TIDAK] Tim berikutnya dimulai @the-next-team-starts --> @clue
+  Permainan selesai @stop
+    [Permainan baru] --> @clue

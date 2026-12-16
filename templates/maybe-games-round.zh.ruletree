@@ -1,0 +1,34 @@
+---
+title: Maybe Games
+start: propose
+theme: pandaqi
+direction: down
+slug: maybe-games-round
+players: 3-6
+time: 30-60
+complexity: light
+tags: pandaqi, 派对, 投票
+source: "https://pandaqi.com/maybe-games/"
+cover: "https://pandaqi.com/maybe-games/assets/maybe-games-header.webp"
+---
+
+一名玩家提议 @propose
+  [也许电影] 从市场上推介电影 @pitch-a-film-from-the-market --> @vote
+  [也许任务] 准备任务 @prepare-a-mission --> @vote
+  [也许部长] 提出2至5张法律卡 @propose-2-to-5-law-cards --> @vote
+大家同时投票 @vote
+  是的加，没有减 @tally
+    也许电影：成功达到预算 @movies
+      [是的] 是的选民收集选票卡 @yes-voters-collect-vote-cards --> @end
+      [不] 没有付款 @no-payout --> @end
+    也许使命：多数人决定 @missions
+      [是的] 是的，选民拿绿卡 @yes-voters-take-green-cards --> @end
+      [不] 是的，选民拿红牌 @yes-voters-take-red-cards --> @end
+    也许部长：公认的法律成为永久规则 @minister
+      先得25分者获胜 @first-to-25-points-wins --> @end
+  结束回合 @end
+    票数用完了？ @over {kind: decision}
+      [是的] 最高总胜场数 @highest-total-wins --> @stop
+      [不] 下一位玩家提议 @the-next-player-proposes --> @propose
+  游戏结束 @stop
+    [新游戏] --> @propose

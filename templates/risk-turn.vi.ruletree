@@ -1,0 +1,34 @@
+---
+title: Risk
+start: reinforce
+theme: pandaqi
+direction: down
+slug: risk-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: bàn cờ, xúc xắc, chiến thuật
+source: "https://www.hasbro.com/en-us/product/risk"
+cover: "https://cf.geekdo-images.com/Oem1TTtSgxOghRFCoyWRPw__itemrep@2x/img/ukgjDD8MPf6qub_hYYp4z3PTHlw=/fit-in/492x600/filters:strip_icc()/pic4916782.jpg"
+---
+
+Củng cố lãnh thổ của bạn @reinforce
+  Trao đổi thẻ để có thêm quân đội @trade
+    Đặt quân đội của bạn @place
+      Tấn công lãnh thổ lân cận @attack
+        Đổ xúc xắc của kẻ tấn công và người phòng thủ @roll
+          So sánh xúc xắc cao nhất @compare
+            Bên dưới mất một quân, buộc vào bên phòng thủ @loss
+              Hậu vệ không còn quân đội? @defender
+                [Đúng] Chiếm lãnh thổ và di chuyển vào @take-the-territory-and-move-in --> @move
+                [KHÔNG] Tấn công lại hoặc dừng lại @attack-again-or-stop --> @attack
+  Di chuyển quân vào lãnh thổ mới @move
+    Ít nhất là số xúc xắc bạn đã sử dụng @rule
+      Củng cố một đường viền vào cuối lượt @fortify-one-border-at-the-end-of --> @end
+  Kết thúc lượt của bạn @end
+    Chinh phục một lãnh thổ? Rút thẻ @card
+      Kiểm soát mọi lãnh thổ? @win
+        [Đúng] Bạn thắng @you-win --> @stop
+        [KHÔNG] Người chơi tiếp theo củng cố @the-next-player-reinforces --> @reinforce
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @reinforce

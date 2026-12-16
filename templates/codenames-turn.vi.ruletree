@@ -1,0 +1,31 @@
+---
+title: Codenames
+start: clue
+theme: pandaqi
+direction: down
+slug: codenames-turn
+players: 4-8
+time: 20
+complexity: light
+tags: tiệc, từ
+source: "https://boardgamegeek.com/boardgame/178900/codenames"
+cover: "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__itemrep@2x/img/aunQPNKfQbrb3ok4ayEhC4osqkc=/fit-in/492x600/filters:strip_icc()/pic8907965.jpg"
+---
+
+Người quản lý gián điệp đưa ra manh mối @clue
+  Nói một từ và một con số @say
+    Đội có thể đoán tới số đó cộng một @guess
+      Từ nào? @word
+        [đại lý của chúng tôi] Che nó lại và đoán lại hoặc dừng lại @cover-it-and-guess-again-or-stop --> @again
+        [Người ngoài cuộc] Kết thúc lượt @end-the-turn --> @end
+        [Đại lý của họ] Kết thúc lượt đi, họ lại gần hơn @end-the-turn-they-are-closer --> @end
+        [sát thủ] Đội kia thắng @the-other-team-wins --> @stop
+  Đoán lại xem? @again
+    [Đúng] --> @word
+    [KHÔNG] Kết thúc lượt @end-the-turn-2 --> @end
+  Kết thúc lượt @end
+    Tất cả các đại lý của chúng tôi được bảo hiểm? @win
+      [Đúng] Chúng tôi thắng @we-win --> @stop
+      [KHÔNG] Người quản lý gián điệp khác đưa ra manh mối @the-other-spymaster-gives-a-clue --> @clue
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @clue

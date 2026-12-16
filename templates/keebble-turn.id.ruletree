@@ -1,0 +1,32 @@
+---
+title: Keebble
+start: word
+theme: pandaqi
+direction: down
+slug: keebble-turn
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, kertas, kata
+source: "https://pandaqi.com/keebble-games/"
+cover: "https://pandaqi.com/keebble-games/assets/keebble-games-header.webp"
+---
+
+Mainkan sebuah kata dari tangan Anda @word
+  Ikuti penempatan Scrabble di grid @place
+    Skor vokal 1, konsonan 3 @score
+      Surat yang tidak dimiliki orang lain mendapat skor 5 @a-letter-nobody-else-holds-score --> @call
+  Panggil dua huruf @call
+    Tambahkan keduanya ke tangan Anda @hand
+      Setiap pemain lain mengambil satu atau menggambar tembok @every-other-player-takes-one-or --> @others
+  Yang lain merespons @others
+    Gambarlah dinding di tepi yang kosong @wall
+      Sepuluh sel tepi menampung huruf? @late
+        [TIDAK] --> @end
+        [Ya] Hanya mainkan kata-kata mulai sekarang @only-play-words-from-now-on --> @end
+  Akhiri giliran Anda @end
+    Tanganmu kosong? @empty
+      [Ya] Permainan berakhir @the-game-ends --> @winner
+      [TIDAK] Pemain berikutnya memainkan sebuah kata @the-next-player-plays-a-word --> @word
+  Skor tertinggi menang @winner
+    [Permainan baru] --> @word

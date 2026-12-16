@@ -1,0 +1,38 @@
+---
+title: Hearts
+start: pass
+theme: pandaqi
+direction: down
+slug: hearts-turn
+players: 3-6
+time: 45
+complexity: light
+tags: 卡牌, 吃墩
+source: "https://buddy.pandaqi.com/template/hearts/"
+cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFYIstcz18R4hI2eVVQI9Vk=/fit-in/246x300/filters:strip_icc()/pic1393547.jpg"
+---
+
+传三张牌 @pass
+  持有两支梅花的球员领先 @lead
+    如果可以的话请效仿 @follow
+      [是的] 玩俱乐部 @play-a-club --> @trick
+      [不] 玩任意牌 @play-any-card --> @trick
+    诡计结束 @trick
+      主花色中最大的牌获胜 @win
+        最后一招？ @last {kind: decision}
+          [不] --> @broken
+          [是的] 数一圈 @count-the-round --> @points
+        心已经碎了吗？ @broken {kind: decision}
+          [是的] 红心和黑桃皇后可能会被领导 @hearts-and-the-queen-of-spades-m --> @lead
+          [不] 引导一张不是红心的牌 @lead-a-card-that-is-not-a-heart --> @lead
+  数一圈 @points
+    每颗红心得分 1，黑桃皇后得分 13 @score
+      射月亮了？ @moon {kind: decision}
+        [是的] 你得0分，其他人得26分 @you-score-0-everyone-else-26 --> @next
+        [不] 添加您的卡的积分 @add-your-cards-points --> @next
+  回合结束 @next
+    有人达到100了吗？ @end {kind: decision}
+      [是的] 得分最低者获胜 @lowest-score-wins --> @stop
+      [不] 进行新一轮交易 @deal-a-new-round --> @pass
+  游戏结束 @stop
+    [新游戏] --> @pass

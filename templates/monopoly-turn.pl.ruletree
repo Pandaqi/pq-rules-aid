@@ -1,0 +1,37 @@
+---
+title: Monopoly
+start: roll
+theme: pandaqi
+direction: down
+slug: monopoly-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: plansza, kości, rodzinna
+source: "https://www.hasbro.com/en-us/product/monopoly"
+cover: "https://cf.geekdo-images.com/9nGoBZ0MRbi6rdH47sj2Qg__itemrep@2x/img/Zz16xaNMWZagI4qS2JrJmCTVsow=/fit-in/492x600/filters:strip_icc()/pic5786795.jpg"
+---
+
+Rzuć kostką @roll
+  Przesuń tyle spacji @move
+    Która przestrzeń? @space
+      [Nieruchomość] Kup lub wystaw na aukcję @buy-it-or-leave-it-for-auction --> @end
+      [Wynajem] Zapłać właścicielowi @pay-the-owner --> @pay
+      [Podatek] Zapłać bankowi @pay-the-bank --> @pay
+      [Karta] Losuj Szansę lub Skrzynię Społeczności @draw-chance-or-community-chest --> @card
+      [Idź do więzienia] Przejdź tam i zakończ turę @move-there-and-end-the-turn --> @end
+  Rozpatrz kartę @card
+    Postępuj zgodnie z treścią karty @follow
+      Zakończ turę @end-the-turn --> @end
+  Zapłać to, co jesteś winien @pay
+    Czy możesz zapłacić? @afford
+      [Tak] --> @end
+      [NIE] --> @bankrupt
+  Zakończ swoją turę @end
+    Debel? @doubles {note: Trzy dublety z rzędu wysyłają cię do więzienia.}
+      [Tak] Obróć się i poruszaj ponownie @roll-and-move-again --> @roll
+      [NIE] Następny gracz rzuca @the-next-player-rolls --> @roll
+  Zbankrutować @bankrupt
+    Nie ma cię; Twoja nieruchomość trafia do banku lub wierzyciela @you-are-out-your-property-goes-t --> @stop
+  Ostatni stojący gracz @stop
+    [Nowa gra] --> @roll

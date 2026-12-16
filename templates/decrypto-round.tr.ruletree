@@ -1,0 +1,36 @@
+---
+title: Decrypto
+start: code
+theme: pandaqi
+direction: down
+slug: decrypto-round
+players: 3-8
+time: 30
+complexity: medium
+tags: çıkarım, parti
+source: "https://www.scorpionmasque.com/"
+cover: "https://cf.geekdo-images.com/hHZWXnUTMYDd_KTAM6Jwlw__itemrep@2x/img/PLfYCe9BTsXbYJvTSh57L-zgDe0=/fit-in/492x600/filters:strip_icc()/pic3759421.jpg"
+---
+
+İpucu veren üç rakamlı bir kod yazar @code
+  Bu anahtar kelimeler için üç ipucu söyleyin @clues
+    Ekibiniz kodu tahmin ediyor @teamguess
+      Doğru sipariş mi? @right
+        [Evet] Belirteç yok @no-token --> @intercept
+        [HAYIR] Yanlış iletişim jetonunu alın @take-a-miscommunication-token --> @intercept
+  Diğer takım araya girebilir @intercept
+    Deniyorlar mı? @try
+      [HAYIR] --> @check
+      [Evet] Tahminlerini isimlendiriyorlar @theirs
+        Doğru? @caught
+          [Evet] Bir müdahale jetonu alıyorlar @they-take-an-interception-token --> @check
+          [HAYIR] Hiçbir şey olmuyor @nothing-happens --> @check
+  Jetonları kontrol edin @check
+    İki müdahale jetonu mu? @win
+      [Evet] O takım kazanır @that-team-wins --> @stop
+    İki yanlış iletişim jetonu mu? @lose
+      [Evet] O takım kaybeder @that-team-loses --> @stop
+    Henüz sonu yok mu? @next
+      [Evet] İpucu vereni geç @pass-the-clue-giver --> @code
+  Oyun bitti @stop
+    [Yeni oyun] --> @code

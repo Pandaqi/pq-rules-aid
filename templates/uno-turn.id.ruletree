@@ -1,0 +1,36 @@
+---
+title: UNO
+start: turn
+theme: pandaqi
+direction: right
+slug: uno-turn
+players: 2-10
+time: 30
+complexity: light
+tags: keluarga, kartu, mencocokkan
+source: "https://www.mattelgames.com/en-us/cards/uno"
+cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg"
+---
+
+Apa yang ingin kamu mainkan? @turn
+  Cocokkan kartu teratas @match
+    [nomor] Mainkan nomor yang sama @play-the-same-number --> @action
+    [warna] Mainkan warna yang sama @play-the-same-colour --> @action
+    [liar] Mainkan kartu liar @play-a-wild-card --> @wild
+    [tidak ada] Gambarlah sebagai gantinya @draw-instead --> @draw
+Mainkan kartu liar @wild
+  Sebutkan warna @name-a-colour --> @action
+Mainkan kartunya @action
+  Apakah ia mempunyai kekuatan? @power
+    [Ya] Terapkan efeknya @apply-the-effect --> @end
+    [TIDAK] Pemain berikutnya @next-player --> @end
+Gambar satu kartu @draw
+  Apakah itu bisa dimainkan? @playable
+    [Ya] Mainkan sekarang @play-it-now --> @action
+    [TIDAK] Simpan dan akhiri giliran Anda @keep-it-and-end-your-turn --> @end
+Akhiri giliran Anda @end
+  Tidak ada kartu tersisa? @win
+    [TIDAK] --> @turn
+    [Ya] Anda memenangkan putaran tersebut @you-win-the-round --> @stop
+Permainan selesai @stop
+  [Permainan baru] --> @turn

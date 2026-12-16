@@ -1,0 +1,30 @@
+---
+title: Exploding Kittens
+start: action
+theme: pandaqi
+direction: down
+slug: exploding-kittens-turn
+players: 2-5
+time: 15
+complexity: light
+tags: karty, imprezowa
+source: "https://boardgamegeek.com/boardgame/172225/exploding-kittens"
+cover: "https://cf.geekdo-images.com/N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png"
+---
+
+Zagraj w karty lub losuj @action
+  Zagraj w kartę @play
+    Czy ktoś może nie? @nope
+      [Tak] Nie, anuluje to @the-nope-cancels-it --> @action
+      [NIE] Rozpatrz kartę @resolve-the-card --> @action
+  Narysuj kartę @draw
+    Czy to eksplodujący kotek? @kitten
+      [Tak] Czy masz Defuse'a? @do-you-have-a-defuse --> @defuse
+      [NIE] Dodaj go do swojej dłoni @add-it-to-your-hand --> @end
+  Rozbroić kotka @defuse
+    [Tak] Umieść go z powrotem w talii w sekretnym miejscu @place-it-back-in-the-deck-at-a-s --> @end
+    [NIE] Wypadłeś z gry @you-are-out-of-the-game --> @end
+  Zakończ swoją turę @end
+    [Następny gracz] --> @action
+    Został jeden gracz @win
+      [Nowa gra] --> @action

@@ -1,0 +1,42 @@
+---
+title: Coup
+start: turn
+theme: pandaqi
+direction: down
+slug: coup-turn
+players: 2-6
+time: 20
+complexity: light
+tags: 虚张声势, 推理, 卡牌
+source: "https://indieboardsandcards.com/our-games/coup/"
+cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg"
+---
+
+采取行动 @turn
+  选择一项行动 @choose {note: 即使没有该卡，您也可以要求任何角色动作。}
+    [收入] 拿一枚硬币 @take-one-coin --> @end
+    [外援] 拿两枚硬币 @take-two-coins --> @aid
+    [政变] 支付七枚硬币并取出一张卡 @pay-seven-coins-and-remove-a-car --> @end
+    [特点] 领取角色动作 @claim-a-character-action --> @claim
+  接受外援 @aid
+    有人阻止公爵吗？ @block {kind: decision}
+      [是的] 本回合没有金币 @no-coins-this-turn --> @end
+      [不] 拿两枚硬币 @take-two-coins-2 --> @end
+  认领一个角色 @claim
+    有人挑战吗？ @challenge {kind: decision}
+      [是的] 亮出卡牌 @reveal
+        该说法属实吗？ @truth {kind: decision}
+          [是的] 挑战者失去一张牌 @the-challenger-loses-a-card --> @resolve
+          [不] 你丢了一张卡 @you-lose-a-card --> @end
+      [不] 解决行动 @resolve-the-action --> @resolve
+  解决行动 @resolve
+    可以屏蔽吗？ @canblock {note: 杜克阻止外援，伯爵夫人阻止暗杀，队长或大使阻止盗窃。; kind: decision}
+      [是的] 有人阻止吗？ @blockit {kind: decision}
+        [是的] 拦截者亮出牌 @counter
+          封锁是真的吗？ @blocktrue {kind: decision}
+            [是的] 行动失败 @the-action-fails --> @end
+            [不] 阻挡者失去一张牌，行动解决 @the-blocker-loses-a-card-the-act --> @end
+        [不] 行动解决了 @the-action-resolves --> @end
+      [不] 行动解决了 @the-action-resolves-2 --> @end
+  结束你的回合 @end
+    [下一位玩家] --> @turn

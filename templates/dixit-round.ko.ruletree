@@ -1,0 +1,33 @@
+---
+title: Dixit
+start: teller
+theme: pandaqi
+direction: down
+slug: dixit-round
+players: 3-6
+time: 30
+complexity: light
+tags: 카드, 파티
+source: "https://www.libellud.com/"
+cover: "https://cf.geekdo-images.com/J0PlHArkZDJ57H-brXW2Fw__itemrep@2x/img/KLwExlTzRJJWirlhiyev9WV_pXQ=/fit-in/492x600/filters:strip_icc()/pic6738336.jpg"
+---
+
+이야기꾼이 힌트를 준다 @teller
+  단어, 문구 또는 소리를 말해보세요. @clue
+    다른 모든 플레이어는 맞는 카드를 추가합니다. @others
+      모든 카드를 섞고 공개합니다. @reveal
+        다른 사람들은 모두 이야기꾼 카드에 투표합니다. @vote --> @score
+  투표 점수를 매기세요 @score
+    전부는 아니지만 일부만 발견한 스토리텔러 카드? @normal
+      [예] 스토리텔러와 올바른 유권자는 3점을 얻습니다. @storyteller-and-correct-voters-s --> @bonus
+      [아니요] 다른 사람들은 모두 2점을 받고 이야기꾼은 0점을 얻습니다. @everyone-else-scores-2-and-the-s --> @bonus
+    플레이어의 카드가 표를 얻나요? @bonus
+      [아니요] --> @next
+      [예] 그 플레이어는 투표당 1점을 얻습니다. @that-player-scores-1-per-vote --> @next
+  다음 라운드를 시작하세요 @next
+    새로운 스토리텔러, 카드 6장 돌려받기 @deal
+      데크가 비어 있나요? @empty
+        [아니요] --> @teller
+        [예] 최고 점수 승리 @highest-score-wins --> @end
+  게임 종료 @end
+    [새로운 게임] --> @teller

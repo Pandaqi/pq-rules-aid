@@ -1,0 +1,30 @@
+---
+title: Naivigation
+start: place
+theme: pandaqi
+direction: down
+slug: naivigation-round
+players: 2-10
+time: 60
+complexity: medium
+tags: 협동, pandaqi, 파티
+source: "https://pandaqi.com/naivigation/"
+cover: "https://pandaqi.com/naivigation/assets/naivigation-header.webp"
+---
+
+시계방향으로 돌아보세요 @place
+  빈 명령 토큰 아래에 차량 카드를 뒤집어 놓습니다. @put
+    모두가 한 칸을 채운다 @fill
+      지침을 왼쪽에서 오른쪽으로 표시 @reveal
+        그림과 같이 차량을 이동하세요. @move-the-vehicle-as-shown --> @visit
+  다섯 가지 수집품을 모두 방문하시겠습니까? @visit
+    [예] 팀이 승리합니다 @the-team-wins --> @stop
+    [아니요] 피해를 입나요, 아니면 핸디캡을 받나요? @damage
+      [아니요] --> @next
+      [예] 다음 건강 카드를 공개하세요. 그 핸디캡은 그대로 유지됩니다 @reveal-the-next-health-card-its --> @next
+  첫 번째 슬롯을 채운 플레이어가 다음 라운드를 시작합니다. @next
+    체력 덱이 비어 있나요? @lost
+      [아니요] --> @place
+      [예] 차량이 분실되었습니다. @the-vehicle-is-lost --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @place

@@ -1,0 +1,35 @@
+---
+title: Skull
+start: place
+theme: pandaqi
+direction: down
+slug: skull-round
+players: 3-6
+time: 20
+complexity: light
+tags: gertak, pesta
+source: "https://boardgamegeek.com/boardgame/92415/skull"
+cover: "https://cf.geekdo-images.com/GVbKORueiHezUaLfVZKlfQ__itemrep@2x/img/uN8Fuy8hVCPa_3e3bYcwlx4if9Y=/fit-in/492x600/filters:strip_icc()/pic9315848.jpg"
+---
+
+Tempatkan satu disk menghadap ke bawah @place
+  Setiap orang juga menempatkan satu disk @others
+    Tawaran pembukaan dimulai @bid
+      Tawaran tertinggi memenangkan hak untuk membalik @flip
+        Balikkan disk sebanyak itu, dimulai dengan tumpukan Anda sendiri @attempt
+          Tengkorak? @skull
+            [Ya] Anda kehilangan disk @you-lose-a-disc --> @lose
+            [TIDAK] Semua disk terbalik? @done
+              [Ya] Anda memenangkan putaran tersebut @you-win-the-round --> @win
+              [TIDAK] Balik disk lain @flip-another-disc --> @attempt
+  Menangkan putarannya @win
+    Dua putaran menang? @over
+      [Ya] Anda memenangkan permainan @you-win-the-game --> @stop
+      [TIDAK] Mulai putaran berikutnya @start-the-next-round --> @place
+  Kehilangan disk @lose
+    Pilih salah satu disk Anda untuk dibuang @discard
+      Tidak ada disc yang tersisa? @out
+        [Ya] Anda keluar @you-are-out --> @stop
+        [TIDAK] Mulai putaran berikutnya @start-the-next-round-2 --> @place
+  Permainan selesai @stop
+    [Permainan baru] --> @place

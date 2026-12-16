@@ -1,8 +1,8 @@
-# M5 — Rulebook and page integration
+# M5: Rulebook and page integration
 
 > **Status:** done in this repo. One real Pandaqi-Studio rulebook still needs the site-side steps in [the pandaqi guide](../guide/pandaqi.md).
 
-**Goal:** put a tree on any web page with one link and one script, and bind it to pq-rulebook — including Pandaqi-Studio's Hugo Markdown rulebooks — so the rules and the tree move together.
+**Goal:** put a tree on any web page with one link and one script, and bind it to pq-rulebook: including Pandaqi-Studio's Hugo Markdown rulebooks: so the rules and the tree move together.
 
 **Time:** half a day. **Depends on:** [M4](04-interaction.md). **Unlocks:** [M6](06-editor.md) (rulebook section IDs), [M7](07-gallery.md).
 
@@ -15,8 +15,8 @@ Part of the [roadmap](../../ROADMAP.md).
 ```html
 <link rel="stylesheet" href="https://unpkg.com/@pandaqi/pq-rules-aid/dist/style.css">
 <script type="module">
-  import { mountAll } from "https://unpkg.com/@pandaqi/pq-rules-aid/dist/auto.js";
-  mountAll();
+  import { mountAll } from "https://unpkg.com/@pandaqi/pq-rules-aid/dist/auto.js"
+  mountAll()
 </script>
 
 <div data-rules-aid data-src="/trees/catan.ruletree" data-theme="pandaqi"
@@ -27,7 +27,7 @@ The global build is also available for pages without modules:
 
 ```html
 <script src="https://unpkg.com/@pandaqi/pq-rules-aid/dist/pq-rules-aid.global.js"></script>
-<script>PQ_RULES_AID.mountAll();</script>
+<script>PQ_RULES_AID.mountAll(),</script>
 ```
 
 ### 2. Custom element
@@ -38,7 +38,7 @@ The global build is also available for pages without modules:
 
 Attributes: `src`, `theme`, `direction`, `mode` (`read` or `walk`), `view` (`tree` or `list`),
 `height`, `toolbar="false"`, `settings="false"`, `locale`, `motion`, `format` (`outline` or
-`headings`; normally inferred from the file), and `rulebook` for the adapter's scoped mount.
+`headings`. normally inferred from the file), and `rulebook` for the adapter's scoped mount.
 Changing `theme`, `direction` or `locale` updates in place. Changing `src` reloads. Removing the
 element destroys the instance.
 
@@ -60,22 +60,22 @@ Start
 ### 3. Programmatic
 
 ```js
-import { RulesAid } from "@pandaqi/pq-rules-aid";
+import { RulesAid } from "@pandaqi/pq-rules-aid"
 const tree = new RulesAid(document.querySelector("#tree"), {
   text: source,
   theme: "pandaqi",
   mode: "walk"
-});
+})
 
 // Generic diagram, no game parser:
-import { Diagram } from "@pandaqi/pq-rules-aid/core";
-const diagram = new Diagram(el, { doc });
+import { Diagram } from "@pandaqi/pq-rules-aid/core"
+const diagram = new Diagram(el, { doc })
 ```
 
 `src/auto.ts` scans `[data-rules-aid]` and `<pq-rules-aid>` on DOMContentLoaded. It skips elements
 inside `pre`/`code`, elements with `data-rules-aid-skip`, and everything inside `#rulebook-content`
 or `.rulebook-shell`. The rulebook adapter is the only owner inside a rulebook. It calls
-`mountAll(api.node, { force: true })`; `force` bypasses the skip only for that scoped root. Normal
+`mountAll(api.node, { force: true })`. `force` bypasses the skip only for that scoped root. Normal
 page code never sets it. Add `auto` when you want zero JS on the page.
 
 Errors: a failed fetch or a parse with errors shows an inline message box with the URL and the first
@@ -87,10 +87,10 @@ instead.
 pq-rulebook has a documented global API. Use only this surface:
 
 - `window.PQRulebook.active`, `.all()`, `.get(idOrNode)`.
-- `api.node` — the `<article>` that holds the rulebook.
-- `api.shell` — wrapper with toolbar and TOC.
-- `api.getSections()` — every section; each `RulebookSection` has `.headingNode` and `.node`.
-- `api.getSection(id)` — one `RulebookSection` or `null`.
+- `api.node`: the `<article>` that holds the rulebook.
+- `api.shell`: wrapper with toolbar and TOC.
+- `api.getSections()`: every section. each `RulebookSection` has `.headingNode` and `.node`.
+- `api.getSection(id)`: one `RulebookSection` or `null`.
 
 The rendered DOM gives us the rest (checked against `src/sections.ts` in pq-rulebook):
 
@@ -139,12 +139,12 @@ IDs. Do not call `foldSections()` on load: that is the reader's choice.
 </div>
 
 <script type="module">
-  import { loadRulebook } from "@pandaqi/pq-rulebook";
-  import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook";
+  import { loadRulebook } from "@pandaqi/pq-rulebook"
+  import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook"
 
   loadRulebook({
     onReady: (api) => mountRulebookTrees({ api, autoBind: true })
-  });
+  })
 </script>
 ```
 
@@ -153,14 +153,14 @@ at once if the document is already complete). It then builds the sections, repla
 content with the built tree (`node.replaceChildren`), and calls `params.onReady(api)`. So:
 
 - Mount from `onReady`, never the next line. If the document is already complete, `onReady` can run
-  synchronously inside `loadRulebook()`; if not, it runs later. The next line is too early or
+  synchronously inside `loadRulebook()`. if not, it runs later. The next line is too early or
   redundant, depending on timing.
 - The source placeholder is replaced, not duplicated. Mount only inside `api.node`, never inside the
   source `#rulebook-content`.
 - `auto` must skip `#rulebook-content` and `.rulebook-shell`. This adapter is the only owner of
   trees inside a rulebook.
 - There must be exactly **one** `loadRulebook()` call per page. Add `onReady` to the call the page
-  already has; do not add a second loader.
+  already has. do not add a second loader.
 
 Mount every `[data-rules-aid]` **and** `<pq-rules-aid>` inside `api.node` once, using
 `mountAll(api.node, { force: true })`, mark `data-mounted`, and return the instances. The Hugo
@@ -172,11 +172,11 @@ adapter.
 
 ```ts
 interface RulebookOptions {
-  api?: RulebookAPI;       // default: PQRulebook.active
-  root?: ParentNode;       // default: api.node
-  follow?: boolean;        // default: false; true for a sidebar
-  autoBind?: boolean;      // default: false; bind node ID == section ID
-  onError?: (error: Error) => void;
+  api?: RulebookAPI // default: PQRulebook.active
+  root?: ParentNode // default: api.node
+  follow?: boolean // default: false, true for a sidebar
+  autoBind?: boolean // default: false, bind node ID == section ID
+  onError?: (error: Error) => void
 }
 ```
 
@@ -230,7 +230,7 @@ Ship it at `hugo/_shortcodes/ruletree.html`, mounted into the site's `layouts` (
   {{- with $direction }} direction="{{ . }}"{{ end }}></pq-rules-aid>
 ```
 
-The shortcode does not default `theme` or `direction`; an explicit parameter wins, otherwise the
+The shortcode does not default `theme` or `direction`. an explicit parameter wins, otherwise the
 file's front matter or the component default decides. This is what lets a `direction: right` flow
 in the same rulebook keep its direction.
 
@@ -251,7 +251,7 @@ Three places a tree can live:
 | Static (no Hugo processing) | `static/trees/turn.ruletree` | the fallback `relURL` path |
 
 For a page bundle, the section page's `.Resources` must contain the file. If a branch bundle does
-not expose it in your Hugo version, use `assets/trees` for that tree; the shortcode resolves it
+not expose it in your Hugo version, use `assets/trees` for that tree. the shortcode resolves it
 there. Do not guess: run `hugo --debug` and check the generated `src` attribute.
 
 ### Mounts and assets
@@ -263,7 +263,7 @@ Add the package to `pandaqi-studio/package.json`:
 ```
 
 Add two mounts to `pandaqi-studio/config.toml`. The layouts mount makes the shortcode and partial
-available; the assets mount publishes the CSS and the auto entry through Hugo's asset pipeline.
+available. the assets mount publishes the CSS and the auto entry through Hugo's asset pipeline.
 
 ```toml
 [[module.mounts]]
@@ -304,10 +304,10 @@ already carries `func/load-page-styles.html`, so append rather than replace it:
 ```
 
 Gate it on `enableRulesJS` (and, if you add one, a `ruletrees: true` page param). The CSS belongs in
-the head to avoid a flash of unstyled tree; the module is deferred, so one partial in the head is
-fine. Do not include it on every page of the site; only pages that can contain a tree.
+the head to avoid a flash of unstyled tree. the module is deferred, so one partial in the head is
+fine. Do not include it on every page of the site. only pages that can contain a tree.
 
-The `auto.js` entry is loaded on rulebook pages too, but it skips `#rulebook-content`; the adapter
+The `auto.js` entry is loaded on rulebook pages too, but it skips `#rulebook-content`. the adapter
 mounts the tree. On a non-rulebook page, `auto.js` mounts normally.
 
 ### The one-line loader change
@@ -316,22 +316,22 @@ mounts the tree. On a non-rulebook page, `auto.js` mounts normally.
 (`func/load-assets.html` builds it when a rulebook page has no custom game entry). Change it to:
 
 ```ts
-import { loadRulebook } from "@pandaqi/pq-rulebook";
-import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook";
+import { loadRulebook } from "@pandaqi/pq-rulebook"
+import { mountRulebookTrees } from "@pandaqi/pq-rules-aid/rulebook"
 
 loadRulebook({
   onReady: (api) => mountRulebookTrees({ api, autoBind: true })
-});
+})
 ```
 
 Rulebook pages with their own `assets/games/<game>/...ts` entry call `loadRulebook` themselves. Add
-the same `onReady` line there; do not load a second rulebook. If several entries repeat it, add a
-tiny local wrapper in the site's `assets/lib` — not a new package dependency.
+the same `onReady` line there. do not load a second rulebook. If several entries repeat it, add a
+tiny local wrapper in the site's `assets/lib`: not a new package dependency.
 
 The adapter's import is bundled by the site's existing `js.Build` step, which already targets
-`es2019`. The package's syntax must therefore build at that target; Bun's output is lowered by
+`es2019`. The package's syntax must therefore build at that target. Bun's output is lowered by
 esbuild. The tree's runtime features (`ResizeObserver`, `PointerEvent`, `matchMedia`) are supported
-by every target browser; there is no IE fallback.
+by every target browser. there is no IE fallback.
 
 ### Why the Markdown question has a happy answer
 
@@ -358,7 +358,7 @@ Do not extend it. In M5 or a follow-up patch:
 - [ ] Find every import: `grep -rn "pq-trees" pandaqi-studio/assets pandaqi-studio/themes`.
 - [ ] Convert the data to `.ruletree` (or `.ruletree` with `format: headings` if the author prefers).
 - [ ] Replace the `<canvas>` host with `<pq-rules-aid>` and the `pandaqi` theme.
-- [ ] Compare the new rendering with the old page; keep the old module until the new page is live.
+- [ ] Compare the new rendering with the old page. keep the old module until the new page is live.
 - [ ] Delete the old module only when no page imports it.
 
 The new package's name avoids the CS "PQ tree" confusion and the existing folder. The old module is
@@ -376,48 +376,48 @@ a lesson, not a dependency.
 - The `pandaqi` theme with the Pandaqi tokens, and a `neutral` tree beside it for comparison.
 
 Playwright test: load the demo (use a local DOM fixture if the CDN is unavailable), click a tree
-node, assert the target header is visible and `aria-expanded="true"`; click another header, assert
+node, assert the target header is visible and `aria-expanded="true"`. click another header, assert
 the node gets `is-rulebook-active`.
 
 Manual check: put one real Pandaqi-Studio rulebook page together with its tree for 10 minutes. Fix
-what feels wrong; this is the actual product.
+what feels wrong. this is the actual product.
 
 ## Steps
 
 - [ ] Write `src/element/rules-aid.ts`: attributes, `src` fetch, format inference, loading and error
       states, connected/disconnected lifecycle, `data-mounted` guard.
-- [ ] Write `src/auto.ts` and `src/global.ts`; add the rulebook skip list.
+- [ ] Write `src/auto.ts` and `src/global.ts`. add the rulebook skip list.
 - [ ] Write the rulebook adapter, selector module and `autoBind`.
-- [ ] Write the Hugo shortcode and assets partial; copy them into `dist/hugo/`.
+- [ ] Write the Hugo shortcode and assets partial. copy them into `dist/hugo/`.
 - [ ] Add the demo and the DOM fixture.
-- [ ] Check the `onReady` timing on a real page. Mount only inside `api.node`; never mount the
+- [ ] Check the `onReady` timing on a real page. Mount only inside `api.node`. never mount the
       source content.
 - [ ] Patch `rulebook-default.ts` (or the site's local wrapper) and build one real rulebook page.
-- [ ] Compare the tree with the old `pq-trees` page; plan the migration.
+- [ ] Compare the tree with the old `pq-trees` page. plan the migration.
 - [ ] Document the snippet and the Hugo mounts in the README (M9 expands it).
 
 ## Tests
 
-- Fetch failure shows the error box with the URL; no uncaught rejection.
+- Fetch failure shows the error box with the URL. no uncaught rejection.
 - Inline `<script type="text/plain">` source mounts without a network request.
 - `<pq-rules-aid>` upgrades, mounts once, and destroys on removal.
 - `mountAll()` is idempotent: running it twice does not double-mount.
-- Format inference: `.ruletree.md` parses as headings; `.ruletree` with `format: headings` does too;
+- Format inference: `.ruletree.md` parses as headings. `.ruletree` with `format: headings` does too.
   an unknown extension defaults to outline.
 - Adapter with no `PQRulebook`: returns `[]`, no errors.
-- Adapter fixture: node click unfolds the section; header click marks the node; `#hash` highlights.
-- In the deferred case, calling the adapter before `onReady` returns `[]`; when the document is
+- Adapter fixture: node click unfolds the section. header click marks the node. `#hash` highlights.
+- In the deferred case, calling the adapter before `onReady` returns `[]`. when the document is
   already complete, `onReady` runs synchronously. The source content is never mounted.
-- `autoBind: true` links a matching ID; `autoBind: false` does not.
-- `follow: true` pans to the node; `follow: false` does not change the transform.
-- The Hugo shortcode resolves a page-bundle `.ruletree` and an `assets/trees` file; a missing
+- `autoBind: true` links a matching ID. `autoBind: false` does not.
+- `follow: true` pans to the node. `follow: false` does not change the transform.
+- The Hugo shortcode resolves a page-bundle `.ruletree` and an `assets/trees` file. a missing
   `src` parameter fails the build. A missing resource falls back to the static URL, and the element
   shows a fetch error naming it.
-- A Hugo build of the fixture page has one `<pq-rules-aid>`; the adapter mounts it inside `api.node`
+- A Hugo build of the fixture page has one `<pq-rules-aid>`. the adapter mounts it inside `api.node`
   exactly once. The fixture also covers a `[data-rules-aid]` element and a shortcode element that
   must not be double-mounted.
 - axe on the demo: no serious or critical issues.
-- Bundle check: record the core IIFE size. Target 30 KB gzipped; report it, do not fail the build.
+- Bundle check: record the core IIFE size. Target 30 KB gzipped. report it, do not fail the build.
 
 ## Cut line
 
@@ -427,7 +427,7 @@ what feels wrong; this is the actual product.
   patch in that repo.
 - No iframes, no web workers, no shadow DOM.
 - No auto-mount inside shadow roots.
-- No inline Hugo source mode; `src` keeps the shortcode small. The custom element still supports
+- No inline Hugo source mode. `src` keeps the shortcode small. The custom element still supports
   inline text for hand-written pages.
 - No second `loadRulebook()` call, ever.
 

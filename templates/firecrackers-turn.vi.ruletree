@@ -1,0 +1,33 @@
+---
+title: Firecrackers
+start: reveal
+theme: pandaqi
+direction: down
+slug: firecrackers-turn
+players: 2-10
+time: 60
+complexity: medium
+tags: thẻ bài, xây bộ bài, pandaqi, thử vận may
+source: "https://pandaqi.com/firecrackers/"
+cover: "https://pandaqi.com/firecrackers/assets/firecrackers-header.webp"
+---
+
+Tiết lộ thẻ trên cùng hoặc dừng lại @reveal
+  Tiết lộ một thẻ @card
+    Giải quyết hành động của nó, sau đó thêm các số cùng màu @sum
+      Tổng số màu đạt tới 10? @boom
+        [Đúng] Bạn bùng nổ và rời khỏi vòng đấu @you-explode-and-leave-the-round --> @end
+        [KHÔNG] Tiết lộ lại hoặc dừng lại @reveal-again-or-stop --> @reveal
+  Dừng lại và lấy tiền @stop
+    Mỗi thẻ được tiết lộ có giá trị 1 xu @coins
+      Mua thẻ từ cửa hàng vào thùng rác của bạn @buy-cards-from-the-shop-into-you --> @end
+  Kết thúc lượt của bạn @end
+    Mọi người dừng lại hay bùng nổ? @round
+      [Đúng] Người chơi cuối cùng còn lại trở thành Firemaster @the-last-player-left-becomes-fir --> @next
+      [KHÔNG] Người chơi tiếp theo tiết lộ @the-next-player-reveals --> @reveal
+  Làm tròn lại @next
+    Cửa hàng trống rỗng? @shop
+      [Đúng] Kết thúc vòng chơi, sau đó cộng tất cả số bộ bài @finish-the-round-then-add-all-de --> @score
+      [KHÔNG] Một vòng mới bắt đầu @a-new-round-starts --> @reveal
+  Điểm cao nhất sẽ thắng @score
+    [Trò chơi mới] --> @reveal

@@ -1,0 +1,30 @@
+---
+title: Dominoes
+start: play
+theme: pandaqi
+direction: down
+slug: dominoes-turn
+players: 2-4
+time: 20
+complexity: light
+tags: 家庭, 板块
+source: "https://buddy.pandaqi.com/template/dominoes/"
+cover: "https://cf.geekdo-images.com/7YdY99fgAanc04jyhqQ66w__itemrep/img/7We10bb8ryNMZC7aMXfnCjgRiW8=/fit-in/246x300/filters:strip_icc()/pic90585.jpg"
+---
+
+玩匹配的图块 @play
+  瓷砖是否与开放端相匹配？ @match {kind: decision}
+    [是的] 把它放在那一端 @place-it-on-that-end --> @end
+    [不] 从墓地取材 @draw-from-the-boneyard --> @draw
+  画一块瓷砖 @draw
+    匹配吗？ @drawn {kind: decision}
+      [是的] 玩吧 @play-it --> @end
+      [不] 如果墓地是空的，则再次抽牌或通过 @draw-again-or-pass-if-the-boneya --> @draw
+  结束你的回合 @end
+    手空着？ @empty {kind: decision}
+      [是的] 你赢得了这一轮 @you-win-the-round --> @stop
+      [不] 下一位玩家上场 @the-next-player-plays --> @play
+    游戏被屏蔽了？ @blocked {kind: decision}
+      [是的] 最低点数获胜 @lowest-pip-count-wins --> @stop
+  游戏结束 @stop
+    [新一轮] --> @play

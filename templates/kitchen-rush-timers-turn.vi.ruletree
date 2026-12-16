@@ -1,0 +1,34 @@
+---
+title: Kitchen Rush
+start: shift
+theme: pandaqi
+direction: down
+slug: kitchen-rush-timers-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: đồng hồ, token
+source: "https://buddy.pandaqi.com/template/kitchen-rush-timers/"
+cover: "https://cf.geekdo-images.com/tNhxjR4AzMPY9WxOPS-gZQ__itemrep@2x/img/Q_nGJZ7PISwvQ9GAnANrtgYivLU=/fit-in/492x600/filters:strip_icc()/pic3559531.jpg"
+---
+
+Bắt đầu ca làm việc @shift
+  Xoay bộ đếm thời gian cát của bạn @timers
+    Đặt một công nhân và thực hiện một hành động @worker
+      Nấu, rửa hoặc kho @action
+        Trả tiền cho bộ đếm thời gian và thành phần của hành động @pay-the-action-s-timer-and-ingre --> @order
+  Hoàn thành một đơn đặt hàng @order
+    Giao món ăn và lấy tiền @deliver
+      Đơn hàng quá chậm? @late
+        [KHÔNG] --> @end
+        [Đúng] Mất đơn hàng và số tiền của nó @lose-the-order-and-its-coins --> @end
+  Kết thúc ca làm việc @end
+    Hẹn giờ hết trước khi đơn hàng được thực hiện? @fail
+      [Đúng] Ca chuyển không thành công @the-shift-fails --> @next
+      [KHÔNG] Trả lương và ghi điểm @pay-wages-and-score --> @next
+  Ca tiếp theo @next
+    Ca cuối cùng đã xong chưa? @final
+      [KHÔNG] --> @shift
+      [Đúng] Điểm cao nhất sẽ thắng @the-highest-score-wins --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @shift

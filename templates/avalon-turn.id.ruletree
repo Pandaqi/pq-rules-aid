@@ -1,0 +1,38 @@
+---
+title: Avalon
+start: leader
+theme: pandaqi
+direction: down
+slug: avalon-turn
+players: 5-10
+time: 30
+complexity: medium
+tags: deduksi, pesta, pemungutan suara
+source: "https://www.indieboardsandcards.com/"
+cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho2GMg9S2-oZaC51J90YjPLxM=/fit-in/492x600/filters:strip_icc()/pic1398895.jpg"
+---
+
+Pemimpin mengusulkan sebuah tim @leader
+  Diskusikan tim @discuss
+    Pilih menyetujui atau menolak @vote
+      [Disetujui] Tim menjalankan misi @the-team-goes-on-the-mission --> @mission
+      [Ditolak] Pemimpin berikutnya mengusulkan @the-next-leader-proposes --> @leader
+  Misi ini berjalan secara rahasia @mission
+    Berapa banyak kartu yang gagal? @fails
+      [Tidak ada] Bagus memenangkan misinya @good-wins-the-mission --> @good
+      [Satu] Kejahatan menang, kecuali misi empat membutuhkan dua @evil-wins-unless-mission-four-ne --> @evil
+      [Dua atau lebih] Kejahatan menang @evil-wins --> @evil
+  Hitung misinya @good
+    Tiga misi bagus? @goodwin
+      [Ya] Kejahatan mungkin membunuh Merlin @evil-may-assassinate-merlin --> @assassin
+      [TIDAK] Pemimpin berikutnya mengusulkan @the-next-leader-proposes-2 --> @leader
+  Hitung misinya @evil
+    Tiga misi jahat? @evilwin
+      [Ya] Kejahatan menang sekaligus @evil-wins-at-once --> @end
+      [TIDAK] Pemimpin berikutnya mengusulkan @the-next-leader-proposes-3 --> @leader
+  Pembunuh itu menyebutkan nama seorang pemain @assassin
+    Apakah itu Merlin? @merlin
+      [Ya] Kejahatan menang @evil-wins-2 --> @end
+      [TIDAK] Kemenangan yang bagus @good-wins --> @end
+  Permainan selesai @end
+    [Permainan baru] --> @leader

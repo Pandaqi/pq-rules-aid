@@ -1,0 +1,40 @@
+---
+title: Hanabi
+start: choice
+theme: pandaqi
+direction: down
+slug: hanabi-turn
+players: 2-5
+time: 25
+complexity: medium
+tags: kartu, kooperatif
+source: "https://boardgamegeek.com/boardgame/98778/hanabi"
+cover: "https://cf.geekdo-images.com/JDVksMwfcqoem1k_xtZrOA__itemrep@2x/img/LyLpjMu9OT3JXpx6wSMp5hlG7yg=/fit-in/492x600/filters:strip_icc()/pic2007286.jpg"
+---
+
+Pilih satu tindakan @choice
+  [Berikan petunjuk] Habiskan satu token petunjuk @spend-one-clue-token --> @clue
+  [Membuang] Buang kartu dan dapatkan token petunjuk @discard-a-card-and-gain-a-clue-t --> @discard
+  [Bermain] Mainkan kartu @play-a-card --> @play
+  Berikan petunjuk @clue
+    Tunjuk kartu salah satu pemain @point
+      Sebutkan warna atau nomor, dan setiap kartu yang cocok @name
+        Token petunjuk telah habis @a-clue-token-is-spent --> @end
+  Buang kartu @discard
+    Kartu apa pun dapat dibuang @safe {note: Salinan terakhir mungkin membuat kembang api menjadi tidak mungkin.}
+      Buang dan dapatkan petunjuk @discard-it-and-gain-a-clue --> @end
+  Mainkan kartu @play
+    Apakah ini kartu berikutnya yang warnanya? @next
+      [Ya] Tambahkan ke kembang api @add-it-to-the-fireworks --> @end
+      [TIDAK] Token sekering hilang @a-fuse-token-is-lost --> @fuse
+  Periksa token sekering @fuse
+    Tiga hilang? @over
+      [TIDAK] --> @end
+      [Ya] Permainan berakhir dengan 0 poin @the-game-ends-with-0-points --> @stop
+  Akhiri giliran Anda @end
+    Dek kosong? @empty
+      [Ya] Satu putaran terakhir, lalu skor @one-final-round-then-score --> @score
+      [TIDAK] Pemain berikutnya bertindak @the-next-player-acts --> @choice
+  Nilai akhir @score
+    Lima kembang api lengkap mendapat skor 25 @five-complete-fireworks-score-25 --> @stop
+  Permainan selesai @stop

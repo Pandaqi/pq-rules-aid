@@ -10,6 +10,7 @@ time: 30
 complexity: light
 tags: board, family, pandaqi
 source: https://pandaqi.com/feed-the-beast/
+cover: "https://pandaqi.com/feed-the-beast/assets/feed-the-beast-header.webp"
 ---
 
 Place one food token on the beast @place {note: "A higher tier can stand in for a lower one. Check the menu before you place."}

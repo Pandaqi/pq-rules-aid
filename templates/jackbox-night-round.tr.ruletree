@@ -1,0 +1,29 @@
+---
+title: Jackbox Night
+start: pick
+theme: pandaqi
+direction: down
+slug: jackbox-night-round
+players: 2-8
+time: 45
+complexity: light
+tags: parti, video oyunu
+source: "https://buddy.pandaqi.com/template/jackbox-night/"
+---
+
+Bir Jackbox oyunu seçin @pick
+  Ana ekranda odayı açın @room
+    Herkes oda koduyla katılır @join
+      Tüm oyuncular oyuna girdiğinde oyuna başlayın @start --> @round
+  Turları oyna @round
+    Telefonunuzdaki talimatları izleyin @prompt
+      Zamanlayıcıdan önce bir cevap gönderin, çizim yapın veya oy verin @submit
+        Ana ekran sonucu gösterir @the-main-screen-shows-the-result --> @score
+  Turu puanla @score
+    Puanlar en iyi yanıtlara ve oylara verilir @points
+      Bir tur daha mı? @more
+        [Evet] --> @round
+        [HAYIR] --> @final
+  Nihai sonuçlar @final
+    [Yeni oyun] --> @pick
+    Geceyi en yüksek puan alan kazanır @stop

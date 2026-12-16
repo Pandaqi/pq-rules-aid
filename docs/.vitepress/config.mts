@@ -5,6 +5,13 @@ export default defineConfig({
   description: "Decision trees and connected diagrams for game rules.",
   base: "/pq-rules-aid/",
   srcExclude: ["milestones/**"],
+  vite: {
+    server: {
+      fs: {
+        allow: [".."],
+      },
+    },
+  },
   themeConfig: {
     nav: [
       { text: "Guide", link: "/guide/getting-started" },

@@ -1,0 +1,34 @@
+---
+title: Bidding Blocks
+start: deal
+theme: pandaqi
+direction: right
+slug: bidding-blocks-round
+players: 3-6
+time: 30
+complexity: medium
+tags: açık artırma, löveler, inşa
+source: "https://pandaqi.com/bidding-blocks/rules/"
+cover: "https://pandaqi.com/bidding-blocks/assets/bidding-blocks-header.webp"
+---
+
+Sekiz kart dağıtın @deal
+  Teklif ver veya geç @bid {note: TEKLİF / KARTLAR yazın: tahmininiz ve elinizde kaç kart var.}
+    [teklif etmek] Kaç zorluk kazanacağınızı söyleyin @say-how-many-challenges-you-will --> @play
+    [geçmek] Sonraki oyuncu teklif verir @the-next-player-bids --> @bid
+  Bir meydan okuma oyna @play
+    [birlikte] Herkes aynı anda yüzüstü oynuyor @everyone-plays-facedown-at-once --> @win
+    [sırayla] Son kartın üstüne sırayla oynayın @play-in-order-on-top-of-the-last --> @win
+  Mücadeleyi kim kazanır? @win
+    [en yüksek sayı] En yüksek eşleşen kart kazanır @the-highest-matching-card-wins --> @next
+    [son kart] Oynanan son kart kazanır @the-last-card-played-wins --> @next
+  Sonraki zorluk @next
+    Kartlar kaldı mı? @left
+      [Evet] Kazanan satıcı olur @winner-becomes-the-dealer --> @play
+      [HAYIR] Turu puanla @score-the-round --> @score
+  Turu puanla @score
+    Teklifinizle eşleşiyor mu? @match
+      [Kesinlikle] 100 puan, kartlarınıza bölünür @n-100-points-divided-by-your-car --> @end
+      [bir farkla] 50 puan, kartlarınıza bölünür @n-50-points-divided-by-your-card --> @end
+      [daha kötüsü] Puan yok @no-points --> @end
+  Turu sonlandır @end

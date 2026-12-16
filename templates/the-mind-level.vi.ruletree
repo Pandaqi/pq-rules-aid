@@ -1,0 +1,34 @@
+---
+title: The Mind
+start: play
+theme: pandaqi
+direction: down
+slug: the-mind-level
+players: 2-4
+time: 20
+complexity: light
+tags: thẻ bài, hợp tác
+source: "https://www.pandasaurusgames.com/"
+cover: "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__itemrep@2x/img/MDdwMpfjxTZ8qKniSeChQRtQLEA=/fit-in/492x600/filters:strip_icc()/pic3979766.png"
+---
+
+Chơi bài hoặc chờ đợi @play
+  Bạn có thể không nói về thẻ của bạn @rule
+    Lá bài thấp nhất phải được đánh trước @order
+      Lá bài đã chơi có phải là lá bài thấp nhất trong mỗi ván bài không? @lowest
+        [Đúng] Nó vẫn ở trên bàn @it-stays-on-the-table --> @next
+        [KHÔNG] Một cuộc đời đã mất @a-life-is-lost --> @life
+  Thẻ tiếp theo @next
+    Vượt cấp độ? @level
+      [Đúng] Tiến tới cấp độ tiếp theo @advance-to-the-next-level --> @advance
+      [KHÔNG] Người chơi tiếp theo đánh bài @the-next-player-plays-a-card --> @play
+  Đánh mất một cuộc đời @life
+    Không còn mạng sống? @lost
+      [Đúng] Đội thua @the-team-loses --> @stop
+      [KHÔNG] Khôi phục và tiếp tục chơi @recover-and-keep-playing --> @next
+  Cấp độ tiếp theo @advance
+    Tất cả các cấp độ hoàn thành? @win
+      [Đúng] Đội chiến thắng @the-team-wins --> @stop
+      [KHÔNG] Giải quyết cấp độ mới và chơi @deal-the-new-level-and-play --> @play
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @play

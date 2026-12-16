@@ -1,0 +1,32 @@
+---
+title: King of Tokyo
+start: roll
+theme: pandaqi
+direction: down
+slug: king-of-tokyo-turn
+players: 2-6
+time: 30
+complexity: light
+tags: ダイス, パーティー
+source: "https://www.ienjoygames.com/"
+cover: "https://cf.geekdo-images.com/m_RzXpHURC0_xLkvRSR_sw__itemrep@2x/img/3e4Rf5u2trvxizg5sqJIzCCp9MM=/fit-in/492x600/filters:strip_icc()/pic3043734.jpg"
+---
+
+6つのサイコロを振る @roll
+  サイコロをすべて保持し、残りを振り直します @reroll
+    またロールしますか？ @again {kind: decision}
+      [はい] あと2回までリセマラ可能 @reroll-up-to-two-more-times --> @reroll
+      [いいえ] サイコロを解く @resolve-the-dice --> @resolve
+  サイコロを解く @resolve
+    爪はダメージを与え、ハートは回復します @claw
+    数字が勝利ポイントを獲得する @points
+    エネルギーはカードを買う @energy --> @tokyo
+  東京では？ @tokyo {kind: decision}
+    [はい] 爪は他のプレイヤー全員を攻撃します。あなたは癒すことができません @claws-hit-every-other-player-you --> @end
+    [いいえ] クローズは東京のみを襲った。東京に入るとターン終了 @claws-hit-tokyo-only-entering-to --> @end
+  ターンを終了する @end
+    20点、それとも最後のモンスターでしょうか? @win
+      [はい] あなたが勝ちます @you-win --> @stop
+      [いいえ] 次のプレイヤーがロールします @the-next-player-rolls --> @roll
+  ゲームオーバー @stop
+    [新しいゲーム] --> @roll

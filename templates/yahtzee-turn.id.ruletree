@@ -1,0 +1,33 @@
+---
+title: Yahtzee
+start: roll
+theme: pandaqi
+direction: down
+slug: yahtzee-turn
+players: 2-6
+time: 30
+complexity: light
+tags: dadu, keluarga
+source: "https://www.hasbro.com/en-us/product/yahtzee"
+cover: "https://cf.geekdo-images.com/dp-pJkUemCjhrwi9QItrPA__itemrep@2x/img/Yp66t1uvpr8lBELen49M2oJbuog=/fit-in/492x600/filters:strip_icc()/pic378237.jpg"
+---
+
+Gulung kelima dadu @roll
+  Simpan dadu apa pun dan putar ulang @reroll
+    Gulung lagi? @again
+      [Ya] Hingga dua gulungan lagi @up-to-two-more-rolls --> @reroll
+      [TIDAK] Pilih kategori @choose-a-category --> @score
+  Pilih kategori @score
+    Skor sekarang atau coret @pick
+      [Skor] Tulis nilainya dalam kotak terbuka @write-the-value-in-an-open-box --> @end
+      [Mencoret] Tulis nol dan blok kotaknya @write-zero-and-block-the-box --> @end
+  Akhiri giliran Anda @end
+    Setiap kotak terisi? @over
+      [Ya] Tambahkan totalnya @add-the-totals --> @final
+      [TIDAK] Pemain berikutnya berguling @the-next-player-rolls --> @roll
+  Nilai akhir @final
+    Bagian atas 63 atau lebih? @bonus
+      [TIDAK] --> @winner
+      [Ya] Tambahkan bonus 35 poin @add-the-35-point-bonus --> @winner
+  Skor tertinggi menang @winner
+    [Permainan baru] --> @roll

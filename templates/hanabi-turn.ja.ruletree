@@ -1,0 +1,40 @@
+---
+title: Hanabi
+start: choice
+theme: pandaqi
+direction: down
+slug: hanabi-turn
+players: 2-5
+time: 25
+complexity: medium
+tags: カード, 協力
+source: "https://boardgamegeek.com/boardgame/98778/hanabi"
+cover: "https://cf.geekdo-images.com/JDVksMwfcqoem1k_xtZrOA__itemrep@2x/img/LyLpjMu9OT3JXpx6wSMp5hlG7yg=/fit-in/492x600/filters:strip_icc()/pic2007286.jpg"
+---
+
+アクションを 1 つ選択してください @choice
+  [手がかりを与える] 手がかりトークンを 1 つ消費する @spend-one-clue-token --> @clue
+  [破棄] カードを1枚捨てて手がかりトークンを獲得する @discard-a-card-and-gain-a-clue-t --> @discard
+  [遊ぶ] カードをプレイする @play-a-card --> @play
+  手がかりを与える @clue
+    プレイヤーの 1 人のカードを指します @point
+      色または数字、および一致するすべてのカードに名前を付けます @name
+        手がかりトークンが消費される @a-clue-token-is-spent --> @end
+  カードを捨てる @discard
+    どのカードも捨てられる @safe {note: 最後のコピーでは花火が不可能になる可能性があります。}
+      それを捨てて手がかりを得る @discard-it-and-gain-a-clue --> @end
+  カードをプレイする @play
+    それはその色の次のカードでしょうか？ @next {kind: decision}
+      [はい] 花火に加えてください @add-it-to-the-fireworks --> @end
+      [いいえ] ヒューズトークンが紛失した @a-fuse-token-is-lost --> @fuse
+  ヒューズトークンを確認する @fuse
+    3人負けた？ @over {kind: decision}
+      [いいえ] --> @end
+      [はい] 0点で試合終了 @the-game-ends-with-0-points --> @stop
+  ターンを終了する @end
+    デッキが空ですか？ @empty {kind: decision}
+      [はい] 最終ラウンド 1 回、その後得点 @one-final-round-then-score --> @score
+      [いいえ] 次のプレイヤーが行動します @the-next-player-acts --> @choice
+  最終スコア @score
+    花火を5つ完成させるとスコア25 @five-complete-fireworks-score-25 --> @stop
+  ゲームオーバー @stop

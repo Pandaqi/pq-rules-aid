@@ -1,0 +1,26 @@
+---
+title: Cascadia
+start: pair
+theme: pandaqi
+direction: down
+slug: cascadia-turn
+players: 1-4
+time: 45
+complexity: medium
+tags: ボード, パズル, 戦略
+source: "https://www.alderac.com/cascadia/"
+cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk2bo_VuQ6kgX2bH9gFI9j0AM=/fit-in/492x600/filters:strip_icc()/pic5100691.jpg"
+---
+
+生息地タイルと野生動物トークンを取得する @pair
+  生息地タイルを配置する @tile {note: 別のタイルに触れなければなりません。地形は一致する必要はありません。}
+    野生動物トークンを配置する @wildlife
+      その動物の合法的な生息地? @legal
+        [はい] タイルに追加します @add-it-to-the-tile --> @end
+        [いいえ] トークンを破棄するか、自然トークンを消費します @discard-the-token-or-spend-a-nat --> @end
+  ターンを終了する @end
+    バッグが空ですか？ @empty {kind: decision}
+      [はい] 生息地、野生動物、ボーナスを獲得 @score-habitats-wildlife-and-bonu --> @score
+      [いいえ] 次のプレイヤーが選択します @the-next-player-chooses --> @pair
+  最も高いスコアが勝ち @score
+    [新しいゲーム] --> @pair

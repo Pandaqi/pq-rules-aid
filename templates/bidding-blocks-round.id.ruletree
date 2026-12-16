@@ -1,0 +1,34 @@
+---
+title: Bidding Blocks
+start: deal
+theme: pandaqi
+direction: right
+slug: bidding-blocks-round
+players: 3-6
+time: 30
+complexity: medium
+tags: penawaran, trik, membangun
+source: "https://pandaqi.com/bidding-blocks/rules/"
+cover: "https://pandaqi.com/bidding-blocks/assets/bidding-blocks-header.webp"
+---
+
+Bagikan delapan kartu @deal
+  Menawar atau lulus @bid {note: Tulis BID / KARTU : tebakan anda dan berapa kartu yang anda pegang.}
+    [penawaran] Katakan berapa banyak tantangan yang akan Anda menangkan @say-how-many-challenges-you-will --> @play
+    [lulus] Pemain berikutnya menawar @the-next-player-bids --> @bid
+  Mainkan tantangan @play
+    [bersama] Semua orang bermain menghadap ke bawah sekaligus @everyone-plays-facedown-at-once --> @win
+    [pada gilirannya] Mainkan secara berurutan di atas kartu terakhir @play-in-order-on-top-of-the-last --> @win
+  Siapa yang memenangkan tantangan ini? @win
+    [angka tertinggi] Kartu tertinggi yang cocok menang @the-highest-matching-card-wins --> @next
+    [kartu terakhir] Kartu terakhir yang dimainkan menang @the-last-card-played-wins --> @next
+  Tantangan berikutnya @next
+    Kartu tersisa? @left
+      [Ya] Pemenang menjadi dealer @winner-becomes-the-dealer --> @play
+      [TIDAK] Skor putarannya @score-the-round --> @score
+  Skor putarannya @score
+    Sesuai dengan tawaran Anda? @match
+      [tepat] 100 poin, dibagi dengan kartu Anda @n-100-points-divided-by-your-car --> @end
+      [berangkat satu per satu] 50 poin, dibagi dengan kartu Anda @n-50-points-divided-by-your-card --> @end
+      [lebih buruk] Tidak ada poin @no-points --> @end
+  Akhiri putarannya @end

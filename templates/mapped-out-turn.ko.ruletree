@@ -1,0 +1,33 @@
+---
+title: Mapped Out
+start: play
+theme: pandaqi
+direction: down
+slug: mapped-out-turn
+players: 2-5
+time: 30
+complexity: medium
+tags: 보드, pandaqi, 타일
+source: "https://pandaqi.com/mapped-out/"
+cover: "https://pandaqi.com/mapped-out/assets/mapped-out-header.webp"
+---
+
+지도 타일 1개 재생 @play
+  공유 지도에 배치하세요. @place
+    타일 ​​배치 작업 해결 @action
+      [드러내다] 이동 카드 공개 @reveal-a-movement-card --> @draw
+      [교환] 하나의 이동 카드를 다른 이동 카드로 교환 @swap-one-movement-card-with-anot --> @draw
+      [공부하다] 여러 가지 이동 카드를 살펴보세요 @look-at-several-movement-cards --> @draw
+  새 타일 그리기 @draw
+    8개의 이동 카드가 모두 공개되었거나 타일이 부족합니까? @over
+      [예] 지도 단계가 종료됩니다 @the-map-phase-ends --> @walk
+      [아니요] 다음 플레이어가 타일을 놓습니다. @the-next-player-places-a-tile --> @play
+  이동 행을 왼쪽에서 오른쪽으로 걷습니다. @walk
+    가장 많이 방문한 어종을 찾아보세요 @fish
+      재방문은 포함되지 않습니다 @repeat-visits-do-not-count --> @score
+  해당 물고기 종류에 점수를 매기세요 @score
+    해당 유형의 물고기당 1점 @one-point-per-fish-of-that-type
+      --> @winner
+      최고 점수 승리 @highest-score-wins --> @winner
+  게임 종료 @winner
+    [새로운 게임] --> @play

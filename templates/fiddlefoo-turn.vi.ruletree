@@ -1,0 +1,32 @@
+---
+title: Fiddlefoo
+start: card
+theme: pandaqi
+direction: down
+slug: fiddlefoo-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: thẻ bài, gia đình, pandaqi
+source: "https://pandaqi.com/fiddlefoo/"
+cover: "https://pandaqi.com/fiddlefoo/assets/fiddlefoo-header.webp"
+---
+
+Thêm một thẻ vào bản đồ @card
+  Nó phải kết nối với thẻ khác @connect
+    Chia sẻ một hàng với một thẻ cùng màu? @row
+      [Đúng] Nó không được ngồi cạnh màu đó @it-must-not-sit-next-to-that-col --> @pair
+      [KHÔNG] Hãy thử một thẻ hoặc địa điểm khác @try-another-card-or-place --> @card
+  Cặp mới thiết lập một phạm vi và một nốt khác biệt @pair
+    Mọi người có thể đưa thẻ cho bạn @give
+      Một thẻ có màu đó trong phạm vi @a-card-of-that-colour-inside-the
+      Hoặc một tấm thiệp có ghi chú chênh lệch đó @or-a-card-with-that-note-differe
+        Các lá bài sẽ vào tay bạn @the-cards-go-into-your-hand --> @end
+  Kết thúc lượt của bạn @end
+    Tay bạn trống không? @win
+      [Đúng] Trò chơi kết thúc và bạn thắng @the-game-ends-and-you-win --> @score
+      [KHÔNG] Người chơi tiếp theo thêm một thẻ @the-next-player-adds-a-card --> @card
+  Đếm nốt nhạc còn lại @score
+    Ít nốt nhất sẽ thắng trong nhiều trò chơi @fewest-notes-wins-over-several-g --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @card

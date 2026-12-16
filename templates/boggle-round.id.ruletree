@@ -1,0 +1,28 @@
+---
+title: Boggle
+start: shake
+theme: pandaqi
+direction: down
+slug: boggle-round
+players: 2-8
+time: 15
+complexity: light
+tags: pesta, kata
+source: "https://en.wikipedia.org/wiki/Boggle"
+cover: "https://cf.geekdo-images.com/dsI6-jUj8mzOuC6gL4e42w__itemrep@2x/img/aY-F7mJlSxH5aBFzl_yxfkRcrQE=/fit-in/492x600/filters:strip_icc()/pic7024967.jpg"
+---
+
+Kocok nampan kubus @shake
+  Mulai pengatur waktu tiga menit @timer
+    Tulis kata-kata dari huruf yang berdekatan @find
+      Surat harus bersentuhan secara berurutan @rule
+        Tidak ada huruf kubus dua kali dalam satu kata @once --> @stop
+Waktu sudah habis @stop
+  Bandingkan daftarnya @compare
+    Sepatah kata di dua daftar? @duplicate
+      [Ya] Coret keduanya @cross-it-off-both --> @score
+      [TIDAK] Simpan kata-katanya @keep-the-word --> @score
+Skor kata-katanya @score {note: Tiga atau empat huruf skor 1. Lima skor 2, enam skor 3. Tujuh skor 5, delapan atau lebih skor 11.}
+  --> @next
+Berbalik @next
+  [Putaran selanjutnya] --> @shake

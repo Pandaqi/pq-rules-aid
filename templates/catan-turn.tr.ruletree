@@ -1,0 +1,28 @@
+---
+title: Catan
+start: turn
+theme: pandaqi
+direction: right
+slug: catan-turn
+players: 3-4
+time: 60-90
+complexity: medium
+tags: ticaret, zar, inşa
+source: "https://www.catan.com/board-games"
+cover: "https://cf.geekdo-images.com/0XODRpReiZBFUffEcqT5-Q__itemrep@2x/img/81lS9PRn2JwyE4br1l7Z5fgSyFo=/fit-in/492x600/filters:strip_icc()/pic9156909.png"
+---
+
+İlk önce ne yapmak istiyorsun? @turn
+  Zarları yuvarla @roll
+    7 mi attın? @seven
+      [Evet] Atın, soyguncuyu hareket ettirin, çalın @discard-move-the-robber-steal --> @actions
+      [HAYIR] Kaynak üretin @produce-resources --> @actions
+Şimdi ne yapmak istiyorsun? @actions {note: Herhangi bir sayıda, herhangi bir sırada eylem. Tur başına bir geliştirme kartı.}
+  İnşa etmek @build
+    Maliyeti ve yeri ödeyin @pay-the-cost-and-place --> @actions
+  Ticaret @trade
+    Kartları oyuncularla veya bankayla değiştirin @swap-cards-with-players-or-the-b --> @actions
+  Geliştirme kartı oyna @card
+    Kartı çöz @resolve-the-card --> @actions
+  end @end
+    [Sonraki oyuncu] --> @turn

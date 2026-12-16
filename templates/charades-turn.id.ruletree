@@ -1,0 +1,28 @@
+---
+title: Charades
+start: clue
+theme: pandaqi
+direction: down
+slug: charades-turn
+players: 4-16
+time: 30
+complexity: light
+tags: menggambar, menebak, pesta, waktu nyata
+source: "https://buddy.pandaqi.com/template/charades/"
+cover: "https://cf.geekdo-images.com/zf5iTlrYT-k191g__ipzBg__itemrep@2x/img/PsRZch7wOKCltLEdjsiyw10v-oA=/fit-in/492x600/filters:strip_icc()/pic141784.jpg"
+---
+
+Ambil kartu dan mulai pengatur waktunya @clue
+  Lakukan tanpa kata-kata @act
+    Tim Anda menebak @guess
+      Benar sebelum waktunya? @correct
+        [Ya] Skor satu poin @score-one-point --> @end
+        [TIDAK] Tidak ada gunanya giliran ini @no-point-this-turn --> @end
+  Akhiri giliran @end
+    Mencapai skor target? @target
+      [Ya] --> @win
+      [TIDAK] Tim yang sama lagi atau dirotasi? @rotate
+        [Memutar] Tim lain bertindak @the-other-team-acts --> @clue
+        [Tim yang sama] Seorang aktor baru bertindak @a-new-actor-acts --> @clue
+  Tim pertama yang mencapai target menang @win
+    [Permainan baru] --> @clue

@@ -11,6 +11,8 @@ import { heroTree, initHero } from "./preview";
 import { initIndex } from "./index-page";
 import { initRecent } from "./recent";
 import { mountGame } from "./game-page";
+import { initCoverFallbacks } from "./ui/covers";
+import { initFeedback } from "./ui/feedback";
 
 function applyPageMeta(): void {
   if (document.body.classList.contains("page-home")) {
@@ -43,6 +45,8 @@ async function boot(): Promise<void> {
     applyTheme(currentTheme());
     heroTree?.setLocale(next);
   });
+  initCoverFallbacks();
+  initFeedback();
   initHero();
   if (document.body.classList.contains("page-home")) {
     initIndex();

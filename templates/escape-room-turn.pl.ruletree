@@ -1,0 +1,30 @@
+---
+title: Escape Room
+start: read
+theme: pandaqi
+direction: down
+slug: escape-room-turn
+players: 2-6
+time: 60
+complexity: medium
+tags: imprezowa, czas rzeczywisty
+source: "https://buddy.pandaqi.com/template/escape-room/"
+---
+
+Przeczytaj wstęp i zasady @read
+  Uruchom minutnik @timer
+    Przeszukaj pokój @search
+      Otwórz zamek lub pojemnik @lock
+        Znalazłeś kod lub klucz? @found
+          [Tak] Otwórz je i zabierz to, co jest w środku @open-it-and-take-what-is-inside --> @puzzle
+          [NIE] Spójrz gdzie indziej @look-somewhere-else --> @search
+  Rozwiąż główną zagadkę @puzzle
+    Potrzebujesz podpowiedzi? @hint
+      [NIE] --> @solve
+      [Tak] Weź wskazówkę i dodaj karę czasową @take-a-clue-and-add-a-time-penal --> @solve
+  Wpisz ostateczną odpowiedź @solve
+    Prawidłowy? @correct
+      [Tak] Ucieknij przed upływem czasu @escape-before-the-timer-ends --> @stop
+      [NIE] Pracuj dalej @keep-working --> @search
+  Czas minął @stop
+    [Nowy pokój] --> @read

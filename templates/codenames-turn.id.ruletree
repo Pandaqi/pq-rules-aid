@@ -1,0 +1,31 @@
+---
+title: Codenames
+start: clue
+theme: pandaqi
+direction: down
+slug: codenames-turn
+players: 4-8
+time: 20
+complexity: light
+tags: pesta, kata
+source: "https://boardgamegeek.com/boardgame/178900/codenames"
+cover: "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__itemrep@2x/img/aunQPNKfQbrb3ok4ayEhC4osqkc=/fit-in/492x600/filters:strip_icc()/pic8907965.jpg"
+---
+
+Kepala intel memberi petunjuk @clue
+  Ucapkan satu kata dan satu angka @say
+    Tim boleh menebak hingga angka tersebut ditambah satu @guess
+      Kata yang mana? @word
+        [Agen kami] Tutupi dan tebak lagi atau berhenti @cover-it-and-guess-again-or-stop --> @again
+        [Pengamat] Akhiri giliran @end-the-turn --> @end
+        [Agen mereka] Akhiri belokan, mereka semakin dekat @end-the-turn-they-are-closer --> @end
+        [Pembunuh] Tim lain menang @the-other-team-wins --> @stop
+  Coba tebak lagi? @again
+    [Ya] --> @word
+    [TIDAK] Akhiri giliran @end-the-turn-2 --> @end
+  Akhiri giliran @end
+    Semua agen kami terlindungi? @win
+      [Ya] Kami menang @we-win --> @stop
+      [TIDAK] Kepala intel lainnya memberi petunjuk @the-other-spymaster-gives-a-clue --> @clue
+  Permainan selesai @stop
+    [Permainan baru] --> @clue

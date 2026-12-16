@@ -1,0 +1,35 @@
+---
+title: Jaipur
+start: action
+theme: pandaqi
+direction: down
+slug: jaipur-turn
+players: 2
+time: 30
+complexity: light
+tags: カード, 交易
+source: "https://boardgamegeek.com/boardgame/54043/jaipur"
+cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegca8Y6LO7RuZFDYzRx89KjE6o=/fit-in/492x600/filters:strip_icc()/pic5100947.jpg"
+---
+
+一つの行動を起こす @action
+  [取る] マーケットまたは山札からカードを 1 枚取ります @take-one-card-from-the-market-or --> @market
+  [売る] 1 つの商品の 1 枚以上のカードを販売する @sell-one-or-more-cards-of-one-go --> @sell
+  [交換] マーケットとカードを交換する @swap-cards-with-the-market --> @market
+  カードを取る @market
+    手札に加える @hand
+      マーケットはデッキから補充されます @the-market-refills-from-the-deck --> @end
+  商品を販売する @sell
+    販売価格は以前に販売された数によって異なります @value
+      カードが3枚以上？ @bonuscards {kind: decision}
+        [いいえ] --> @coins
+        [はい] ボーナストークンを受け取る @take-a-bonus-token --> @coins
+    ダイヤモンド、ゴールド、シルバーを売るには 2 枚のカードが必要です @minimum
+  合計にコインを追加します @coins
+    ターンを終了する @end-your-turn --> @end
+  ターンを終了する @end
+    3 種類の商品が空ですか、それともデッキが空ですか? @over
+      [はい] ラクダとボーナストークンを数えます @count-the-camels-and-bonus-token --> @score
+      [いいえ] 他のプレイヤーがアクションを起こす @the-other-player-takes-an-action --> @action
+  最も高いスコアが勝ち @score
+    [新しいラウンド] --> @action

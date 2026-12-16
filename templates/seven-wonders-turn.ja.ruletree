@@ -1,0 +1,42 @@
+---
+title: 7 Wonders
+start: turn
+theme: pandaqi
+direction: right
+slug: seven-wonders-turn
+players: 3-7
+time: 45
+complexity: medium
+tags: ドラフト, カード, 文明
+source: "https://www.rprod.com/en/games/7-wonders"
+cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2lgN2URAqsAtanK5XI72phN8=/fit-in/492x600/filters:strip_icc()/pic7149798.jpg"
+---
+
+このターンで何をしたいですか？ @turn {kind: decision}
+  手を見てください @look
+    カードを使って何をしたいですか? @choose
+      [建てる] --> @build
+      [破棄] --> @coins
+      [不思議] --> @wonder
+カードを構築する @build
+  そのコストを銀行に支払い、隣人に資金を提供してください @pay
+    [支払うことができます] カードを置きます @place-the-card --> @pass
+    [支払えない] 別のカードを選択してください @choose-another-card --> @choose
+3 コインで捨てる @coins
+  コインを取ってください @take-the-coins --> @pass
+ワンダーステージを作ろう @wonder
+  ステージ費用を支払う @pay-the-stage-cost --> @pass
+手を渡す @pass
+  [1歳] 左にパスします @pass-left --> @end
+  [2歳] 右に通過 @pass-right --> @end
+  [3歳] 左にパスします @pass-left-2 --> @end
+ターンの終了 @end
+  この時代に使われた6枚目のカード？ @age {kind: decision}
+    [はい] 軍事紛争を解決する @resolve-military-conflict --> @ageend
+    [いいえ] 次のプレイヤーが選択します @the-next-player-chooses --> @turn
+年齢を解決する @ageend
+  三歳？ @last {kind: decision}
+    [はい] 軍事、コイン、不思議、民間、科学、ギルドのスコアを獲得 @score-military-coins-wonders-civ --> @score
+    [いいえ] 次の時代に対処する @deal-the-next-age --> @turn
+最終スコア @score
+  [新しいゲーム] --> @turn

@@ -1,0 +1,30 @@
+---
+title: Escape Room
+start: read
+theme: pandaqi
+direction: down
+slug: escape-room-turn
+players: 2-6
+time: 60
+complexity: medium
+tags: 파티, 실시간
+source: "https://buddy.pandaqi.com/template/escape-room/"
+---
+
+소개와 규칙을 읽어보세요 @read
+  타이머 시작 @timer
+    방 검색 @search
+      자물쇠나 컨테이너를 엽니다 @lock
+        코드나 열쇠를 찾았나요? @found
+          [예] 열어서 안에 있는 것을 가져가세요 @open-it-and-take-what-is-inside --> @puzzle
+          [아니요] 다른 곳을 찾아보세요 @look-somewhere-else --> @search
+  주요 퍼즐을 풀어보세요 @puzzle
+    힌트가 필요하신가요? @hint
+      [아니요] --> @solve
+      [예] 힌트를 얻고 시간 벌칙을 추가하세요. @take-a-clue-and-add-a-time-penal --> @solve
+  최종 답변을 입력하세요 @solve
+    옳은? @correct
+      [예] 타이머가 끝나기 전에 탈출하세요 @escape-before-the-timer-ends --> @stop
+      [아니요] 계속 일하세요 @keep-working --> @search
+  시간이 다 됐어 @stop
+    [새 방] --> @read

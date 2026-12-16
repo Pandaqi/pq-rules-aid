@@ -1,0 +1,38 @@
+---
+title: Avalon
+start: leader
+theme: pandaqi
+direction: down
+slug: avalon-turn
+players: 5-10
+time: 30
+complexity: medium
+tags: dedukcja, imprezowa, głosowanie
+source: "https://www.indieboardsandcards.com/"
+cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho2GMg9S2-oZaC51J90YjPLxM=/fit-in/492x600/filters:strip_icc()/pic1398895.jpg"
+---
+
+Lider proponuje zespół @leader
+  Omów zespół @discuss
+    Głosuj za przyjęciem lub odrzuceniem @vote
+      [Zatwierdzony] Zespół wyrusza na misję @the-team-goes-on-the-mission --> @mission
+      [Odrzucony] Następny lider proponuje @the-next-leader-proposes --> @leader
+  Misja przebiega w tajemnicy @mission
+    Ile kart nieudanych? @fails
+      [Nic] Dobro wygrywa misję @good-wins-the-mission --> @good
+      [Jeden] Zło zwycięża, chyba że misja czwarta wymaga dwóch @evil-wins-unless-mission-four-ne --> @evil
+      [Dwa lub więcej] Zło zwycięża @evil-wins --> @evil
+  Policz misje @good
+    Trzy dobre misje? @goodwin
+      [Tak] Zło może zabić Merlina @evil-may-assassinate-merlin --> @assassin
+      [NIE] Następny lider proponuje @the-next-leader-proposes-2 --> @leader
+  Policz misje @evil
+    Trzy złe misje? @evilwin
+      [Tak] Zło zwycięża od razu @evil-wins-at-once --> @end
+      [NIE] Następny lider proponuje @the-next-leader-proposes-3 --> @leader
+  Zabójca wyznacza gracza @assassin
+    Czy to był Merlin? @merlin
+      [Tak] Zło zwycięża @evil-wins-2 --> @end
+      [NIE] Dobre wygrywa @good-wins --> @end
+  Koniec gry @end
+    [Nowa gra] --> @leader

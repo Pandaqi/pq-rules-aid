@@ -1,0 +1,34 @@
+---
+title: Risk
+start: reinforce
+theme: pandaqi
+direction: down
+slug: risk-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: ボード, ダイス, 戦略
+source: "https://www.hasbro.com/en-us/product/risk"
+cover: "https://cf.geekdo-images.com/Oem1TTtSgxOghRFCoyWRPw__itemrep@2x/img/ukgjDD8MPf6qub_hYYp4z3PTHlw=/fit-in/492x600/filters:strip_icc()/pic4916782.jpg"
+---
+
+自分の領土を強化する @reinforce
+  追加軍隊用のトレードカード @trade
+    軍隊を配置する @place
+      隣の領土を攻撃する @attack
+        攻撃側と防御側のサイコロを振る @roll
+          最高のサイコロを比較する @compare
+            下のダイスは 1 軍を失い、守備側と結びつく @loss
+              守備側には軍隊が残っていないのか？ @defender {kind: decision}
+                [はい] 領土を占領して移住する @take-the-territory-and-move-in --> @move
+                [いいえ] もう一度攻撃するか停止する @attack-again-or-stop --> @attack
+  新しい領土に軍隊を移動させる @move
+    少なくとも使用したサイコロの数 @rule
+      ターン終了時に1つの境界線を強化する @fortify-one-border-at-the-end-of --> @end
+  ターンを終了する @end
+    領土を征服しましたか？カードを引く @card
+      すべての領土を支配しますか？ @win {kind: decision}
+        [はい] あなたが勝ちます @you-win --> @stop
+        [いいえ] 次の選手が補強する @the-next-player-reinforces --> @reinforce
+  ゲームオーバー @stop
+    [新しいゲーム] --> @reinforce

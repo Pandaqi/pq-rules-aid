@@ -1,0 +1,34 @@
+---
+title: Bananagrams
+start: split
+theme: pandaqi
+direction: down
+slug: bananagrams-round
+players: 2-8
+time: 15
+complexity: light
+tags: czas rzeczywisty, słowa
+source: "https://en.wikipedia.org/wiki/Bananagrams"
+cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5uwOuTvWckl-KVidGD3uI=/fit-in/246x300/filters:strip_icc()/pic2463443.jpg"
+---
+
+Odwróć wszystkie litery stroną do dołu @split
+  Każdy gracz bierze rękę startową @take {note: 21 płytek dla 2-4 graczy, 15 dla 5-6, 11 dla 7-8.}
+    --> @race
+  Powiedz „Podziel” i zacznij @race
+    Zbuduj własną siatkę słów @build
+      Wykorzystałeś każdą płytkę? @stuck
+        [Tak] Powiedz „Obierz” @say-peel --> @peel
+        [NIE] Zamień jedną płytkę na trzy @swap-one-tile-for-three --> @dump
+  Obierz płytkę z pęczka @peel
+    Czy grono się wyczerpało? @empty
+      [Tak] Wszyscy sprawdzają siatki @everyone-checks-the-grids --> @check
+      [NIE] Każdy dodaje płytkę do swojej siatki @everyone-adds-the-tile-to-their --> @build
+  Zamień jedną płytkę na trzy @dump
+    Zwróć płytkę zakrytą w dół @return-the-tile-face-down --> @race
+  Sprawdź każdą siatkę @check
+    Jakieś nieprawidłowe słowo? @invalid
+      [Tak] Ten gracz odpada @that-player-is-out --> @winner
+      [NIE] Pierwsza poprawna siatka wygrywa @the-first-valid-grid-wins --> @winner
+  Zwycięzcą jest pierwsza poprawna siatka @winner
+    [Nowa runda] --> @split

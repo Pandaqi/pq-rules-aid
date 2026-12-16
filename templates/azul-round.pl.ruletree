@@ -1,0 +1,29 @@
+---
+title: Azul
+start: turn
+theme: pandaqi
+direction: down
+slug: azul-round
+players: 2-4
+time: 45
+complexity: medium
+tags: draftowanie, kafelki, wzór
+source: "https://www.planbgames.com/en/azul"
+cover: "https://cf.geekdo-images.com/aPSHJO0d0XOpQR5X-wJonw__itemrep@2x/img/PH6uta5QGxUHg7aZ609yifJQrhY=/fit-in/492x600/filters:strip_icc()/pic6973671.png"
+---
+
+Wybierz płytki @turn
+  Wybierz fabrykę lub centrum @pick
+    Weź wszystkie płytki jednego koloru @take {note: Pierwsze uderzenie ze środka również zabiera znacznik i traci 1 punkt.}
+      Umieść je na jednej linii wzoru @line
+        Czy linia jest pełna? @full
+          [Tak] Zdobywa bramkę na koniec rundy @it-scores-at-the-end-of-the-roun --> @round
+          [NIE] Dodatkowe płytki trafiają na pokrywę @extra-tiles-go-to-the-lid --> @round
+  Wszystkie fabryki i centrum puste? @round
+    [Tak] Punktuj ścianę @score-the-wall --> @score
+    [NIE] Wybiera następny gracz @the-next-player-picks --> @turn
+  Punktuj ścianę @score
+    Przesuń po jednej płytce z każdej pełnej linii na ścianę @wall
+      Oceń każdy ukończony wiersz, kolumnę i kolor @score-each-completed-row-column --> @refill
+  Uzupełnij fabryki @refill
+    [Nowa runda] --> @turn

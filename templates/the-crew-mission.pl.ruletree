@@ -1,0 +1,33 @@
+---
+title: The Crew
+start: lead
+theme: pandaqi
+direction: down
+slug: the-crew-mission
+players: 3-5
+time: 20
+complexity: medium
+tags: karty, kooperacyjna, zbieranie lew
+source: "https://www.kosmos.de/"
+cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS88m5qgAXS-EN3F_4e07zwEc=/fit-in/492x600/filters:strip_icc()/pic5687013.jpg"
+---
+
+Dowódca prowadzi pierwszą lewę @lead
+  Podążaj za tym przykładem, jeśli możesz @follow
+    [Tak] Zagraj kartę w kolorze dowodzonym @play-a-card-of-the-led-suit --> @trick
+    [NIE] Zagraj dowolną kartę @play-any-card --> @trick
+  Jedna komunikacja na gracza @talk
+    Połóż jedną kartę i jeden żeton na stole @signal
+      Na karcie jest napisane, który z twoich jest @the-card-says-which-one-of-yours --> @trick
+  Trik się kończy @trick
+    Wygrywa najwyższy atut lub najwyższy kolor prowadzony @winner
+      Zostały karty? @cards
+        [NIE] --> @task
+        [Tak] Zwycięzca wykonuje następną lewę @the-winner-leads-the-next-trick --> @lead
+  Sprawdź zadania @task
+    Każde zadanie wygrane przez odpowiedniego gracza? @complete
+      [Tak] Misja została ukończona @the-mission-is-complete --> @stop
+      [NIE] Misja kończy się niepowodzeniem i zostaje ponowiona @the-mission-fails-and-is-retried --> @start
+  Spróbuj ponownie lub zmień misję @start
+    [Nowa misja] --> @lead
+  Misja wygrana @stop

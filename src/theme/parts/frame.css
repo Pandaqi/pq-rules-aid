@@ -117,7 +117,7 @@
   fill: var(--pq-tree-node-bg);
   stroke: var(--pq-tree-node-border);
   stroke-width: 1.5;
-  filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--pq-tree-ink) 8%, transparent));
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.08));
   transition: stroke var(--pq-tree-duration) var(--pq-tree-ease);
 }
 

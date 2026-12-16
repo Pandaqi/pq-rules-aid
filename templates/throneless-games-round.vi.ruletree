@@ -1,0 +1,43 @@
+---
+title: Throneless Games
+start: game
+theme: pandaqi
+direction: down
+slug: throneless-games-round
+players: 4-10
+time: 20-30
+complexity: medium
+tags: thẻ bài, suy luận, pandaqi, tiệc
+source: "https://pandaqi.com/throneless-games/"
+cover: "https://pandaqi.com/throneless-games/assets/throneless-games-header.webp"
+---
+
+Chọn một trò chơi @game
+  [ghế vua] Đưa thẻ cho hàng xóm của bạn rồi bỏ phiếu @give-a-card-to-your-neighbour-th --> @kingseat
+  [Ghế nhỏ] Người kể chuyện gọi một con vật @the-teller-calls-one-animal --> @smallseat
+  [ghế nữ hoàng] Giữ ghế Queen khi cuộc bỏ phiếu kết thúc @hold-the-queenseat-when-voting-e --> @queenseat
+  [ghế ngồi Kaizerseat] Người tìm kiếm có nhiều phiếu bầu nhất sẽ thắng @the-seeker-with-the-most-votes-w --> @kaizerseat
+  Kingseat: đưa một thẻ @kingseat {note: Hoàng tử chiến thắng sẽ ghi điểm với mọi Mức độ trung thành phù hợp.}
+    Hướng luân phiên mỗi vòng @give
+      Mọi người bí mật bỏ phiếu @vote
+        Hoàng tử có nhiều phiếu bầu nhất sẽ chiến thắng @the-prince-with-the-most-votes-w --> @actions
+  Kingseat: hành động @actions
+    Thẻ chiến thắng sẽ được đưa vào Tell @tell
+      Những người chơi khác sử dụng hành động của họ hoặc đổi chỗ ngồi và thẻ bài @other-players-use-their-action-o --> @end
+  Ghế nhỏ @smallseat
+    Người giao dịch bắt đầu không có thẻ và gọi một con vật @call
+      Chỉ đếm những lá bài bí mật trong tay Người giao dịch @count
+        Động vật phổ biến nhất sẽ thắng @common
+          Nếu là Thú được gọi thì Người giao dịch sẽ thắng một mình @alone
+  ghế nữ hoàng @queenseat
+    Ai ngồi ở ghế Nữ hoàng khi không ai có thể bỏ phiếu sẽ thắng @seatwin
+      Chiến thắng cũng cần có sự trung thành đúng mức @the-win-needs-the-right-loyalty --> @end
+  ghế ngồi Kaizerseat @kaizerseat
+    Người tìm kiếm có nhiều phiếu bầu nhất sẽ thắng và Mức độ trung thành phù hợp cũng giành chiến thắng @seekerwin
+      Chiến thắng cũng cần có sự trung thành đúng mức @the-win-needs-the-right-loyalt-2 --> @end
+  Làm tròn lại @end
+    Tay trống? @over
+      [Đúng] Kiểm tra điều kiện thắng của trò chơi đó @check-the-win-condition-for-that --> @stop
+      [KHÔNG] Người chơi tiếp theo bỏ phiếu hoặc hành động @the-next-player-votes-or-acts --> @vote
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @game

@@ -1,0 +1,27 @@
+---
+title: Magic
+start: untap
+theme: pandaqi
+direction: down
+slug: mtg-turn
+players: 2-4
+time: 30
+complexity: heavy
+tags: karty, pojedynek
+source: "https://magic.wizards.com/"
+cover: "https://cf.geekdo-images.com/CxJmNl4wR4InjqyNrMdBTw__itemrep/img/kBqgXHgOkEqyADW3Fk9c8KcCJRk=/fit-in/246x300/filters:strip_icc()/pic163749.jpg"
+---
+
+Odkręć swoje permanenty @untap
+  Narysuj kartę @draw
+    Zagraj w krainę, jeśli ją posiadasz @land
+      Dotknij go, aby uzyskać manę @tap-it-for-mana --> @cast
+  Rzucaj zaklęcia @cast
+    Zapłać ich koszt many @pay
+      Rozpatrzenie stworzenia, natychmiastowe lub czarnoksięstwo @creature-instant-or-sorcery-reso --> @combat
+  Przejdź do walki @combat
+    Zgłoś napastników @attack
+      Obrońcy blokują, po czym zadawane są obrażenia @damage
+        Gracz mający życie 0 przegrywa @a-player-at-0-life-loses --> @end
+  Zakończ swoją turę @end
+    [Następny gracz] --> @untap

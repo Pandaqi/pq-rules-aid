@@ -1,4 +1,4 @@
-# M9 — Docs, release and launch
+# M9: Docs, release and launch
 
 > **Status:** the code, the docs and the release workflow are done. npm publish, GitHub Pages, the launch post and the pandaqi.com loader change are manual release steps. The last one is covered by [the pandaqi guide](../guide/pandaqi.md).
 
@@ -20,7 +20,7 @@ export default defineConfig({
   base: "/pq-rules-aid/",
   srcExclude: ["milestones/**"],
   themeConfig: { /* nav + sidebar */ }
-});
+})
 ```
 
 Pages, thirteen in total:
@@ -28,7 +28,7 @@ Pages, thirteen in total:
 | Page | Content |
 | --- | --- |
 | `index.md` | Hero, one screenshot, "Try the gallery", install in three lines |
-| `guide/getting-started.md` | Link + script + element + programmatic; CSS; browser support |
+| `guide/getting-started.md` | Link + script + element + programmatic, CSS, browser support |
 | `guide/syntax.md` | Both formats: outline and Markdown headings, `-->`, `[yes]` labels, heading attribute lines, tabs, attributes, media, edge styles |
 | `guide/layout.md` | Directions, metrics, ports, edge styles, group boxes, manual positions, no-overlap rules |
 | `guide/themes.md` | The token contract, `pandaqi`, `neutral`, a custom theme, light/dark |
@@ -38,7 +38,7 @@ Pages, thirteen in total:
 | `guide/editor.md` | Edit, drafts, format switching, share links, file sources |
 | `guide/rulebook.md` | pq-rulebook snippet, `rule:`, `autoBind`, follow, Hugo shortcode |
 | `guide/i18n.md` | Messages, locale, RTL, long strings, adding a locale |
-| `guide/core.md` | `Diagram`, presets, custom layout/shape/theme; the three M8 demos |
+| `guide/core.md` | `Diagram`, presets, custom layout/shape/theme, the three M8 demos |
 | `reference/api.md` | Every option, method, event and export |
 
 Add a live example only where it earns its place: one iframe of a gallery page or a static
@@ -67,13 +67,13 @@ Commit it under `docs/public/`. Use it in the README and as the OG image if it f
 ## Release workflow
 
 Copy the shape of `pq-midi/.github/workflows/release.yml`. It is the requested manual bump → tag →
-npm → GitHub release pattern. (`pq-rulebook` uses the same pattern; use it as a fallback if the
+npm → GitHub release pattern. (`pq-rulebook` uses the same pattern. use it as a fallback if the
 pq-midi file has drifted.)
 
 `.github/workflows/release.yml`:
 
-- Trigger: `workflow_dispatch` with `bump`: choice `patch`, `minor`, `major`; default `patch`.
-- `permissions: contents: write`; `concurrency: release`.
+- Trigger: `workflow_dispatch` with `bump`: choice `patch`, `minor`, `major`. default `patch`.
+- `permissions: contents: write`. `concurrency: release`.
 - Only run on the default branch.
 - Bun latest + Node 22 with `registry-url: https://registry.npmjs.org`.
 - Fail early with a readable message if `NPM_TOKEN` is missing.
@@ -126,7 +126,7 @@ One fast job on push and pull request:
 6. `bun run build:gallery`
 
 E2E stays in the release workflow. No coverage threshold, no security scanner, no preview
-deployment. The release gates on e2e; the push CI stays under a few minutes.
+deployment. The release gates on e2e. the push CI stays under a few minutes.
 
 ## Final checks
 
@@ -137,19 +137,19 @@ Do these once, at the end. They are manual on purpose.
 | Accessibility | axe on the gallery index, one game page, the editor, the rulebook demo and the three M8 demos | No serious or critical issues |
 | Keyboard | Walk a tree and edit a node with only the keyboard | Everything reachable, focus visible |
 | Responsive | 320, 768 and 1440 px: gallery, game page, detail sheet, editor, M8 demos | Usable, no horizontal scroll, tree fits or pans |
-| Themes | `pandaqi` light and dark, `neutral`, and the M8 custom themes | No unreadable text; chrome and graph match |
-| Syntax | Parse the outline and heading Catan fixtures, a heading with `[yes]`/inline jumps, a tab-indented file and a `->`-in-text file | All work; the same graph |
+| Themes | `pandaqi` light and dark, `neutral`, and the M8 custom themes | No unreadable text, chrome and graph match |
+| Syntax | Parse the outline and heading Catan fixtures, a heading with `[yes]`/inline jumps, a tab-indented file and a `->`-in-text file | All work, the same graph |
 | Print | Print Catan, Wingspan and the 40-node flow to PDF | One page each, readable, no clipped text |
-| Hugo | Build one real Pandaqi-Studio rulebook with the shortcode and a page-bundle `.ruletree` | Tree mounts after `onReady`; heading ↔ node sync works |
+| Hugo | Build one real Pandaqi-Studio rulebook with the shortcode and a page-bundle `.ruletree` | Tree mounts after `onReady`, heading ↔ node sync works |
 | pq-rulebook | Click a node and a section header in the real rulebook | Both directions work after folding |
-| Media | A node with a left image, a top image, a background image and an edge icon | No overlap; alt text present; export caveat documented |
-| Groups | Org chart departments and lore factions | Boxes contain their members; ranking is unchanged |
-| Localization | Dutch lore page and a long-string fixture at 320 px | No clipping; `lang` set; no hard-coded toolbar text |
-| Motion | `prefers-reduced-motion: reduce` | No smooth pan/draw-in; still usable |
+| Media | A node with a left image, a top image, a background image and an edge icon | No overlap, alt text present, export caveat documented |
+| Groups | Org chart departments and lore factions | Boxes contain their members, ranking is unchanged |
+| Localization | Dutch lore page and a long-string fixture at 320 px | No clipping, `lang` set, no hard-coded toolbar text |
+| Motion | `prefers-reduced-motion: reduce` | No smooth pan/draw-in, still usable |
 | Browsers | Chrome, Firefox, Safari: render, walk, print preview | No broken layout or console errors |
-| Bundle sizes | `gzip -c dist/index.js dist/core.js dist/pq-rules-aid.global.js dist/editor.js` | Record the numbers in the README; no hard target beyond M8 |
+| Bundle sizes | `gzip -c dist/index.js dist/core.js dist/pq-rules-aid.global.js dist/editor.js` | Record the numbers in the README, no hard target beyond M8 |
 | Clean build | Fresh clone, `bun install --frozen-lockfile`, build all three targets | Passes without local state |
-| Docs links | Click every nav and sidebar link; check the npm and GitHub links | No 404 |
+| Docs links | Click every nav and sidebar link, check the npm and GitHub links | No 404 |
 | Dogfood | Put one real Pandaqi rulebook page online with its tree | The heading ↔ node sync works in production |
 | Old module | The old `pq-trees` consumer is migrated or has an explicit follow-up | No new code extends it |
 
@@ -159,8 +159,8 @@ and the keyboard pass.
 ## Launch
 
 - [ ] Gallery live at `rulesaid.pandaqi.com` with HTTPS.
-- [ ] Docs live on GitHub Pages; the gallery nav points at them.
-- [ ] npm `1.0.0` published; the fresh-project install works, including `./core`.
+- [ ] Docs live on GitHub Pages. the gallery nav points at them.
+- [ ] npm `1.0.0` published. the fresh-project install works, including `./core`.
 - [ ] GitHub release with the browser bundle.
 - [ ] README screenshot and all links correct.
 - [ ] One real Pandaqi rulebook uses a tree (the best demo there is).
@@ -176,7 +176,7 @@ The original goals, mapped to where they are finished:
 | --- | --- |
 | Simple syntax that connects rules | M1 |
 | Beautiful decision trees on web pages | M3, M5 |
-| Mount in pq-rulebook; click a heading and see the step | M5 |
+| Mount in pq-rulebook, click a heading and see the step | M5 |
 | Print, PDF, images, export the final version | M3 |
 | Change the look and behavior through syntax, settings or UI | M3, M4, M6 |
 | Hover, trace, click, move, connect and sever | M4, M6 |

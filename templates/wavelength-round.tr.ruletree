@@ -1,0 +1,29 @@
+---
+title: Wavelength
+start: clue
+theme: pandaqi
+direction: down
+slug: wavelength-round
+players: 3-12
+time: 30
+complexity: light
+tags: blöf, tahmin, parti
+source: "https://www.wavelength.zone/"
+cover: "https://cf.geekdo-images.com/z4fbPdmJg_5yphJEvql4ZA__itemrep@2x/img/SCljMA8gcFjqE3K62EM-8gha20o=/fit-in/492x600/filters:strip_icc()/pic4552862.png"
+---
+
+Psişik bir hedef ve spektrum çizer @clue
+  Bir ipucu ver @say
+    Ekibiniz kadranı hedefe çeviriyor @dial
+      Yakından daha fazla puan alır: dört tanesi merkezde, ikisi kenarda @score
+        Diğer takım tahmin edebilir @the-other-team-may-guess --> @guess
+  Diğer takım sol veya sağ tahminde bulunabilir. @guess
+    Doğru taraf mı? @side
+      [Evet] Bir bonus puan alıyorlar @they-score-one-bonus-point --> @check
+      [HAYIR] Bonus yok @no-bonus --> @check
+  Skoru kontrol edin @check
+    10'a kalan ilk takım mı? @over
+      [Evet] Kazandılar @they-win --> @stop
+      [HAYIR] Diğer takım sırayı alır @the-other-team-takes-a-turn --> @clue
+  Oyun bitti @stop
+    [Yeni oyun] --> @clue

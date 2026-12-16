@@ -1,0 +1,42 @@
+---
+title: 7 Wonders
+start: turn
+theme: pandaqi
+direction: right
+slug: seven-wonders-turn
+players: 3-7
+time: 45
+complexity: medium
+tags: draf, kartu, peradaban
+source: "https://www.rprod.com/en/games/7-wonders"
+cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2lgN2URAqsAtanK5XI72phN8=/fit-in/492x600/filters:strip_icc()/pic7149798.jpg"
+---
+
+Apa yang ingin Anda lakukan pada giliran ini? @turn
+  Lihatlah tanganmu @look
+    Apa yang ingin Anda lakukan dengan kartu Anda? @choose
+      [membangun] --> @build
+      [membuang] --> @coins
+      [rasa takjub] --> @wonder
+Bangun kartunya @build
+  Membayar biayanya kepada bank, dan kepada tetangga atas sumber daya mereka @pay
+    [bisa membayar] Tempatkan kartunya @place-the-card --> @pass
+    [tidak bisa membayar] Pilih kartu lain @choose-another-card --> @choose
+Buang untuk tiga koin @coins
+  Ambil koinnya @take-the-coins --> @pass
+Bangun panggung keajaiban @wonder
+  Bayar biaya panggung @pay-the-stage-cost --> @pass
+Berikan tangan @pass
+  [Usia 1] Lewati ke kiri @pass-left --> @end
+  [Usia 2] Lewati kanan @pass-right --> @end
+  [Usia 3] Lewati ke kiri @pass-left-2 --> @end
+Akhir giliran @end
+  Kartu keenam dimainkan pada usia ini? @age
+    [Ya] Menyelesaikan konflik militer @resolve-military-conflict --> @ageend
+    [TIDAK] Pemain berikutnya memilih @the-next-player-chooses --> @turn
+Selesaikan usia @ageend
+  Usia ketiga? @last
+    [Ya] Skor militer, koin, keajaiban, sipil, sains, dan guild @score-military-coins-wonders-civ --> @score
+    [TIDAK] Menangani usia berikutnya @deal-the-next-age --> @turn
+Nilai akhir @score
+  [Permainan baru] --> @turn

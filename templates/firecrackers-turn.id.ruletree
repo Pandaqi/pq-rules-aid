@@ -1,0 +1,33 @@
+---
+title: Firecrackers
+start: reveal
+theme: pandaqi
+direction: down
+slug: firecrackers-turn
+players: 2-10
+time: 60
+complexity: medium
+tags: kartu, bangun dek, pandaqi, coba keberuntungan
+source: "https://pandaqi.com/firecrackers/"
+cover: "https://pandaqi.com/firecrackers/assets/firecrackers-header.webp"
+---
+
+Buka kartu teratas atau berhenti @reveal
+  Buka sebuah kartu @card
+    Selesaikan aksinya, lalu tambahkan angka dengan warna yang sama @sum
+      Total warna mencapai 10? @boom
+        [Ya] Anda meledak dan meninggalkan putaran @you-explode-and-leave-the-round --> @end
+        [TIDAK] Buka lagi atau hentikan @reveal-again-or-stop --> @reveal
+  Berhenti dan ambil koin @stop
+    Setiap kartu yang terungkap bernilai 1 koin @coins
+      Beli kartu dari toko untuk dibuang @buy-cards-from-the-shop-into-you --> @end
+  Akhiri giliran Anda @end
+    Semua orang berhenti atau meledak? @round
+      [Ya] Pemain terakhir yang tersisa menjadi Firemaster @the-last-player-left-becomes-fir --> @next
+      [TIDAK] Pemain berikutnya mengungkapkan @the-next-player-reveals --> @reveal
+  Berbalik @next
+    Tokonya kosong? @shop
+      [Ya] Selesaikan putarannya, lalu tambahkan semua nomor dek @finish-the-round-then-add-all-de --> @score
+      [TIDAK] Babak baru dimulai @a-new-round-starts --> @reveal
+  Skor tertinggi menang @score
+    [Permainan baru] --> @reveal

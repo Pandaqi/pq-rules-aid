@@ -70,6 +70,8 @@ export interface ViewSettings {
   detail: DetailLevel;
   /** `auto` shortens return edges to a tagged stub. */
   loopbacks: LoopbackStyle;
+  /** Read the current step and choices aloud with the Web Speech API. */
+  voice: boolean;
 }
 
 export interface ViewOptions {
@@ -85,6 +87,8 @@ export interface ViewOptions {
   motion?: MotionPreference;
   /** Start in the short, friendly view. */
   brief?: boolean;
+  /** Start with spoken step callouts. Default false. */
+  voice?: boolean;
   /** Texts per locale. A language switch takes the matching entry. */
   texts?: Record<string, string>;
   loopbacks?: LoopbackStyle;

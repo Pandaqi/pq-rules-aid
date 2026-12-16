@@ -1,0 +1,34 @@
+---
+title: Farkle
+start: roll
+theme: pandaqi
+direction: down
+slug: farkle-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 주사위, 파티, 한 방 노리기
+source: "https://buddy.pandaqi.com/template/farkle/"
+cover: "https://cf.geekdo-images.com/CKRu4CRpDan3G2tgvEEVrA__itemrep@2x/img/gsbfXZKqJD1fa7uAbDsCAqgtRNE=/fit-in/492x600/filters:strip_icc()/pic3624966.jpg"
+---
+
+주사위를 굴려 @roll
+  적어도 하나의 득점 주사위를 따로 보관해 두십시오. @set
+    1점과 5점, 3종 점수 @score
+      어떤 주사위 점수인가요? @pick
+        [하나] 100포인트 @n-100-points --> @bank
+        [다섯] 50점 @n-50-points --> @bank
+        [세 가지 종류] 1인 경우 1000, 그 외 액면가 x 100 @n-1000-for-ones-face-value-x100 --> @bank
+        [스트레이트] 1500포인트 @n-1500-points --> @bank
+    다시 뱅킹할 것인가 아니면 롤을 할 것인가? @bank
+      [연타] 남은 주사위를 굴려보세요 @reroll
+        점수 주사위가 없나요? @bust
+          [아니요] --> @set
+          [예] 이번 턴의 포인트를 잃습니다. @you-lose-this-turn-s-points --> @end
+      [은행] 포인트를 유지하세요 @keep-the-points --> @end
+  차례를 종료하세요 @end
+    10,000에 도달했나요? @win
+      [예] 당신이 승리 @you-win --> @stop
+      [아니요] 다음 플레이어가 굴립니다. @the-next-player-rolls --> @roll
+  게임 종료 @stop
+    [새로운 게임] --> @roll

@@ -1,0 +1,35 @@
+---
+title: Jaipur
+start: action
+theme: pandaqi
+direction: down
+slug: jaipur-turn
+players: 2
+time: 30
+complexity: light
+tags: karty, handel
+source: "https://boardgamegeek.com/boardgame/54043/jaipur"
+cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegca8Y6LO7RuZFDYzRx89KjE6o=/fit-in/492x600/filters:strip_icc()/pic5100947.jpg"
+---
+
+Wykonaj jedną akcję @action
+  [Brać] Weź jedną kartę z rynku lub talii @take-one-card-from-the-market-or --> @market
+  [Sprzedać] Sprzedaj jedną lub więcej kart jednego dobra @sell-one-or-more-cards-of-one-go --> @sell
+  [Giełda] Zamień karty z rynkiem @swap-cards-with-the-market --> @market
+  Weź kartę @market
+    Dodaj go do swojej dłoni @hand
+      Rynek uzupełnia się z pokładu @the-market-refills-from-the-deck --> @end
+  Sprzedawaj towary @sell
+    Wartość sprzedaży zależy od tego, ile sztuk sprzedano wcześniej @value
+      Trzy lub więcej kart? @bonuscards
+        [NIE] --> @coins
+        [Tak] Weź żeton bonusowy @take-a-bonus-token --> @coins
+    Diamenty, złoto i srebro potrzebują dwóch kart, aby je sprzedać @minimum
+  Dodaj monety do sumy @coins
+    Zakończ swoją turę @end-your-turn --> @end
+  Zakończ swoją turę @end
+    Trzy typy towarów są puste, czy talia jest pusta? @over
+      [Tak] Policz wielbłądy i żetony bonusowe @count-the-camels-and-bonus-token --> @score
+      [NIE] Drugi gracz wykonuje akcję @the-other-player-takes-an-action --> @action
+  Najwyższy wynik wygrywa @score
+    [Nowa runda] --> @action

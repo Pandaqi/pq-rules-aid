@@ -1,0 +1,120 @@
+/* ---- Feedback dialog --------------------------------------------------- */
+
+.feedback-dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid var(--pq-border-strong);
+  border-radius: var(--pq-r-md);
+  background: var(--pq-surface);
+  color: var(--pq-text);
+  box-shadow: var(--pq-shadow-2);
+}
+
+.feedback-dialog::backdrop {
+  background: rgb(30 24 36 / 0.55);
+}
+
+.feedback-card {
+  position: relative;
+  display: grid;
+  gap: 0.65rem;
+  padding: var(--pq-space-4);
+}
+
+.feedback-card h2 {
+  margin: 0;
+  padding-inline-end: 2rem;
+  font-size: 1.35rem;
+}
+
+.feedback-close {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-end: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-pill);
+  background: var(--pq-surface-2);
+  color: var(--pq-text);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.feedback-close:hover {
+  border-color: var(--pq-primary);
+  color: var(--pq-primary-strong);
+}
+
+.feedback-lede {
+  margin: 0;
+  color: var(--pq-text-muted);
+}
+
+.feedback-field {
+  display: grid;
+  gap: 0.25rem;
+  font-family: var(--pq-font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.feedback-field select,
+.feedback-field textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--pq-border-strong);
+  border-radius: var(--pq-r-sm);
+  background: var(--pq-page);
+  color: var(--pq-text);
+  font: inherit;
+  font-family: var(--pq-font-body);
+  font-weight: 400;
+}
+
+.feedback-field textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.feedback-context,
+.feedback-note,
+.feedback-status {
+  margin: 0;
+  color: var(--pq-text-muted);
+  font-size: 0.84rem;
+}
+
+.feedback-status {
+  min-height: 1.2em;
+  color: var(--pq-primary-strong);
+  font-weight: 600;
+}
+
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feedback-actions .button {
+  min-height: 2.4rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 520px) {
+  .feedback-card {
+    padding: var(--pq-space-3);
+  }
+
+  .feedback-actions .button {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,32 @@
+---
+title: Lost Cities
+start: play
+theme: pandaqi
+direction: down
+slug: lost-cities-turn
+players: 2
+time: 30
+complexity: light
+tags: カード, 対決
+source: "https://boardgamegeek.com/boardgame/50/lost-cities"
+cover: "https://cf.geekdo-images.com/AL5D-dXabY-Lk3PqIFk_0g__itemrep@2x/img/w3OvRgmz974z6xE-DxSl9RbhMRI=/fit-in/492x600/filters:strip_icc()/pic4597095.jpg"
+---
+
+カードを 1 枚プレイするか捨てる @play
+  [遊ぶ] 1 つの遠征にカードを追加する @add-a-card-to-one-expedition --> @expedition
+  [破棄] カードを捨て札置き場に置きます @put-a-card-on-its-discard-pile --> @draw
+  遠征に追加する @expedition
+    カードはその色で昇順する必要があります @ascend
+      賭けカードは最初に来なければなりません @a-wager-card-must-come-first --> @draw
+  カードを引く @draw {note: あなたが捨てたばかりのカードではありません。}
+    [デッキ] 裏向きの山札からドローする @draw-from-the-face-down-deck --> @end
+    [破棄] いずれかの捨て札の山の一番上のカードを取ります @take-the-top-card-of-any-discard --> @end
+  ターンを終了する @end
+    デッキが空ですか？ @over {kind: decision}
+      [はい] 各遠征でスコアを付ける @score-each-expedition --> @score
+      [いいえ] 他のプレイヤーがプレイする @the-other-player-plays --> @play
+  遠征でスコアを獲得する @score
+    カードを追加し、20 を引き、カード 8 枚の場合は 20 を追加し、賭け金と 1 を掛けます。 @points
+      最高の合計勝利数 @highest-total-wins --> @winner
+  ゲームオーバー @winner
+    [新しいラウンド] --> @play

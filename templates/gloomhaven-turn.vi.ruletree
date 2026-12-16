@@ -1,0 +1,36 @@
+---
+title: Gloomhaven
+start: cards
+theme: pandaqi
+direction: down
+slug: gloomhaven-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: chiến dịch, nhập vai
+source: "https://cephalofair.com/"
+cover: "https://cf.geekdo-images.com/sZYp_3BTDGjh2unaZfZmuA__itemrep@2x/img/_5eoGwvQEYliktaChqOobdOkW2A=/fit-in/492x600/filters:strip_icc()/pic2437871.jpg"
+---
+
+Chọn hai thẻ và đưa ra sáng kiến @cards
+  Sáng kiến ​​thấp nhất hành động trước @order
+    Chơi hành động hàng đầu của một thẻ @top {note: Chơi mặt trên của một lá bài và mặt dưới của lá bài kia, theo thứ tự.}
+      Di chuyển, tấn công hoặc sử dụng hành động @act
+        Tấn công: vẽ một công cụ sửa đổi và so sánh @attack
+          Gây sát thương lên mục tiêu hoặc trượt null @damage-the-target-or-miss-on-a-n --> @bottom
+  Chơi hành động dưới cùng của thẻ khác @bottom
+    Hoặc sử dụng giải pháp thay thế của hành động hàng đầu @or-use-the-top-action-s-alternat
+      Quái vật hành động tiếp theo @monsters-act-next --> @monsters
+  Quái vật hành động theo sáng kiến ​​của chúng @monsters
+    Di chuyển về phía tập trung và tấn công @monster
+      Nhận thiệt hại hoặc mất một lá bài để vô hiệu hóa nó @take-damage-or-lose-a-card-to-ne --> @end
+  Kết thúc lượt của bạn @end
+    Nghỉ ngơi để phục hồi thẻ? @rest
+      [KHÔNG] --> @next
+      [Đúng] Nghỉ ngắn mất một lá, nghỉ dài hồi máu 2 @short-rest-loses-one-card-long-r --> @next
+  Làm tròn lại @next
+    Mục tiêu kịch bản đã đạt được? @goal
+      [Đúng] Chiến thắng kịch bản @win-the-scenario --> @stop
+      [KHÔNG] Chọn lại hai thẻ @choose-two-cards-again --> @cards
+  Kịch bản kết thúc @stop
+    [Kịch bản tiếp theo] --> @cards

@@ -1,0 +1,38 @@
+---
+title: Cribbage
+start: deal
+theme: pandaqi
+direction: down
+slug: cribbage-round
+players: 2
+time: 30
+complexity: medium
+tags: kartu, keluarga
+source: "https://buddy.pandaqi.com/template/cribbage/"
+cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eeteiM-fWtYmrNbEUnegCq1k8qs=/fit-in/492x600/filters:strip_icc()/pic121093.jpg"
+---
+
+Bagikan masing-masing enam kartu @deal
+  Setiap pemain membuang dua ke tempat tidur bayi @crib
+    Potong dek untuk kartu awal @cut
+      Tumitnya? @heels
+        [Lainnya] --> @play
+        [Mendongkrak] Dealer mendapat skor 2 @the-dealer-scores-2 --> @play
+  Mainkan putaran pengelompokan @play
+    Letakkan kartu yang menghitung 31 atau kurang @card
+      Skor poin apa pun @count
+        [15] Skor 2 @score-2
+        [31] Skor 2 dan setel ulang @score-2-and-reset
+        [Pasangan] Skor 2 untuk sepasang, 6 untuk tiga @score-2-for-a-pair-6-for-three
+        [Berlari] Cetak skor sekaligus @score-the-run-at-once
+      Kedua pemain kehabisan kartu? @out
+        [Ya] --> @hands
+        [TIDAK] Pemain berikutnya meletakkan kartu @the-next-player-lays-a-card --> @card
+  Hitung tangannya @hands
+    Tangan non-dealer, lalu tangan dealer, lalu boks @score
+      Lima belas, berpasangan, lari dan skor flush @points
+        Ada yang di 121? @win
+          [Ya] --> @end
+          [TIDAK] Kesepakatan berikutnya dimulai @the-next-deal-starts --> @deal
+  Permainan selesai @end
+    [Permainan baru] --> @deal

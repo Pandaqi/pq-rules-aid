@@ -1,0 +1,28 @@
+---
+title: Smash Night
+start: setup
+theme: pandaqi
+direction: down
+slug: smash-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: parti, video oyunu
+source: "https://buddy.pandaqi.com/template/smash-night/"
+---
+
+Kuralları ve sahneyi belirleyin @setup
+  [Stoklamak] Herkes kararlaştırılan hayatları yaşar @everyone-gets-the-agreed-lives --> @match
+  [Zaman] Kararlaştırılan dakikaları oynayın @play-the-agreed-minutes --> @match
+  [Braket] İlk çifti ayarla @set-the-first-pair --> @match
+  Maçı oyna @match
+    Stoklar veya süre bitene kadar savaşın @fight
+      Rakiplerinizi nakavt edin, kendi stoğunuzu koruyun @ko-your-opponents-keep-your-own --> @result
+  Sonucu kaydedin @result
+    Kazanan ilerler veya bir puan alır @points
+      Sonraki maç? @next
+        [Evet] --> @setup
+        [HAYIR] --> @final
+  Final @final
+    [Yeni gece] --> @setup
+    En çok puan veya grup kazananı geceyi alır @stop

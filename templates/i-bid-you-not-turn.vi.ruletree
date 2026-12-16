@@ -1,0 +1,38 @@
+---
+title: I Bid You Not
+start: add
+theme: pandaqi
+direction: down
+slug: i-bid-you-not-turn
+players: 3-6
+time: 45
+complexity: medium
+tags: đấu giá, thẻ bài, pandaqi, câu đố
+source: "https://pandaqi.com/i-bid-you-not/"
+cover: "https://pandaqi.com/i-bid-you-not/assets/i-bid-you-not-header.webp"
+---
+
+Thêm thẻ cao hơn hoặc đấu giá ưu đãi @add
+  [Thêm thẻ] Đặt số lượng cao hơn trên phiếu mua hàng @place-a-higher-number-on-the-off --> @add
+  [Đấu giá] Mọi người bí mật chọn một thẻ @everyone-secretly-picks-one-card --> @bids
+  Tiết lộ giá thầu @bids
+    Sắp xếp cao nhất đến thấp nhất @order
+      Mọi giá thầu trong phạm vi ưu đãi? @invert
+        [Đúng] Đảo ngược thứ tự @invert-the-order --> @ask
+        [KHÔNG] Hỏi theo thứ tự giá thầu @ask-in-bid-order --> @ask
+  Hỏi: ai muốn lời đề nghị? @ask
+    [Lấy nó đi] Thêm mọi thẻ ưu đãi vào đống điểm của bạn @add-every-offer-card-to-your-sco --> @next
+    [Vượt qua] Loại bỏ thẻ ghi điểm ngẫu nhiên, thêm thẻ tay vào ưu đãi @pass
+      Người chơi cuối cùng còn lại? @last
+        [Đúng] --> @must
+        [KHÔNG] Hỏi người chơi tiếp theo @ask-the-next-player --> @ask
+  Người chơi cuối cùng phải nhận lời đề nghị @must
+    Thêm mọi thẻ ưu đãi vào đống điểm của họ @add-every-offer-card-to-their-sc
+      Người trả giá thấp nhất bắt đầu lời đề nghị tiếp theo @the-lowest-bidder-starts-the-nex --> @next
+  Ưu đãi tiếp theo @next
+    Mọi giá thầu khác đều bị loại bỏ @discard
+      Tất cả người chơi hết thẻ? @end
+        [KHÔNG] --> @add
+        [Đúng] Giá trị cọc điểm cao nhất sẽ thắng @highest-score-pile-value-wins --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @add

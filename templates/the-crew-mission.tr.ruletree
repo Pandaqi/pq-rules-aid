@@ -1,0 +1,33 @@
+---
+title: The Crew
+start: lead
+theme: pandaqi
+direction: down
+slug: the-crew-mission
+players: 3-5
+time: 20
+complexity: medium
+tags: kart, iş birlikçi, löve
+source: "https://www.kosmos.de/"
+cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS88m5qgAXS-EN3F_4e07zwEc=/fit-in/492x600/filters:strip_icc()/pic5687013.jpg"
+---
+
+Komutan ilk numarayı yönetiyor @lead
+  Yapabiliyorsan davayı takip et @follow
+    [Evet] LED takımından bir kart oyna @play-a-card-of-the-led-suit --> @trick
+    [HAYIR] Herhangi bir kartı oyna @play-any-card --> @trick
+  Oyuncu başına bir iletişim @talk
+    Masaya bir kart ve bir jeton koyun @signal
+      Kartta hangisinin olduğu yazıyor @the-card-says-which-one-of-yours --> @trick
+  Hile biter @trick
+    En yüksek koz veya en yüksek led rengi kazanır @winner
+      Kartlar kaldı mı? @cards
+        [HAYIR] --> @task
+        [Evet] Kazanan bir sonraki numaraya liderlik eder @the-winner-leads-the-next-trick --> @lead
+  Görevleri kontrol edin @task
+    Her görev doğru oyuncu tarafından mı kazanıldı? @complete
+      [Evet] Görev tamamlandı @the-mission-is-complete --> @stop
+      [HAYIR] Görev başarısız olur ve yeniden denenir @the-mission-fails-and-is-retried --> @start
+  Görevi yeniden dene veya değiştir @start
+    [Yeni görev] --> @lead
+  Görev kazanıldı @stop

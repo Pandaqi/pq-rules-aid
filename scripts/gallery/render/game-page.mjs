@@ -2,6 +2,7 @@
 import { humanRange, slugify } from "../manifest.mjs";
 import {
   canonicalFor,
+  coverThumb,
   embedJSON,
   embedSource,
   escapeHTML,
@@ -11,6 +12,7 @@ import {
   page,
   summaryLine,
   titleCase,
+  treeBanner,
 } from "./page.mjs";
 
 /** Pick the closest trees by shared tags; title order breaks ties. */
@@ -50,6 +52,7 @@ function gameMeta(entry, source, related) {
   return {
     slug: entry.slug,
     file: entry.file,
+    cover: entry.cover || "",
     direction: entry.direction,
     players: entry.players,
     time: entry.time,
@@ -61,7 +64,7 @@ function gameMeta(entry, source, related) {
       for (const [lang, variant] of Object.entries(item.variants ?? {})) {
         titles[lang] = variant.title;
       }
-      return { slug: item.slug, titles };
+      return { slug: item.slug, titles, cover: item.cover || "" };
     }),
   };
 }
@@ -76,7 +79,7 @@ function relatedSection(related) {
     ${related
       .map(
         (item) =>
-          `<a class="related-card" href="${gameUrl(item.slug)}" data-related-slug="${escapeHTML(item.slug)}"><span class="related-title">${escapeHTML(item.title)}</span><span class="related-meta"><span data-i18n="game.players">Players</span> ${escapeHTML(humanRange(item.players))} · <span data-i18n="game.time">Time</span> ${escapeHTML(humanRange(item.time))} <span data-i18n="game.min">min</span></span></a>`,
+          `<a class="related-card" href="${gameUrl(item.slug)}" data-related-slug="${escapeHTML(item.slug)}" data-related-cover="${escapeHTML(item.cover || "")}">${coverThumb(item.cover)}<span class="related-title">${escapeHTML(item.title)}</span><span class="related-meta"><span data-i18n="game.players">Players</span> ${escapeHTML(humanRange(item.players))} · <span data-i18n="game.time">Time</span> ${escapeHTML(humanRange(item.time))} <span data-i18n="game.min">min</span></span></a>`,
       )
       .join("\n    ")}
   </div>
@@ -94,12 +97,12 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
   const pager = `<nav class="pager" aria-label="More trees" data-i18n-aria-label="game.more">
     ${
       prev
-        ? `<a class="pager-link" href="${gameUrl(prev.slug)}">${icon("arrowLeft")}<span><span class="pager-kicker" data-i18n="game.prev">Previous</span>${escapeHTML(prev.title)}</span></a>`
+        ? `<a class="pager-link" href="${gameUrl(prev.slug)}">${icon("arrowLeft")}${coverThumb(prev.cover)}<span><span class="pager-kicker" data-i18n="game.prev">Previous</span>${escapeHTML(prev.title)}</span></a>`
         : `<span></span>`
     }
     ${
       next
-        ? `<a class="pager-link pager-link--next" href="${gameUrl(next.slug)}"><span><span class="pager-kicker" data-i18n="game.next">Next</span>${escapeHTML(next.title)}</span>${icon("arrowRight")}</a>`
+        ? `<a class="pager-link pager-link--next" href="${gameUrl(next.slug)}"><span><span class="pager-kicker" data-i18n="game.next">Next</span>${escapeHTML(next.title)}</span>${coverThumb(next.cover)}${icon("arrowRight")}</a>`
         : `<span></span>`
     }
   </nav>`;
@@ -115,6 +118,13 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
     <a href="/" data-i18n="game.gallery">Gallery</a><span aria-hidden="true">/</span><span aria-current="page" id="pq-game-crumb">${escapeHTML(entry.title)}</span>
   </nav>
   <header class="game-head">
+    <div class="game-cover" data-cover-wrap>
+      ${
+        entry.cover
+          ? `<img id="pq-game-cover-img" class="game-cover-img" src="${escapeHTML(entry.cover)}" alt="${escapeHTML(`Cover of ${entry.title}`)}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-cover-img>`
+          : treeBanner()
+      }
+    </div>
     <div class="game-intro">
       <p class="eyebrow" id="pq-game-eyebrow">Ruletree · ${escapeHTML(syntax)}</p>
       <h1 id="pq-game-title">${escapeHTML(entry.title)}</h1>
@@ -163,17 +173,18 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
   ${pager}
   ${relatedSection(related)}
   <aside class="rules-note">
-    <p><strong data-i18n="game.notOfficial">Not official rules.</strong> <span data-i18n="game.notOfficialBody">This tree is an original summary to help you play.</span> <a href="${escapeHTML(entry.source)}" rel="noopener" data-i18n="game.readRules">Read the rules source</a>.</p>
+    <p><strong data-i18n="game.notOfficial">Not official rules.</strong> <span data-i18n="game.notOfficialBody">This tree is an original summary to help you play.</span> <a href="${escapeHTML(entry.source)}" rel="noopener" data-i18n="game.readRules">Read the rules source</a>. <a class="text-link" href="mailto:harmonize@pandaqi.com?subject=${encodeURIComponent(`Rules Aid feedback: ${entry.title}`)}" data-feedback-open data-feedback-tree="${escapeHTML(entry.title)}"><span data-i18n="feedback.open">Report a problem</span></a></p>
   </aside>
   <script type="text/plain" id="pq-tree-source">${embedSource(source)}</script>
   <script type="application/json" id="pq-game-meta">${embedJSON(gameMeta(entry, source, related))}</script>
 </main>`;
   return page({
-    title: `${entry.title} — Pandaqi Rules Aid`,
+    title: `${entry.title} - Pandaqi Rules Aid`,
     description: `${entry.title}: a one-turn decision tree for ${humanRange(entry.players)} players, about ${humanRange(entry.time)} minutes.`,
     path: `/${slugify(entry.slug)}/`,
     content,
     bodyClass: "page-game",
+    image: entry.cover || "",
   });
 }
 

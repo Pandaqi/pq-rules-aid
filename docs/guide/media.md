@@ -7,8 +7,10 @@ The tree stores URLs and icon names. There is no upload.
 ## Add an image to a node
 
 ```text
-Attach the release note @docs {image: "./banner.svg"; imageAlt: "Release banner"; media: top; imageWidth: 96; imageHeight: 32}
+Attach the release note @docs {image: "./banner.svg"}
 ```
+
+Add the other keys to the same block. Separate attribute pairs with a semicolon.
 
 | Field | Meaning |
 | --- | --- |
@@ -22,7 +24,10 @@ Attach the release note @docs {image: "./banner.svg"; imageAlt: "Release banner"
 - The image fills its box and is cropped to fit.
 - The default box is 96 × 48 for `top`, 64 × 64 for a left image and 24 × 24 for a left icon.
 
-A broken image keeps its reserved space. In read mode the space stays empty. The editor draws a dashed placeholder so you can find the node and fix the URL.
+A broken image keeps its reserved space.
+In read mode the space stays empty.
+The editor draws a dashed placeholder.
+That helps you find the node and fix the URL.
 
 ## Add an icon
 
@@ -42,7 +47,9 @@ Built-in icons:
 - `cross`
 - `arrow`
 
-An icon name must start with a lowercase letter and contain only lowercase letters, digits and hyphens. An unknown name draws nothing.
+An icon name must start with a lowercase letter.
+It can contain lowercase letters, digits and hyphens.
+An unknown name draws nothing.
 
 For a ruletree, use a built-in name or an absolute image URL:
 
@@ -50,15 +57,19 @@ For a ruletree, use a built-in name or an absolute image URL:
 Ship the order {icon: "https://example.com/icons/ship.svg"}
 ```
 
-A relative path is not accepted for `icon`. Use `image` for a relative file, or a custom icon set for a ruletree that needs its own icons.
+A relative path is not accepted for `icon`.
+Use `image` for a relative file.
+Use a custom icon set for a ruletree that needs its own icons.
 
 ## Add an edge icon
 
 ```text
-[hotfix] --> @ship {edgeDash: dashed; edgeIcon: warning}
+[hotfix] --> @ship {edgeIcon: warning}
 ```
 
-The icon sits on the label pill, not in the middle of the line, so it cannot hide a node.
+Combine this key with other edge keys in one block. Separate attribute pairs with a semicolon.
+
+The icon sits on the label pill, not in the middle of the line. It cannot hide a node.
 
 ## Use a custom icon set
 
@@ -90,8 +101,10 @@ Read [Generic diagrams](/guide/core) for the rest of the preset.
 `media: background` paints the image behind the node text. The image is clipped to the node shape and covered by a tint.
 
 ```text
-Final scoring @score {image: "./confetti.jpg"; media: background; imageAlt: "Confetti"}
+Final scoring @score {media: background}
 ```
+
+Also set `image` to the texture URL. Add `imageAlt` when the texture has meaning. Separate attribute pairs with a semicolon.
 
 - The background image is hidden when the page prints.
 - Use an empty `imageAlt` for pure decoration.
@@ -124,6 +137,9 @@ A dropped URL produces the `W_BAD_URL` warning. The URL is inserted as an SVG at
 
 SVG export keeps text, shapes and image URLs. A remote image stays a remote URL, so a viewer without network access shows a gap.
 
-PNG export draws the SVG onto a canvas. A remote image without CORS headers can block the canvas, and the export shows an error. Use a local image, a `data:` image, or a host that sends `Access-Control-Allow-Origin`.
+PNG export draws the SVG onto a canvas.
+A remote image without CORS headers can block the canvas.
+Then the export shows an error.
+Use a local image, a `data:` image or a host that sends `Access-Control-Allow-Origin`.
 
 Print keeps node images and icons. It hides background textures and the tint over them.

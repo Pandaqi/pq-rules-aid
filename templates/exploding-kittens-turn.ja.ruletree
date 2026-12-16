@@ -1,0 +1,31 @@
+---
+title: Exploding Kittens
+start: action
+theme: pandaqi
+direction: down
+slug: exploding-kittens-turn
+players: 2-5
+time: 15
+complexity: light
+tags: カード, パーティー
+source: "https://boardgamegeek.com/boardgame/172225/exploding-kittens"
+cover: "https://cf.geekdo-images.com/N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png"
+---
+
+カードをプレイしたり絵を描いたり @action
+  カードをプレイする @play
+    誰でもそれを否定できますか？ @nope {kind: decision}
+      [はい] 「いいえ」はそれをキャンセルします @the-nope-cancels-it --> @action
+      [いいえ] カードを解決する @resolve-the-card --> @action
+  カードを引く @draw
+    爆発する子猫ですか？ @kitten {kind: decision}
+      [はい] ディフューズはありますか？ @do-you-have-a-defuse {kind: decision}
+        --> @defuse
+      [いいえ] 手札に加える @add-it-to-your-hand --> @end
+  子猫を解除する @defuse
+    [はい] デッキの秘密の場所に戻します @place-it-back-in-the-deck-at-a-s --> @end
+    [いいえ] あなたはゲームから外れました @you-are-out-of-the-game --> @end
+  ターンを終了する @end
+    [次のプレイヤー] --> @action
+    残ったプレイヤーは 1 人 @win
+      [新しいゲーム] --> @action

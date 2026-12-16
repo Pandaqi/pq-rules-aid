@@ -1,0 +1,37 @@
+---
+title: Hasty Accusations
+start: play
+theme: pandaqi
+direction: down
+slug: hasty-accusations-turn
+players: 2-7
+time: 30
+complexity: medium
+tags: gertak, kartu, deduksi, pandaqi
+source: "https://pandaqi.com/hasty-accusations/"
+cover: "https://pandaqi.com/hasty-accusations/assets/hasty-accusations-header.webp"
+---
+
+Mainkan kartu di bawah tersangka yang masih hidup @play
+  Menghadap ke atas atau menghadap ke bawah? @side
+    [menghadap ke atas] Jalankan aksinya dan gerakkan pembesar ke depan @run-the-action-and-move-the-loup --> @end
+    [Menghadap ke bawah] Pindahkan kaca pembesar ke belakang @move-the-loupe-back --> @end
+  Mainkan apa pun @nothing
+    Buang tangan Anda dan gerakkan pembesar ke depan @discard-your-hand-and-move-the-l --> @end
+  Akhiri giliran Anda @end
+    Setiap pemain mendapat giliran? @every-player-has-had-a-turn
+      [Ya] Pembungkus kaca pembesar mengulas tumpukan bukti terbesar @the-loupe-wrap-reviews-the-large --> @wrap
+      [TIDAK] Pemain berikutnya bertindak @the-next-player-acts --> @play
+  Tinjau tumpukan terbesar @wrap
+    Bukalah dari atas ke bawah @reveal
+      Tersangka yang terbunuh dibalikkan @a-murdered-suspect-is-turned-fac --> @eliminate
+  Selesaikan pembunuhan itu @eliminate
+    Tersangka rahasiamu meninggal? @out
+      [Ya] Anda keluar @you-are-out --> @check
+      [TIDAK] Isi ulang tangan Anda ke 4 @refill-your-hand-to-4 --> @check
+  Periksa para pemainnya @check
+    Satu pemain tersisa? @win
+      [TIDAK] --> @end
+      [Ya] Pemain itu menang @that-player-wins --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @play

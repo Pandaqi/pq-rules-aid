@@ -1,0 +1,30 @@
+---
+title: The Luck Legends
+start: roll
+theme: pandaqi
+direction: down
+slug: luck-legends-round
+players: 2-8
+time: 30
+complexity: light
+tags: 주사위, pandaqi, 전략
+source: "https://pandaqi.com/the-luck-legends/"
+cover: "https://pandaqi.com/the-luck-legends/assets/the-luck-legends-header.webp"
+---
+
+자신의 주사위 덱 맨 위 카드를 가져옵니다. @roll
+  비밀리에 보거나, 게임에서 그렇게 말하면 공개하세요. @result
+    게임 결과를 해결하세요. @resolve
+      [기회의 챔피언] 먼저 손을 비우세요 @empty-your-hand-first --> @check
+      [작은 흰색 주사위] 누군가가 부족할 때 가장 많은 카드를 보유하세요 @hold-the-most-cards-when-someone --> @check
+      [럭키 라이온스] 10점 달성 @reach-10-points --> @check
+      [호랑이 던지기] 누군가가 2 미만으로 떨어질 때 대부분의 카드 @most-cards-when-someone-drops-be --> @check
+      [어리석음과 행운] 모든 손이 비어 있을 때 건강이 가장 좋습니다 @most-health-when-every-hand-is-e --> @check
+      [카오스 계약] 6개의 계약을 달성하세요 @reach-6-contracts --> @check
+      [기만] 누군가가 3까지 내려갔을 때 대부분의 카드 @most-cards-when-someone-is-down --> @check
+  엔딩을 확인하세요 @check
+    게임이 끝났나요? @over
+      [예] 그 게임의 승자가 결정됐어 @that-game-s-winner-is-decided --> @stop
+      [아니요] 다음 플레이어가 자신의 차례를 맡습니다. @the-next-player-takes-their-turn --> @roll
+  게임 종료 @stop
+    [새로운 게임] --> @roll

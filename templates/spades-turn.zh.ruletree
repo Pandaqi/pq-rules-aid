@@ -1,0 +1,41 @@
+---
+title: Spades
+start: bid
+theme: pandaqi
+direction: down
+slug: spades-turn
+players: 4
+time: 45
+complexity: medium
+tags: 卡牌, 吃墩
+source: "https://buddy.pandaqi.com/template/spades/"
+cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi1edj59TmCfYr2FZoIO-o=/fit-in/246x300/filters:strip_icc()/pic1977642.jpg"
+---
+
+看你的手牌并出价 @bid
+  至少叫一招 @number
+    您的合作伙伴也出价 @partner
+      组合出价是团队目标 @the-combined-bid-is-the-team-tar --> @lead
+  领先第一招 @lead
+    如果可以的话请效仿 @follow
+      [是的] 玩那个花色 @play-that-suit --> @play
+      [不] 打出任何牌，包括黑桃 @play-any-card-including-a-spade --> @play
+  技巧结束 @play
+    最高的黑桃获胜，或最高的主导花色 @trick
+      还剩卡吗？ @left {kind: decision}
+        [是的] 胜者领先下一招 @the-winner-leads-the-next-trick --> @lead
+        [不] 数数技巧 @count-the-tricks --> @score
+  数数技巧 @score
+    团队出价了吗？ @made {kind: decision}
+      [是的] 每次出价得分 10 分，另加行李 @score-10-per-bid-plus-bags --> @nil
+      [不] 每次出价损失 10 @lose-10-per-bid --> @nil
+  检查零出价 @nil
+    零出价者没有耍花招？ @nils {kind: decision}
+      [是的] 加100分 @add-100-points --> @end
+      [不] 减100分 @subtract-100-points --> @end
+  回合结束 @end
+    有人达到500了吗？ @over {kind: decision}
+      [是的] 那支球队获胜 @that-team-wins --> @stop
+      [不] 进行新一轮交易 @deal-a-new-round --> @bid
+  游戏结束 @stop
+    [新游戏] --> @bid

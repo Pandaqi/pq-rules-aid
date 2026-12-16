@@ -1,0 +1,35 @@
+---
+title: Everdell
+start: action
+theme: pandaqi
+direction: down
+slug: everdell-turn
+players: 1-4
+time: 60
+complexity: medium
+tags: papan, mesin, strategi
+source: "https://boardgamegeek.com/boardgame/199792/everdell"
+cover: "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__itemrep@2x/img/rCk5yWDLA7IBpIqBw8Sc0OOh7aE=/fit-in/492x600/filters:strip_icc()/pic3918905.png"
+---
+
+Ambil satu tindakan @action
+  [Tempatkan pekerja] Kirim makhluk ke suatu lokasi @send-a-critter-to-a-location --> @worker
+  [Mainkan kartu] Bayar biayanya dan tambahkan ke kota Anda @pay-its-cost-and-add-it-to-your --> @card
+  [Bersiaplah untuk musim] Maju ke musim berikutnya @advance-to-the-next-season --> @season
+  Tempatkan pekerja @worker
+    Dapatkan sumber daya atau ambil kartu @gain
+      Lokasi mungkin ditempati @locations-may-be-occupied --> @end
+  Mainkan kartu @card
+    Ini mungkin memicu produksi atau tujuan @trigger
+      Kota Anda punya ruang? @room
+        [Ya] Simpan itu @keep-it --> @end
+        [TIDAK] Pilih tindakan lain @choose-another-action --> @action
+  Bersiaplah untuk musim @season
+    Pulihkan pekerja Anda dan dapatkan bonus @bonus
+      Simpan kota dan kartu Anda @keep-your-city-and-cards --> @end
+  Akhiri giliran Anda @end
+    Semua pemain bersiap untuk musim dingin? @over
+      [Ya] Skor kota, acara, dan perjalanan Anda @score-your-city-events-and-journ --> @score
+      [TIDAK] Pemain berikutnya bertindak @the-next-player-acts --> @action
+  Skor tertinggi menang @score
+    [Permainan baru] --> @action

@@ -1,0 +1,29 @@
+---
+title: Dominion
+start: turn
+theme: pandaqi
+direction: right
+slug: dominion-turn
+players: 2-4
+time: 30
+complexity: medium
+tags: 덱 구성, 카드, 엔진
+source: "https://www.riograndegames.com/games/dominion/"
+cover: "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__itemrep@2x/img/6pTUe8e0xuNPTFgNMYabr7zg4ks=/fit-in/492x600/filters:strip_icc()/pic394356.jpg"
+---
+
+이번 차례에는 무엇을 하고 싶나요? @turn
+  활동 단계 @actions {note: 당신은 하나의 행동으로 시작합니다. 카드는 더 많은 것을 제공할 수 있습니다.}
+    액션 카드를 플레이하세요 @action
+      [더] 다른 작업 실행 @play-another-action --> @action
+      [완료] 구매 단계로 이동 @go-to-the-buy-phase --> @buy
+구매 단계 @buy
+  보물 카드를 플레이하세요 @coins
+    동전을 세어보세요 @money
+      카드 한 장 구매 @pick
+        [구입하다] 비용을 지불하고 폐기 @pay-its-cost-and-discard-it --> @cleanup
+        [건너뛰다] 동전을 보관하세요 @keep-your-coins --> @cleanup
+정리하다 @cleanup
+  손을 버리고 5개를 그립니다. @discard-your-hand-and-draw-five --> @end
+차례를 종료하세요 @end
+  [다음 플레이어] --> @turn

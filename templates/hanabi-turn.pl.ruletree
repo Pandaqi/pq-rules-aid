@@ -1,0 +1,40 @@
+---
+title: Hanabi
+start: choice
+theme: pandaqi
+direction: down
+slug: hanabi-turn
+players: 2-5
+time: 25
+complexity: medium
+tags: karty, kooperacyjna
+source: "https://boardgamegeek.com/boardgame/98778/hanabi"
+cover: "https://cf.geekdo-images.com/JDVksMwfcqoem1k_xtZrOA__itemrep@2x/img/LyLpjMu9OT3JXpx6wSMp5hlG7yg=/fit-in/492x600/filters:strip_icc()/pic2007286.jpg"
+---
+
+Wybierz jedną akcję @choice
+  [Daj wskazówkę] Wydaj jeden żeton wskazówki @spend-one-clue-token --> @clue
+  [Wyrzucać] Odrzuć kartę i zyskaj żeton wskazówki @discard-a-card-and-gain-a-clue-t --> @discard
+  [Grać] Zagraj w kartę @play-a-card --> @play
+  Daj wskazówkę @clue
+    Wskaż karty jednego z graczy @point
+      Nazwij kolor lub liczbę i każdą pasującą kartę @name
+        Żeton wskazówki zostaje wydany @a-clue-token-is-spent --> @end
+  Odrzuć kartę @discard
+    Każdą kartę można odrzucić @safe {note: Ostatni egzemplarz może uniemożliwić fajerwerk.}
+      Odrzuć go i zyskaj wskazówkę @discard-it-and-gain-a-clue --> @end
+  Zagraj w kartę @play
+    Czy jest to następna karta w swoim kolorze? @next
+      [Tak] Dodaj to do fajerwerków @add-it-to-the-fireworks --> @end
+      [NIE] Żeton bezpiecznika został utracony @a-fuse-token-is-lost --> @fuse
+  Sprawdź żetony bezpieczników @fuse
+    Trzech straconych? @over
+      [NIE] --> @end
+      [Tak] Gra kończy się z 0 punktami @the-game-ends-with-0-points --> @stop
+  Zakończ swoją turę @end
+    Pokład pusty? @empty
+      [Tak] Jedna runda finałowa i potem punkt @one-final-round-then-score --> @score
+      [NIE] Następny gracz wykonuje swoją czynność @the-next-player-acts --> @choice
+  Wynik końcowy @score
+    Pięć kompletnych fajerwerków daje 25 punktów @five-complete-fireworks-score-25 --> @stop
+  Koniec gry @stop

@@ -1,0 +1,28 @@
+---
+title: Root
+start: phase
+theme: pandaqi
+direction: down
+slug: root-turn
+players: 2-4
+time: 60
+complexity: heavy
+tags: asymetryczna, plansza, strategia
+source: "https://boardgamegeek.com/boardgame/237182/root"
+cover: "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__itemrep@2x/img/ws8Cu10dtH9Dk0bzuc4xHmIKDEc=/fit-in/492x600/filters:strip_icc()/pic4254509.jpg"
+---
+
+Postępuj zgodnie z kolejnością tury swojej frakcji @phase
+  Śpiew ptaków @birdsong
+    Zdobądź zasoby lub umieść elementy @gain-resources-or-place-pieces --> @daylight
+  Światło dzienne @daylight
+    Podejmuj działania i twórz @act
+      Każde działanie ma swoją własną regułę @each-action-has-its-own-rule --> @evening
+  Wieczór @evening
+    Dobierz kartę, odrzuć do pięciu i zdobądź punkty @draw-a-card-discard-down-to-five --> @end
+  Zakończ swoją turę @end
+    Inna frakcja osiągnęła 30 punktów? @over
+      [Tak] Ta frakcja wygrywa @that-faction-wins --> @stop
+      [NIE] Następna frakcja ma swoją turę @the-next-faction-takes-its-turn --> @phase
+  Koniec gry @stop
+    [Nowa gra] --> @phase

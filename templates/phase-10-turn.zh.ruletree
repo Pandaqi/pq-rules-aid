@@ -1,0 +1,33 @@
+---
+title: Phase 10
+start: draw
+theme: pandaqi
+direction: down
+slug: phase-10-turn
+players: 2-6
+time: 45
+complexity: light
+tags: 卡牌, 家庭
+source: "https://www.mattelgames.com/"
+cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_qDwQgLXar5I9zP4SF-K_XPgM=/fit-in/492x600/filters:strip_icc()/pic7621070.png"
+---
+
+抽一张牌 @draw
+  [甲板] 取出牌组顶牌 @take-the-top-card-of-the-deck --> @phase
+  [丢弃] 取出弃牌堆最上面的一张牌 @take-the-top-card-of-the-discard --> @phase
+  你能完成你的阶段吗？ @phase {kind: decision}
+    [是的] 将卡片放下 @lay-the-cards-down --> @hit
+    [不] 保持卡片在手 @keep-the-cards-in-hand --> @hit
+  点击或跳过 @hit
+    [打] 将一张牌添加到已放置阶段 @add-a-card-to-a-laid-phase --> @discard
+    [跳过] 请勿打 @do-not-hit --> @discard
+  丢弃一张卡 @discard
+    这一轮出去了？ @out {kind: decision}
+      [是的] 得分其他手上剩下的牌 @score-the-cards-left-in-other-ha --> @next
+      [不] 下一位玩家抽牌 @the-next-player-draws --> @draw
+  下一轮 @next
+    完成第 10 阶段？ @win {kind: decision}
+      [是的] 总分最低者获胜 @lowest-total-score-wins --> @stop
+      [不] 进入下一阶段 @advance-to-the-next-phase --> @draw
+  游戏结束 @stop
+    [新游戏] --> @draw

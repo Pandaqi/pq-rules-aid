@@ -1,0 +1,36 @@
+---
+title: UNO
+start: turn
+theme: pandaqi
+direction: right
+slug: uno-turn
+players: 2-10
+time: 30
+complexity: light
+tags: aile, kartlar, eşleştirme
+source: "https://www.mattelgames.com/en-us/cards/uno"
+cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg"
+---
+
+Ne oynamak istiyorsun? @turn
+  Üstteki kartı eşleştir @match
+    [sayı] Aynı numarayı oyna @play-the-same-number --> @action
+    [renk] Aynı rengi oyna @play-the-same-colour --> @action
+    [vahşi] Joker kart oyna @play-a-wild-card --> @wild
+    [hiçbiri] Onun yerine çiz @draw-instead --> @draw
+Joker kart oyna @wild
+  Bir renk adlandırın @name-a-colour --> @action
+Kartı oyna @action
+  Bir gücü var mı? @power
+    [Evet] Efekti uygula @apply-the-effect --> @end
+    [HAYIR] Sonraki oyuncu @next-player --> @end
+Bir kart çek @draw
+  Oynanabilir mi? @playable
+    [Evet] Şimdi oyna @play-it-now --> @action
+    [HAYIR] Onu sakla ve sıranı sonlandır @keep-it-and-end-your-turn --> @end
+Sıranı sonlandır @end
+  Kart kalmadı mı? @win
+    [HAYIR] --> @turn
+    [Evet] Turu kazandın @you-win-the-round --> @stop
+Oyun bitti @stop
+  [Yeni oyun] --> @turn

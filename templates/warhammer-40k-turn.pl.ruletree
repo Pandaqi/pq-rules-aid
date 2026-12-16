@@ -1,0 +1,33 @@
+---
+title: Warhammer 40,000
+start: command
+theme: pandaqi
+direction: down
+slug: warhammer-40k-turn
+players: 2
+time: 180
+complexity: heavy
+tags: walka, strategia
+source: "https://www.warhammer.com/"
+cover: "https://cf.geekdo-images.com/NE25h_eODlU3RMeHIDB6Gg__itemrep@2x/img/oEoaskfGF3TKblrPjTMKnukpBRU=/fit-in/492x600/filters:strip_icc()/pic9680285.jpg"
+---
+
+Faza dowodzenia @command
+  Zdobądź punkty dowodzenia i przetestuj szok bojowy @gain
+    Jeśli chcesz, użyj podstępu @use-a-stratagem-if-you-like --> @move
+  Faza ruchu @move
+    Poruszaj się, rozwijaj lub cofaj @maneuver
+      Utwórz rezerwy lub zmień położenie @set-up-reserves-or-reposition --> @shoot
+  Faza strzelania @shoot
+    Wybierz jednostkę, a następnie cel @target
+      Rzuć, aby trafić, zranić i uratować @roll
+        Usuń modele po każdym nieudanym zapisie @remove-models-for-each-failed-sa --> @charge
+  Faza ładowania @charge
+    Przejdź do zasięgu zaangażowania @dice
+      Rzuć dwiema kostkami i dotrzyj do celu @roll-two-dice-and-reach-the-targ --> @fight
+  Faza walki @fight
+    Modele w zasięgu atakują, a następnie konsolidują @strike
+      Rozpatrz ataki wręcz w obie strony @resolve-melee-attacks-both-ways --> @end
+  Zakończ swoją turę @end
+    Sprawdź punkty i cele misji @score
+      [Następny gracz] --> @command

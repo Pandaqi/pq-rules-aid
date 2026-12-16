@@ -2,6 +2,8 @@
 
 Walk mode shows one step at a time. The reader picks an outcome and moves on. The rest of the tree stays visible.
 
+<LiveTree tree="wingspan-turn" height="460px" />
+
 Use the **Play this tree** button in the toolbar, or call:
 
 ```ts
@@ -61,6 +63,43 @@ A data host uses `data-mode`:
 ```
 
 Start at a specific step with `play("step-id")`. The detail card also has **Start here** on every step.
+
+## Voice callouts
+
+The toolbar shows a **Voice** button when the browser supports the Web Speech API.
+Click it to read the current step aloud. Turn it off to stop speech at once.
+
+- In walk mode, the voice reads the current step, its note and its choices.
+- In read mode, selecting a step reads that step.
+- The voice uses the active interface language.
+- The tree keeps callouts short. It does not read the whole tree.
+- The browser hides the button when speech is unavailable.
+
+Start with voice on:
+
+```ts
+new RulesAid(host, { text, voice: true })
+```
+
+Change it later:
+
+```ts
+tree.setVoice(true)
+tree.voice // true
+```
+
+The custom element and data attribute accept the same setting:
+
+```html
+<pq-rules-aid src="/trees/turn.ruletree" voice="true"></pq-rules-aid>
+```
+
+```html
+<div data-rules-aid data-src="/trees/turn.ruletree" data-voice="true"></div>
+```
+
+The display settings include a Voice toggle when speech is available.
+Voice is off by default.
 
 ## Keyboard
 

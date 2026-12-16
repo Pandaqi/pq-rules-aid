@@ -1,0 +1,35 @@
+---
+title: Viticulture
+start: worker
+theme: pandaqi
+direction: down
+slug: viticulture-turn
+players: 1-6
+time: 90
+complexity: medium
+tags: 版图, 农业, 工人放置
+source: "https://boardgamegeek.com/boardgame/128621/viticulture"
+cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSYeYjiKWM23dd7AC8IBMOE8zw=/fit-in/492x600/filters:strip_icc()/pic2619743.jpg"
+---
+
+将一名工人放置在空地上 @worker
+  [夏天] 种植藤蔓、建造或接待夏季访客 @plant-vines-build-or-take-a-summ --> @summer
+  [冬天] 收获、酿酒或填写订单 @harvest-make-wine-or-fill-an-ord --> @winter
+  夏季行动 @summer
+    获得卡牌、金钱或种植藤蔓 @effect
+      大家都是夏天过的吗？ @winterStart {kind: decision}
+        [不] 下一个玩家放置一个工人 @the-next-player-places-a-worker --> @worker
+        [是的] 冬天开始了 @winter-begins --> @winter
+  冬季行动 @winter
+    收割田地或填写酒单 @harvest
+      添加胜利点 @add-victory-points --> @yearEnd
+  年底 @yearEnd
+    大家都是冬天过的吗？ @round {kind: decision}
+      [是的] 收获，推进唤醒轨道，开启明年 @harvest-advance-the-wake-up-trac --> @next
+      [不] 下一个玩家放置一个工人 @the-next-player-places-a-worke-2 --> @worker
+  新年 @next
+    二十五分或更多？ @over {kind: decision}
+      [不] --> @worker
+      [是的] 得分最高者获胜 @the-highest-score-wins --> @stop
+  游戏结束 @stop
+    [新游戏] --> @worker

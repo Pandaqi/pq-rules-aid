@@ -1,0 +1,28 @@
+---
+title: Root
+start: phase
+theme: pandaqi
+direction: down
+slug: root-turn
+players: 2-4
+time: 60
+complexity: heavy
+tags: 非対称, ボード, 戦略
+source: "https://boardgamegeek.com/boardgame/237182/root"
+cover: "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__itemrep@2x/img/ws8Cu10dtH9Dk0bzuc4xHmIKDEc=/fit-in/492x600/filters:strip_icc()/pic4254509.jpg"
+---
+
+派閥のターン順序に従ってください @phase
+  鳥のさえずり @birdsong
+    リソースを獲得するか、ピースを配置します @gain-resources-or-place-pieces --> @daylight
+  日光 @daylight
+    行動を起こして制作する @act
+      それぞれの行動には独自のルールがある @each-action-has-its-own-rule --> @evening
+  夕方 @evening
+    カードを1枚引き、5枚まで捨てて得点します @draw-a-card-discard-down-to-five --> @end
+  ターンを終了する @end
+    別の勢力が 30 ポイントに到達しましたか? @over
+      [はい] その派閥が勝ちます @that-faction-wins --> @stop
+      [いいえ] 次の派閥が順番に移ります @the-next-faction-takes-its-turn --> @phase
+  ゲームオーバー @stop
+    [新しいゲーム] --> @phase

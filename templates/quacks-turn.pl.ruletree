@@ -1,0 +1,35 @@
+---
+title: Quacks of Quedlinburg
+start: draw
+theme: pandaqi
+direction: down
+slug: quacks-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: budowanie worka, ryzyko
+source: "https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg"
+cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pCgJKI_O0UOz1_lM49Z7N_rxw=/fit-in/492x600/filters:strip_icc()/pic8780293.png"
+---
+
+Wyciągnij jeden składnik ze swojej torby @draw
+  Dodaj jego wartość do swojego kotła @cauldron
+    Łączna wartość powyżej siedmiu? @boom
+      [Tak] Twój garnek eksploduje; przestań rysować @your-pot-explodes-stop-drawing --> @buy
+      [NIE] Zachowaj składnik i wybierz ponownie @keep-the-ingredient-and-choose-a --> @choice
+  Narysuj ponownie? @choice
+    [Tak] --> @draw
+    [NIE] Zatrzymaj się i zdobądź punkty @stop-and-score --> @buy
+  Kup składniki @buy
+    Wydawaj monety na nowe płytki @shop
+      Umieść je w torbie na następną rundę @place-them-in-your-bag-for-the-n --> @end
+  Zakończ swoją turę @end
+    Każdy gracz warzył? @round
+      [Tak] Punktuj rundę i odkryj kartę wróżki @score-the-round-and-reveal-the-f --> @next
+      [NIE] Następny gracz losuje @the-next-player-draws --> @draw
+  Zaokrąglić @next
+    Dziewiąta runda skończona? @over
+      [NIE] --> @draw
+      [Tak] Najwyższy wynik wygrywa @highest-score-wins --> @stop
+  Koniec gry @stop
+    [Nowa gra] --> @draw

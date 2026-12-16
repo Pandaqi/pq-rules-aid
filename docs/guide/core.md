@@ -1,6 +1,8 @@
 # Generic diagrams
 
-The core entry draws any connected graph. It has no game parser and no game preset. Use it for an org chart, a process flow or a lore map.
+The core entry draws any connected graph.
+It has no game parser and no game preset.
+Use it for an org chart, a process flow or a lore map.
 
 ```ts
 import { Diagram } from "@pandaqi/pq-rules-aid/core"
@@ -81,7 +83,8 @@ Keep edge IDs stable and unique. `${from}->${to}:${index}` is the convention.
 
 ## A preset
 
-A preset holds presentation defaults, kinds, shapes, icons and messages. It cannot carry a document, a parser, a measure function or an event handler.
+A preset holds presentation defaults, kinds, shapes, icons and messages.
+It cannot hold a document, a parser, a measure function or an event handler.
 
 ```ts
 import type { Preset } from "@pandaqi/pq-rules-aid/core"
@@ -124,9 +127,9 @@ new Diagram(host, { doc, preset: flowPreset })
 | `icons` | Path strings per icon name |
 | `messages` | A partial message table, merged over the loaded language |
 
-A shape function gets a box with `w` and `h`. It returns SVG path data in node-local coordinates, where `0 0` is the top-left corner.
+A shape function gets a box with `w` and `h`. It returns SVG path data in node-local coordinates. `0 0` is the top-left corner.
 
-`features.editor` exists on the type but the core does not read it. The editor is a separate entry that adds its own button.
+`features.editor` exists on the type. The core does not read it. The editor is a separate entry. It adds its own button.
 
 ## Events and methods
 
@@ -210,7 +213,10 @@ import { render } from "@pandaqi/pq-rules-aid/core"
 const svg = render(doc, result, { document })
 ```
 
-This is useful for tests with a DOM implementation and for tools that already have a document. A browser page normally uses `Diagram`, which does both and adds the chrome.
+This is useful for tests with a DOM implementation.
+It also helps tools that already have a document.
+A browser page normally uses `Diagram`.
+It does both steps and adds the chrome.
 
 ## Themes are CSS
 

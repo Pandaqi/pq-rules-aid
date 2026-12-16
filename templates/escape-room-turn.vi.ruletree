@@ -1,0 +1,30 @@
+---
+title: Escape Room
+start: read
+theme: pandaqi
+direction: down
+slug: escape-room-turn
+players: 2-6
+time: 60
+complexity: medium
+tags: tiệc, thời gian thực
+source: "https://buddy.pandaqi.com/template/escape-room/"
+---
+
+Đọc phần giới thiệu và quy tắc @read
+  Bắt đầu hẹn giờ @timer
+    Tìm kiếm phòng @search
+      Mở khóa hoặc hộp đựng @lock
+        Tìm thấy mã hoặc chìa khóa? @found
+          [Đúng] Mở nó ra và lấy những gì bên trong @open-it-and-take-what-is-inside --> @puzzle
+          [KHÔNG] Tìm nơi khác @look-somewhere-else --> @search
+  Giải câu đố chính @puzzle
+    Cần một gợi ý? @hint
+      [KHÔNG] --> @solve
+      [Đúng] Lấy manh mối và thêm hình phạt thời gian @take-a-clue-and-add-a-time-penal --> @solve
+  Nhập câu trả lời cuối cùng @solve
+    Chính xác? @correct
+      [Đúng] Thoát trước khi hết giờ @escape-before-the-timer-ends --> @stop
+      [KHÔNG] Tiếp tục làm việc @keep-working --> @search
+  Đã hết thời gian @stop
+    [Phòng mới] --> @read

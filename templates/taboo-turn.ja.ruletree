@@ -1,0 +1,29 @@
+---
+title: Taboo
+start: clue
+theme: pandaqi
+direction: down
+slug: taboo-turn
+players: 4-12
+time: 30
+complexity: light
+tags: タイマー, ターン, パーティー
+source: "https://www.hasbro.com/en-us/product/taboo"
+cover: "https://cf.geekdo-images.com/TdOB9V-wTf0LenXk8QWo-A__itemrep@2x/img/HL-fbB54tu6F8zTzPeirD-MsGyg=/fit-in/492x600/filters:strip_icc()/pic8377520.jpg"
+---
+
+カードを取り出してタイマーをスタートさせます @clue
+  禁止用語を使わずに単語を説明する @describe
+    あなたのチームは推測します @guess
+      [正しい] 1点を獲得する @score-one-point --> @next
+      [合格] カードをスキップしても意味がありません @skip-the-card-no-point --> @next
+      [ブザー音] カードを捨ててもポイントはありません @discard-the-card-no-point --> @next
+  次のカード @next
+    残り時間？ @time {kind: decision}
+      [はい] --> @clue
+      [いいえ] 他のチームが順番を引きます @the-other-team-takes-its-turn --> @other
+  ターンを終了する @other
+    カードを得点する @score
+      先に目標スコアを達成した方が勝ちです @first-to-the-target-score-wins --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @clue

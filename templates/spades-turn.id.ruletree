@@ -1,0 +1,41 @@
+---
+title: Spades
+start: bid
+theme: pandaqi
+direction: down
+slug: spades-turn
+players: 4
+time: 45
+complexity: medium
+tags: kartu, trik kartu
+source: "https://buddy.pandaqi.com/template/spades/"
+cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi1edj59TmCfYr2FZoIO-o=/fit-in/246x300/filters:strip_icc()/pic1977642.jpg"
+---
+
+Lihatlah tangan Anda dan tawaran @bid
+  Tawaran setidaknya satu trik @number
+    Mitra Anda juga menawar @partner
+      Tawaran gabungan adalah target tim @the-combined-bid-is-the-team-tar --> @lead
+  Pimpin trik pertama @lead
+    Ikutilah jika Anda bisa @follow
+      [Ya] Mainkan setelan itu @play-that-suit --> @play
+      [TIDAK] Mainkan kartu apa saja, termasuk sekop @play-any-card-including-a-spade --> @play
+  Trik berakhir @play
+    Kemenangan sekop tertinggi, atau setelan led tertinggi @trick
+      Kartu tersisa? @left
+        [Ya] Pemenang memimpin trik berikutnya @the-winner-leads-the-next-trick --> @lead
+        [TIDAK] Hitung triknya @count-the-tricks --> @score
+  Hitung triknya @score
+    Tim mengajukan tawarannya? @made
+      [Ya] Skor 10 per tawaran, ditambah tas @score-10-per-bid-plus-bags --> @nil
+      [TIDAK] Kalah 10 per tawaran @lose-10-per-bid --> @nil
+  Periksa tawaran nihil @nil
+    Penawar nihil tidak melakukan trik? @nils
+      [Ya] Tambahkan 100 poin @add-100-points --> @end
+      [TIDAK] Kurangi 100 poin @subtract-100-points --> @end
+  Berbalik @end
+    Seseorang mencapai 500? @over
+      [Ya] Tim itu menang @that-team-wins --> @stop
+      [TIDAK] Hadapi babak baru @deal-a-new-round --> @bid
+  Permainan selesai @stop
+    [Permainan baru] --> @bid

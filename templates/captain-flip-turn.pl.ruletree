@@ -1,0 +1,32 @@
+---
+title: Captain Flip
+start: flip
+theme: pandaqi
+direction: down
+slug: captain-flip-turn
+players: 2-6
+time: 30
+complexity: light
+tags: pamięć, pandaqi, kafelek
+source: "https://pandaqi.com/captain-flip/"
+cover: "https://pandaqi.com/captain-flip/assets/captain-flip-header.webp"
+---
+
+Odwróć jedną płytkę @flip
+  Która strona jest w górze? @side
+    [Serce] Uruchom akcję serca @run-the-heart-action --> @action
+    [Czaszka] Uruchom akcję czaszki @run-the-skull-action --> @action
+  Rozpatrz akcję @action
+    Zdobyć zakrytą płytkę? @score
+      [Tak] Przenieś go na swój stos punktów @move-it-to-your-score-pile --> @refill
+      [NIE] Zostaw to na mapie @leave-it-on-the-map --> @clear
+  Uzupełnij lukę odkrytą płytką @refill
+    Cały rząd lub kolumna odkryta? @clear
+      [NIE] --> @end
+      [Tak] Wyczyść go i uzupełnij zakrytymi płytkami @clear-it-and-refill-with-facedow --> @end
+  Zakończ swoją turę @end
+    Czy mapa jest pusta? @empty
+      [Tak] Dodaj każdą płytkę do swojego stosu punktów @add-every-tile-in-your-score-pil --> @winner
+      [NIE] Następny gracz odwraca się @the-next-player-flips --> @flip
+  Najwyższy wynik wygrywa @winner
+    [Nowa gra] --> @flip

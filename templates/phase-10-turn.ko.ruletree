@@ -1,0 +1,33 @@
+---
+title: Phase 10
+start: draw
+theme: pandaqi
+direction: down
+slug: phase-10-turn
+players: 2-6
+time: 45
+complexity: light
+tags: 카드, 가족
+source: "https://www.mattelgames.com/"
+cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_qDwQgLXar5I9zP4SF-K_XPgM=/fit-in/492x600/filters:strip_icc()/pic7621070.png"
+---
+
+카드 한 장 뽑기 @draw
+  [갑판] 덱의 맨 위 카드를 가져옵니다. @take-the-top-card-of-the-deck --> @phase
+  [버리다] 버린 카드 더미의 맨 위 카드를 가져옵니다. @take-the-top-card-of-the-discard --> @phase
+  단계를 완료할 수 있나요? @phase
+    [예] 카드를 내려놓으세요 @lay-the-cards-down --> @hit
+    [아니요] 카드를 손에 쥐고 보관하세요 @keep-the-cards-in-hand --> @hit
+  히트 또는 건너뛰기 @hit
+    [때리다] 배치된 단계에 카드 추가 @add-a-card-to-a-laid-phase --> @discard
+    [건너뛰다] 치지 마세요 @do-not-hit --> @discard
+  카드 한 장 버리기 @discard
+    이번 차례에 나갔나요? @out
+      [예] 다른 손에 남은 카드의 점수를 매깁니다. @score-the-cards-left-in-other-ha --> @next
+      [아니요] 다음 플레이어가 추첨합니다. @the-next-player-draws --> @draw
+  다음 라운드 @next
+    10단계를 완료하시겠습니까? @win
+      [예] 총점 최저 승리 @lowest-total-score-wins --> @stop
+      [아니요] 다음 단계로 진행 @advance-to-the-next-phase --> @draw
+  게임 종료 @stop
+    [새로운 게임] --> @draw

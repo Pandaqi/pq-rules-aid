@@ -1,0 +1,30 @@
+---
+title: D&D 5e
+start: turn
+theme: pandaqi
+direction: down
+slug: dnd-5e-combat-turn
+players: 3-7
+time: 60
+complexity: heavy
+tags: walka, rpg
+source: "https://dnd.wizards.com/"
+---
+
+Rozpoczyna się Twoja tura @turn {note: Istota mająca 0 punktów wytrzymałości wykonuje rzuty obronne na śmierć: trzy sukcesy lub porażki.}
+  Poruszaj się do swojej prędkości @move
+    Wykonaj jedną akcję @action
+      [Atak] Rzuć, aby trafić @roll-to-hit --> @attack
+      [Rzuć zaklęcie] Rozwiąż zaklęcie @resolve-the-spell --> @spell
+      [Uciekaj, odłącz się, ukryj, pomóż lub gotowy] Skorzystaj z akcji @use-the-action --> @bonus
+  Atak @attack
+    Pokonać klasę pancerza celu? @hit
+      [Tak] Uszkodzenie rolki @roll-damage --> @bonus
+      [NIE] Atak chybia @the-attack-misses --> @bonus
+  Rzuć zaklęcie @spell
+    Czy zaklęcie wzywa do obrony? @save
+      [Tak] Cel oszczędza połowę lub nie daje żadnego efektu @the-target-saves-for-half-or-no --> @bonus
+      [NIE] Rozpatrz pełny efekt @resolve-the-full-effect --> @bonus
+  Wykonaj dodatkową akcję, jeśli ją posiadasz @bonus
+    Zakończ swoją turę @end
+      [Następny z inicjatywą] --> @turn

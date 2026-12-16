@@ -1,0 +1,34 @@
+---
+title: The Mind
+start: play
+theme: pandaqi
+direction: down
+slug: the-mind-level
+players: 2-4
+time: 20
+complexity: light
+tags: 卡牌, 合作
+source: "https://www.pandasaurusgames.com/"
+cover: "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__itemrep@2x/img/MDdwMpfjxTZ8qKniSeChQRtQLEA=/fit-in/492x600/filters:strip_icc()/pic3979766.png"
+---
+
+打牌或等待 @play
+  你不可以谈论你的卡 @rule
+    必须先打出最小的牌 @order
+      打出的牌是每手牌中最低的吗？ @lowest {kind: decision}
+        [是的] 它留在桌子上 @it-stays-on-the-table --> @next
+        [不] 一条生命就这样失去了 @a-life-is-lost --> @life
+  下一张卡 @next
+    等级过了？ @level {kind: decision}
+      [是的] 晋级到下一个级别 @advance-to-the-next-level --> @advance
+      [不] 下一位玩家打出一张牌 @the-next-player-plays-a-card --> @play
+  失去一条生命 @life
+    没有生命了吗？ @lost {kind: decision}
+      [是的] 球队输了 @the-team-loses --> @stop
+      [不] 恢复并继续比赛 @recover-and-keep-playing --> @next
+  下一个级别 @advance
+    所有级别都完成了吗？ @win {kind: decision}
+      [是的] 球队获胜 @the-team-wins --> @stop
+      [不] 处理新的关卡并进行游戏 @deal-the-new-level-and-play --> @play
+  游戏结束 @stop
+    [新游戏] --> @play

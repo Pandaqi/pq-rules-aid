@@ -1,0 +1,34 @@
+---
+title: Bidding Blocks
+start: deal
+theme: pandaqi
+direction: right
+slug: bidding-blocks-round
+players: 3-6
+time: 30
+complexity: medium
+tags: 竞价, 墩, 建造
+source: "https://pandaqi.com/bidding-blocks/rules/"
+cover: "https://pandaqi.com/bidding-blocks/assets/bidding-blocks-header.webp"
+---
+
+发八张牌 @deal
+  出价或通过 @bid {note: 写下叫牌/牌：您的猜测以及您持有的牌数。}
+    [出价] 说出您将赢得多少挑战 @say-how-many-challenges-you-will --> @play
+    [经过] 下一个玩家出价 @the-next-player-bids --> @bid
+  玩挑战 @play
+    [一起] 每个人同时面朝下玩 @everyone-plays-facedown-at-once --> @win
+    [反过来] 按最后一张牌上面的顺序玩 @play-in-order-on-top-of-the-last --> @win
+  谁赢得了挑战？ @win {kind: decision}
+    [最高数] 匹配度最高的牌获胜 @the-highest-matching-card-wins --> @next
+    [最后一张牌] 最后打出的牌获胜 @the-last-card-played-wins --> @next
+  下一个挑战 @next
+    还剩卡吗？ @left {kind: decision}
+      [是的] 获胜者成为庄家 @winner-becomes-the-dealer --> @play
+      [不] 本轮得分 @score-the-round --> @score
+  本轮得分 @score
+    符合您的出价吗？ @match {kind: decision}
+      [确切地] 100 分，除以你的牌 @n-100-points-divided-by-your-car --> @end
+      [落后一分] 50 分，除以你的牌 @n-50-points-divided-by-your-card --> @end
+      [更糟] 无积分 @no-points --> @end
+  结束回合 @end

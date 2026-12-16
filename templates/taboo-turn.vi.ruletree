@@ -1,0 +1,29 @@
+---
+title: Taboo
+start: clue
+theme: pandaqi
+direction: down
+slug: taboo-turn
+players: 4-12
+time: 30
+complexity: light
+tags: đồng hồ, lượt, tiệc
+source: "https://www.hasbro.com/en-us/product/taboo"
+cover: "https://cf.geekdo-images.com/TdOB9V-wTf0LenXk8QWo-A__itemrep@2x/img/HL-fbB54tu6F8zTzPeirD-MsGyg=/fit-in/492x600/filters:strip_icc()/pic8377520.jpg"
+---
+
+Lấy thẻ và bắt đầu hẹn giờ @clue
+  Diễn tả từ không dùng từ cấm @describe
+    Nhóm của bạn đoán @guess
+      [Chính xác] Ghi một điểm @score-one-point --> @next
+      [Vượt qua] Bỏ qua thẻ, không có điểm @skip-the-card-no-point --> @next
+      [ù] Bỏ thẻ đi, không có ý nghĩa gì @discard-the-card-no-point --> @next
+  Thẻ tiếp theo @next
+    Thời gian còn lại? @time
+      [Đúng] --> @clue
+      [KHÔNG] Đội còn lại đến lượt mình @the-other-team-takes-its-turn --> @other
+  Kết thúc lượt @other
+    Chấm điểm các thẻ @score
+      Người đầu tiên đạt được điểm mục tiêu sẽ thắng @first-to-the-target-score-wins --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @clue

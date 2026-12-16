@@ -1,0 +1,36 @@
+---
+title: UNO
+start: turn
+theme: pandaqi
+direction: right
+slug: uno-turn
+players: 2-10
+time: 30
+complexity: light
+tags: rodzinna, karty, dopasowywanie
+source: "https://www.mattelgames.com/en-us/cards/uno"
+cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg"
+---
+
+W co chcesz zagrać? @turn
+  Dopasuj górną kartę @match
+    [numer] Zagraj w ten sam numer @play-the-same-number --> @action
+    [kolor] Graj tym samym kolorem @play-the-same-colour --> @action
+    [dziki] Zagraj dziką kartą @play-a-wild-card --> @wild
+    [nic] Zamiast tego narysuj @draw-instead --> @draw
+Zagraj dziką kartą @wild
+  Nazwij kolor @name-a-colour --> @action
+Zagraj w kartę @action
+  Czy ma moc? @power
+    [Tak] Zastosuj efekt @apply-the-effect --> @end
+    [NIE] Następny gracz @next-player --> @end
+Dobierz jedną kartę @draw
+  Czy to jest grywalne? @playable
+    [Tak] Zagraj teraz @play-it-now --> @action
+    [NIE] Zatrzymaj go i zakończ swoją turę @keep-it-and-end-your-turn --> @end
+Zakończ swoją turę @end
+  Nie ma już kart? @win
+    [NIE] --> @turn
+    [Tak] Wygrywasz rundę @you-win-the-round --> @stop
+Koniec gry @stop
+  [Nowa gra] --> @turn

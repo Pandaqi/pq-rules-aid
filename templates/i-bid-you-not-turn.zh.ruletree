@@ -1,0 +1,38 @@
+---
+title: I Bid You Not
+start: add
+theme: pandaqi
+direction: down
+slug: i-bid-you-not-turn
+players: 3-6
+time: 45
+complexity: medium
+tags: 竞价, 卡牌, pandaqi, 解谜
+source: "https://pandaqi.com/i-bid-you-not/"
+cover: "https://pandaqi.com/i-bid-you-not/assets/i-bid-you-not-header.webp"
+---
+
+添加更高的卡或拍卖报价 @add
+  [添加卡] 在报价上设置更高的数字 @place-a-higher-number-on-the-off --> @add
+  [拍卖] 每个人都偷偷抽一张牌 @everyone-secretly-picks-one-card --> @bids
+  揭示出价 @bids
+    从高到低排序 @order
+      每个出价都在报价范围内吗？ @invert {kind: decision}
+        [是的] 颠倒顺序 @invert-the-order --> @ask
+        [不] 按出价顺序询问 @ask-in-bid-order --> @ask
+  问：谁想要这个报价？ @ask {kind: decision}
+    [拿走吧] 将每张优惠卡添加到您的分数堆中 @add-every-offer-card-to-your-sco --> @next
+    [经过] 丢弃随机计分卡，在报价中添加手牌 @pass
+      最后剩下的玩家？ @last {kind: decision}
+        [是的] --> @must
+        [不] 询问下一个玩家 @ask-the-next-player --> @ask
+  最后一名玩家必须接受报价 @must
+    将每张优惠卡添加到他们的分数堆中 @add-every-offer-card-to-their-sc
+      最低出价者开始下一个报价 @the-lowest-bidder-starts-the-nex --> @next
+  下一个报价 @next
+    所有其他出价均被放弃 @discard
+      所有玩家都出牌了吗？ @end {kind: decision}
+        [不] --> @add
+        [是的] 最高分堆值获胜 @highest-score-pile-value-wins --> @stop
+  游戏结束 @stop
+    [新游戏] --> @add

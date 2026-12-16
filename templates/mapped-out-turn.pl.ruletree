@@ -1,0 +1,33 @@
+---
+title: Mapped Out
+start: play
+theme: pandaqi
+direction: down
+slug: mapped-out-turn
+players: 2-5
+time: 30
+complexity: medium
+tags: plansza, pandaqi, kafelek
+source: "https://pandaqi.com/mapped-out/"
+cover: "https://pandaqi.com/mapped-out/assets/mapped-out-header.webp"
+---
+
+Zagraj w jedną płytkę mapy @play
+  Umieść go na udostępnionej mapie @place
+    Rozpatrz akcję umieszczania kafelka @action
+      [Ujawnić] Odkryj kartę ruchu @reveal-a-movement-card --> @draw
+      [Zamieniać] Zamień jedną kartę ruchu na inną @swap-one-movement-card-with-anot --> @draw
+      [Badanie] Przyjrzyj się kilku kartom ruchu @look-at-several-movement-cards --> @draw
+  Narysuj nową płytkę @draw
+    Odkryto wszystkie osiem kart ruchu, czy skończyły się płytki? @over
+      [Tak] Faza mapy dobiega końca @the-map-phase-ends --> @walk
+      [NIE] Następny gracz kładzie płytkę @the-next-player-places-a-tile --> @play
+  Przejdź rząd ruchu od lewej do prawej @walk
+    Znajdź rodzaj ryby, który najczęściej odwiedzałeś @fish
+      Powtarzające się wizyty nie liczą się @repeat-visits-do-not-count --> @score
+  Oceń ten typ ryby @score
+    Jeden punkt za każdą rybę tego typu @one-point-per-fish-of-that-type
+      --> @winner
+      Najwyższy wynik wygrywa @highest-score-wins --> @winner
+  Koniec gry @winner
+    [Nowa gra] --> @play

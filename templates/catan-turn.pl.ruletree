@@ -1,0 +1,28 @@
+---
+title: Catan
+start: turn
+theme: pandaqi
+direction: right
+slug: catan-turn
+players: 3-4
+time: 60-90
+complexity: medium
+tags: handel, kości, budowanie
+source: "https://www.catan.com/board-games"
+cover: "https://cf.geekdo-images.com/0XODRpReiZBFUffEcqT5-Q__itemrep@2x/img/81lS9PRn2JwyE4br1l7Z5fgSyFo=/fit-in/492x600/filters:strip_icc()/pic9156909.png"
+---
+
+Co chcesz najpierw zrobić? @turn
+  Rzuć kostką @roll
+    Wyrzuciłeś 7? @seven
+      [Tak] Wyrzuć, przesuń złodzieja, kradnij @discard-move-the-robber-steal --> @actions
+      [NIE] Wytwarzaj zasoby @produce-resources --> @actions
+Co chcesz teraz zrobić? @actions {note: Dowolna liczba działań, w dowolnej kolejności. Jedna karta rozwoju na turę.}
+  Zbudować @build
+    Zapłać koszt i miejsce @pay-the-cost-and-place --> @actions
+  Handel @trade
+    Zamień karty z graczami lub bankiem @swap-cards-with-players-or-the-b --> @actions
+  Zagraj kartę rozwoju @card
+    Rozpatrz kartę @resolve-the-card --> @actions
+  Zakończ turę @end
+    [Następny gracz] --> @turn

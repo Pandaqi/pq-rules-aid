@@ -1,0 +1,30 @@
+---
+title: Escape Room
+start: read
+theme: pandaqi
+direction: down
+slug: escape-room-turn
+players: 2-6
+time: 60
+complexity: medium
+tags: パーティー, リアルタイム
+source: "https://buddy.pandaqi.com/template/escape-room/"
+---
+
+イントロとルールを読む @read
+  タイマーを開始する @timer
+    部屋を探す @search
+      鍵やコンテナを開ける @lock
+        コードまたはキーを見つけましたか? @found
+          [はい] 開けて中に入っているものを取り出します @open-it-and-take-what-is-inside --> @puzzle
+          [いいえ] どこか別の場所を見てください @look-somewhere-else --> @search
+  メインのパズルを解く @puzzle
+    ヒントが必要ですか? @hint
+      [いいえ] --> @solve
+      [はい] ヒントを見つけてタイムペナルティを追加する @take-a-clue-and-add-a-time-penal --> @solve
+  最終的な答えを入力してください @solve
+    正しい？ @correct {kind: decision}
+      [はい] タイマーが終了する前に逃げましょう @escape-before-the-timer-ends --> @stop
+      [いいえ] 働き続けてください @keep-working --> @search
+  時間切れです @stop
+    [新しい部屋] --> @read

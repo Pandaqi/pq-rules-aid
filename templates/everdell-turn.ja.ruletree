@@ -1,0 +1,35 @@
+---
+title: Everdell
+start: action
+theme: pandaqi
+direction: down
+slug: everdell-turn
+players: 1-4
+time: 60
+complexity: medium
+tags: ボード, エンジン, 戦略
+source: "https://boardgamegeek.com/boardgame/199792/everdell"
+cover: "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__itemrep@2x/img/rCk5yWDLA7IBpIqBw8Sc0OOh7aE=/fit-in/492x600/filters:strip_icc()/pic3918905.png"
+---
+
+一つの行動を起こす @action
+  [労働者を配置する] 生き物を特定の場所に送る @send-a-critter-to-a-location --> @worker
+  [カードをプレイする] コストを支払ってあなたの都市に追加してください @pay-its-cost-and-add-it-to-your --> @card
+  [季節に備えて] 次のシーズンに進む @advance-to-the-next-season --> @season
+  労働者を配置する @worker
+    リソースを獲得するかカードを引く @gain
+      場所が占有されている可能性があります @locations-may-be-occupied --> @end
+  カードをプレイする @card
+    生産または目的地をトリガーする可能性があります @trigger
+      あなたの街には空きがありますか？ @room {kind: decision}
+        [はい] そのままにしておいてください @keep-it --> @end
+        [いいえ] 別のアクションを選択してください @choose-another-action --> @action
+  季節に備えて @season
+    労働者を回復してボーナスを獲得 @bonus
+      都市とカードを保管してください @keep-your-city-and-cards --> @end
+  ターンを終了する @end
+    選手の皆さんは冬に向けた準備はできていますか？ @over {kind: decision}
+      [はい] あなたの都市、イベント、旅をスコア付けしましょう @score-your-city-events-and-journ --> @score
+      [いいえ] 次のプレイヤーが行動します @the-next-player-acts --> @action
+  最も高いスコアが勝ち @score
+    [新しいゲーム] --> @action

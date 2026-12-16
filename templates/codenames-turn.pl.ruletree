@@ -1,0 +1,31 @@
+---
+title: Codenames
+start: clue
+theme: pandaqi
+direction: down
+slug: codenames-turn
+players: 4-8
+time: 20
+complexity: light
+tags: imprezowa, słowa
+source: "https://boardgamegeek.com/boardgame/178900/codenames"
+cover: "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__itemrep@2x/img/aunQPNKfQbrb3ok4ayEhC4osqkc=/fit-in/492x600/filters:strip_icc()/pic8907965.jpg"
+---
+
+Mistrz szpiegów daje wskazówkę @clue
+  Powiedz jedno słowo i jedną cyfrę @say
+    Zespół może odgadnąć aż do tej liczby plus jeden @guess
+      Które słowo? @word
+        [Nasz agent] Zakryj go i zgadnij jeszcze raz lub przestań @cover-it-and-guess-again-or-stop --> @again
+        [Widz] Zakończ turę @end-the-turn --> @end
+        [Ich agentem] Zakończ turę, są bliżej @end-the-turn-they-are-closer --> @end
+        [Morderca] Druga drużyna wygrywa @the-other-team-wins --> @stop
+  Zgadnij ponownie? @again
+    [Tak] --> @word
+    [NIE] Zakończ turę @end-the-turn-2 --> @end
+  Zakończ turę @end
+    Wszyscy nasi agenci objęci ubezpieczeniem? @win
+      [Tak] Wygrywamy @we-win --> @stop
+      [NIE] Drugi mistrz szpiegów daje wskazówkę @the-other-spymaster-gives-a-clue --> @clue
+  Koniec gry @stop
+    [Nowa gra] --> @clue

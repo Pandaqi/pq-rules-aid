@@ -1,0 +1,42 @@
+---
+title: Coup
+start: turn
+theme: pandaqi
+direction: down
+slug: coup-turn
+players: 2-6
+time: 20
+complexity: light
+tags: gertak, deduksi, kartu
+source: "https://indieboardsandcards.com/our-games/coup/"
+cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg"
+---
+
+Ambil tindakan @turn
+  Pilih satu tindakan @choose {note: Anda dapat mengklaim tindakan karakter apa pun, bahkan tanpa kartu tersebut.}
+    [penghasilan] Ambil satu koin @take-one-coin --> @end
+    [bantuan luar negeri] Ambil dua koin @take-two-coins --> @aid
+    [kup] Bayar tujuh koin dan keluarkan satu kartu @pay-seven-coins-and-remove-a-car --> @end
+    [karakter] Klaim tindakan karakter @claim-a-character-action --> @claim
+  Ambil bantuan luar negeri @aid
+    Adakah yang memblokir Duke? @block
+      [Ya] Tidak ada koin pada giliran ini @no-coins-this-turn --> @end
+      [TIDAK] Ambil dua koin @take-two-coins-2 --> @end
+  Klaim karakter @claim
+    Ada yang menantang? @challenge
+      [Ya] Buka kartunya @reveal
+        Apakah klaim tersebut benar? @truth
+          [Ya] Penantang kehilangan kartu @the-challenger-loses-a-card --> @resolve
+          [TIDAK] Anda kehilangan kartu @you-lose-a-card --> @end
+      [TIDAK] Selesaikan tindakan tersebut @resolve-the-action --> @resolve
+  Selesaikan tindakan tersebut @resolve
+    Bisakah itu diblokir? @canblock {note: Duke memblokir bantuan asing, Contessa memblokir pembunuhan, Kapten atau Duta Besar memblokir pencurian.}
+      [Ya] Ada yang memblokir? @blockit
+        [Ya] Pemblokir mengungkapkan kartunya @counter
+          Apakah pemblokiran itu benar? @blocktrue
+            [Ya] Tindakannya gagal @the-action-fails --> @end
+            [TIDAK] Pemblokir kehilangan kartu, tindakan terselesaikan @the-blocker-loses-a-card-the-act --> @end
+        [TIDAK] Tindakan tersebut terselesaikan @the-action-resolves --> @end
+      [TIDAK] Tindakan tersebut terselesaikan @the-action-resolves-2 --> @end
+  Akhiri giliran Anda @end
+    [Pemain berikutnya] --> @turn

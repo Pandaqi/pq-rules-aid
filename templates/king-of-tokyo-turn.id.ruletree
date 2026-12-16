@@ -1,0 +1,32 @@
+---
+title: King of Tokyo
+start: roll
+theme: pandaqi
+direction: down
+slug: king-of-tokyo-turn
+players: 2-6
+time: 30
+complexity: light
+tags: dadu, pesta
+source: "https://www.ienjoygames.com/"
+cover: "https://cf.geekdo-images.com/m_RzXpHURC0_xLkvRSR_sw__itemrep@2x/img/3e4Rf5u2trvxizg5sqJIzCCp9MM=/fit-in/492x600/filters:strip_icc()/pic3043734.jpg"
+---
+
+Lemparkan enam dadu @roll
+  Simpan dadu apa pun dan putar ulang sisanya @reroll
+    Gulung lagi? @again
+      [Ya] Putar ulang hingga dua kali lagi @reroll-up-to-two-more-times --> @reroll
+      [TIDAK] Selesaikan dadu @resolve-the-dice --> @resolve
+  Selesaikan dadu @resolve
+    Cakar menimbulkan kerusakan, hati menyembuhkan @claw
+    Angka mencetak poin kemenangan @points
+    Energi membeli kartu @energy --> @tokyo
+  Di Tokyo? @tokyo
+    [Ya] Cakarnya mengenai setiap pemain lain; kamu tidak bisa menyembuhkan @claws-hit-every-other-player-you --> @end
+    [TIDAK] Cakar hanya mengenai Tokyo; memasuki Tokyo mengakhiri giliran Anda @claws-hit-tokyo-only-entering-to --> @end
+  Akhiri giliran Anda @end
+    Dua puluh poin atau monster terakhir yang bertahan? @win
+      [Ya] kamu menang @you-win --> @stop
+      [TIDAK] Pemain berikutnya berguling @the-next-player-rolls --> @roll
+  Permainan selesai @stop
+    [Permainan baru] --> @roll

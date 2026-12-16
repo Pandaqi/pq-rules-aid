@@ -1,0 +1,32 @@
+---
+title: Keebble
+start: word
+theme: pandaqi
+direction: down
+slug: keebble-turn
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, kağıt, kelimeler
+source: "https://pandaqi.com/keebble-games/"
+cover: "https://pandaqi.com/keebble-games/assets/keebble-games-header.webp"
+---
+
+Elinizden bir kelime çalın @word
+  Izgaradaki Scrabble yerleşimini takip edin @place
+    Ünlüler puanı 1, ünsüzler 3 @score
+      Başka kimsenin elinde olmayan bir mektubun puanı 5 @a-letter-nobody-else-holds-score --> @call
+  İki harf ara @call
+    Her ikisini de elinize ekleyin @hand
+      Her oyuncu bir tane alır veya bir duvar çizer @every-other-player-takes-one-or --> @others
+  Diğerleri cevap veriyor @others
+    Boş bir kenara bir duvar çizin @wall
+      On kenar hücresinde harfler mi var? @late
+        [HAYIR] --> @end
+        [Evet] Artık sadece kelimeleri çal @only-play-words-from-now-on --> @end
+  Sıranı sonlandır @end
+    Elin boş mu? @empty
+      [Evet] Oyun biter @the-game-ends --> @winner
+      [HAYIR] Sonraki oyuncu bir kelime çalar @the-next-player-plays-a-word --> @word
+  En yüksek puanlı galibiyet @winner
+    [Yeni oyun] --> @word

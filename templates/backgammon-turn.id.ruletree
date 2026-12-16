@@ -1,0 +1,31 @@
+---
+title: Backgammon
+start: roll
+theme: pandaqi
+direction: down
+slug: backgammon-turn
+players: 2
+time: 30
+complexity: medium
+tags: papan, dadu, duel
+source: "https://buddy.pandaqi.com/template/backgammon/"
+cover: "https://cf.geekdo-images.com/PournqDRZ4mb9yFpJvAc_Q__itemrep@2x/img/Z0pqM1UgkQkSRX-__da0UC3gr1c=/fit-in/492x600/filters:strip_icc()/pic9098768.jpg"
+---
+
+Gulung dua dadu @roll
+  Ganda? @doubles
+    [Ya] Mainkan setiap dadu dua kali @play-each-die-twice --> @move
+    [TIDAK] Mainkan setiap dadu satu kali @play-each-die-once --> @move
+  Pindahkan pemeriksa @move {note: Gunakan kedua dadu bila Anda bisa. Jika hanya satu dadu yang berhasil, mainkan dadu yang lebih tinggi.}
+    [Titik terbuka] Pindah ke sana @move-there --> @again
+    [Aib] Pukul dan kirimkan ke bar @hit-it-and-send-it-to-the-bar --> @bar
+    [Semua di rumah] Lepaskan checker @bear-a-checker-off --> @again
+    [Diblokir] Mainkan checker atau pass lainnya @play-another-checker-or-pass --> @again
+  Pemeriksa hit masuk kembali dari bar @bar
+    Masuk kembali sebelum langkah lainnya @enter
+      Kemudian gunakan sisa dadu @then-use-the-rest-of-the-dice --> @again
+  Lebih banyak gerakan? @again
+    [Ya] Gunakan dadu berikutnya @use-the-next-die --> @move
+    [TIDAK] Akhiri giliran @end-the-turn --> @end
+  Akhiri giliran @end
+    [Pemain berikutnya] --> @roll

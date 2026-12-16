@@ -1,0 +1,30 @@
+---
+title: D&D 5e
+start: turn
+theme: pandaqi
+direction: down
+slug: dnd-5e-combat-turn
+players: 3-7
+time: 60
+complexity: heavy
+tags: 전투, rpg
+source: "https://dnd.wizards.com/"
+---
+
+당신의 차례가 시작됩니다 @turn {note: 체력이 0인 생물은 죽음을 피하는 굴림을 합니다: 세 번의 성공 또는 실패.}
+  원하는 속도에 맞춰 움직여 보세요 @move
+    한 가지 조치를 취하세요. @action
+      [공격] 굴러서 맞히세요 @roll-to-hit --> @attack
+      [주문을 걸다] 주문을 해결하세요 @resolve-the-spell --> @spell
+      [대시, 분리, 숨기기, 도움말 또는 준비] 작업을 사용하세요 @use-the-action --> @bonus
+  공격 @attack
+    대상의 방어구 등급을 이기시겠습니까? @hit
+      [예] 롤 손상 @roll-damage --> @bonus
+      [아니요] 공격이 빗나가네 @the-attack-misses --> @bonus
+  주문을 걸다 @spell
+    주문이 저장을 요구합니까? @save
+      [예] 대상은 절반만 저장하거나 효과가 없습니다. @the-target-saves-for-half-or-no --> @bonus
+      [아니요] 전체 효과 해결 @resolve-the-full-effect --> @bonus
+  보너스 조치가 있으면 추가 조치를 취하십시오. @bonus
+    차례를 종료하세요 @end
+      [다음 이니셔티브] --> @turn

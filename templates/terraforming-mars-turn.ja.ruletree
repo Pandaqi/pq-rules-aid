@@ -1,0 +1,37 @@
+---
+title: Terraforming Mars
+start: actions
+theme: pandaqi
+direction: down
+slug: terraforming-mars-turn
+players: 1-5
+time: 120
+complexity: heavy
+tags: ボード, エンジン, 戦略
+source: "https://fryxgames.se/product/terraforming-mars/"
+cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5xzO_pYlyq6hadbgf16utc28=/fit-in/492x600/filters:strip_icc()/pic3536616.jpg"
+---
+
+1 つまたは 2 つのアクションを実行する @actions
+  [カードをプレイする] 支払いをしてプロジェクトを解決する @pay-and-resolve-a-project --> @card
+  [青いカードを使う] アクションを実行する @run-its-action --> @effect
+  [マイルストーンまたは賞を獲得する] リソースを費やす @spend-resources --> @end
+  [合格] この世代はもう終わった @you-are-done-for-this-generation --> @end
+  プロジェクトを解決する @card
+    グローバルパラメータを上げるか、火星に構築する @raise
+      気温、酸素、海洋の進歩 @temperature-oxygen-or-oceans-adv --> @end
+  青いカードを使う @effect
+    アクションを解決し、再度アクションを行うかパスします @resolve-its-action-then-act-agai --> @end
+  自分の行動を終わらせる @end
+    すべての選手が合格しましたか？ @allpassed {kind: decision}
+      [はい] --> @production
+      [いいえ] 次のプレイヤーが行動します @the-next-player-acts --> @actions
+  生産段階 @production
+    エネルギー、植物、鉄、チタン、熱を集める @produce
+      可能であれば熱と植物を変換します @convert-heat-and-plants-if-you-c --> @over
+  惑星をチェックしてください @over
+    3 つのパラメータはすべて最大ですか? @win
+      [はい] Terraform の評価とスコアを追加します @add-your-terraform-rating-and-sc --> @score
+      [いいえ] 次世代が始まる @the-next-generation-starts --> @actions
+  最も高いスコアが勝ち @score
+    [新しいゲーム] --> @actions

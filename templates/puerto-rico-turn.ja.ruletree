@@ -1,0 +1,44 @@
+---
+title: Puerto Rico
+start: role
+theme: pandaqi
+direction: down
+slug: puerto-rico-turn
+players: 3-5
+time: 90
+complexity: heavy
+tags: ボード, 経済, 戦略
+source: "https://boardgamegeek.com/boardgame/3076/puerto-rico"
+cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGhB4hILkmPU5nRak34ryHhSBU=/fit-in/492x600/filters:strip_icc()/pic158548.jpg"
+---
+
+現在のプレイヤーが役割を選択します @role
+  誰もが役割アクションを実行できます @choose
+    [入植者] プランテーションタイルを取ります @take-a-plantation-tile --> @place
+    [市長] 入植者を建物に配置する @place-colonists-on-buildings --> @place
+    [ビルダー] 選択者は割引価格で購入します。他の人は全額支払う @the-chooser-buys-at-a-discount-o --> @place
+    [職人] 商品をプロデュースする @produce-goods --> @produce
+    [トレーダー] 良いものを売る @sell-a-good --> @sell
+    [キャプテン] ポイントに応じて商品を発送 @ship-goods-for-points --> @ship
+    [探鉱者] ダブロンを1杯持っていきましょう @take-one-doubloon --> @end
+  役割を担うアクションを実行する @place
+    時計回りの順番で解決していきます @resolve
+      役割選択者が特権を取得します @the-role-chooser-gets-the-privil --> @end
+  生産または販売 @produce
+    プランテーションに商品を追加する @goods
+      商品は船長またはトレーダーを待ちます @goods-wait-for-the-captain-or-tr --> @end
+  良いものを売る @sell
+    トレーダーの価格をダブロンで取得します @take-the-trader-s-price-in-doubl --> @end
+  船舶用品 @ship
+    船に商品を積み込む @load
+      出荷された商品に対して勝利ポイントを獲得 @earn-victory-points-for-shipped --> @end
+  ラウンドを終了する @end
+    すべてのプレイヤーは役割を選択しましたか? @next
+      [はい] 知事を通過 @pass-the-governor --> @governor
+      [いいえ] 次のプレイヤーが役割を選択します @the-next-player-chooses-a-role --> @role
+  新知事 @governor
+    市庁舎は無人ですか、それとも勝利点は上ですか? @over
+      [いいえ] --> @role
+      [はい] 建物とボーナスポイントを追加 @add-building-and-bonus-points --> @score
+  最も高いスコアが勝ち @score
+    [新しいゲーム] --> @role

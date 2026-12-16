@@ -1,0 +1,35 @@
+---
+title: Jaipur
+start: action
+theme: pandaqi
+direction: down
+slug: jaipur-turn
+players: 2
+time: 30
+complexity: light
+tags: 卡牌, 交易
+source: "https://boardgamegeek.com/boardgame/54043/jaipur"
+cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegca8Y6LO7RuZFDYzRx89KjE6o=/fit-in/492x600/filters:strip_icc()/pic5100947.jpg"
+---
+
+采取一项行动 @action
+  [拿] 从市场或牌组中取出一张牌 @take-one-card-from-the-market-or --> @market
+  [卖] 出售一种商品的一张或多张卡 @sell-one-or-more-cards-of-one-go --> @sell
+  [交换] 与市场交换卡 @swap-cards-with-the-market --> @market
+  拿一张卡 @market
+    将其添加到您的手牌中 @hand
+      市场从甲板上补充 @the-market-refills-from-the-deck --> @end
+  售货 @sell
+    销售价值取决于之前售出的数量 @value
+      三张或更多卡？ @bonuscards {kind: decision}
+        [不] --> @coins
+        [是的] 获取奖励代币 @take-a-bonus-token --> @coins
+    钻石、金银需要两张卡才能卖 @minimum
+  将硬币添加到您的总数中 @coins
+    结束你的回合 @end-your-turn --> @end
+  结束你的回合 @end
+    三种货物类型空了，还是甲板空了？ @over {kind: decision}
+      [是的] 数骆驼和奖励代币 @count-the-camels-and-bonus-token --> @score
+      [不] 其他玩家采取行动 @the-other-player-takes-an-action --> @action
+  最高分获胜 @score
+    [新一轮] --> @action

@@ -1,0 +1,42 @@
+---
+title: Coup
+start: turn
+theme: pandaqi
+direction: down
+slug: coup-turn
+players: 2-6
+time: 20
+complexity: light
+tags: ブラフ, 推理, カード
+source: "https://indieboardsandcards.com/our-games/coup/"
+cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg"
+---
+
+行動を起こす @turn
+  アクションを 1 つ選択してください @choose {note: そのカードがなくても、キャラクターのアクションを要求することができます。}
+    [所得] ワンコインを取る @take-one-coin --> @end
+    [海外援助] コインを2枚取ります @take-two-coins --> @aid
+    [クーデター] 7枚のコインを支払い、カードを1枚取り出します @pay-seven-coins-and-remove-a-car --> @end
+    [キャラクター] キャラクターアクションを要求する @claim-a-character-action --> @claim
+  外国からの援助を受ける @aid
+    公爵とブロックする人はいますか？ @block {kind: decision}
+      [はい] このターンはコインがありません @no-coins-this-turn --> @end
+      [いいえ] コインを2枚取ります @take-two-coins-2 --> @end
+  キャラクターを請求する @claim
+    挑戦する人はいますか？ @challenge {kind: decision}
+      [はい] カードを公開します @reveal
+        その主張は真実でしたか？ @truth {kind: decision}
+          [はい] 挑戦者はカードを失います @the-challenger-loses-a-card --> @resolve
+          [いいえ] カードを紛失した場合 @you-lose-a-card --> @end
+      [いいえ] アクションを解決する @resolve-the-action --> @resolve
+  アクションを解決する @resolve
+    ブロックできますか? @canblock {note: デュークは外国援助を阻止し、コンテッサは暗殺を阻止し、船長や大使は窃盗を阻止する。}
+      [はい] 誰かブロックしてる？ @blockit {kind: decision}
+        [はい] ブロッカーがカードを公開する @counter
+          ブロックは本当だったのか？ @blocktrue {kind: decision}
+            [はい] アクションは失敗します @the-action-fails --> @end
+            [いいえ] ブロッカーはカードを失い、アクションは解決されます @the-blocker-loses-a-card-the-act --> @end
+        [いいえ] アクションが解決する @the-action-resolves --> @end
+      [いいえ] アクションが解決する @the-action-resolves-2 --> @end
+  ターンを終了する @end
+    [次のプレイヤー] --> @turn

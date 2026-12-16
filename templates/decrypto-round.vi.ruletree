@@ -1,0 +1,36 @@
+---
+title: Decrypto
+start: code
+theme: pandaqi
+direction: down
+slug: decrypto-round
+players: 3-8
+time: 30
+complexity: medium
+tags: suy luận, tiệc
+source: "https://www.scorpionmasque.com/"
+cover: "https://cf.geekdo-images.com/hHZWXnUTMYDd_KTAM6Jwlw__itemrep@2x/img/PLfYCe9BTsXbYJvTSh57L-zgDe0=/fit-in/492x600/filters:strip_icc()/pic3759421.jpg"
+---
+
+Người đưa ra manh mối viết mã ba số @code
+  Nói ba manh mối cho những từ khóa đó @clues
+    Nhóm của bạn đoán mã @teamguess
+      Đúng thứ tự? @right
+        [Đúng] Không có mã thông báo @no-token --> @intercept
+        [KHÔNG] Lấy mã thông báo thông tin sai lệch @take-a-miscommunication-token --> @intercept
+  Đội kia có thể chặn @intercept
+    Họ có cố gắng không? @try
+      [KHÔNG] --> @check
+      [Đúng] Họ đặt tên cho dự đoán của mình @theirs
+        Chính xác? @caught
+          [Đúng] Họ lấy mã thông báo chặn @they-take-an-interception-token --> @check
+          [KHÔNG] Không có gì xảy ra @nothing-happens --> @check
+  Kiểm tra token @check
+    Hai mã thông báo đánh chặn? @win
+      [Đúng] Đội đó thắng @that-team-wins --> @stop
+    Hai mã thông báo sai lệch? @lose
+      [Đúng] Đội đó thua @that-team-loses --> @stop
+    Chưa kết thúc à? @next
+      [Đúng] Vượt qua người cung cấp manh mối @pass-the-clue-giver --> @code
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @code

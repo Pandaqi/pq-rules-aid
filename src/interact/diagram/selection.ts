@@ -1,6 +1,7 @@
 import type { GraphNode, NodeId } from "../../model/types";
 import { getStart, nodeById, visibleOutgoing } from "../../model/doc";
 import { escapeSelector } from "../dom";
+import { plainText } from "../text";
 import {
   emit,
   getRule,
@@ -32,6 +33,11 @@ export function select(core: DiagramCore, id: NodeId | null): void {
   core.state.path = shortestPath(core.doc, getStart(core.doc)?.id, id);
   core.detailPinned = core.state.mode !== "edit";
   if (core.state.mode !== "edit") openDetail(core, node, true);
+  if (core.state.mode === "read") {
+    const text = plainText(node.text) || node.id;
+    const note = node.note?.trim() ? plainText(node.note) : "";
+    core.voice.speak(note ? `${text}. ${note}` : text);
+  }
   renderState(core);
   if (core.state.view === "tree") {
     const target = nodeElement(core, id);

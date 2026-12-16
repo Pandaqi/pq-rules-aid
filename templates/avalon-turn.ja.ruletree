@@ -1,0 +1,38 @@
+---
+title: Avalon
+start: leader
+theme: pandaqi
+direction: down
+slug: avalon-turn
+players: 5-10
+time: 30
+complexity: medium
+tags: 推理, パーティー, 投票
+source: "https://www.indieboardsandcards.com/"
+cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho2GMg9S2-oZaC51J90YjPLxM=/fit-in/492x600/filters:strip_icc()/pic1398895.jpg"
+---
+
+リーダーがチームを提案する @leader
+  チームについて話し合う @discuss
+    承認または拒否を投票する @vote
+      [承認された] チームはミッションを遂行します @the-team-goes-on-the-mission --> @mission
+      [拒否されました] 次期リーダーが提案 @the-next-leader-proposes --> @leader
+  ミッションは秘密裏に実行される @mission
+    失敗カードは何枚ありますか？ @fails {kind: decision}
+      [なし] 善はミッションに勝利する @good-wins-the-mission --> @good
+      [1つ] ミッション 4 に 2 つ必要でない限り、悪が勝つ @evil-wins-unless-mission-four-ne --> @evil
+      [2つ以上] 悪の勝利 @evil-wins --> @evil
+  ミッションを数える @good
+    良いミッションが3つある？ @goodwin {kind: decision}
+      [はい] 悪がマーリンを暗殺するかもしれない @evil-may-assassinate-merlin --> @assassin
+      [いいえ] 次期リーダーが提案 @the-next-leader-proposes-2 --> @leader
+  ミッションを数える @evil
+    3つの邪悪な使命? @evilwin
+      [はい] 悪は一気に勝つ @evil-wins-at-once --> @end
+      [いいえ] 次期リーダーが提案 @the-next-leader-proposes-3 --> @leader
+  暗殺者がプレイヤーを指名する @assassin
+    マーリンだったかな？ @merlin {kind: decision}
+      [はい] 悪の勝利 @evil-wins-2 --> @end
+      [いいえ] 良い勝利 @good-wins --> @end
+  ゲームオーバー @end
+    [新しいゲーム] --> @leader

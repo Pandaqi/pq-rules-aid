@@ -1,0 +1,29 @@
+---
+title: Jackbox Night
+start: pick
+theme: pandaqi
+direction: down
+slug: jackbox-night-round
+players: 2-8
+time: 45
+complexity: light
+tags: 파티, 비디오 게임
+source: "https://buddy.pandaqi.com/template/jackbox-night/"
+---
+
+Jackbox 게임을 선택하세요 @pick
+  메인 화면에서 방을 엽니다 @room
+    모두가 객실 코드로 참여합니다. @join
+      모든 플레이어가 입장하면 게임을 시작하세요. @start --> @round
+  라운드 플레이 @round
+    휴대전화에 표시되는 메시지를 따르세요. @prompt
+      타이머가 끝나기 전에 답변, 그림, 투표를 제출하세요. @submit
+        메인 화면에 결과가 표시됩니다. @the-main-screen-shows-the-result --> @score
+  라운드 득점 @score
+    포인트는 베스트 답변과 투표에 갑니다 @points
+      또 다른 라운드? @more
+        [예] --> @round
+        [아니요] --> @final
+  최종 결과 @final
+    [새로운 게임] --> @pick
+    가장 높은 점수가 밤에 승리합니다 @stop

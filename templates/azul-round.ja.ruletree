@@ -1,0 +1,29 @@
+---
+title: Azul
+start: turn
+theme: pandaqi
+direction: down
+slug: azul-round
+players: 2-4
+time: 45
+complexity: medium
+tags: ドラフト, タイル, パターン
+source: "https://www.planbgames.com/en/azul"
+cover: "https://cf.geekdo-images.com/aPSHJO0d0XOpQR5X-wJonw__itemrep@2x/img/PH6uta5QGxUHg7aZ609yifJQrhY=/fit-in/492x600/filters:strip_icc()/pic6973671.png"
+---
+
+タイルを選択する @turn
+  工場またはセンターを選択してください @pick
+    1 つの色のタイルをすべて取る @take {note: センターからのファーストテイクでもマーカーを奪われ1点を失う。}
+      1つのパターンライン上に配置します @line
+        回線がいっぱいですか？ @full {kind: decision}
+          [はい] ラウンド終了時に得点する @it-scores-at-the-end-of-the-roun --> @round
+          [いいえ] 余分なタイルは蓋に行きます @extra-tiles-go-to-the-lid --> @round
+  すべての工場とセンターは空っぽですか？ @round {kind: decision}
+    [はい] 壁に得点を入れる @score-the-wall --> @score
+    [いいえ] 次のプレイヤーが選ぶ @the-next-player-picks --> @turn
+  壁に得点を入れる @score
+    各実線から 1 つのタイルを壁に移動します @wall
+      完了した各行、列、色にスコアを付けます @score-each-completed-row-column --> @refill
+  工場を補充する @refill
+    [新しいラウンド] --> @turn

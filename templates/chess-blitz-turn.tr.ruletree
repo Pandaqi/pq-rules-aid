@@ -1,0 +1,26 @@
+---
+title: Chess
+start: move
+theme: pandaqi
+direction: down
+slug: chess-blitz-turn
+players: 2
+time: 10-60
+complexity: heavy
+tags: tahta, düello
+source: "https://www.fide.com/"
+cover: "https://cf.geekdo-images.com/0_RWFMNapgr5yCrdhvGi_Q__itemrep@2x/img/dF65ixtsL8DCBab1acUS71fBauo=/fit-in/492x600/filters:strip_icc()/pic8785991.jpg"
+---
+
+Yasal bir hamle yapın @move
+  Bir parçayı hareket ettir @piece
+    Çek veriyor mu? @check
+      [Evet] Rakip çeke cevap vermelidir @the-opponent-must-answer-the-che --> @answer
+      [HAYIR] Rakip hareket ediyor @the-opponent-moves --> @move
+  Kral kontrol altında @answer
+    Şahı hareket ettirin, saldırganı engelleyin veya yakalayın @out
+      Yasal bir hamle yok mu? @mate
+        [Evet] Şah mat oyunu bitirir @checkmate-ends-the-game --> @end
+        [HAYIR] Rakip hareket ediyor @the-opponent-moves-2 --> @move
+  Oyun bitti @end {note: Çıkmaz, tekrar veya anlaşma beraberedir.}
+    [Yeni oyun] --> @move

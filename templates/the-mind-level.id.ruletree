@@ -1,0 +1,34 @@
+---
+title: The Mind
+start: play
+theme: pandaqi
+direction: down
+slug: the-mind-level
+players: 2-4
+time: 20
+complexity: light
+tags: kartu, kooperatif
+source: "https://www.pandasaurusgames.com/"
+cover: "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__itemrep@2x/img/MDdwMpfjxTZ8qKniSeChQRtQLEA=/fit-in/492x600/filters:strip_icc()/pic3979766.png"
+---
+
+Mainkan kartu atau tunggu @play
+  Anda tidak boleh membicarakan kartu Anda @rule
+    Kartu terendah harus dimainkan terlebih dahulu @order
+      Apakah kartu yang dimainkan adalah yang terendah di setiap tangan? @lowest
+        [Ya] Itu tetap di atas meja @it-stays-on-the-table --> @next
+        [TIDAK] Ada kehidupan yang hilang @a-life-is-lost --> @life
+  Kartu berikutnya @next
+    Naik level? @level
+      [Ya] Maju ke tingkat berikutnya @advance-to-the-next-level --> @advance
+      [TIDAK] Pemain berikutnya memainkan kartu @the-next-player-plays-a-card --> @play
+  Kehilangan nyawa @life
+    Tidak ada nyawa yang tersisa? @lost
+      [Ya] Tim kalah @the-team-loses --> @stop
+      [TIDAK] Pulihkan dan terus mainkan @recover-and-keep-playing --> @next
+  Tingkat berikutnya @advance
+    Semua level selesai? @win
+      [Ya] Tim menang @the-team-wins --> @stop
+      [TIDAK] Hadapi level baru dan mainkan @deal-the-new-level-and-play --> @play
+  Permainan selesai @stop
+    [Permainan baru] --> @play

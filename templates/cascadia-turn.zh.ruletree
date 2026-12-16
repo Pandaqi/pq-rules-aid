@@ -1,0 +1,26 @@
+---
+title: Cascadia
+start: pair
+theme: pandaqi
+direction: down
+slug: cascadia-turn
+players: 1-4
+time: 45
+complexity: medium
+tags: 版图, 解谜, 策略
+source: "https://www.alderac.com/cascadia/"
+cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk2bo_VuQ6kgX2bH9gFI9j0AM=/fit-in/492x600/filters:strip_icc()/pic5100691.jpg"
+---
+
+获取栖息地板块和野生动物标记 @pair
+  放置栖息地瓷砖 @tile {note: 它必须接触另一块瓷砖。地形不需要匹配。}
+    放置野生动物标记 @wildlife
+      该动物的合法栖息地？ @legal {kind: decision}
+        [是的] 将其添加到图块中 @add-it-to-the-tile --> @end
+        [不] 丢弃代币，或花费自然代币 @discard-the-token-or-spend-a-nat --> @end
+  结束你的回合 @end
+    袋子空了？ @empty {kind: decision}
+      [是的] 对栖息地、野生动物和奖金进行评分 @score-habitats-wildlife-and-bonu --> @score
+      [不] 下一个玩家选择 @the-next-player-chooses --> @pair
+  最高分获胜 @score
+    [新游戏] --> @pair

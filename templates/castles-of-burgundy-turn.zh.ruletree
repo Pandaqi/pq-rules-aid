@@ -1,0 +1,41 @@
+---
+title: Castles of Burgundy
+start: die
+theme: pandaqi
+direction: down
+slug: castles-of-burgundy-turn
+players: 2-4
+time: 90
+complexity: heavy
+tags: 版图, 骰子, 策略
+source: "https://boardgamegeek.com/boardgame/84876/castles-of-burgundy"
+cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0O2D2No1yQxb5YNSBKh3vgwU=/fit-in/492x600/filters:strip_icc()/pic8745814.jpg"
+---
+
+使用两个骰子之一 @die
+  [拿一块瓷砖] 取一张与骰子相匹配的仓库瓷砖 @take-a-depot-tile-that-matches-t --> @tile
+  [放置一块固定的瓷砖] 将其放在匹配的六角形上 @place-it-on-a-matching-hex --> @place
+  [售货] 出售一种类型的所有商品 @sell-every-good-of-one-type --> @ship
+  拿一块瓷砖 @tile
+    将其添加到您的遗产中 @estate
+      现在放置或保留以供稍后使用 @place-it-now-or-keep-it-for-late --> @after
+  放置一块瓷砖 @place
+    六角形必须与瓷砖匹配 @match
+      解决其影响 @resolve-its-effect --> @after
+  售货 @ship
+    每格获得 1 银币和 2 至 4 分 @bonus
+      将分数添加到您的总分中 @add-the-points-to-your-total --> @after
+  在你的行动之后 @after
+    还剩第二个死吗？ @second {kind: decision}
+      [是的] 使用它 @use-it --> @die
+      [不] 下一个玩家滚动 @the-next-player-rolls --> @next
+  下一个玩家 @next
+    所有玩家都使用了两个骰子吗？ @round {kind: decision}
+      [不] --> @die
+      [是的] 清货并补仓 @clear-the-goods-and-refill-the-d --> @roundend
+  本轮结束 @roundend
+    上一轮结束了？ @over {kind: decision}
+      [不] --> @die
+      [是的] 最高分获胜 @highest-score-wins --> @stop
+  游戏结束 @stop
+    [新游戏] --> @die

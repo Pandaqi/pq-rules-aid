@@ -1,0 +1,34 @@
+---
+title: Maybe Games
+start: propose
+theme: pandaqi
+direction: down
+slug: maybe-games-round
+players: 3-6
+time: 30-60
+complexity: light
+tags: pandaqi, pesta, pemungutan suara
+source: "https://pandaqi.com/maybe-games/"
+cover: "https://pandaqi.com/maybe-games/assets/maybe-games-header.webp"
+---
+
+Satu pemain mengusulkan @propose
+  [Mungkin Film] Pitch film dari pasar @pitch-a-film-from-the-market --> @vote
+  [Mungkin Misi] Siapkan misi @prepare-a-mission --> @vote
+  [Mungkin Menteri] Usulkan 2 hingga 5 kartu hukum @propose-2-to-5-law-cards --> @vote
+Semua orang memberikan suara pada waktu yang sama @vote
+  Ya tambah, tidak ada pengurangan @tally
+    Mungkin Film: mencapai anggaran berhasil @movies
+      [Ya] Ya, pemilih mengumpulkan kartu suara @yes-voters-collect-vote-cards --> @end
+      [TIDAK] Tidak ada pembayaran @no-payout --> @end
+    Mungkin Misi: mayoritas memutuskan @missions
+      [Ya] Ya, pemilih mengambil kartu hijau @yes-voters-take-green-cards --> @end
+      [TIDAK] Ya, pemilih mengambil kartu merah @yes-voters-take-red-cards --> @end
+    Mungkin Menteri: undang-undang yang diterima menjadi aturan permanen @minister
+      Kemenangan pertama hingga 25 poin @first-to-25-points-wins --> @end
+  Akhiri putarannya @end
+    Suara habis? @over
+      [Ya] Total kemenangan tertinggi @highest-total-wins --> @stop
+      [TIDAK] Pemain berikutnya melamar @the-next-player-proposes --> @propose
+  Permainan selesai @stop
+    [Permainan baru] --> @propose

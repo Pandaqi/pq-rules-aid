@@ -1,0 +1,37 @@
+---
+title: Hasty Accusations
+start: play
+theme: pandaqi
+direction: down
+slug: hasty-accusations-turn
+players: 2-7
+time: 30
+complexity: medium
+tags: ブラフ, カード, 推理, pandaqi
+source: "https://pandaqi.com/hasty-accusations/"
+cover: "https://pandaqi.com/hasty-accusations/assets/hasty-accusations-header.webp"
+---
+
+生きている容疑者の下でカードをプレイする @play
+  フェイスアップかフェイスダウンか？ @side {kind: decision}
+    [フェイスアップ] アクションを実行し、ルーペを前方に移動します @run-the-action-and-move-the-loup --> @end
+    [フェイスダウン] ルーペを後ろに動かします @move-the-loupe-back --> @end
+  何もプレイしない @nothing
+    手を放してルーペを前に動かす @discard-your-hand-and-move-the-l --> @end
+  ターンを終了する @end
+    すべてのプレイヤーに順番が回ってきましたか? @every-player-has-had-a-turn
+      [はい] ルーペラップで最大の証拠の山を確認する @the-loupe-wrap-reviews-the-large --> @wrap
+      [いいえ] 次のプレイヤーが行動します @the-next-player-acts --> @play
+  最大の山を確認する @wrap
+    上から下まで明らかにしてください @reveal
+      殺害された容疑者はうつぶせにされる @a-murdered-suspect-is-turned-fac --> @eliminate
+  殺人事件を解決する @eliminate
+    秘密容疑者が亡くなった？ @out {kind: decision}
+      [はい] あなたは外出中です @you-are-out --> @check
+      [いいえ] 手札を4まで補充する @refill-your-hand-to-4 --> @check
+  選手をチェックする @check
+    残るプレイヤーは1人？ @win {kind: decision}
+      [いいえ] --> @end
+      [はい] そのプレイヤーが勝ちます @that-player-wins --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @play

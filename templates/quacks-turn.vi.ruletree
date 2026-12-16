@@ -1,0 +1,35 @@
+---
+title: Quacks of Quedlinburg
+start: draw
+theme: pandaqi
+direction: down
+slug: quacks-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: xây túi, thử vận may
+source: "https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg"
+cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pCgJKI_O0UOz1_lM49Z7N_rxw=/fit-in/492x600/filters:strip_icc()/pic8780293.png"
+---
+
+Lấy một thành phần từ túi của bạn @draw
+  Thêm giá trị của nó vào vạc của bạn @cauldron
+    Tổng giá trị trên bảy? @boom
+      [Đúng] Nồi của bạn phát nổ; ngừng vẽ @your-pot-explodes-stop-drawing --> @buy
+      [KHÔNG] Giữ nguyên liệu và chọn lại @keep-the-ingredient-and-choose-a --> @choice
+  Vẽ lại? @choice
+    [Đúng] --> @draw
+    [KHÔNG] Dừng lại và ghi điểm @stop-and-score --> @buy
+  Mua nguyên liệu @buy
+    Tiêu tiền vào gạch mới @shop
+      Đặt chúng vào túi của bạn cho vòng tiếp theo @place-them-in-your-bag-for-the-n --> @end
+  Kết thúc lượt của bạn @end
+    Mỗi người chơi đã ủ? @round
+      [Đúng] Chấm điểm vòng và lộ thẻ thầy bói @score-the-round-and-reveal-the-f --> @next
+      [KHÔNG] Người chơi tiếp theo rút bài @the-next-player-draws --> @draw
+  Làm tròn lại @next
+    Vòng thứ chín xong chưa? @over
+      [KHÔNG] --> @draw
+      [Đúng] Điểm cao nhất sẽ thắng @highest-score-wins --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @draw

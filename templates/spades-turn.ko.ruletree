@@ -1,0 +1,41 @@
+---
+title: Spades
+start: bid
+theme: pandaqi
+direction: down
+slug: spades-turn
+players: 4
+time: 45
+complexity: medium
+tags: 카드, 트릭 테이킹
+source: "https://buddy.pandaqi.com/template/spades/"
+cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi1edj59TmCfYr2FZoIO-o=/fit-in/246x300/filters:strip_icc()/pic1977642.jpg"
+---
+
+당신의 손을 보고 입찰하세요 @bid
+  최소 하나의 트릭을 입찰하세요 @number
+    파트너도 입찰합니다 @partner
+      결합된 입찰이 팀 목표입니다. @the-combined-bid-is-the-team-tar --> @lead
+  첫 번째 트릭을 리드하세요 @lead
+    가능하다면 따라가세요 @follow
+      [예] 그 옷을 재생 @play-that-suit --> @play
+      [아니요] 스페이드를 포함한 모든 카드를 플레이하세요 @play-any-card-including-a-spade --> @play
+  트릭 종료 @play
+    가장 높은 스페이드 승리 또는 리드 슈트 중 가장 높은 승리 @trick
+      카드가 남았나요? @left
+        [예] 승자가 다음 트릭을 주도합니다. @the-winner-leads-the-next-trick --> @lead
+        [아니요] 트릭을 세어보세요 @count-the-tricks --> @score
+  트릭을 세어보세요 @score
+    팀이 입찰을 하였나요? @made
+      [예] 입찰당 10점, 가방 추가 @score-10-per-bid-plus-bags --> @nil
+      [아니요] 입찰당 10을 잃습니다. @lose-10-per-bid --> @nil
+  전무 입찰 확인 @nil
+    Nil 입찰자가 트릭을 사용하지 않았습니까? @nils
+      [예] 100포인트 추가 @add-100-points --> @end
+      [아니요] 100점 빼기 @subtract-100-points --> @end
+  반올림 @end
+    500에 도달한 사람이 있나요? @over
+      [예] 그 팀이 이긴다 @that-team-wins --> @stop
+      [아니요] 새로운 라운드를 진행하세요 @deal-a-new-round --> @bid
+  게임 종료 @stop
+    [새로운 게임] --> @bid

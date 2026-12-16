@@ -309,7 +309,7 @@ main.narrow {
 
 .button--accent:hover {
   border-color: var(--pq-honey);
-  background: color-mix(in srgb, var(--pq-honey-soft) 70%, var(--pq-honey));
+  background: var(--pq-surface-2);
 }
 
 .button--quiet {

@@ -1,0 +1,31 @@
+---
+title: Backgammon
+start: roll
+theme: pandaqi
+direction: down
+slug: backgammon-turn
+players: 2
+time: 30
+complexity: medium
+tags: plansza, kości, pojedynek
+source: "https://buddy.pandaqi.com/template/backgammon/"
+cover: "https://cf.geekdo-images.com/PournqDRZ4mb9yFpJvAc_Q__itemrep@2x/img/Z0pqM1UgkQkSRX-__da0UC3gr1c=/fit-in/492x600/filters:strip_icc()/pic9098768.jpg"
+---
+
+Rzuć dwiema kostkami @roll
+  Debel? @doubles
+    [Tak] Zagraj każdą kostką dwa razy @play-each-die-twice --> @move
+    [NIE] Zagraj każdą kostką raz @play-each-die-once --> @move
+  Przesuń pionek @move {note: Jeśli możesz, użyj obu kości. Jeśli działa tylko jedna kość, zagraj tę wyższą.}
+    [Punkt otwarty] Przenieś się tam @move-there --> @again
+    [Plama] Uderz i wyślij do baru @hit-it-and-send-it-to-the-bar --> @bar
+    [Wszyscy w domu] Usuń szachownicę @bear-a-checker-off --> @again
+    [Zablokowany] Zagraj w kolejnego warcaba lub spasuj @play-another-checker-or-pass --> @again
+  Kontroler trafień ponownie wchodzi z paska @bar
+    Wejdź ponownie przed jakimkolwiek innym ruchem @enter
+      Następnie użyj pozostałych kostek @then-use-the-rest-of-the-dice --> @again
+  Więcej ruchów? @again
+    [Tak] Użyj kolejnej kości @use-the-next-die --> @move
+    [NIE] Zakończ turę @end-the-turn --> @end
+  Zakończ turę @end
+    [Następny gracz] --> @roll

@@ -1,0 +1,30 @@
+---
+title: Exploding Kittens
+start: action
+theme: pandaqi
+direction: down
+slug: exploding-kittens-turn
+players: 2-5
+time: 15
+complexity: light
+tags: thẻ bài, tiệc
+source: "https://boardgamegeek.com/boardgame/172225/exploding-kittens"
+cover: "https://cf.geekdo-images.com/N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png"
+---
+
+Chơi bài hoặc rút bài @action
+  Chơi bài @play
+    Có ai có thể Không được không? @nope
+      [Đúng] The Nope hủy bỏ nó @the-nope-cancels-it --> @action
+      [KHÔNG] Giải quyết thẻ @resolve-the-card --> @action
+  Rút thẻ @draw
+    Đó có phải là một chú mèo con nổ tung không? @kitten
+      [Đúng] Bạn có Defuse không? @do-you-have-a-defuse --> @defuse
+      [KHÔNG] Thêm nó vào tay bạn @add-it-to-your-hand --> @end
+  Xoa dịu mèo con @defuse
+    [Đúng] Đặt nó trở lại bộ bài ở một nơi bí mật @place-it-back-in-the-deck-at-a-s --> @end
+    [KHÔNG] Bạn đã ra khỏi trò chơi @you-are-out-of-the-game --> @end
+  Kết thúc lượt của bạn @end
+    [Người chơi tiếp theo] --> @action
+    Một người chơi còn lại @win
+      [Trò chơi mới] --> @action

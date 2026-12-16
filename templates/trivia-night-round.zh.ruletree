@@ -1,0 +1,33 @@
+---
+title: Trivia Night
+start: ask
+theme: pandaqi
+direction: down
+slug: trivia-night-round
+players: 2-20
+time: 60
+complexity: light
+tags: 派对
+source: "https://buddy.pandaqi.com/template/trivia-night/"
+---
+
+问一个问题 @ask
+  团队讨论，然后进行讨论或回答 @buzz
+    正确的？ @correct {kind: decision}
+      [是的] 给问题评分 @score-the-question-s-points --> @next
+      [不] 其他球队可能会偷窃 @the-other-teams-may-steal --> @steal
+  偷 @steal
+    另一队回答 @answer
+      正确的？ @right {kind: decision}
+        [是的] 他们得分一半 @they-score-half --> @next
+        [不] 无人得分 @nobody-scores --> @next
+  下一个问题 @next
+    一轮问题做完了吗？ @round {kind: decision}
+      [不] --> @ask
+      [是的] 对回合进行评分并更改类别 @score-the-round-and-change-the-c --> @score
+  本轮得分 @score
+    最后一轮结束了？ @over {kind: decision}
+      [不] --> @ask
+      [是的] 最高分获胜 @highest-score-wins --> @stop
+  游戏结束 @stop
+    [新游戏] --> @ask

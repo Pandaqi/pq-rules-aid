@@ -1,0 +1,26 @@
+---
+title: Chess
+start: move
+theme: pandaqi
+direction: down
+slug: chess-blitz-turn
+players: 2
+time: 10-60
+complexity: heavy
+tags: ボード, 対決
+source: "https://www.fide.com/"
+cover: "https://cf.geekdo-images.com/0_RWFMNapgr5yCrdhvGi_Q__itemrep@2x/img/dF65ixtsL8DCBab1acUS71fBauo=/fit-in/492x600/filters:strip_icc()/pic8785991.jpg"
+---
+
+合法的な手段を 1 つ実行する @move
+  ピースを移動する @piece
+    それは小切手を与えますか？ @check {kind: decision}
+      [はい] 相手は小切手に答えなければなりません @the-opponent-must-answer-the-che --> @answer
+      [いいえ] 相手が動く @the-opponent-moves --> @move
+  王はチェック中です @answer
+    キングを動かし、攻撃者をブロックまたは捕らえます @out
+      法的措置はないんですか？ @mate {kind: decision}
+        [はい] チェックメイトでゲーム終了 @checkmate-ends-the-game --> @end
+        [いいえ] 相手が動く @the-opponent-moves-2 --> @move
+  ゲームオーバー @end {note: 行き詰まり、繰り返し、合意がある場合は引き分けです。}
+    [新しいゲーム] --> @move

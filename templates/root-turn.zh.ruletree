@@ -1,0 +1,28 @@
+---
+title: Root
+start: phase
+theme: pandaqi
+direction: down
+slug: root-turn
+players: 2-4
+time: 60
+complexity: heavy
+tags: 非对称, 版图, 策略
+source: "https://boardgamegeek.com/boardgame/237182/root"
+cover: "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__itemrep@2x/img/ws8Cu10dtH9Dk0bzuc4xHmIKDEc=/fit-in/492x600/filters:strip_icc()/pic4254509.jpg"
+---
+
+遵循你的阵营的回合顺序 @phase
+  鸟鸣 @birdsong
+    获得资源或放置棋子 @gain-resources-or-place-pieces --> @daylight
+  日光 @daylight
+    采取行动和工艺 @act
+      每个动作都有自己的规则 @each-action-has-its-own-rule --> @evening
+  晚上 @evening
+    抓一张牌，弃牌至五张并得分 @draw-a-card-discard-down-to-five --> @end
+  结束你的回合 @end
+    另一个派系达到了30点？ @over {kind: decision}
+      [是的] 那个派系获胜 @that-faction-wins --> @stop
+      [不] 轮到下一个派系了 @the-next-faction-takes-its-turn --> @phase
+  游戏结束 @stop
+    [新游戏] --> @phase

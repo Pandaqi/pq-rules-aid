@@ -1,0 +1,34 @@
+---
+title: Kitchen Rush
+start: shift
+theme: pandaqi
+direction: down
+slug: kitchen-rush-timers-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: 타이머, 토큰
+source: "https://buddy.pandaqi.com/template/kitchen-rush-timers/"
+cover: "https://cf.geekdo-images.com/tNhxjR4AzMPY9WxOPS-gZQ__itemrep@2x/img/Q_nGJZ7PISwvQ9GAnANrtgYivLU=/fit-in/492x600/filters:strip_icc()/pic3559531.jpg"
+---
+
+근무 시작 @shift
+  모래시계를 켜세요 @timers
+    일꾼을 배치하고 행동을 취하세요 @worker
+      요리, 세탁 또는 보관 @action
+        액션의 타이머와 재료를 지불하세요 @pay-the-action-s-timer-and-ingre --> @order
+  주문을 완료하세요 @order
+    접시를 배달하고 동전을 가져가세요 @deliver
+      주문이 너무 느리나요? @late
+        [아니요] --> @end
+        [예] 주문과 해당 코인을 잃습니다. @lose-the-order-and-its-coins --> @end
+  교대근무를 종료하세요 @end
+    주문이 완료되기 전에 타이머가 종료됩니까? @fail
+      [예] 교대 실패 @the-shift-fails --> @next
+      [아니요] 임금을 지급하고 점수를 매긴다 @pay-wages-and-score --> @next
+  다음 교대 @next
+    최종교대가 끝났나요? @final
+      [아니요] --> @shift
+      [예] 가장 높은 점수가 승리합니다. @the-highest-score-wins --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @shift

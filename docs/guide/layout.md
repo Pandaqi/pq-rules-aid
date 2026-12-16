@@ -30,8 +30,8 @@ const tree = new RulesAid(host, {
 
 | Setting | Option | CSS token | Default |
 | --- | --- | --- | --- |
-| Direction | `direction` | — | `right` in a ruletree, `down` in a diagram |
-| Edge style | `edgeStyle` | — | `curve` |
+| Direction | `direction` | No token | `right` in a ruletree, `down` in a diagram |
+| Edge style | `edgeStyle` | No token | `curve` |
 | Font size | `layout.fontSize` | `--pq-tree-font-size` | `15px` |
 | Maximum node width | `layout.maxNodeWidth` | `--pq-tree-max-node-width` | `240px` |
 | Space between levels | `layout.rankGap` | `--pq-tree-rank-gap` | `56px` |
@@ -41,14 +41,19 @@ const tree = new RulesAid(host, {
 | Space for edge labels | `layout.edgeGap` | `--pq-tree-edge-gap` | `12px` |
 | Space inside a group box | `layout.groupPadding` | `--pq-tree-group-padding` | `16px` |
 | Space inside a node | `layout.padX`, `layout.padY` | `--pq-tree-node-pad-x`, `--pq-tree-node-pad-y` | `14px`, `12px` |
-| Short view | `brief` | — | `false` |
-| Return edges | `loopbacks` | — | `auto` in a ruletree, `full` in a diagram |
+| Short view | `brief` | No token | `false` |
+| Return edges | `loopbacks` | No token | `auto` in a ruletree, `full` in a diagram |
 
 `direction` accepts `down`, `right`, `up` and `left`. The tree is laid out again for each direction. Text stays upright.
 
 `edgeStyle` accepts `curve`, `orthogonal` and `straight`. Changing it never moves a node.
 
-The display panel edits the direction, edge style, font size, maximum node width, both gaps, padding, detail level, loopbacks and motion.
+The display panel edits these settings:
+
+- Direction and edge style.
+- Font size and maximum node width.
+- Both gaps and padding.
+- Detail level, loopbacks and motion.
 
 ```ts
 tree.setDirection("down")
@@ -67,11 +72,19 @@ Every distance is a token. Set a token on the host or on any ancestor.
 
 ```css
 #tree {
-  --pq-tree-font-size: 14px;
-  --pq-tree-max-node-width: 200px;
-  --pq-tree-rank-gap: 40px;
-  --pq-tree-sibling-gap: 20px;
-  --pq-tree-padding: 18px;
+  --pq-tree-font-size: 14px
+}
+#tree {
+  --pq-tree-max-node-width: 200px
+}
+#tree {
+  --pq-tree-rank-gap: 40px
+}
+#tree {
+  --pq-tree-sibling-gap: 20px
+}
+#tree {
+  --pq-tree-padding: 18px
 }
 ```
 
@@ -79,7 +92,10 @@ Every distance is a token. Set a token on the host or on any ancestor.
 - A container query works too.
 - Under a host width of 520 px, the tree adds `data-narrow` and uses smaller defaults.
 
-Pick one place for each value: a `layout` option, a CSS token, or the display panel. A `layout` option has the final say, so the panel slider cannot change that value.
+Pick one place for each value.
+Use a `layout` option, a CSS token or the display panel.
+A `layout` option has the final say.
+The panel slider cannot change that value.
 
 ## When the tree is too wide
 
@@ -92,13 +108,18 @@ Try these in order:
 5. Hide the chrome with `toolbar: false` and `settings: false` for an embed.
 6. Split a very large tree into two trees that link to each other.
 
-The reader can also drag to pan, use the mouse wheel to zoom, and press **Fit to view**. The automatic fit keeps a scale of at least 0.6, so the text stays readable. The Fit button may zoom out further to show the whole tree.
+The reader can drag to pan and use the mouse wheel to zoom.
+Press **Fit to view** to see the whole tree.
+The automatic fit keeps a scale of at least 0.6, so text stays readable.
+The Fit button may zoom out further to show the whole tree.
 
-Print uses one A4 page. A tree that needs a scale below 0.55 shows a hint: print on A3 or use landscape.
+Print uses one A4 page. If the tree needs a scale below 0.55, a hint says to print on A3 or use landscape.
 
 ## Return edges and groups
 
-A ruletree turns a return edge into a short tag by default. The tag names the target, for example `↩ Start`. A plain diagram draws every return edge.
+A ruletree turns a return edge into a short tag by default.
+The tag names the target, for example `↩ Start`.
+A plain diagram draws every return edge.
 
 ```ts
 new RulesAid(host, { src: "/trees/turn.ruletree", loopbacks: "full" })
@@ -116,8 +137,14 @@ Engineering @lead {group: Engineering}
 A port decides where a line leaves or enters:
 
 ```text
-[hotfix] --> @ship {fromPort: bottom; toPort: top}
+[hotfix] --> @ship {fromPort: bottom}
 ```
+
+```text
+[hotfix] --> @ship {toPort: top}
+```
+
+Use both keys in one block for a full port pair. Separate attribute pairs with a semicolon.
 
 - Ports are `auto`, `top`, `right`, `bottom` and `left`.
 - `auto` picks the side from the direction between the two nodes.
@@ -185,8 +212,15 @@ new Diagram(host, { doc, layout: { engine: row } })
 
 ### Check for overlaps
 
-`findOverlaps(boxes)` reports pairs of boxes that overlap. The automatic engine checks its own result. Manual layout can overlap because you choose the positions. The editor reports it and offers a reset; it does not move your nodes without asking.
+`findOverlaps(boxes)` reports pairs of boxes that overlap.
+The automatic engine checks its own result.
+Manual layout can overlap because you choose the positions.
+The editor reports it and offers a reset.
+It does not move your nodes without asking.
 
 ### Very large trees
 
-The SVG holds every node and line. A graph with hundreds of nodes gets slow to pan, print and export. There is no hard limit, but the result stops being a quick diagram.
+The SVG holds every node and line.
+A graph with hundreds of nodes gets slow to pan, print and export.
+There is no hard limit.
+Still, the result stops being a quick diagram.

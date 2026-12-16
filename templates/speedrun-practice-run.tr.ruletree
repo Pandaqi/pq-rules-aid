@@ -1,0 +1,33 @@
+---
+title: Speedrun Practice
+start: route
+theme: pandaqi
+direction: down
+slug: speedrun-practice-run
+players: 1
+time: 30
+complexity: light
+tags: parti, video oyunu
+source: "https://buddy.pandaqi.com/template/speedrun-practice/"
+---
+
+Bir rota ve bölünmüş bir set seçin @route
+  Zamanlayıcıyı başlat @start
+    İlk bölümü oynat @section
+      Bölünmeye ulaşmak @split
+        En iyi bölünmenizle karşılaştırın @compare-with-your-best-split --> @next
+  Sonraki bölüm @next
+    Daha fazla bölüm mü? @more
+      [Evet] --> @section
+      [HAYIR] Zamanlayıcıyı durdur @stop-the-timer --> @finish
+  Çalıştırma tamamlandı @finish
+    Yeni kişisel rekorunuz mu? @pb
+      [Evet] Zamandan tasarruf edin @save-the-time --> @review
+      [HAYIR] Yavaş bölümleri kontrol edin @check-the-slow-sections --> @review
+  Çalıştırmayı inceleyin @review
+    Kayıpları not edin ve sıfırlayın @reset
+      Başka bir girişim mi? @again
+        [Evet] --> @route
+        [HAYIR] Bugünlük dur @stop-for-today --> @stop
+  Oturum bitti @stop
+    [Yeni oturum] --> @route

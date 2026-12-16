@@ -1,0 +1,30 @@
+---
+title: The Luck Legends
+start: roll
+theme: pandaqi
+direction: down
+slug: luck-legends-round
+players: 2-8
+time: 30
+complexity: light
+tags: ダイス, pandaqi, 戦略
+source: "https://pandaqi.com/the-luck-legends/"
+cover: "https://pandaqi.com/the-luck-legends/assets/the-luck-legends-header.webp"
+---
+
+自分のダイスデッキの一番上のカードを取る @roll
+  こっそり見るか、ゲームがそうするなら公開してください @result
+    ゲームの結果を解決する @resolve
+      [チャンスのチャンピオン] まず手を空にしてください @empty-your-hand-first --> @check
+      [リトル・ホワイト・ダイ] 誰かがカードを使い果たしたときに最も多くのカードを保持する @hold-the-most-cards-when-someone --> @check
+      [ラッキーライオンズ] 10ポイントに到達する @reach-10-points --> @check
+      [トスタイガー] 誰かが2以下になったときのほとんどのカード @most-cards-when-someone-drops-be --> @check
+      [フォリー＆フォーチュン] すべての手が空いているときが最も健康です @most-health-when-every-hand-is-e --> @check
+      [カオスコントラクト] 6件の契約を達成する @reach-6-contracts --> @check
+      [欺瞞] 誰かが 3 になったときのほとんどのカード @most-cards-when-someone-is-down --> @check
+  エンディングを確認する @check
+    ゲームオーバー？ @over {kind: decision}
+      [はい] そのゲームの勝者が決まりました @that-game-s-winner-is-decided --> @stop
+      [いいえ] 次のプレイヤーが順番を引きます @the-next-player-takes-their-turn --> @roll
+  ゲームオーバー @stop
+    [新しいゲーム] --> @roll

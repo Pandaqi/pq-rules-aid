@@ -326,6 +326,15 @@ export class Diagram {
     setDiagramMode(this.c, mode);
   }
 
+  /** Turn spoken step callouts on or off. */
+  setVoice(enabled: boolean): void {
+    this.setSettings({ voice: enabled === true });
+  }
+
+  get voice(): boolean {
+    return this.c.settings.voice;
+  }
+
   /**
    * Add one extra toolbar button. Used by the editor entry so the core never
    * imports the editor. Returns a handle, or undefined when there is no toolbar.

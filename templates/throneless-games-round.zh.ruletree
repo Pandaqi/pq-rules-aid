@@ -1,0 +1,43 @@
+---
+title: Throneless Games
+start: game
+theme: pandaqi
+direction: down
+slug: throneless-games-round
+players: 4-10
+time: 20-30
+complexity: medium
+tags: 卡牌, 推理, pandaqi, 派对
+source: "https://pandaqi.com/throneless-games/"
+cover: "https://pandaqi.com/throneless-games/assets/throneless-games-header.webp"
+---
+
+选择游戏 @game
+  [王座] 给你的邻居一张卡片，然后投票 @give-a-card-to-your-neighbour-th --> @kingseat
+  [小座位] 出纳员称一只动物为动物 @the-teller-calls-one-animal --> @smallseat
+  [皇后座位] 投票结束时守住王座 @hold-the-queenseat-when-voting-e --> @queenseat
+  [凯撒座椅] 得票最多的找球手获胜 @the-seeker-with-the-most-votes-w --> @kaizerseat
+  Kingseat：给一张卡 @kingseat {note: 获胜的王子每次匹配的忠诚度都会得分。}
+    每轮方向交替 @give
+      大家秘密投票 @vote
+        得票最多的王子获胜 @the-prince-with-the-most-votes-w --> @actions
+  王座：行动 @actions
+    获胜的牌将被送至泰尔 @tell
+      其他玩家使用他们的行动或交换座位和手牌 @other-players-use-their-action-o --> @end
+  小座位 @smallseat
+    出纳员开始时没有卡片并呼叫一只动物 @call
+      只计算出纳员手中的秘密牌 @count
+        最常见的动物获胜 @common
+          如果是被叫的动物，则出纳员单独获胜 @alone
+  皇后座位 @queenseat
+    当无人投票时，谁坐在王座上就获胜 @seatwin
+      胜利也需要正确的忠诚度 @the-win-needs-the-right-loyalty --> @end
+  凯撒座椅 @kaizerseat
+    得票最多的探索者获胜，匹配的忠诚度也获胜 @seekerwin
+      胜利也需要正确的忠诚度 @the-win-needs-the-right-loyalt-2 --> @end
+  回合结束 @end
+    双手空空？ @over {kind: decision}
+      [是的] 检查该游戏的获胜条件 @check-the-win-condition-for-that --> @stop
+      [不] 下一个玩家投票或行动 @the-next-player-votes-or-acts --> @vote
+  游戏结束 @stop
+    [新游戏] --> @game

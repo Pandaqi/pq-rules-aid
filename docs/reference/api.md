@@ -56,6 +56,7 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 | `brief` | boolean | `false` |
 | `loopbacks` | `auto`, `full` | `auto` in a ruletree, `full` in a plain diagram |
 | `motion` | `auto`, `full`, `reduced`, `none` | `auto` |
+| `voice` | boolean | `false` |
 | `dir` | `ltr`, `rtl` | page direction |
 | `layout` | `Partial<LayoutOptions>` | theme tokens |
 | `preset` | `Preset` | none |
@@ -72,19 +73,21 @@ The rule API (`getRule`, `bindRule`, `highlightRule`, `focusNode`) lives on `Dia
 | `settingsKey` | string | `src`, else a text hash |
 | `height` | string | CSS default |
 
-`layout` accepts `engine` (`layered`, `manual` or a `LayoutEngine`), `fontSize`,
-`minNodeWidth`, `maxNodeWidth`, `rankGap`, `siblingGap`, `padding`, `groupPadding`,
-`edgeGap`, `labelGap`, `mediaGap`, `componentGap`, `edgeStyle`, `fontFamily`,
-`fontWeight`, `lineHeight`, `padX` and `padY`.
+`layout` accepts:
 
-Text measurement is the top-level `measure` option.
-The display panel writes the same values into `ViewSettings`.
+- `engine`: `layered`, `manual` or a `LayoutEngine`.
+- Sizes: `fontSize`, `minNodeWidth`, `maxNodeWidth`.
+- Spacing: `rankGap`, `siblingGap`, `padding`, `groupPadding`, `edgeGap`, `labelGap`, `mediaGap`, `componentGap`.
+- Type and edges: `edgeStyle`, `fontFamily`, `fontWeight`, `lineHeight`.
+- Padding: `padX` and `padY`.
+
+Text measurement is the top-level `measure` option. The display panel writes the same values into `ViewSettings`.
 
 ## Getters
 
 `doc`, `diagnostics`, `errors`, `warnings`, `startId`, `direction`, `edgeStyle`,
-`layoutResult`, `svg`, `view`, `mode`, `hasWalk`, `zoom`, `settings`, `getSelection()`,
-`getDoc()`, `getNodeElement(id)`.
+`layoutResult`, `svg`, `view`, `mode`, `hasWalk`, `zoom`, `settings`, `voice`,
+`getSelection()`, `getDoc()`, `getNodeElement(id)`.
 
 ## Methods
 
@@ -98,6 +101,7 @@ The display panel writes the same values into `ViewSettings`.
 | `setBrief(brief)` | Show or hide the short view |
 | `setLayoutOptions(patch)` | Change layout metrics |
 | `setSettings(patch)`, `resetSettings()` | Change display settings. They persist |
+| `setVoice(enabled)` | Turn spoken walk callouts on or off |
 | `select(id or null)` | Select a node |
 | `openStep(id)` | Select a step from a link. A hidden step opens the full tree |
 | `fit({ maxScale?, minScale? })` | Fit the tree to the canvas |
@@ -111,9 +115,20 @@ The display panel writes the same values into `ViewSettings`.
 | `on(name, listener)` | Subscribe. Returns an unsubscribe function |
 | `destroy()` | Remove listeners and chrome |
 
+## Voice callouts
+
+- Set `voice: true` to start with spoken walk callouts.
+- Call `tree.setVoice(true)` or `tree.setVoice(false)` to change it at runtime.
+- Read `tree.voice` to get the current setting.
+- The toolbar shows a voice button only when the browser provides the Web Speech API.
+- In walk mode the tree speaks the current step, its note and its choices.
+- Speech uses the active interface locale.
+- The setting persists with the other view settings when `persist` is true.
+- Stopping a walk, changing the language, or destroying the tree cancels speech.
+
 ## Languages
 
-No language is in the main bundle. Each table, English included, is a lazy chunk.
+No language is in the main bundle. Each table, English included, is a lazy chunk. There are fourteen shipped interface languages.
 
 | Function | Effect |
 | --- | --- |
@@ -136,13 +151,9 @@ resolveLocale("de-CH") // "de"
 localeName("de") // "Deutsch"
 ```
 
-`LOCALES`, `localeInfo` and `localeName` describe the shipped set without loading a table.
-The tree loads its table in the background after the first render.
-Call `loadMessages` before you mount the tree to avoid the short empty state.
+`LOCALES`, `localeInfo` and `localeName` describe the shipped set without loading a table. The tree loads its table in the background after the first render. Call `loadMessages` before you mount the tree to avoid the short empty state.
 
-With a script tag, `pq-rules-aid.global.js` has code only.
-Load `pq-rules-aid.<code>.global.js` for each language, before you create the tree.
-The [language guide](/guide/i18n) covers the data files and the script build.
+With a script tag, `pq-rules-aid.global.js` has code only. Load `pq-rules-aid.<code>.global.js` for each language, before you create the tree. The [language guide](/guide/i18n) covers the data files and the script build.
 
 ## Events
 
@@ -167,8 +178,7 @@ const offChange = tree.on("change", ({ doc, diagnostics }) => {})
 
 ## Step links
 
-A host can link to one step. The tree selects it, opens the full tree when the
-short view hides it, and centres it.
+A host can link to one step. The tree selects it, opens the full tree when the short view hides it, and centres it.
 
 ```ts
 const link = (id: string) => `${location.origin}${location.pathname}?step=${id}`
@@ -187,8 +197,7 @@ tree.on("select", ({ node }) => {
 })
 ```
 
-With `linkForNode`, the detail card shows a copy-link button. `openStep(id)`
-does the same from code, for example on a `popstate` event.
+With `linkForNode`, the detail card shows a copy-link button. `openStep(id)` does the same from code. Use it on a `popstate` event, for example.
 
 ## Editor
 
@@ -210,11 +219,11 @@ editor.destroy()
 
 Pure operations return a new document and never change the input:
 
-`addNode`, `updateNode`, `removeNode`, `addEdge`, `removeEdge`, `moveNode`,
-`resizeNode`, `setStart`, `setMeta`, `setDocFormat`.
+- Node operations: `addNode`, `updateNode`, `removeNode`, `moveNode`, `resizeNode`.
+- Edge operations: `addEdge`, `removeEdge`.
+- Other operations: `setStart`, `setMeta`, `setDocFormat`.
 
-Share helpers: `encodeShare`, `decodeShare`, `readShare`, `hashHasShare`, `hashText`,
-`SHARE_HASH_KEY` (`pq-tree`) and `SHARE_MAX_LENGTH` (8000).
+Share helpers: `encodeShare`, `decodeShare`, `readShare`, `hashHasShare`, `hashText`, `SHARE_HASH_KEY` (`pq-tree`) and `SHARE_MAX_LENGTH` (8000).
 
 ## Rulebook
 
@@ -234,30 +243,21 @@ import { mountAll } from "@pandaqi/pq-rules-aid/auto"
 mountAll(root?, { onError, force, tree })
 ```
 
-`mountAll` scans `[data-rules-aid]` and `<pq-rules-aid>` once.
-It skips `pre`, `code`, `[data-rules-aid-skip]` and, unless `force` is true,
-`#rulebook-content` and `.rulebook-shell`.
+`mountAll` scans `[data-rules-aid]` and `<pq-rules-aid>` once. It skips `pre`, `code`, `[data-rules-aid-skip]` and, unless `force` is true, `#rulebook-content` and `.rulebook-shell`.
 
 ## Types
 
-`GraphDoc`, `GraphNode`, `GraphEdge`, `NodeId`, `Direction`, `EdgeStyle`, `EdgeDash`,
-`Arrow`, `Port`, `Shape`, `Media`, `Diagnostic`, `LayoutEngine`, `LayoutResult`, `NodeBox`,
-`Preset`, `PresetDefaults`, `DiagramOptions`, `RulesAidOptions`, `Messages`, `EditorOptions`,
-`EditorHandle`, `ViewSettings`, `DetailLevel`, `LoopbackStyle`, `RulebookOptions`, `LocaleInfo`.
-Locale helpers: `fallbackLocale`, `formatDiagnostic`, `formatMessage`, `getMessages`,
-`isMessagesLoaded`, `loadMessages`, `localeInfo`, `localeName`, `LOCALES`, `matchLocale`,
-`mergeMessages`, `messages`, `preferLocale`, `registerMessages`, `resolveLocale`, `translate`.
+- Graph types: `GraphDoc`, `GraphNode`, `GraphEdge`, `NodeId`, `Direction`, `EdgeStyle`, `EdgeDash`, `Arrow`, `Port`, `Shape`, `Media`.
+- Diagnostics and layout: `Diagnostic`, `LayoutEngine`, `LayoutResult`, `NodeBox`.
+- Options and presets: `Preset`, `PresetDefaults`, `DiagramOptions`, `RulesAidOptions`, `ViewSettings`, `DetailLevel`, `LoopbackStyle`, `Messages`, `EditorOptions`, `EditorHandle`, `RulebookOptions`, `LocaleInfo`.
+- Locale helpers: `fallbackLocale`, `formatDiagnostic`, `formatMessage`, `getMessages`, `isMessagesLoaded`, `loadMessages`, `localeInfo`, `localeName`, `LOCALES`, `matchLocale`, `mergeMessages`, `messages`, `preferLocale`, `registerMessages`, `resolveLocale`, `translate`.
 
 `VERSION` is exported from `./core`.
 
 ## Errors
 
-`parse` never throws on user text.
-It returns `E_*` and `W_*` diagnostics with `code`, `severity`, `params`, `line`,
-`column` and an optional `nodeId`.
+`parse` never throws on user text. It returns `E_*` and `W_*` diagnostics with `code`, `severity`, `params`, `line`, `column` and an optional `nodeId`.
 
-Diagnostics hold no language.
-Call `formatDiagnostic(diagnostic, messages)` to get a sentence in the loaded interface language.
+Diagnostics hold no language. Call `formatDiagnostic(diagnostic, messages)` to get a sentence in the loaded interface language.
 
-`stringifyChecked` adds `W_FORMAT_FALLBACK` when a headings document is too deep.
-`downloadPNG` shows a readable error in the status line when a remote image blocks the canvas.
+`stringifyChecked` adds `W_FORMAT_FALLBACK` when a headings document is too deep. `downloadPNG` shows a readable error in the status line when a remote image blocks the canvas.

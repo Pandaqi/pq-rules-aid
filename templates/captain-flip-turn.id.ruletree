@@ -1,0 +1,32 @@
+---
+title: Captain Flip
+start: flip
+theme: pandaqi
+direction: down
+slug: captain-flip-turn
+players: 2-6
+time: 30
+complexity: light
+tags: ingatan, pandaqi, ubin
+source: "https://pandaqi.com/captain-flip/"
+cover: "https://pandaqi.com/captain-flip/assets/captain-flip-header.webp"
+---
+
+Balik satu ubin @flip
+  Sisi mana yang menghadap ke atas? @side
+    [Jantung] Jalankan aksi jantung @run-the-heart-action --> @action
+    [Tengkorak] Jalankan aksi tengkorak @run-the-skull-action --> @action
+  Selesaikan tindakan tersebut @action
+    Mencetak ubin menghadap ke bawah? @score
+      [Ya] Pindahkan ke tumpukan skor Anda @move-it-to-your-score-pile --> @refill
+      [TIDAK] Biarkan di peta @leave-it-on-the-map --> @clear
+  Isi ulang celah tersebut dengan ubin menghadap ke atas @refill
+    Baris atau kolom menghadap ke atas penuh? @clear
+      [TIDAK] --> @end
+      [Ya] Bersihkan dan isi ulang dengan ubin menghadap ke bawah @clear-it-and-refill-with-facedow --> @end
+  Akhiri giliran Anda @end
+    Apakah petanya kosong? @empty
+      [Ya] Tambahkan setiap ubin di tumpukan skor Anda @add-every-tile-in-your-score-pil --> @winner
+      [TIDAK] Pemain berikutnya membalik @the-next-player-flips --> @flip
+  Skor tertinggi menang @winner
+    [Permainan baru] --> @flip

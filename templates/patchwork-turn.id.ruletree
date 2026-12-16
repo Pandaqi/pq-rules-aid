@@ -1,0 +1,30 @@
+---
+title: Patchwork
+start: choose
+theme: pandaqi
+direction: down
+slug: patchwork-turn
+players: 2
+time: 30
+complexity: light
+tags: teka-teki, ubin
+source: "https://boardgamegeek.com/boardgame/163412/patchwork"
+cover: "https://cf.geekdo-images.com/xNSaIHCKr_cc7Q2rQSSJPQ__itemrep@2x/img/3pWrlOfr-HmtB1Fq7QHMCXTfpUY=/fit-in/492x600/filters:strip_icc()/pic9273518.jpg"
+---
+
+Pilih patch atau pass @choose
+  [Ambil tambalan] Bayar tombolnya dan letakkan di papan Anda @pay-its-buttons-and-place-it-on --> @fit
+  [Lulus] Ambil tombol yang sama dengan spasi di depan @take-buttons-equal-to-the-spaces --> @advance
+  Periksa penempatannya @fit
+    Tidak boleh tumpang tindih dengan patch lain @fitrule
+      Menutupi tombol? Ambil tombol sebanyak itu @covering-a-button-take-that-many --> @advance
+  Majukan jalur waktu @advance
+    Berikan ruang pendapatan tombol? @income
+      [TIDAK] --> @end
+      [Ya] Ambil kancing yang sama dengan kancing tertutup Anda @take-buttons-equal-to-your-cover --> @end
+  Akhiri giliran Anda @end
+    Kedua pemain mengoper berturut-turut? @over
+      [Ya] Tombol skor dikurangi spasi kosong @score-buttons-minus-empty-spaces --> @score
+      [TIDAK] Pemain lain memilih @the-other-player-chooses --> @choose
+  Skor tertinggi menang @score
+    [Permainan baru] --> @choose

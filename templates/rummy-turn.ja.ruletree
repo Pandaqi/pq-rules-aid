@@ -1,0 +1,30 @@
+---
+title: Rummy
+start: draw
+theme: pandaqi
+direction: down
+slug: rummy-turn
+players: 2-6
+time: 40
+complexity: light
+tags: カード, 家族
+source: "https://buddy.pandaqi.com/template/rummy/"
+cover: "https://cf.geekdo-images.com/0dNnQyrYWHp5U4yaHUh-1w__itemrep@2x/img/fqt8td1cIYESajNvYYy1dXQRC54=/fit-in/492x600/filters:strip_icc()/pic1287045.jpg"
+---
+
+カードを引く @draw
+  [デッキ] ストックから引き出す @draw-from-the-stock --> @meld
+  [破棄] 一番上の捨て札を取る @take-the-top-discard --> @meld
+  カードを統合またはレイオフすることができます @meld
+    1ランクの3個または4個がセットです @set
+    ランは1つのスートで3つ以上です @run
+      既存のメルドが適合する場合は削除します @lay-off-on-an-existing-meld-if-i --> @discard
+  カードを1枚捨てる @discard
+    手が空いていますか？ @empty {kind: decision}
+      [はい] あなたはラウンドに勝ちます @you-win-the-round --> @score
+      [いいえ] 次のプレイヤーが引く @the-next-player-draws --> @draw
+  ラウンドを得点する @score
+    誰もが自分の枯れ木に価値を加えます @points
+      最初に 100 ポイントを獲得したプレイヤーが負けます @the-first-player-to-100-points-l --> @over
+  ゲームオーバー @over
+    [新しいゲーム] --> @draw

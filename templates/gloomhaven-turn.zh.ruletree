@@ -1,0 +1,36 @@
+---
+title: Gloomhaven
+start: cards
+theme: pandaqi
+direction: down
+slug: gloomhaven-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: 战役, RPG
+source: "https://cephalofair.com/"
+cover: "https://cf.geekdo-images.com/sZYp_3BTDGjh2unaZfZmuA__itemrep@2x/img/_5eoGwvQEYliktaChqOobdOkW2A=/fit-in/492x600/filters:strip_icc()/pic2437871.jpg"
+---
+
+选择两张牌并设定主动权 @cards
+  最低主动性首先采取行动 @order
+    玩一张牌的顶部动作 @top {note: 以任一顺序打出一张牌的顶部和另一张牌的底部。}
+      移动、攻击或使用动作 @act
+        攻击：画一个修改器并比较 @attack
+          损坏目标，或未击中目标 @damage-the-target-or-miss-on-a-n --> @bottom
+  执行另一张卡的底部动作 @bottom
+    或者使用顶部操作的替代方案 @or-use-the-top-action-s-alternat
+      怪物接下来行动 @monsters-act-next --> @monsters
+  怪物主动行动 @monsters
+    走向集中和攻击 @monster
+      受到伤害或失去一张牌来抵消它 @take-damage-or-lose-a-card-to-ne --> @end
+  结束你的回合 @end
+    休息恢复卡？ @rest {kind: decision}
+      [不] --> @next
+      [是的] 短时间休息失去一张牌，长时间休息恢复2张牌 @short-rest-loses-one-card-long-r --> @next
+  回合结束 @next
+    情景目标达到了吗？ @goal {kind: decision}
+      [是的] 赢得场景 @win-the-scenario --> @stop
+      [不] 再次选择两张卡 @choose-two-cards-again --> @cards
+  场景结束 @stop
+    [下一个场景] --> @cards

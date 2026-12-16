@@ -1,0 +1,33 @@
+---
+title: The Game of Dilemmas
+start: turn
+theme: pandaqi
+direction: down
+slug: the-game-of-dilemmas-round
+players: 3-6
+time: 30
+complexity: light
+tags: 派对, 投票, 困境
+source: "https://pandaqi.com/the-game-of-dilemmas/rules/"
+cover: "https://pandaqi.com/the-game-of-dilemmas/assets/the-game-of-dilemmas-header.webp"
+---
+
+开始一轮 @turn
+  抽卡 @draw
+    取一张正片和一张反片 @hand
+      从你的手中构建一个困境 @build-one-dilemma-from-your-hand --> @reveal
+  揭示困境 @reveal
+    使用 yes 和 no 令牌进行投票 @vote
+      累计投票数 @count
+        第一名有平局吗？ @tie {kind: decision}
+          [是的] 平局的玩家分享积分 @tied-players-share-the-points --> @score
+          [不] 排名最高的玩家获得积分 @the-top-player-takes-the-points --> @score
+  本轮得分 @score
+    你的困境获得最多选票吗？ @most {kind: decision}
+      [是的] 你在本轮得分 @you-score-the-round --> @next
+      [不] 本轮你一无所获 @you-score-nothing-this-round --> @next
+  开始下一轮 @next
+    打了五轮？ @rounds {kind: decision}
+      [不] --> @turn
+      [是的] 最高分获胜 @highest-score-wins --> @end
+  结束游戏 @end

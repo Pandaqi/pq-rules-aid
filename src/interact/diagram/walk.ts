@@ -1,6 +1,6 @@
-import type { NodeId } from "../../model/types";
+import type { GraphNode, NodeId } from "../../model/types";
 import { getStart, nodeById, visibleOutgoing } from "../../model/doc";
-import { plainText } from "../text";
+import { choiceLabel, plainText } from "../text";
 import { t, emit, hasWalk, nodeElement, shortestPath, type DiagramCore } from "./core";
 import { announce } from "./chrome";
 import { centerOn } from "./viewport";
@@ -39,6 +39,7 @@ export function stop(core: DiagramCore): void {
   const current = core.state.walk?.current;
   core.state.mode = "read";
   core.state.walk = null;
+  core.voice.stop();
   core.walkBar.hide();
   core.toolbar?.setPlaying(false);
   if (current) {
@@ -68,6 +69,31 @@ export function renderWalk(core: DiagramCore): void {
   }
   core.walkBar.show(node, core.doc, walk.history.length);
   core.walkBar.element.hidden = false;
+  speakWalk(core);
+}
+
+/** One short sentence: the current step, its note, then the choices. */
+export function walkSpeech(core: DiagramCore, node: GraphNode): string {
+  const parts = [plainText(node.text) || node.id];
+  if (node.note?.trim()) parts.push(plainText(node.note));
+  const edges = visibleOutgoing(core.doc, node.id).filter((edge) => !!nodeById(core.doc, edge.to));
+  if (!edges.length) {
+    parts.push(t(core, "walk.end"));
+    return parts.join(" ");
+  }
+  const separator = t(core, "voice.separator") || ", ";
+  const choices = edges.map((edge) =>
+    choiceLabel(core.messages, edge, nodeById(core.doc, edge.to), edges.length),
+  );
+  parts.push(t(core, "voice.choices", { choices: choices.join(separator) }));
+  return parts.join(" ");
+}
+
+export function speakWalk(core: DiagramCore): void {
+  const walk = core.state.walk;
+  if (!walk) return;
+  const node = nodeById(core.doc, walk.current);
+  if (node) core.voice.speak(walkSpeech(core, node));
 }
 
 export function walkStep(core: DiagramCore, edgeId: string): void {

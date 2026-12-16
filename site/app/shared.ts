@@ -18,6 +18,7 @@ export interface GalleryGame {
   tags: string[];
   nodeCount: number;
   source: string;
+  cover?: string;
   file: string;
   direction: string;
   variants?: Record<string, GalleryVariant>;
@@ -38,13 +39,14 @@ export interface GameText {
 export interface GameMeta {
   slug: string;
   file: string;
+  cover?: string;
   direction: string;
   players: string;
   time: string;
   complexity: string;
   files: Record<string, string>;
   i18n: Record<string, GameText>;
-  related?: { slug: string; titles: Record<string, string> }[];
+  related?: { slug: string; titles: Record<string, string>; cover?: string }[];
 }
 
 let lang: Lang = "en";

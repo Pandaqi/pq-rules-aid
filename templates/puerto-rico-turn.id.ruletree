@@ -1,0 +1,44 @@
+---
+title: Puerto Rico
+start: role
+theme: pandaqi
+direction: down
+slug: puerto-rico-turn
+players: 3-5
+time: 90
+complexity: heavy
+tags: papan, ekonomi, strategi
+source: "https://boardgamegeek.com/boardgame/3076/puerto-rico"
+cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGhB4hILkmPU5nRak34ryHhSBU=/fit-in/492x600/filters:strip_icc()/pic158548.jpg"
+---
+
+Pemain saat ini memilih peran @role
+  Setiap orang dapat mengambil tindakan peran @choose
+    [Pendatang] Ambil ubin perkebunan @take-a-plantation-tile --> @place
+    [Walikota] Tempatkan penjajah di gedung @place-colonists-on-buildings --> @place
+    [Pembangun] Pemilih membeli dengan harga diskon; yang lain membayar penuh @the-chooser-buys-at-a-discount-o --> @place
+    [Tukang] Menghasilkan barang @produce-goods --> @produce
+    [Pedagang] Jual yang bagus @sell-a-good --> @sell
+    [Kapten] Kirim barang untuk mendapatkan poin @ship-goods-for-points --> @ship
+    [Pencari] Ambil satu dua kali lipat @take-one-doubloon --> @end
+  Ambil tindakan peran @place
+    Selesaikan dalam urutan searah jarum jam @resolve
+      Pemilih peran mendapat hak istimewa @the-role-chooser-gets-the-privil --> @end
+  Memproduksi atau menjual @produce
+    Tambahkan barang ke perkebunan Anda @goods
+      Barang menunggu kapten atau pedagang @goods-wait-for-the-captain-or-tr --> @end
+  Jual yang bagus @sell
+    Ambil harga pedagang dalam dua kali lipat @take-the-trader-s-price-in-doubl --> @end
+  Kirim barang @ship
+    Memuat barang ke kapal @load
+      Dapatkan poin kemenangan untuk barang yang dikirim @earn-victory-points-for-shipped --> @end
+  Akhiri putarannya @end
+    Setiap pemain telah memilih peran? @next
+      [Ya] Lulus gubernur @pass-the-governor --> @governor
+      [TIDAK] Pemain berikutnya memilih peran @the-next-player-chooses-a-role --> @role
+  Gubernur baru @governor
+    Balai kota kosong atau poin kemenangan mencapai puncaknya? @over
+      [TIDAK] --> @role
+      [Ya] Tambahkan poin bangunan dan bonus @add-building-and-bonus-points --> @score
+  Skor tertinggi menang @score
+    [Permainan baru] --> @role

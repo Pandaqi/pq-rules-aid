@@ -1,0 +1,30 @@
+---
+title: Mario Kart Night
+start: pick
+theme: pandaqi
+direction: down
+slug: mario-kart-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: tiệc, trò chơi điện tử
+source: "https://buddy.pandaqi.com/template/mario-kart-night/"
+---
+
+Chọn động cơ và theo dõi @pick
+  Đặt lớp và vật phẩm CC @setup
+    Mọi người chọn một nhân vật và xe kart @choose
+      Bắt đầu cuộc đua @start-the-race --> @race
+  Loài @race
+    Hoàn thành mỗi vòng @lap
+      Sử dụng vật phẩm và đi theo lối tắt @item
+        Vượt qua vạch đích @cross-the-finish-line --> @tally
+  Kiểm đếm kết quả @tally
+    Điểm thuộc về người về đích cao nhất @points
+      Ghi điểm vào bảng điểm @write-the-points-on-the-scorepad --> @next
+  Cuộc đua tiếp theo @next
+    Bốn cuộc đua đã xong? @cup
+      [Đúng] Thêm tất cả điểm đua @add-all-race-points --> @winner
+      [KHÔNG] Chọn bài hát tiếp theo @pick-the-next-track --> @pick
+  Người chiến thắng cúp @winner
+    [Cốc mới] --> @pick

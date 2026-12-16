@@ -1,0 +1,28 @@
+---
+title: Root
+start: phase
+theme: pandaqi
+direction: down
+slug: root-turn
+players: 2-4
+time: 60
+complexity: heavy
+tags: 비대칭, 보드, 전략
+source: "https://boardgamegeek.com/boardgame/237182/root"
+cover: "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__itemrep@2x/img/ws8Cu10dtH9Dk0bzuc4xHmIKDEc=/fit-in/492x600/filters:strip_icc()/pic4254509.jpg"
+---
+
+소속 진영의 턴 순서를 따르세요. @phase
+  새소리 @birdsong
+    자원을 얻거나 조각을 배치하세요 @gain-resources-or-place-pieces --> @daylight
+  일광 @daylight
+    조치를 취하고 제작하세요 @act
+      각 작업에는 고유한 규칙이 있습니다. @each-action-has-its-own-rule --> @evening
+  저녁 @evening
+    카드를 뽑고 5개까지 버리고 점수를 얻습니다. @draw-a-card-discard-down-to-five --> @end
+  차례를 종료하세요 @end
+    다른 세력이 30점에 도달했나요? @over
+      [예] 그 세력이 승리한다 @that-faction-wins --> @stop
+      [아니요] 다음 세력이 차례를 맞이합니다. @the-next-faction-takes-its-turn --> @phase
+  게임 종료 @stop
+    [새로운 게임] --> @phase

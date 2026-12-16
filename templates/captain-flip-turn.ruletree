@@ -10,6 +10,7 @@ time: 30
 complexity: light
 tags: memory, pandaqi, tile
 source: https://pandaqi.com/captain-flip/
+cover: "https://pandaqi.com/captain-flip/assets/captain-flip-header.webp"
 ---
 
 Flip one tile @flip

@@ -1,0 +1,37 @@
+---
+title: Terraforming Mars
+start: actions
+theme: pandaqi
+direction: down
+slug: terraforming-mars-turn
+players: 1-5
+time: 120
+complexity: heavy
+tags: 版图, 引擎, 策略
+source: "https://fryxgames.se/product/terraforming-mars/"
+cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5xzO_pYlyq6hadbgf16utc28=/fit-in/492x600/filters:strip_icc()/pic3536616.jpg"
+---
+
+采取一两个行动 @actions
+  [打牌] 支付并解决项目 @pay-and-resolve-a-project --> @card
+  [使用蓝卡] 运行它的动作 @run-its-action --> @effect
+  [索取里程碑或奖项] 花费资源 @spend-resources --> @end
+  [经过] 你这一代已经完蛋了 @you-are-done-for-this-generation --> @end
+  解决项目 @card
+    提高全局参数或在火星上构建 @raise
+      温度、氧气或海洋进步 @temperature-oxygen-or-oceans-adv --> @end
+  使用蓝卡 @effect
+    解决其行动，然后再次行动或通过 @resolve-its-action-then-act-agai --> @end
+  结束你的行动 @end
+    每个玩家都通过了吗？ @allpassed {kind: decision}
+      [是的] --> @production
+      [不] 下一个玩家行动 @the-next-player-acts --> @actions
+  生产阶段 @production
+    收集能源、植物、钢铁、钛和热量 @produce
+      如果可以的话，转换热量和植物 @convert-heat-and-plants-if-you-c --> @over
+  检查星球 @over
+    所有三个参数的最大值？ @win {kind: decision}
+      [是的] 添加您的地形评级和分数 @add-your-terraform-rating-and-sc --> @score
+      [不] 下一代开始了 @the-next-generation-starts --> @actions
+  最高分获胜 @score
+    [新游戏] --> @actions

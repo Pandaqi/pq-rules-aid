@@ -1,0 +1,30 @@
+---
+title: Exploding Kittens
+start: action
+theme: pandaqi
+direction: down
+slug: exploding-kittens-turn
+players: 2-5
+time: 15
+complexity: light
+tags: 카드, 파티
+source: "https://boardgamegeek.com/boardgame/172225/exploding-kittens"
+cover: "https://cf.geekdo-images.com/N8bL53-pRU7zaXDTrEaYrw__itemrep/img/ON0bQporMQQ9KJlVC2UP8LAa_WI=/fit-in/246x300/filters:strip_icc()/pic2691976.png"
+---
+
+카드 놀이 또는 추첨 @action
+  카드 놀이 @play
+    누구든지 할 수 있나요? @nope
+      [예] Nope는 그것을 취소합니다 @the-nope-cancels-it --> @action
+      [아니요] 카드 문제 해결 @resolve-the-card --> @action
+  카드 뽑기 @draw
+    폭발하는 고양이인가요? @kitten
+      [예] 디퓨즈가 있나요? @do-you-have-a-defuse --> @defuse
+      [아니요] 손에 추가하세요 @add-it-to-your-hand --> @end
+  새끼 고양이를 해체하세요 @defuse
+    [예] 비밀 장소의 갑판에 다시 넣으십시오. @place-it-back-in-the-deck-at-a-s --> @end
+    [아니요] 당신은 게임에서 나갔습니다 @you-are-out-of-the-game --> @end
+  차례를 종료하세요 @end
+    [다음 플레이어] --> @action
+    한 명의 플레이어가 남았습니다. @win
+      [새로운 게임] --> @action

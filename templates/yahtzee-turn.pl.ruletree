@@ -1,0 +1,33 @@
+---
+title: Yahtzee
+start: roll
+theme: pandaqi
+direction: down
+slug: yahtzee-turn
+players: 2-6
+time: 30
+complexity: light
+tags: kości, rodzinna
+source: "https://www.hasbro.com/en-us/product/yahtzee"
+cover: "https://cf.geekdo-images.com/dp-pJkUemCjhrwi9QItrPA__itemrep@2x/img/Yp66t1uvpr8lBELen49M2oJbuog=/fit-in/492x600/filters:strip_icc()/pic378237.jpg"
+---
+
+Rzuć wszystkimi pięcioma kostkami @roll
+  Zatrzymaj wszystkie kości i rzuć ponownie @reroll
+    Znów rzucić? @again
+      [Tak] Do dwóch kolejnych rolek @up-to-two-more-rolls --> @reroll
+      [NIE] Wybierz kategorię @choose-a-category --> @score
+  Wybierz kategorię @score
+    Oceń teraz lub skreśl @pick
+      [Wynik] Zapisz wartość w otwartym polu @write-the-value-in-an-open-box --> @end
+      [Skreślać] Wpisz zero i zablokuj pole @write-zero-and-block-the-box --> @end
+  Zakończ swoją turę @end
+    Każde pudełko wypełnione? @over
+      [Tak] Dodaj sumy @add-the-totals --> @final
+      [NIE] Następny gracz rzuca @the-next-player-rolls --> @roll
+  Wynik końcowy @final
+    Górna część 63 lub więcej? @bonus
+      [NIE] --> @winner
+      [Tak] Dodaj premię 35 punktów @add-the-35-point-bonus --> @winner
+  Najwyższy wynik wygrywa @winner
+    [Nowa gra] --> @roll

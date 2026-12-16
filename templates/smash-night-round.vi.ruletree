@@ -1,0 +1,28 @@
+---
+title: Smash Night
+start: setup
+theme: pandaqi
+direction: down
+slug: smash-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: tiệc, trò chơi điện tử
+source: "https://buddy.pandaqi.com/template/smash-night/"
+---
+
+Đặt quy tắc và giai đoạn @setup
+  [kho] Mọi người đều có được cuộc sống đã thỏa thuận @everyone-gets-the-agreed-lives --> @match
+  [thời gian] Chơi đúng số phút đã thỏa thuận @play-the-agreed-minutes --> @match
+  [Dấu ngoặc] Đặt cặp đầu tiên @set-the-first-pair --> @match
+  Chơi trận đấu @match
+    Chiến đấu cho đến khi hết hàng hoặc hết thời gian @fight
+      KO đối thủ của bạn, giữ cổ phiếu của riêng bạn @ko-your-opponents-keep-your-own --> @result
+  Ghi lại kết quả @result
+    Người chiến thắng tiến lên hoặc ghi được một điểm @points
+      Trận đấu tiếp theo? @next
+        [Đúng] --> @setup
+        [KHÔNG] --> @final
+  Cuối cùng @final
+    [Đêm mới] --> @setup
+    Nhiều điểm nhất hoặc người chiến thắng trong bảng đấu sẽ giành chiến thắng trong đêm @stop

@@ -10,6 +10,7 @@ time: 40-70
 complexity: medium
 tags: birds, engine, dice
 source: https://stonemaiergames.com/games/wingspan/
+cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veohwKEtFpERbDq7xGMggHqLKX8=/fit-in/492x600/filters:strip_icc()/pic4458123.jpg"
 ---
 
 # turn: What do you want to do this turn?

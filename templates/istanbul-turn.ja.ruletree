@@ -1,0 +1,31 @@
+---
+title: Istanbul
+start: move
+theme: pandaqi
+direction: down
+slug: istanbul-turn
+players: 2-5
+time: 60
+complexity: medium
+tags: ボード, 交易, ワーカープレイスメント
+source: "https://boardgamegeek.com/boardgame/148949/istanbul"
+cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4DuykimLwk9ih0vhZchHmZRVw=/fit-in/492x600/filters:strip_icc()/pic1885326.jpg"
+---
+
+販売者を 1 つまたは 2 つのタイルを移動します @move
+  着地したタイルのアクションを解決する @action
+    [市場] 商品を売買する @buy-or-sell-goods --> @goods
+    [モスクまたは噴水] ボーナスを獲得する @gain-a-bonus --> @bonus
+    [郵便局またはウェインライト] 特別なアクションを使用する @use-the-special-action --> @bonus
+  商品を売買する @goods
+    カートに商品を入れて価格を支払います @trade
+      市場価格は変動するので注意 @note-that-the-market-price-chang --> @end
+  特別なアクションを使用する @bonus
+    コイン、カード、またはムーブメントを受け取ります @effect
+      ターンを終了する @end-your-turn --> @end
+  ターンを終了する @end
+    ルビー5個？ @rubies {kind: decision}
+      [はい] あなたが勝ちます @you-win --> @stop
+      [いいえ] 次の商人が移動します @the-next-merchant-moves --> @move
+  ゲームオーバー @stop
+    [新しいゲーム] --> @move

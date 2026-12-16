@@ -1,0 +1,36 @@
+---
+title: UNO
+start: turn
+theme: pandaqi
+direction: right
+slug: uno-turn
+players: 2-10
+time: 30
+complexity: light
+tags: 家族, カード, マッチング
+source: "https://www.mattelgames.com/en-us/cards/uno"
+cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbjQ_C6lclrlQQqvLkVtyo8=/fit-in/246x300/filters:strip_icc()/pic8204165.jpg"
+---
+
+何を遊びたいですか？ @turn {kind: decision}
+  一番上のカードを合わせる @match
+    [番号] 同じ番号をプレイする @play-the-same-number --> @action
+    [色] 同じ色をプレイする @play-the-same-colour --> @action
+    [野生] ワイルドカードをプレイする @play-a-wild-card --> @wild
+    [なし] 代わりに描いてください @draw-instead --> @draw
+ワイルドカードをプレイする @wild
+  色の名前を付ける @name-a-colour --> @action
+カードをプレイする @action
+  力があるのでしょうか？ @power {kind: decision}
+    [はい] エフェクトを適用する @apply-the-effect --> @end
+    [いいえ] 次のプレイヤー @next-player --> @end
+カードを1枚引く @draw
+  プレイ可能ですか? @playable
+    [はい] 今すぐプレイしてください @play-it-now --> @action
+    [いいえ] それを維持してターンを終了する @keep-it-and-end-your-turn --> @end
+ターンを終了する @end
+  カードが残っていない？ @win {kind: decision}
+    [いいえ] --> @turn
+    [はい] あなたはラウンドに勝ちます @you-win-the-round --> @stop
+ゲームオーバー @stop
+  [新しいゲーム] --> @turn

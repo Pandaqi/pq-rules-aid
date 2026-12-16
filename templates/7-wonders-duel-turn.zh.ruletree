@@ -1,0 +1,29 @@
+---
+title: 7 Wonders Duel
+start: choose
+theme: pandaqi
+direction: down
+slug: 7-wonders-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: 卡牌, 对决, 策略
+source: "https://boardgamegeek.com/boardgame/173346/7-wonders-duel"
+cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm8FX7KX0xxieQowGXpPfJlh4=/fit-in/492x600/filters:strip_icc()/pic2576399.jpg"
+---
+
+选择可用的卡 @choose
+  [构造] 支付其费用并将其添加到您的城市 @pay-its-cost-and-add-it-to-your --> @resolve
+  [丢弃] 拿2枚硬币加上每张黄牌1枚 @take-2-coins-plus-1-per-yellow-c --> @end
+  [想知道] 把它藏在奇迹之下并付出代价 @tuck-it-under-a-wonder-and-pay-t --> @resolve
+  解决效果 @resolve
+    军队到达首都？ @military {kind: decision}
+      [是的] 你立刻就赢了 @you-win-at-once --> @stop
+      [不] 六种不同的科学符号？ @science {kind: decision}
+        [是的] 你立刻就赢了 @you-win-at-once-2 --> @stop
+        [不] 通过转弯 @pass-the-turn --> @end
+  结束你的回合 @end
+    展示下一张牌并让其他玩家选择 @turn
+      [下一位玩家] --> @choose
+  游戏结束 @stop
+    [新游戏] --> @choose

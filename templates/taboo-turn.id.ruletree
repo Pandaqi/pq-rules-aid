@@ -1,0 +1,29 @@
+---
+title: Taboo
+start: clue
+theme: pandaqi
+direction: down
+slug: taboo-turn
+players: 4-12
+time: 30
+complexity: light
+tags: pewaktu, giliran, pesta
+source: "https://www.hasbro.com/en-us/product/taboo"
+cover: "https://cf.geekdo-images.com/TdOB9V-wTf0LenXk8QWo-A__itemrep@2x/img/HL-fbB54tu6F8zTzPeirD-MsGyg=/fit-in/492x600/filters:strip_icc()/pic8377520.jpg"
+---
+
+Ambil kartu dan mulai pengatur waktunya @clue
+  Jelaskan kata tersebut tanpa menggunakan kata-kata terlarang @describe
+    Tim Anda menebak @guess
+      [Benar] Skor satu poin @score-one-point --> @next
+      [Lulus] Lewati kartunya, tidak ada gunanya @skip-the-card-no-point --> @next
+      [Berdengung] Buang kartunya, tidak ada gunanya @discard-the-card-no-point --> @next
+  Kartu berikutnya @next
+    Waktu tersisa? @time
+      [Ya] --> @clue
+      [TIDAK] Tim lain mengambil gilirannya @the-other-team-takes-its-turn --> @other
+  Akhiri giliran @other
+    Skor kartunya @score
+      Yang pertama mencapai target skor menang @first-to-the-target-score-wins --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @clue

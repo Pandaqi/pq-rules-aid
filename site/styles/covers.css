@@ -1,0 +1,114 @@
+/* ---- Covers and the tree banner fallback ------------------------------- */
+
+.card-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.tree-banner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--pq-primary);
+}
+
+.tree-banner-wrap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.cover-thumb {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 3.3rem;
+  overflow: hidden;
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-sm);
+  background: var(--pq-surface-2);
+  color: var(--pq-primary);
+}
+
+.cover-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-thumb .tree-banner {
+  width: 80%;
+  height: 80%;
+}
+
+.game-cover {
+  display: grid;
+  place-items: center;
+  width: min(165px, 100%);
+  aspect-ratio: 246 / 300;
+  overflow: hidden;
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-md);
+  background: var(--pq-surface-2);
+  color: var(--pq-primary);
+  box-shadow: var(--pq-shadow-1);
+}
+
+.game-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-cover .tree-banner {
+  width: 70%;
+  height: 70%;
+}
+
+/* Related cards, recent rows and pager links carry a small cover. */
+
+.related-card {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.6rem;
+}
+
+.related-card .cover-thumb {
+  grid-row: 1 / span 2;
+  width: 2.6rem;
+  height: 3.2rem;
+}
+
+.related-card .related-title,
+.related-card .related-meta {
+  grid-column: 2;
+}
+
+.recent-item {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.6rem;
+}
+
+.recent-item .cover-thumb {
+  grid-row: 1 / span 2;
+  width: 2.4rem;
+  height: 3rem;
+}
+
+.recent-item .recent-item-title,
+.recent-item .recent-item-meta {
+  grid-column: 2;
+}
+
+.pager-link .cover-thumb {
+  width: 2.2rem;
+  height: 2.7rem;
+}

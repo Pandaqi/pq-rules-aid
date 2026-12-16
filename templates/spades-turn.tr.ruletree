@@ -1,0 +1,41 @@
+---
+title: Spades
+start: bid
+theme: pandaqi
+direction: down
+slug: spades-turn
+players: 4
+time: 45
+complexity: medium
+tags: kart, löve
+source: "https://buddy.pandaqi.com/template/spades/"
+cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi1edj59TmCfYr2FZoIO-o=/fit-in/246x300/filters:strip_icc()/pic1977642.jpg"
+---
+
+Eline bak ve teklif ver @bid
+  En az bir numara teklif edin @number
+    Partneriniz de teklif veriyor @partner
+      Birleşik teklif ekibin hedefidir @the-combined-bid-is-the-team-tar --> @lead
+  İlk numarayı yönet @lead
+    Yapabiliyorsan davayı takip et @follow
+      [Evet] O takımı oyna @play-that-suit --> @play
+      [HAYIR] Maça dahil herhangi bir kartı oynayın @play-any-card-including-a-spade --> @play
+  Hile biter @play
+    En yüksek maça galibiyeti veya led rengin en yükseği @trick
+      Kartlar kaldı mı? @left
+        [Evet] Kazanan bir sonraki numaraya liderlik eder @the-winner-leads-the-next-trick --> @lead
+        [HAYIR] Püf noktalarını say @count-the-tricks --> @score
+  Püf noktalarını say @score
+    Takım teklifini yaptı mı? @made
+      [Evet] Teklif başına 10 puan artı çantalar @score-10-per-bid-plus-bags --> @nil
+      [HAYIR] Teklif başına 10 kaybet @lose-10-per-bid --> @nil
+  Sıfır teklifi kontrol edin @nil
+    Nil teklif veren hile yapmadı mı? @nils
+      [Evet] 100 puan ekle @add-100-points --> @end
+      [HAYIR] 100 puan çıkarın @subtract-100-points --> @end
+  Yuvarla @end
+    500'e ulaşan var mı? @over
+      [Evet] O takım kazanır @that-team-wins --> @stop
+      [HAYIR] Yeni bir tur dağıt @deal-a-new-round --> @bid
+  Oyun bitti @stop
+    [Yeni oyun] --> @bid

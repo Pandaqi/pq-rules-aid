@@ -1,0 +1,30 @@
+---
+title: Mario Kart Night
+start: pick
+theme: pandaqi
+direction: down
+slug: mario-kart-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: 派对, 电子游戏
+source: "https://buddy.pandaqi.com/template/mario-kart-night/"
+---
+
+选择引擎和轨道 @pick
+  设置CC类别和项目 @setup
+    每个人选择一个角色和卡丁车 @choose
+      开始比赛 @start-the-race --> @race
+  种族 @race
+    完成每一圈 @lap
+      使用物品并走捷径 @item
+        冲过终点线 @cross-the-finish-line --> @tally
+  统计结果 @tally
+    积分将授予排名靠前的选手 @points
+      将分数写在记分板上 @write-the-points-on-the-scorepad --> @next
+  下一场比赛 @next
+    四场比赛结束了？ @cup {kind: decision}
+      [是的] 添加所有比赛积分 @add-all-race-points --> @winner
+      [不] 选择下一首曲目 @pick-the-next-track --> @pick
+  杯赛冠军 @winner
+    [新杯子] --> @pick

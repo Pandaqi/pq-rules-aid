@@ -1,0 +1,33 @@
+---
+title: The Game of Dilemmas
+start: turn
+theme: pandaqi
+direction: down
+slug: the-game-of-dilemmas-round
+players: 3-6
+time: 30
+complexity: light
+tags: pesta, pemungutan suara, dilema
+source: "https://pandaqi.com/the-game-of-dilemmas/rules/"
+cover: "https://pandaqi.com/the-game-of-dilemmas/assets/the-game-of-dilemmas-header.webp"
+---
+
+Mulai putaran @turn
+  Menggambar kartu @draw
+    Ambil kartu positif dan negatif @hand
+      Bangun satu dilema dari tangan Anda @build-one-dilemma-from-your-hand --> @reveal
+  Ungkapkan dilemanya @reveal
+    Pilih dengan token ya dan tidak @vote
+      Tambahkan suara @count
+        Adakah hasil imbang untuk tempat pertama? @tie
+          [Ya] Pemain yang terikat berbagi poin @tied-players-share-the-points --> @score
+          [TIDAK] Pemain teratas mengambil poin @the-top-player-takes-the-points --> @score
+  Skor putarannya @score
+    Apakah dilema Anda mendapat suara terbanyak? @most
+      [Ya] Anda mencetak skor pada ronde tersebut @you-score-the-round --> @next
+      [TIDAK] Anda tidak mencetak apa pun pada babak ini @you-score-nothing-this-round --> @next
+  Mulai putaran berikutnya @next
+    Lima putaran dimainkan? @rounds
+      [TIDAK] --> @turn
+      [Ya] Skor tertinggi menang @highest-score-wins --> @end
+  Akhiri permainan @end

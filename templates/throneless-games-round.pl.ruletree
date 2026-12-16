@@ -1,0 +1,43 @@
+---
+title: Throneless Games
+start: game
+theme: pandaqi
+direction: down
+slug: throneless-games-round
+players: 4-10
+time: 20-30
+complexity: medium
+tags: karty, dedukcja, pandaqi, imprezowa
+source: "https://pandaqi.com/throneless-games/"
+cover: "https://pandaqi.com/throneless-games/assets/throneless-games-header.webp"
+---
+
+Wybierz grę @game
+  [Królewskie siedzenie] Daj kartę sąsiadowi i zagłosuj @give-a-card-to-your-neighbour-th --> @kingseat
+  [Małe siedzenie] Opowiadający nazywa jedno Zwierzę @the-teller-calls-one-animal --> @smallseat
+  [Królowe] Utrzymaj fotel królowej po zakończeniu głosowania @hold-the-queenseat-when-voting-e --> @queenseat
+  [Kaizersat] Wygrywa poszukiwacz z największą liczbą głosów @the-seeker-with-the-most-votes-w --> @kaizerseat
+  Kingseat: daj jedną kartę @kingseat {note: Zwycięski Książę zdobywa punkty za każdą pasującą Lojalność.}
+    Kierunek zmienia się w każdej rundzie @give
+      Wszyscy głosują tajnie @vote
+        Wygrywa Książę z największą liczbą głosów @the-prince-with-the-most-votes-w --> @actions
+  Kingseat: działania @actions
+    Zwycięskie karty trafiają do Tell @tell
+      Inni gracze wykorzystują swoją akcję lub zamieniają się miejscami i kartą na ręce @other-players-use-their-action-o --> @end
+  Małe siedzenie @smallseat
+    Opowiadający zaczyna bez kart i przywołuje jedno Zwierzę @call
+      Licz tylko sekretne karty na ręce Kasjera @count
+        Najczęstsze zwycięstwa zwierząt @common
+          Jeśli jest to Zwierzę, Opowiadający wygrywa sam @alone
+  Królowe @queenseat
+    Ktokolwiek usiądzie na Queenseat, gdy nikt nie może głosować, wygrywa @seatwin
+      Zwycięstwo wymaga również odpowiedniej lojalności @the-win-needs-the-right-loyalty --> @end
+  Kaizersat @kaizerseat
+    Poszukiwacz z największą liczbą głosów wygrywa, a pasujące Lojalności również wygrywają @seekerwin
+      Zwycięstwo wymaga również odpowiedniej lojalności @the-win-needs-the-right-loyalt-2 --> @end
+  Zaokrąglić @end
+    Ręce puste? @over
+      [Tak] Sprawdź warunek wygranej w tej grze @check-the-win-condition-for-that --> @stop
+      [NIE] Następny gracz głosuje lub wykonuje czynność @the-next-player-votes-or-acts --> @vote
+  Koniec gry @stop
+    [Nowa gra] --> @game

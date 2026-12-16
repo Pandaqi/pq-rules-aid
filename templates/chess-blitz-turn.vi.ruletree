@@ -1,0 +1,26 @@
+---
+title: Chess
+start: move
+theme: pandaqi
+direction: down
+slug: chess-blitz-turn
+players: 2
+time: 10-60
+complexity: heavy
+tags: bàn cờ, đối đầu
+source: "https://www.fide.com/"
+cover: "https://cf.geekdo-images.com/0_RWFMNapgr5yCrdhvGi_Q__itemrep@2x/img/dF65ixtsL8DCBab1acUS71fBauo=/fit-in/492x600/filters:strip_icc()/pic8785991.jpg"
+---
+
+Thực hiện một động thái hợp pháp @move
+  Di chuyển một mảnh @piece
+    Nó có cho kiểm tra không? @check
+      [Đúng] Đối thủ phải trả lời séc @the-opponent-must-answer-the-che --> @answer
+      [KHÔNG] Đối thủ di chuyển @the-opponent-moves --> @move
+  Nhà vua đang kiểm tra @answer
+    Di chuyển vua, chặn hoặc bắt kẻ tấn công @out
+      Không có động thái hợp pháp? @mate
+        [Đúng] Chiếu tướng kết thúc ván đấu @checkmate-ends-the-game --> @end
+        [KHÔNG] Đối thủ di chuyển @the-opponent-moves-2 --> @move
+  Trò chơi kết thúc @end {note: Bế tắc, lặp lại hoặc thỏa thuận là một trận hòa.}
+    [Trò chơi mới] --> @move

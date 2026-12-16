@@ -140,7 +140,7 @@
 }
 
 .pq-toolbar button[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--pq-tree-accent) 16%, var(--pq-tree-button-bg));
+  background: var(--pq-tree-accent-soft);
 }
 
 .pq-icon-button {

@@ -1,0 +1,36 @@
+---
+title: Death by Digits
+start: action
+theme: pandaqi
+direction: down
+slug: death-by-digits-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 카드, 추리, pandaqi
+source: "https://pandaqi.com/death-by-digits/"
+cover: "https://pandaqi.com/death-by-digits/assets/death-by-digits-header.webp"
+---
+
+하나의 작업을 선택하세요 @action
+  [추측하다] 플레이어의 최고 또는 최저 카드 이름 지정 @name-a-player-s-highest-or-lowes --> @guess
+  [콤보] 증거에 카드 1장, 2장 또는 3장을 사용하세요. @play-one-two-or-three-cards-to-t --> @combo
+  카드를 맞춰보세요 @guess
+    오른쪽? @right
+      [예] 카드를 받아라 @take-the-card --> @end
+      [아니요] 아무 일도 일어나지 않는다 @nothing-happens --> @end
+  콤보를 플레이하세요 @combo
+    무엇을 했나요? @kind
+      [카드 1개] 누군가 Stop을 호출하지 않는 한 무작위로 카드 3장을 훔칩니다. @steal-3-random-cards-unless-some --> @end
+      [카드 2개] 중간수에 더하거나 빼고 증거에서 2를 가져옵니다. @add-or-subtract-to-the-midnumber --> @end
+      [세 가지 종류] 살인 카드 한 장을 보세요 @look-at-one-murder-card --> @end
+  차례를 종료하세요 @end
+    세 가지 살인 사건의 이름은 무엇입니까? @optional
+      [예] 큰 소리로 말해보세요 @say-them-out-loud --> @solve
+      [아니요] 다음 플레이어가 행동합니다. @the-next-player-acts --> @action
+  살인의 이름을 짓다 @solve
+    옳은? @correct
+      [예] 단번에 승리하세요 @you-win-at-once --> @stop
+      [아니요] 당신은 게임에서 나갔습니다 @you-are-out-of-the-game --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @action

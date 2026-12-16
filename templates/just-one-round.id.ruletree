@@ -1,0 +1,33 @@
+---
+title: Just One
+start: word
+theme: pandaqi
+direction: down
+slug: just-one-round
+players: 3-7
+time: 20
+complexity: light
+tags: pesta, kata
+source: "https://boardgamegeek.com/boardgame/254640/just-one"
+cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_YnnbMx98OBEUCz7tq4aKts3-rg=/fit-in/492x600/filters:strip_icc()/pic8669313.png"
+---
+
+Penebak menutup mata mereka @word
+  Tunjukkan kata misteri kepada yang lain @show
+    Setiap orang menulis satu kata petunjuk @write
+      Bandingkan petunjuknya dengan lantang @compare
+        Dua petunjuk itu identik? @same
+          [Ya] Batalkan keduanya @cancel-them-both --> @guess
+          [TIDAK] Simpan petunjuknya @keep-the-clue --> @guess
+  Penebak membuka mata mereka @guess
+    Tebak kata misterinya sekali @answer
+      Benar? @correct
+        [Ya] Skor satu poin @score-one-point --> @end
+        [TIDAK] Tidak ada gunanya pada putaran ini @no-point-this-round --> @end
+  Akhiri putarannya @end
+    Berikan penebak searah jarum jam @rotate
+      Tiga belas putaran dimainkan? @over
+        [Ya] Skor akhir adalah poin Anda @the-final-score-is-your-points --> @win
+        [TIDAK] "[Kata baru]" @new-word --> @word
+  Nilai akhir @win
+    [Permainan baru] --> @word

@@ -1,0 +1,37 @@
+---
+title: Agricola
+start: place
+theme: pandaqi
+direction: down
+slug: agricola-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: 보드, 농사, 전략
+source: "https://boardgamegeek.com/boardgame/31260/agricola"
+cover: "https://cf.geekdo-images.com/3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLllK6HGLr406rykMMFimUQ=/fit-in/246x300/filters:strip_icc()/pic1899157.jpg"
+---
+
+빈 행동 칸에 가족 구성원을 배치하세요. @place
+  조치를 취하세요 @action
+    [모으다] 나무, 점토, 갈대, 돌 또는 음식 @wood-clay-reed-stone-or-food --> @again
+    [짓다] 방, 울타리 또는 개선 사항 @rooms-fences-or-improvements --> @again
+    [쟁기질하거나 뿌리다] 밭과 곡식을 준비하라 @prepare-fields-and-grain --> @again
+    [가족이나 동물] 가족을 키우거나 동물을 키우세요 @grow-your-family-or-take-animals --> @again
+  더 많은 가족 구성원을 배치하시겠습니까? @again
+    [예] 다음 플레이어가 일꾼을 배치합니다. @the-next-player-places-a-worker --> @place
+    [아니요] 수확하다 @harvest-2 --> @harvest
+  수확하다 @harvest
+    농작물을 수확한 후 가족에게 먹이세요 @feed
+      성인 1인당 2식, 신생아 1인당 1식 지불 @enough
+        [충분한] 구걸 카드 없음 @no-begging-card --> @breed
+        [충분하지 않다] 구걸 카드를 받아 감점 3점 @take-a-begging-card-minus-3-poin --> @breed
+  동물 사육 @breed
+    같은 동물의 쌍은 모두 한 마리의 새끼를 낳습니다. @young
+      다음 라운드의 액션 카드 공개 @reveal-the-next-round-s-action-c --> @round
+  다음 라운드 @round
+    14라운드가 진행됐나요? @over
+      [아니요] --> @place
+      [예] 점수 필드, 목초지, 동물, 가족 및 개선 @score-fields-pastures-animals-fa --> @score
+  최고 점수 승리 @score
+    [새로운 게임] --> @place

@@ -1,0 +1,29 @@
+---
+title: Wavelength
+start: clue
+theme: pandaqi
+direction: down
+slug: wavelength-round
+players: 3-12
+time: 30
+complexity: light
+tags: ブラフ, 推測, パーティー
+source: "https://www.wavelength.zone/"
+cover: "https://cf.geekdo-images.com/z4fbPdmJg_5yphJEvql4ZA__itemrep@2x/img/SCljMA8gcFjqE3K62EM-8gha20o=/fit-in/492x600/filters:strip_icc()/pic4552862.png"
+---
+
+霊能者はターゲットとスペクトルを描画します @clue
+  手がかりを 1 つ与える @say
+    あなたのチームは目標に向けてダイヤルを回します @dial
+      クローザーはより多くのスコアを獲得します: センターで 4 つ、エッジで 2 つ @score
+        他のチームは推測するかもしれない @the-other-team-may-guess --> @guess
+  他のチームは左か右を推測するかもしれません @guess
+    正しい側ですか？ @side {kind: decision}
+      [はい] 彼らは 1 ボーナス ポイントを獲得します @they-score-one-bonus-point --> @check
+      [いいえ] ボーナスなし @no-bonus --> @check
+  スコアを確認する @check
+    最初のチームを10人まで? @over
+      [はい] 彼らは勝ちます @they-win --> @stop
+      [いいえ] 他のチームが順番を引きます @the-other-team-takes-a-turn --> @clue
+  ゲームオーバー @stop
+    [新しいゲーム] --> @clue

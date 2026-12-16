@@ -1,0 +1,29 @@
+---
+title: Wavelength
+start: clue
+theme: pandaqi
+direction: down
+slug: wavelength-round
+players: 3-12
+time: 30
+complexity: light
+tags: 虚张声势, 猜测, 派对
+source: "https://www.wavelength.zone/"
+cover: "https://cf.geekdo-images.com/z4fbPdmJg_5yphJEvql4ZA__itemrep@2x/img/SCljMA8gcFjqE3K62EM-8gha20o=/fit-in/492x600/filters:strip_icc()/pic4552862.png"
+---
+
+通灵者绘制目标和频谱 @clue
+  给一个线索 @say
+    您的团队将旋钮转向目标 @dial
+      距离越近分数越高：四个在中心，两个在边缘 @score
+        其他团队可能会猜到 @the-other-team-may-guess --> @guess
+  另一队可能猜左或右 @guess
+    正确的一边？ @side {kind: decision}
+      [是的] 他们获得一分奖励 @they-score-one-bonus-point --> @check
+      [不] 无奖金 @no-bonus --> @check
+  检查分数 @check
+    第一队十人？ @over {kind: decision}
+      [是的] 他们赢了 @they-win --> @stop
+      [不] 另一队轮流 @the-other-team-takes-a-turn --> @clue
+  游戏结束 @stop
+    [新游戏] --> @clue

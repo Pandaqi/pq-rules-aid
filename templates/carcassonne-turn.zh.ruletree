@@ -1,0 +1,25 @@
+---
+title: Carcassonne
+start: draw
+theme: pandaqi
+direction: down
+slug: carcassonne-turn
+players: 2-5
+time: 45
+complexity: light
+tags: 板块, 放置, 道路
+source: "https://www.zmangames.com/en/games/carcassonne/"
+cover: "https://cf.geekdo-images.com/peUgu3A20LRmAXAMyDQfpQ__itemrep@2x/img/5X0usMdIui2cFTdbDSTBfCqNZr8=/fit-in/492x600/filters:strip_icc()/pic8621446.jpg"
+---
+
+画一块瓷砖 @draw
+  放置它，使每个边缘都匹配 @place {note: 如果无法放置，则丢弃它并绘制另一个。}
+    放置一个米普尔？ @meeple {kind: decision}
+      [是的] 声称拥有一条道路、城市、回廊或农场 @claim-a-road-city-cloister-or-fa --> @score
+      [不] 将meeple留在供应中 @leave-the-meeple-in-the-supply --> @score
+  对已完成的功能进行评分 @score
+    您完成了某项功能吗？ @complete {kind: decision}
+      [是的] 得分并把米普尔带回来 @score-it-and-take-the-meeple-bac --> @end
+      [不] 将 meeple 保持在适当的位置 @keep-the-meeple-in-place --> @end
+  结束你的回合 @end
+    [下一位玩家] --> @draw

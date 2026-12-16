@@ -1,0 +1,34 @@
+---
+title: Bidding Blocks
+start: deal
+theme: pandaqi
+direction: right
+slug: bidding-blocks-round
+players: 3-6
+time: 30
+complexity: medium
+tags: 입찰, 트릭, 건설
+source: "https://pandaqi.com/bidding-blocks/rules/"
+cover: "https://pandaqi.com/bidding-blocks/assets/bidding-blocks-header.webp"
+---
+
+8장의 카드를 딜하세요 @deal
+  입찰 또는 통과 @bid {note: BID / CARDS를 작성하세요: 귀하의 추측과 보유하고 있는 카드 수.}
+    [매기다] 얼마나 많은 도전에서 승리할지 말해보세요 @say-how-many-challenges-you-will --> @play
+    [통과하다] 다음 플레이어가 입찰합니다. @the-next-player-bids --> @bid
+  도전해 보세요 @play
+    [함께] 모두가 동시에 페이스다운 플레이를 합니다. @everyone-plays-facedown-at-once --> @win
+    [차례로] 마지막 카드부터 순서대로 플레이 @play-in-order-on-top-of-the-last --> @win
+  누가 도전에서 승리하나요? @win
+    [가장 높은 숫자] 가장 높은 일치 카드가 승리합니다. @the-highest-matching-card-wins --> @next
+    [마지막 카드] 마지막으로 사용한 카드가 승리합니다. @the-last-card-played-wins --> @next
+  다음 도전 @next
+    카드가 남았나요? @left
+      [예] 승자가 딜러가 됨 @winner-becomes-the-dealer --> @play
+      [아니요] 라운드 득점 @score-the-round --> @score
+  라운드 득점 @score
+    입찰가와 일치합니까? @match
+      [정확히] 100포인트를 카드별로 나누어 @n-100-points-divided-by-your-car --> @end
+      [하나씩 떨어져] 50포인트를 카드로 나눈 값 @n-50-points-divided-by-your-card --> @end
+      [더 나쁜] 포인트 없음 @no-points --> @end
+  라운드 종료 @end

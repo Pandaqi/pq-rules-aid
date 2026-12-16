@@ -1,0 +1,33 @@
+---
+title: Just One
+start: word
+theme: pandaqi
+direction: down
+slug: just-one-round
+players: 3-7
+time: 20
+complexity: light
+tags: tiệc, từ
+source: "https://boardgamegeek.com/boardgame/254640/just-one"
+cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_YnnbMx98OBEUCz7tq4aKts3-rg=/fit-in/492x600/filters:strip_icc()/pic8669313.png"
+---
+
+Người đoán nhắm mắt lại @word
+  Hiển thị một từ bí ẩn cho người khác @show
+    Mọi người đều viết một từ đầu mối @write
+      So sánh các manh mối thành tiếng @compare
+        Hai manh mối giống hệt nhau? @same
+          [Đúng] Hủy cả hai @cancel-them-both --> @guess
+          [KHÔNG] Giữ manh mối @keep-the-clue --> @guess
+  Người đoán mở mắt @guess
+    Đoán từ bí ẩn một lần @answer
+      Chính xác? @correct
+        [Đúng] Ghi một điểm @score-one-point --> @end
+        [KHÔNG] Không có điểm ở vòng này @no-point-this-round --> @end
+  Kết thúc vòng đấu @end
+    Vượt qua người đoán theo chiều kim đồng hồ @rotate
+      Mười ba vòng chơi? @over
+        [Đúng] Điểm cuối cùng là điểm của bạn @the-final-score-is-your-points --> @win
+        [KHÔNG] "[Từ mới]" @new-word --> @word
+  Điểm cuối cùng @win
+    [Trò chơi mới] --> @word

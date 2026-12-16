@@ -1,0 +1,32 @@
+---
+title: Captain Flip
+start: flip
+theme: pandaqi
+direction: down
+slug: captain-flip-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 记忆, pandaqi, 板块
+source: "https://pandaqi.com/captain-flip/"
+cover: "https://pandaqi.com/captain-flip/assets/captain-flip-header.webp"
+---
+
+翻转一块瓷砖 @flip
+  哪一面朝上？ @side {kind: decision}
+    [心] 跑动心脏动作 @run-the-heart-action --> @action
+    [颅骨] 运行骷髅动作 @run-the-skull-action --> @action
+  解决行动 @action
+    得分面朝下的牌？ @score {kind: decision}
+      [是的] 将其移至您的分数堆 @move-it-to-your-score-pile --> @refill
+      [不] 将其留在地图上 @leave-it-on-the-map --> @clear
+  用面朝上的瓷砖填充间隙 @refill
+    完整的面朝上的行或列？ @clear {kind: decision}
+      [不] --> @end
+      [是的] 清除它并重新填充面朝下的瓷砖 @clear-it-and-refill-with-facedow --> @end
+  结束你的回合 @end
+    地图是空的吗？ @empty {kind: decision}
+      [是的] 添加分数堆中的每个图块 @add-every-tile-in-your-score-pil --> @winner
+      [不] 下一个玩家翻转 @the-next-player-flips --> @flip
+  最高分获胜 @winner
+    [新游戏] --> @flip

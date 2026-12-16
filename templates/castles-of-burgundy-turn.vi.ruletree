@@ -1,0 +1,41 @@
+---
+title: Castles of Burgundy
+start: die
+theme: pandaqi
+direction: down
+slug: castles-of-burgundy-turn
+players: 2-4
+time: 90
+complexity: heavy
+tags: bàn cờ, xúc xắc, chiến thuật
+source: "https://boardgamegeek.com/boardgame/84876/castles-of-burgundy"
+cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0O2D2No1yQxb5YNSBKh3vgwU=/fit-in/492x600/filters:strip_icc()/pic8745814.jpg"
+---
+
+Sử dụng một trong hai con xúc xắc của bạn @die
+  [Lấy một viên gạch] Lấy một ô kho phù hợp với xúc xắc @take-a-depot-tile-that-matches-t --> @tile
+  [Đặt một ô được giữ] Đặt nó trên một hex phù hợp @place-it-on-a-matching-hex --> @place
+  [Bán hàng hóa] Bán mọi mặt hàng của một loại @sell-every-good-of-one-type --> @ship
+  Lấy một viên gạch @tile
+    Thêm nó vào tài sản của bạn @estate
+      Đặt ngay bây giờ hoặc giữ nó để sử dụng sau @place-it-now-or-keep-it-for-late --> @after
+  Đặt một viên gạch @place
+    Hình lục giác phải khớp với ô xếp @match
+      Giải quyết tác dụng của nó @resolve-its-effect --> @after
+  Bán hàng hóa @ship
+    Lấy 1 bạc và 2 đến 4 điểm cho mỗi ô @bonus
+      Thêm số điểm vào tổng số của bạn @add-the-points-to-your-total --> @after
+  Sau hành động của bạn @after
+    Cái chết thứ hai còn lại? @second
+      [Đúng] Sử dụng nó @use-it --> @die
+      [KHÔNG] Người chơi tiếp theo lăn @the-next-player-rolls --> @next
+  Người chơi tiếp theo @next
+    Tất cả người chơi đều sử dụng cả hai viên xúc xắc? @round
+      [KHÔNG] --> @die
+      [Đúng] Dọn dẹp hàng hóa và nạp lại kho @clear-the-goods-and-refill-the-d --> @roundend
+  Kết thúc vòng đấu @roundend
+    Vòng cuối cùng đã kết thúc? @over
+      [KHÔNG] --> @die
+      [Đúng] Điểm cao nhất sẽ thắng @highest-score-wins --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @die

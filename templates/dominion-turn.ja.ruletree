@@ -1,0 +1,29 @@
+---
+title: Dominion
+start: turn
+theme: pandaqi
+direction: right
+slug: dominion-turn
+players: 2-4
+time: 30
+complexity: medium
+tags: デッキ構築, カード, エンジン
+source: "https://www.riograndegames.com/games/dominion/"
+cover: "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__itemrep@2x/img/6pTUe8e0xuNPTFgNMYabr7zg4ks=/fit-in/492x600/filters:strip_icc()/pic394356.jpg"
+---
+
+このターンで何をしたいですか？ @turn {kind: decision}
+  アクションフェーズ @actions {note: まずは一つの行動から始めます。カードを使えばさらに多くのことが得られます。}
+    アクションカードをプレイする @action
+      [もっと] 別のアクションを再生する @play-another-action --> @action
+      [終わり] 購入フェーズに進む @go-to-the-buy-phase --> @buy
+購入フェーズ @buy
+  宝物カードをプレイする @coins
+    コインを数えます @money
+      カードを1枚購入する @pick
+        [買う] コストを払って捨てる @pay-its-cost-and-discard-it --> @cleanup
+        [スキップ] コインを保管しておいてください @keep-your-coins --> @cleanup
+掃除 @cleanup
+  手札を捨てて５枚引く @discard-your-hand-and-draw-five --> @end
+ターンを終了する @end
+  [次のプレイヤー] --> @turn

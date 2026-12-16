@@ -1,0 +1,41 @@
+---
+title: Castles of Burgundy
+start: die
+theme: pandaqi
+direction: down
+slug: castles-of-burgundy-turn
+players: 2-4
+time: 90
+complexity: heavy
+tags: papan, dadu, strategi
+source: "https://boardgamegeek.com/boardgame/84876/castles-of-burgundy"
+cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0O2D2No1yQxb5YNSBKh3vgwU=/fit-in/492x600/filters:strip_icc()/pic8745814.jpg"
+---
+
+Gunakan salah satu dari dua dadu Anda @die
+  [Ambil ubin] Ambil ubin depot yang cocok dengan dadu @take-a-depot-tile-that-matches-t --> @tile
+  [Tempatkan ubin yang dipegang] Tempatkan pada hex yang cocok @place-it-on-a-matching-hex --> @place
+  [Jual barang] Jual setiap barang dari satu jenis @sell-every-good-of-one-type --> @ship
+  Ambil ubin @tile
+    Tambahkan ke properti Anda @estate
+      Tempatkan sekarang atau simpan untuk nanti @place-it-now-or-keep-it-for-late --> @after
+  Tempatkan ubin @place
+    Hex harus cocok dengan ubin @match
+      Atasi dampaknya @resolve-its-effect --> @after
+  Jual barang @ship
+    Ambil 1 perak dan 2 hingga 4 poin per ubin @bonus
+      Tambahkan poin ke total Anda @add-the-points-to-your-total --> @after
+  Setelah tindakanmu @after
+    Mati kedua tersisa? @second
+      [Ya] Gunakan itu @use-it --> @die
+      [TIDAK] Pemain berikutnya berguling @the-next-player-rolls --> @next
+  Pemain berikutnya @next
+    Semua pemain menggunakan kedua dadu? @round
+      [TIDAK] --> @die
+      [Ya] Bersihkan barang dan isi ulang depo @clear-the-goods-and-refill-the-d --> @roundend
+  Akhir ronde @roundend
+    Putaran terakhir selesai? @over
+      [TIDAK] --> @die
+      [Ya] Skor tertinggi menang @highest-score-wins --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @die

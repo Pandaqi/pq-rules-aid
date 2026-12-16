@@ -1,0 +1,36 @@
+---
+title: Death by Digits
+start: action
+theme: pandaqi
+direction: down
+slug: death-by-digits-turn
+players: 2-6
+time: 30
+complexity: light
+tags: kart, çıkarım, pandaqi
+source: "https://pandaqi.com/death-by-digits/"
+cover: "https://pandaqi.com/death-by-digits/assets/death-by-digits-header.webp"
+---
+
+Bir eylem seçin @action
+  [Tahmin etmek] Bir oyuncunun en yüksek veya en düşük kartını adlandırın @name-a-player-s-highest-or-lowes --> @guess
+  [Kombinasyon] Kanıt için bir, iki veya üç kart oynayın @play-one-two-or-three-cards-to-t --> @combo
+  Bir kart tahmin et @guess
+    Sağ? @right
+      [Evet] Kartı al @take-the-card --> @end
+      [HAYIR] Hiçbir şey olmuyor @nothing-happens --> @end
+  Kombinasyon oyna @combo
+    Ne oynadın? @kind
+      [Bir kart] Birisi Dur'u çağırmadığı sürece rastgele 3 kart çalın @steal-3-random-cards-unless-some --> @end
+      [İki kart] Orta Sayıya ekleyin veya çıkarın ve Kanıttan 2 alın @add-or-subtract-to-the-midnumber --> @end
+      [Üç çeşit] Bir Cinayet kartına bakın @look-at-one-murder-card --> @end
+  Sıranı sonlandır @end
+    Üç Cinayet numarasını adlandırın? @optional
+      [Evet] Bunları yüksek sesle söyle @say-them-out-loud --> @solve
+      [HAYIR] Bir sonraki oyuncu harekete geçer @the-next-player-acts --> @action
+  Cinayetin Adını Verin @solve
+    Doğru? @correct
+      [Evet] Bir anda kazanırsın @you-win-at-once --> @stop
+      [HAYIR] Oyunun dışındasın @you-are-out-of-the-game --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @action

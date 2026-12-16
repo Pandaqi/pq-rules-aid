@@ -1,0 +1,44 @@
+---
+title: Puerto Rico
+start: role
+theme: pandaqi
+direction: down
+slug: puerto-rico-turn
+players: 3-5
+time: 90
+complexity: heavy
+tags: plansza, ekonomia, strategia
+source: "https://boardgamegeek.com/boardgame/3076/puerto-rico"
+cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGhB4hILkmPU5nRak34ryHhSBU=/fit-in/492x600/filters:strip_icc()/pic158548.jpg"
+---
+
+Aktualny gracz wybiera rolę @role
+  Każdy może podjąć akcję roli @choose
+    [Osadnik] Weź płytkę plantacji @take-a-plantation-tile --> @place
+    [Burmistrz] Umieść kolonistów na budynkach @place-colonists-on-buildings --> @place
+    [Budowniczy] Wybierający kupuje ze zniżką; inni płacą całość @the-chooser-buys-at-a-discount-o --> @place
+    [Rzemieślnik] Wytwarzaj towary @produce-goods --> @produce
+    [Handlowiec] Sprzedaj dobro @sell-a-good --> @sell
+    [Kapitan] Wysyłaj towary za punkty @ship-goods-for-points --> @ship
+    [Poszukiwacz] Weź jeden dublon @take-one-doubloon --> @end
+  Podejmij akcję roli @place
+    Rozwiąż go w kolejności zgodnej z ruchem wskazówek zegara @resolve
+      Osoba wybierająca rolę otrzymuje przywilej @the-role-chooser-gets-the-privil --> @end
+  Produkuj lub sprzedawaj @produce
+    Dodaj towary do swoich plantacji @goods
+      Towary czekają na kapitana lub handlarza @goods-wait-for-the-captain-or-tr --> @end
+  Sprzedaj dobro @sell
+    Przyjmij cenę handlarza w dublonach @take-the-trader-s-price-in-doubl --> @end
+  Wysyłaj towary @ship
+    Załaduj towary na statki @load
+      Zdobywaj punkty zwycięstwa za wysłane towary @earn-victory-points-for-shipped --> @end
+  Zakończ rundę @end
+    Każdy gracz wybrał rolę? @next
+      [Tak] Przekaż gubernatora @pass-the-governor --> @governor
+      [NIE] Następny gracz wybiera rolę @the-next-player-chooses-a-role --> @role
+  Nowy gubernator @governor
+    Ratusz pusty czy punkty zwycięstwa przekroczone? @over
+      [NIE] --> @role
+      [Tak] Dodaj budynki i punkty bonusowe @add-building-and-bonus-points --> @score
+  Najwyższy wynik wygrywa @score
+    [Nowa gra] --> @role

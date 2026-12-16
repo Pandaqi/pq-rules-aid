@@ -1,0 +1,35 @@
+---
+title: Jaipur
+start: action
+theme: pandaqi
+direction: down
+slug: jaipur-turn
+players: 2
+time: 30
+complexity: light
+tags: thẻ bài, giao thương
+source: "https://boardgamegeek.com/boardgame/54043/jaipur"
+cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegca8Y6LO7RuZFDYzRx89KjE6o=/fit-in/492x600/filters:strip_icc()/pic5100947.jpg"
+---
+
+Thực hiện một hành động @action
+  [Lấy] Lấy một thẻ từ thị trường hoặc bộ bài @take-one-card-from-the-market-or --> @market
+  [Bán] Bán một hoặc nhiều thẻ của một hàng hóa @sell-one-or-more-cards-of-one-go --> @sell
+  [Trao đổi] Trao đổi thẻ với thị trường @swap-cards-with-the-market --> @market
+  Lấy một thẻ @market
+    Thêm nó vào tay bạn @hand
+      Thị trường nạp tiền từ bộ bài @the-market-refills-from-the-deck --> @end
+  Bán hàng hóa @sell
+    Giá trị bán phụ thuộc vào số lượng đã được bán trước đó @value
+      Ba thẻ trở lên? @bonuscards
+        [KHÔNG] --> @coins
+        [Đúng] Nhận token thưởng @take-a-bonus-token --> @coins
+    Kim cương, vàng và bạc cần hai thẻ để bán @minimum
+  Thêm số xu vào tổng số của bạn @coins
+    Kết thúc lượt của bạn @end-your-turn --> @end
+  Kết thúc lượt của bạn @end
+    Ba loại hàng rỗng, hay cỗ trống? @over
+      [Đúng] Đếm lạc đà và thưởng token @count-the-camels-and-bonus-token --> @score
+      [KHÔNG] Người chơi khác thực hiện hành động @the-other-player-takes-an-action --> @action
+  Điểm cao nhất sẽ thắng @score
+    [Vòng mới] --> @action

@@ -1,0 +1,38 @@
+---
+title: Cribbage
+start: deal
+theme: pandaqi
+direction: down
+slug: cribbage-round
+players: 2
+time: 30
+complexity: medium
+tags: kart, aile
+source: "https://buddy.pandaqi.com/template/cribbage/"
+cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eeteiM-fWtYmrNbEUnegCq1k8qs=/fit-in/492x600/filters:strip_icc()/pic121093.jpg"
+---
+
+Her birine altı kart dağıtın @deal
+  Her oyuncu beşiğe iki tane atar @crib
+    Başlangıç ​​kartı için desteyi kesin @cut
+      Topukluları mı? @heels
+        [Diğer] --> @play
+        [Jack] Dağıtıcı 2 puan alır @the-dealer-scores-2 --> @play
+  Sabitleme turunu oynayın @play
+    Sayıyı 31 veya daha az tutacak bir kart yerleştirin @card
+      Herhangi bir puan toplayın @count
+        [15] Puan 2 @score-2
+        [31] 2 puan alın ve sıfırlayın @score-2-and-reset
+        [Çift] Bir çift için 2, üç için 6 puan alın @score-2-for-a-pair-6-for-three
+        [Koşmak] Koşuyu tek seferde puanlayın @score-the-run-at-once
+      Her iki oyuncunun da kartları bitti mi? @out
+        [Evet] --> @hands
+        [HAYIR] Bir sonraki oyuncu bir kart koyar @the-next-player-lays-a-card --> @card
+  Elleri say @hands
+    Dağıtıcı olmayan el, sonra dağıtıcının eli, sonra beşik @score
+      On beşler, çiftler, koşular ve floş skoru @points
+        121'de kimse var mı? @win
+          [Evet] --> @end
+          [HAYIR] Bir sonraki anlaşma başlıyor @the-next-deal-starts --> @deal
+  Oyun bitti @end
+    [Yeni oyun] --> @deal

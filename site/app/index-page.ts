@@ -12,6 +12,7 @@ import {
 } from "./shared";
 import { watchPreviews } from "./preview";
 import { readFavorites, toggleFavorite } from "./storage";
+import { createCardCover } from "./ui/covers";
 
 interface FilterState {
   q: string;
@@ -73,6 +74,7 @@ function cardElement(game: GalleryGame, favorites: Set<string>): HTMLElement {
   preview.className = "card-preview";
   preview.dataset.slug = game.slug;
   preview.setAttribute("aria-hidden", "true");
+  if (game.cover) preview.append(createCardCover(game.cover));
 
   const body = document.createElement("div");
   body.className = "card-body";

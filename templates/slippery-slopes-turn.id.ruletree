@@ -1,0 +1,33 @@
+---
+title: Slippery Slopes
+start: word
+theme: pandaqi
+direction: down
+slug: slippery-slopes-turn
+players: 2-10
+time: 20
+complexity: light
+tags: menebak, pandaqi, pesta
+source: "https://pandaqi.com/slippery-slopes/"
+cover: "https://pandaqi.com/slippery-slopes/assets/slippery-slopes-header.webp"
+---
+
+Gambarlah sebuah kata rahasia @word
+  Ganti satu atau lebih penggeser, jangan semuanya @sliders
+    Tandai peringkat kata Anda dengan kartu menyamping @mark
+      Mulai pengatur waktunya @timer --> @show
+  Berkomunikasi hanya dengan penggeser @show
+    Siapapun mungkin menebak atau bertanya @guess
+      Benar? @correct
+        [Ya] Skor 5 poin @score-5-points --> @end
+        [TIDAK] Teruslah menebak sampai penghitung waktu berakhir @keep-guessing-until-the-timer-en --> @guess
+  Akhiri giliran @end
+    Tebakan yang benar? @scored
+      [Ya] Skor 5 poin @score-5-points-2 --> @next
+      [TIDAK] Skor 0 poin @score-0-points --> @next
+  Giliran selanjutnya @next
+    Sepuluh putaran dimainkan? @score
+      [Ya] Tambahkan poin tabel @add-the-table-s-points --> @stop
+      [TIDAK] Pemain berikutnya menggambar sebuah kata @the-next-player-draws-a-word --> @word
+  Permainan selesai @stop
+    [Permainan baru] --> @word

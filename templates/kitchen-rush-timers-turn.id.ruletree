@@ -1,0 +1,34 @@
+---
+title: Kitchen Rush
+start: shift
+theme: pandaqi
+direction: down
+slug: kitchen-rush-timers-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: pewaktu, penanda
+source: "https://buddy.pandaqi.com/template/kitchen-rush-timers/"
+cover: "https://cf.geekdo-images.com/tNhxjR4AzMPY9WxOPS-gZQ__itemrep@2x/img/Q_nGJZ7PISwvQ9GAnANrtgYivLU=/fit-in/492x600/filters:strip_icc()/pic3559531.jpg"
+---
+
+Mulai shift @shift
+  Putar pengatur waktu pasir Anda @timers
+    Tempatkan pekerja dan ambil tindakan @worker
+      Masak, cuci, atau kaldu @action
+        Bayar pengatur waktu dan bahan tindakan @pay-the-action-s-timer-and-ingre --> @order
+  Selesaikan pesanan @order
+    Antarkan hidangannya dan ambil koinnya @deliver
+      Pesanan terlalu lambat? @late
+        [TIDAK] --> @end
+        [Ya] Kehilangan pesanan dan koinnya @lose-the-order-and-its-coins --> @end
+  Akhiri shiftnya @end
+    Timer habis sebelum pesanan selesai? @fail
+      [Ya] Pergeseran gagal @the-shift-fails --> @next
+      [TIDAK] Bayar gaji dan skor @pay-wages-and-score --> @next
+  Pergeseran berikutnya @next
+    Pergeseran terakhir selesai? @final
+      [TIDAK] --> @shift
+      [Ya] Skor tertinggi menang @the-highest-score-wins --> @stop
+  Permainan selesai @stop
+    [Permainan baru] --> @shift

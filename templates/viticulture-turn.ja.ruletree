@@ -1,0 +1,35 @@
+---
+title: Viticulture
+start: worker
+theme: pandaqi
+direction: down
+slug: viticulture-turn
+players: 1-6
+time: 90
+complexity: medium
+tags: ボード, 農業, ワーカープレイスメント
+source: "https://boardgamegeek.com/boardgame/128621/viticulture"
+cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSYeYjiKWM23dd7AC8IBMOE8zw=/fit-in/492x600/filters:strip_icc()/pic2619743.jpg"
+---
+
+空いているスペースにワーカーを1人配置します @worker
+  [夏] ブドウの木を植えたり、建物を建てたり、夏の訪問者を連れて行ったりしましょう @plant-vines-build-or-take-a-summ --> @summer
+  [冬] ワインを収穫したり、醸造したり、注文に応えたりする @harvest-make-wine-or-fill-an-ord --> @winter
+  夏のアクション @summer
+    カードやお金を獲得したり、ブドウの木を植えたりしましょう @effect
+      みんな夏に合格したの？ @winterStart {kind: decision}
+        [いいえ] 次のプレイヤーは労働者を配置します @the-next-player-places-a-worker --> @worker
+        [はい] 冬が始まります @winter-begins --> @winter
+  冬のアクション @winter
+    畑を収穫するか、ワインの注文に応じます @harvest
+      勝利点を追加する @add-victory-points --> @yearEnd
+  一年を終える @yearEnd
+    みんな冬に通った？ @round {kind: decision}
+      [はい] 収穫し、目覚めのトラックを進めて、来年を始めましょう @harvest-advance-the-wake-up-trac --> @next
+      [いいえ] 次のプレイヤーは労働者を配置します @the-next-player-places-a-worke-2 --> @worker
+  新年 @next
+    25点以上？ @over {kind: decision}
+      [いいえ] --> @worker
+      [はい] 最も高いスコアが勝ちです @the-highest-score-wins --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @worker

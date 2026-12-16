@@ -1,0 +1,28 @@
+---
+title: Boggle
+start: shake
+theme: pandaqi
+direction: down
+slug: boggle-round
+players: 2-8
+time: 15
+complexity: light
+tags: imprezowa, słowa
+source: "https://en.wikipedia.org/wiki/Boggle"
+cover: "https://cf.geekdo-images.com/dsI6-jUj8mzOuC6gL4e42w__itemrep@2x/img/aY-F7mJlSxH5aBFzl_yxfkRcrQE=/fit-in/492x600/filters:strip_icc()/pic7024967.jpg"
+---
+
+Wstrząśnij tacą na kostki @shake
+  Uruchom trzyminutowy timer @timer
+    Wpisz wyrazy z sąsiednich liter @find
+      Litery muszą się stykać w kolejności @rule
+        Żadnej kostki z literami dwa razy w jednym słowie @once --> @stop
+Czas minął @stop
+  Porównaj listy @compare
+    Słowo na dwóch listach? @duplicate
+      [Tak] Skreśl obydwa @cross-it-off-both --> @score
+      [NIE] Dotrzymaj słowa @keep-the-word --> @score
+Oceń słowa @score {note: Trzy lub cztery litery dają 1 wynik. Pięć daje 2 punkty, sześć daje 3. Siedem daje 5, osiem lub więcej daje 11 punktów.}
+  --> @next
+Zaokrąglić @next
+  [Następna runda] --> @shake

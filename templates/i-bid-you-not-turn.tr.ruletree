@@ -1,0 +1,38 @@
+---
+title: I Bid You Not
+start: add
+theme: pandaqi
+direction: down
+slug: i-bid-you-not-turn
+players: 3-6
+time: 45
+complexity: medium
+tags: açık artırma, kart, pandaqi, bulmaca
+source: "https://pandaqi.com/i-bid-you-not/"
+cover: "https://pandaqi.com/i-bid-you-not/assets/i-bid-you-not-header.webp"
+---
+
+Daha yüksek bir kart ekleyin veya teklifi açık artırmaya çıkarın @add
+  [Kart ekle] Teklife daha yüksek bir rakam verin @place-a-higher-number-on-the-off --> @add
+  [Açık artırma] Herkes gizlice bir kart seçer @everyone-secretly-picks-one-card --> @bids
+  Teklifleri açıklayın @bids
+    En yüksekten en düşüğe doğru sırala @order
+      Teklif aralığı içindeki her teklif? @invert
+        [Evet] Sırayı tersine çevir @invert-the-order --> @ask
+        [HAYIR] Teklif sırasına göre sor @ask-in-bid-order --> @ask
+  Sor: teklifi kim istiyor? @ask
+    [Al onu] Her teklif kartını puan yığınınıza ekleyin @add-every-offer-card-to-your-sco --> @next
+    [Geçmek] Rastgele puanlanan bir kartı atın, teklife bir el kartı ekleyin @pass
+      Son oyuncu kaldı mı? @last
+        [Evet] --> @must
+        [HAYIR] Sonraki oyuncuya sor @ask-the-next-player --> @ask
+  Son oyuncu teklifi kabul etmelidir @must
+    Her teklif kartını puan yığınına ekleyin @add-every-offer-card-to-their-sc
+      En düşük teklifi veren bir sonraki teklife başlar @the-lowest-bidder-starts-the-nex --> @next
+  Sonraki teklif @next
+    Diğer tüm teklifler reddedilir @discard
+      Tüm oyuncuların kartları bitti mi? @end
+        [HAYIR] --> @add
+        [Evet] En yüksek puan yığın değeri kazanır @highest-score-pile-value-wins --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @add

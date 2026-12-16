@@ -1,0 +1,33 @@
+---
+title: The Game of Dilemmas
+start: turn
+theme: pandaqi
+direction: down
+slug: the-game-of-dilemmas-round
+players: 3-6
+time: 30
+complexity: light
+tags: 파티, 투표, 딜레마
+source: "https://pandaqi.com/the-game-of-dilemmas/rules/"
+cover: "https://pandaqi.com/the-game-of-dilemmas/assets/the-game-of-dilemmas-header.webp"
+---
+
+라운드 시작 @turn
+  카드 뽑기 @draw
+    긍정적이고 부정적인 카드를 가져 가라. @hand
+      당신의 손에서 하나의 딜레마를 만들어보세요 @build-one-dilemma-from-your-hand --> @reveal
+  딜레마를 밝혀라 @reveal
+    예 및 아니오 토큰으로 투표하세요. @vote
+      투표수를 합산하세요 @count
+        1위 동점이 있나요? @tie
+          [예] 동률인 플레이어는 포인트를 공유합니다. @tied-players-share-the-points --> @score
+          [아니요] 상위 플레이어가 포인트를 가져갑니다. @the-top-player-takes-the-points --> @score
+  라운드 득점 @score
+    당신의 딜레마가 가장 많은 표를 얻었나요? @most
+      [예] 라운드 득점 @you-score-the-round --> @next
+      [아니요] 이번 라운드에는 점수가 없습니다. @you-score-nothing-this-round --> @next
+  다음 라운드를 시작하세요 @next
+    5라운드 진행됐나요? @rounds
+      [아니요] --> @turn
+      [예] 최고 점수 승리 @highest-score-wins --> @end
+  게임 종료 @end

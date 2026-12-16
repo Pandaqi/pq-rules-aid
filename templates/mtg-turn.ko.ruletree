@@ -1,0 +1,27 @@
+---
+title: Magic
+start: untap
+theme: pandaqi
+direction: down
+slug: mtg-turn
+players: 2-4
+time: 30
+complexity: heavy
+tags: 카드, 결투
+source: "https://magic.wizards.com/"
+cover: "https://cf.geekdo-images.com/CxJmNl4wR4InjqyNrMdBTw__itemrep/img/kBqgXHgOkEqyADW3Fk9c8KcCJRk=/fit-in/246x300/filters:strip_icc()/pic163749.jpg"
+---
+
+지속물을 언탭하세요 @untap
+  카드 뽑기 @draw
+    랜드가 있다면 플레이하세요 @land
+      마나를 얻으려면 탭하세요. @tap-it-for-mana --> @cast
+  주문을 시전하세요 @cast
+    마나 비용 지불 @pay
+      생물, 순간마법 또는 마법 해결 @creature-instant-or-sorcery-reso --> @combat
+  전투로 이동 @combat
+    공격자 선언 @attack
+      수비수가 막은 후 피해를 입힙니다. @damage
+        생명력이 0인 플레이어는 패배합니다. @a-player-at-0-life-loses --> @end
+  차례를 종료하세요 @end
+    [다음 플레이어] --> @untap

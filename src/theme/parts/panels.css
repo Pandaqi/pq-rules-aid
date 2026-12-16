@@ -71,7 +71,7 @@
 
 .pq-outline-row.is-selected {
   border-color: var(--pq-tree-accent);
-  background: color-mix(in srgb, var(--pq-tree-accent) 12%, transparent);
+  background: var(--pq-tree-accent-soft);
 }
 
 .pq-outline-kind,
@@ -138,7 +138,7 @@
   width: min(280px, 85%);
   max-height: 100%;
   pointer-events: none;
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--pq-tree-ink) 18%, transparent);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
 }
 
 .pq-detail.is-preview .pq-icon-button {
@@ -305,7 +305,7 @@
   color: var(--pq-tree-panel-ink);
   border: 1px solid var(--pq-tree-panel-border);
   border-radius: var(--pq-tree-radius);
-  box-shadow: 0 8px 28px color-mix(in srgb, var(--pq-tree-ink) 18%, transparent);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
 }
 
 .pq-search[hidden] {
@@ -408,7 +408,7 @@
 }
 
 
-@container (max-width: 720px) {
+@media (max-width: 720px) {
   .pq-search {
     position: fixed;
     inset-inline: 0;

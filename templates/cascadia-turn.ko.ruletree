@@ -1,0 +1,26 @@
+---
+title: Cascadia
+start: pair
+theme: pandaqi
+direction: down
+slug: cascadia-turn
+players: 1-4
+time: 45
+complexity: medium
+tags: 보드, 퍼즐, 전략
+source: "https://www.alderac.com/cascadia/"
+cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk2bo_VuQ6kgX2bH9gFI9j0AM=/fit-in/492x600/filters:strip_icc()/pic5100691.jpg"
+---
+
+서식지 타일과 야생동물 토큰을 가져가세요 @pair
+  서식지 타일 배치 @tile {note: 다른 타일에 닿아야 합니다. 지형이 일치할 필요는 없습니다.}
+    야생동물 토큰을 놓습니다. @wildlife
+      그 동물의 법적 서식지는요? @legal
+        [예] 타일에 추가하세요. @add-it-to-the-tile --> @end
+        [아니요] 토큰을 버리거나 자연 토큰을 사용합니다. @discard-the-token-or-spend-a-nat --> @end
+  차례를 종료하세요 @end
+    가방이 비어 있나요? @empty
+      [예] 서식지, 야생동물 및 보너스 점수를 획득하세요 @score-habitats-wildlife-and-bonu --> @score
+      [아니요] 다음 플레이어가 선택합니다. @the-next-player-chooses --> @pair
+  최고 점수 승리 @score
+    [새로운 게임] --> @pair

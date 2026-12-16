@@ -1,0 +1,32 @@
+---
+title: Cluedo
+start: roll
+theme: pandaqi
+direction: down
+slug: cluedo-turn
+players: 2-6
+time: 45
+complexity: light
+tags: 版图, 推理, 家庭
+source: "https://www.hasbro.com/en-us/product/clue"
+cover: "https://cf.geekdo-images.com/wNcbhLJGGjakYjjm1gV_kQ__itemrep@2x/img/3q2noy-bZN1m8iuIVDcTdLGGlXM=/fit-in/492x600/filters:strip_icc()/pic7563466.png"
+---
+
+滚动和移动 @roll
+  进入一个房间？ @room {kind: decision}
+    [是的] 在那个房间里提出建议 @make-a-suggestion-in-that-room --> @suggest
+    [不] 结束你的回合 @end-your-turn --> @end
+  提出建议 @suggest
+    说出这个房间里的嫌疑人和武器 @name
+      依次询问每个玩家 @ask
+        第一个可以出示牌的玩家出示了一张 @show
+          在您的工作表上标记该卡片 @mark-that-card-on-your-sheet --> @end
+  或者提出控诉 @accuse {note: 你可以指责而不是行动。错误的指控结束了你的游戏。}
+    说出真正的嫌疑人、武器和房间 @truth
+      正确的？ @correct {kind: decision}
+        [是的] 你赢了 @you-win --> @stop
+        [不] 你已退出游戏 @you-are-out-of-the-game --> @stop
+  结束你的回合 @end
+    [下一位玩家] --> @roll
+  游戏结束 @stop
+    [新游戏] --> @roll

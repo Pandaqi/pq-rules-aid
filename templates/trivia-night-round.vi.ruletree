@@ -1,0 +1,33 @@
+---
+title: Trivia Night
+start: ask
+theme: pandaqi
+direction: down
+slug: trivia-night-round
+players: 2-20
+time: 60
+complexity: light
+tags: tiệc
+source: "https://buddy.pandaqi.com/template/trivia-night/"
+---
+
+Đặt một câu hỏi @ask
+  Các đội thảo luận rồi buzz hoặc trả lời @buzz
+    Chính xác? @correct
+      [Đúng] Tính điểm câu hỏi @score-the-question-s-points --> @next
+      [KHÔNG] Các đội khác có thể ăn trộm @the-other-teams-may-steal --> @steal
+  Ăn cắp @steal
+    Một đội khác trả lời @answer
+      Chính xác? @right
+        [Đúng] Họ ghi được một nửa @they-score-half --> @next
+        [KHÔNG] Không ai ghi bàn @nobody-scores --> @next
+  Câu hỏi tiếp theo @next
+    Một vòng câu hỏi đã xong chưa? @round
+      [KHÔNG] --> @ask
+      [Đúng] Điểm vòng và thay đổi thể loại @score-the-round-and-change-the-c --> @score
+  Ghi điểm vòng đấu @score
+    Vòng cuối cùng đã kết thúc? @over
+      [KHÔNG] --> @ask
+      [Đúng] Điểm cao nhất sẽ thắng @highest-score-wins --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @ask

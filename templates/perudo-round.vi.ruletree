@@ -1,0 +1,32 @@
+---
+title: Perudo
+start: bid
+theme: pandaqi
+direction: down
+slug: perudo-round
+players: 2-6
+time: 30
+complexity: light
+tags: xúc xắc, đánh lừa
+source: "https://boardgamegeek.com/boardgame/45/perudo"
+cover: "https://cf.geekdo-images.com/wX4cTWNjTG7XiGHGgSpiiw__itemrep@2x/img/jqv6Ta_SNfKqP7v_ZBym4gROf7o=/fit-in/492x600/filters:strip_icc()/pic8630033.png"
+---
+
+Đặt giá thầu hoặc gọi @bid
+  [Giá thầu] Kể tên số lượng và mệnh giá @name-a-quantity-and-a-face-value --> @raise
+  [Nghi ngờ] Thách thức giá thầu cuối cùng @challenge-the-last-bid --> @reveal
+  Tăng giá thầu @raise
+    Số lượng cao hơn, hoặc cùng số lượng và mặt cao hơn @rule
+      Ách là hoang dã cho đến khi ai đó trả giá chúng @aces
+        Người chơi tiếp theo đặt giá thầu hoặc nghi ngờ @the-next-player-bids-or-doubts --> @bid
+  Tiết lộ tất cả xúc xắc @reveal
+    Đếm mệnh giá, cộng với quân Át nếu hoang dã @count
+      Trả giá đúng không? @true
+        [Đúng] Kẻ nghi ngờ mất mạng @the-doubter-loses-a-die --> @end
+        [KHÔNG] Người trả giá thua xúc xắc @the-bidder-loses-a-die --> @end
+  Kết thúc vòng đấu @end
+    Chỉ còn một người chơi có xúc xắc? @over
+      [Đúng] Người chơi đó thắng @that-player-wins --> @stop
+      [KHÔNG] Một vòng mới bắt đầu @a-new-round-starts --> @bid
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @bid

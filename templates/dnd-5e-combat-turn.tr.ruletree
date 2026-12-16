@@ -1,0 +1,30 @@
+---
+title: D&D 5e
+start: turn
+theme: pandaqi
+direction: down
+slug: dnd-5e-combat-turn
+players: 3-7
+time: 60
+complexity: heavy
+tags: savaş, rpg
+source: "https://dnd.wizards.com/"
+---
+
+Sıranız başlıyor @turn {note: 0 can puanına sahip bir yaratık ölüm kurtarıcı atışlar yapar: üç başarı veya başarısızlık.}
+  Hızınıza göre ilerleyin @move
+    Tek bir eylem gerçekleştirin @action
+      [Saldırı] Vurmak için yuvarlan @roll-to-hit --> @attack
+      [Büyü yap] Büyüyü çöz @resolve-the-spell --> @spell
+      [Kısa Çizgi, Devre Dışı Bırak, Gizle, Yardım veya Hazır] Eylemi kullanın @use-the-action --> @bonus
+  Saldırı @attack
+    Hedefin zırh sınıfını geçmek mi? @hit
+      [Evet] Rulo hasarı @roll-damage --> @bonus
+      [HAYIR] Saldırı ıskaladı @the-attack-misses --> @bonus
+  Büyü yap @spell
+    Büyü kurtarmayı gerektiriyor mu? @save
+      [Evet] Hedef yarı yarıya tasarruf sağlar veya hiç etki yaratmaz @the-target-saves-for-half-or-no --> @bonus
+      [HAYIR] Tam efekti çöz @resolve-the-full-effect --> @bonus
+  Varsa bonus işlem yapın @bonus
+    Sıranı sonlandır @end
+      [Sonraki inisiyatif] --> @turn

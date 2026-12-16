@@ -1,0 +1,25 @@
+---
+title: Wingspan
+start: turn
+theme: pandaqi
+direction: right
+slug: wingspan-turn
+players: 1-5
+time: 40-70
+complexity: medium
+tags: ptaki, silnik, kości
+source: "https://stonemaiergames.com/games/wingspan/"
+cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veohwKEtFpERbDq7xGMggHqLKX8=/fit-in/492x600/filters:strip_icc()/pic4458123.jpg"
+---
+
+Co chcesz zrobić w tej turze? @turn
+  Zagraj w ptaka @played {note: Zapłać jego koszt i umieść go w siedlisku.}
+    Rozwiąż jego brązową moc @resolve-its-brown-power --> @end
+  Zdobądź jedzenie @food {note: Weź kostkę z karmnika dla ptaków.}
+    Rozpatrz brązowe zdolności w tym rzędzie siedlisk @resolve-the-brown-powers-in-that --> @end
+  Nieść się @eggs {note: Weź jaja z jednego rzędu siedliska.}
+    Rozpatrz brązowe moce w tym rzędzie @resolve-the-brown-powers-in-th-2 --> @end
+  Dobieraj karty @draw {note: Weź jedną z trzech odkrytych kart lub dwie z talii.}
+    Rozpatrz brązowe moce w tym rzędzie @resolve-the-brown-powers-in-th-3 --> @end
+Zakończ swoją turę @end
+  [Następny gracz] --> @turn

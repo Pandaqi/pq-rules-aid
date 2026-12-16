@@ -1,0 +1,34 @@
+---
+title: Maybe Games
+start: propose
+theme: pandaqi
+direction: down
+slug: maybe-games-round
+players: 3-6
+time: 30-60
+complexity: light
+tags: pandaqi, parti, oylama
+source: "https://pandaqi.com/maybe-games/"
+cover: "https://pandaqi.com/maybe-games/assets/maybe-games-header.webp"
+---
+
+Bir oyuncu teklif ediyor @propose
+  [Belki Filmler] Piyasadan bir film tanıtın @pitch-a-film-from-the-market --> @vote
+  [Belki Görevler] Bir görev hazırlayın @prepare-a-mission --> @vote
+  [Belki Bakan] 2 ila 5 arası kanun kartı önerin @propose-2-to-5-law-cards --> @vote
+Herkes aynı anda oy veriyor @vote
+  Evet eklenir, çıkarma yapılmaz @tally
+    Belki Filmler: bütçeye ulaşmak başarılı olur @movies
+      [Evet] Evet seçmenler oy kartlarını topluyor @yes-voters-collect-vote-cards --> @end
+      [HAYIR] Ödeme yok @no-payout --> @end
+    Belki Görevler: çoğunluk karar verir @missions
+      [Evet] Evet seçmenler yeşil kart alıyor @yes-voters-take-green-cards --> @end
+      [HAYIR] Evet seçmenler kırmızı kart görüyor @yes-voters-take-red-cards --> @end
+    Belki Bakan: Kabul edilen yasalar kalıcı kurallara dönüşür @minister
+      25 puana ilk ulaşan kazanır @first-to-25-points-wins --> @end
+  Turu sonlandır @end
+    Oylar bitti mi? @over
+      [Evet] En yüksek toplam galibiyet @highest-total-wins --> @stop
+      [HAYIR] Bir sonraki oyuncu teklif ediyor @the-next-player-proposes --> @propose
+  Oyun bitti @stop
+    [Yeni oyun] --> @propose

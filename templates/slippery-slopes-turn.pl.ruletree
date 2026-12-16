@@ -1,0 +1,33 @@
+---
+title: Slippery Slopes
+start: word
+theme: pandaqi
+direction: down
+slug: slippery-slopes-turn
+players: 2-10
+time: 20
+complexity: light
+tags: zgadywanie, pandaqi, imprezowa
+source: "https://pandaqi.com/slippery-slopes/"
+cover: "https://pandaqi.com/slippery-slopes/assets/slippery-slopes-header.webp"
+---
+
+Narysuj sekretne słowo @word
+  Wymień jeden lub więcej suwaków, nigdy wszystkie @sliders
+    Zaznacz miejsce, w którym znajduje się Twoje słowo, za pomocą odwróconej karty @mark
+      Uruchom minutnik @timer --> @show
+  Komunikuj się tylko za pomocą suwaków @show
+    Każdy może zgadywać lub zadawać pytania @guess
+      Prawidłowy? @correct
+        [Tak] Zdobądź 5 punktów @score-5-points --> @end
+        [NIE] Kontynuuj zgadywanie, aż upłynie czas @keep-guessing-until-the-timer-en --> @guess
+  Zakończ turę @end
+    Prawidłowe przypuszczenie? @scored
+      [Tak] Zdobądź 5 punktów @score-5-points-2 --> @next
+      [NIE] Zdobądź 0 punktów @score-0-points --> @next
+  Następna tura @next
+    Dziesięć rund rozegranych? @score
+      [Tak] Dodaj punkty tabeli @add-the-table-s-points --> @stop
+      [NIE] Następny gracz losuje słowo @the-next-player-draws-a-word --> @word
+  Koniec gry @stop
+    [Nowa gra] --> @word

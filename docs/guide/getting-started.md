@@ -4,6 +4,12 @@ This page puts a tree on a web page.
 You need a page where you can edit HTML and a script.
 It takes about five minutes.
 
+## Try it here
+
+<LiveTree tree="catan-turn" height="470px" />
+
+This is the real Catan turn tree. Click a step, press Play or open Display to try it.
+
 ## 1. Install the package
 
 ```sh
@@ -24,7 +30,7 @@ Import it once in your app:
 import "@pandaqi/pq-rules-aid/style.css"
 ```
 
-If you use plain HTML, link the built file instead:
+For plain HTML, link the built file:
 
 ```html
 <link rel="stylesheet" href="/vendor/pq-rules-aid/style.css" />
@@ -114,7 +120,8 @@ What do you want to do? @turn
 ```
 
 The `text/plain` block keeps the indentation.
-Text placed directly in the element also works, but the HTML parser can remove spaces.
+Text placed directly in the element also works.
+The HTML parser can remove spaces from direct text.
 
 The element also accepts a file:
 
@@ -158,7 +165,7 @@ Or with CSS:
 
 ```css
 #tree {
-  --pq-tree-height: 640px;
+  --pq-tree-height: 640px
 }
 ```
 
@@ -208,6 +215,14 @@ const tree = new RulesAid(host, { text, locale: "de" })
 The interface language does not translate the tree text.
 Read [Languages](/guide/i18n) for tree files per language.
 
+Turn on voice callouts:
+
+```ts
+const tree = new RulesAid(host, { text, voice: true })
+```
+
+Read [Walk mode and voice](/guide/walk) for the spoken walkthrough.
+
 ## If it does not work
 
 | Problem | What to check |
@@ -223,13 +238,13 @@ Read [Languages](/guide/i18n) for tree files per language.
 
 The package exports these entries:
 
-- `@pandaqi/pq-rules-aid` — the ruletree, the parser and the core.
-- `@pandaqi/pq-rules-aid/core` — the generic diagram engine, without the game parser.
-- `@pandaqi/pq-rules-aid/parser` — `parse`, `stringify` and `stringifyChecked` only.
-- `@pandaqi/pq-rules-aid/auto` — mounts `[data-rules-aid]` and `<pq-rules-aid>` on load.
-- `@pandaqi/pq-rules-aid/editor` — the in-page editor.
-- `@pandaqi/pq-rules-aid/rulebook` — the pq-rulebook adapter.
-- `@pandaqi/pq-rules-aid/global` — the ESM build that assigns `globalThis.PQ_RULES_AID`.
+- `@pandaqi/pq-rules-aid`: the ruletree, the parser and the core.
+- `@pandaqi/pq-rules-aid/core`: the generic diagram engine, without the game parser.
+- `@pandaqi/pq-rules-aid/parser`: `parse`, `stringify` and `stringifyChecked` only.
+- `@pandaqi/pq-rules-aid/auto`: mounts `[data-rules-aid]` and `<pq-rules-aid>` on load.
+- `@pandaqi/pq-rules-aid/editor`: the in-page editor.
+- `@pandaqi/pq-rules-aid/rulebook`: the pq-rulebook adapter.
+- `@pandaqi/pq-rules-aid/global`: the ESM build that assigns `globalThis.PQ_RULES_AID`.
 
 The parser never throws on user text.
 Every problem becomes a diagnostic with a code, a line and a column.
@@ -242,6 +257,6 @@ The renderer is plain SVG.
 
 - [Write a tree](/guide/syntax): every syntax rule with short examples.
 - [Print and export](/guide/print): a usable sheet for the table.
-- [Walk mode](/guide/walk): play one path at a time.
-- [Languages](/guide/i18n): one tree file per language.
+- [Walk mode and voice](/guide/walk): play one path at a time and speak it aloud.
+- [Languages](/guide/i18n): lazy language chunks and one tree file per language.
 - [API reference](/reference/api): every option and method.

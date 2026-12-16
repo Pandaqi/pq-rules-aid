@@ -1,0 +1,36 @@
+---
+title: Gloomhaven
+start: cards
+theme: pandaqi
+direction: down
+slug: gloomhaven-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: kampanya, rpg
+source: "https://cephalofair.com/"
+cover: "https://cf.geekdo-images.com/sZYp_3BTDGjh2unaZfZmuA__itemrep@2x/img/_5eoGwvQEYliktaChqOobdOkW2A=/fit-in/492x600/filters:strip_icc()/pic2437871.jpg"
+---
+
+İki kart seçin ve inisiyatif belirleyin @cards
+  En düşük inisiyatif ilk önce harekete geçer @order
+    Bir kartın en iyi aksiyonunu oyna @top {note: Her iki sırayla da bir kartın üstünü, diğerinin altını oynayın.}
+      Eylemi taşıyın, saldırın veya kullanın @act
+        Saldırı: bir değiştirici çizin ve karşılaştırın @attack
+          Hedefe zarar verin veya boş bir hedefi ıskalayın @damage-the-target-or-miss-on-a-n --> @bottom
+  Diğer kartın alt hareketini oyna @bottom
+    Veya en iyi eylemin alternatifini kullanın @or-use-the-top-action-s-alternat
+      Sırada canavarlar var @monsters-act-next --> @monsters
+  Canavarlar kendi inisiyatifleriyle hareket ediyor @monsters
+    Odaklanmaya doğru ilerleyin ve saldırın @monster
+      Hasar alın veya iptal etmek için bir kartı kaybedin @take-damage-or-lose-a-card-to-ne --> @end
+  Sıranı sonlandır @end
+    Kartları kurtarmak için dinlenin mi? @rest
+      [HAYIR] --> @next
+      [Evet] Kısa dinlenme bir kartı kaybeder, uzun dinlenme 2 kartı iyileştirir @short-rest-loses-one-card-long-r --> @next
+  Yuvarla @next
+    Senaryo hedefine ulaşıldı mı? @goal
+      [Evet] Senaryoyu kazan @win-the-scenario --> @stop
+      [HAYIR] Tekrar iki kart seç @choose-two-cards-again --> @cards
+  Senaryo bitti @stop
+    [Sonraki senaryo] --> @cards

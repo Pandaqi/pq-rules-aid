@@ -1,0 +1,37 @@
+---
+title: Terraforming Mars
+start: actions
+theme: pandaqi
+direction: down
+slug: terraforming-mars-turn
+players: 1-5
+time: 120
+complexity: heavy
+tags: papan, mesin, strategi
+source: "https://fryxgames.se/product/terraforming-mars/"
+cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5xzO_pYlyq6hadbgf16utc28=/fit-in/492x600/filters:strip_icc()/pic3536616.jpg"
+---
+
+Ambil satu atau dua tindakan @actions
+  [Mainkan kartu] Bayar dan selesaikan suatu proyek @pay-and-resolve-a-project --> @card
+  [Gunakan kartu biru] Jalankan aksinya @run-its-action --> @effect
+  [Klaim pencapaian atau penghargaan] Habiskan sumber daya @spend-resources --> @end
+  [Lulus] Anda sudah selesai untuk generasi ini @you-are-done-for-this-generation --> @end
+  Selesaikan proyek tersebut @card
+    Naikkan parameter global atau bangun di Mars @raise
+      Suhu, oksigen, atau lautan meningkat @temperature-oxygen-or-oceans-adv --> @end
+  Gunakan kartu biru @effect
+    Selesaikan tindakannya, lalu bertindak lagi atau lewati @resolve-its-action-then-act-agai --> @end
+  Akhiri tindakan Anda @end
+    Setiap pemain lolos? @allpassed
+      [Ya] --> @production
+      [TIDAK] Pemain berikutnya bertindak @the-next-player-acts --> @actions
+  Fase produksi @production
+    Kumpulkan energi, tanaman, baja, titanium, dan panas @produce
+      Ubah panas dan tanaman jika Anda bisa @convert-heat-and-plants-if-you-c --> @over
+  Periksa planet ini @over
+    Ketiga parameter maksimal? @win
+      [Ya] Tambahkan peringkat dan skor terraform Anda @add-your-terraform-rating-and-sc --> @score
+      [TIDAK] Generasi berikutnya dimulai @the-next-generation-starts --> @actions
+  Skor tertinggi menang @score
+    [Permainan baru] --> @actions

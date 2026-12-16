@@ -1,10 +1,14 @@
 # Edit in the page
 
-The editor lets a reader change the tree on the page. It is a separate entry, so pages that only show a tree never download it.
+The editor lets a reader change the tree on the page. It is a separate entry. Pages that only show a tree never download it.
 
 ## Open the editor
 
-Click **Edit** in the tree toolbar. The tree switches to edit mode and the panel opens. On a wide screen the panel is a left rail; on a narrow screen it is a bottom sheet. Click **Done** to close it.
+Click **Edit** in the tree toolbar.
+The tree switches to edit mode and the panel opens.
+On a wide screen the panel is a left rail.
+On a narrow screen it is a bottom sheet.
+Click **Done** to close it.
 
 The gallery uses the same editor. Its Edit button loads the editor only when someone clicks it.
 
@@ -25,7 +29,9 @@ The gallery uses the same editor. Its Edit button loads the editor only when som
 | Remove a step | Select it and press Delete, or click **Delete node** twice |
 | Undo | Press `Ctrl+Z` or `Cmd+Z` |
 
-A pinned node keeps the position you gave it. Use **Reset position** to remove the pin. Use **Reset layout** to remove every pin and size in the tree.
+A pinned node keeps the position you gave it.
+Use **Reset position** to remove the pin.
+Use **Reset layout** to remove every pin and size in the tree.
 
 ## The panel
 
@@ -79,9 +85,14 @@ Click a line to select it. The panel then shows:
 - Edits are committed when a field loses focus or you press Enter.
 - The canonical text is saved to `localStorage` after 300 ms.
 
-A restore bar appears when a draft differs from the source. **Restore** loads the draft. **Discard** removes it. The editor never replaces the source without that choice.
+A restore bar appears when a draft differs from the source.
+**Restore** loads the draft.
+**Discard** removes it.
+The editor never replaces the source without that choice.
 
-A tree loaded from `src` is read-only on disk. The panel says to download your changes. A tree from a share link says where it came from.
+A tree loaded from `src` is read-only on disk.
+The panel says to download your changes.
+A tree from a share link says where it came from.
 
 ## Save and share
 
@@ -158,7 +169,9 @@ editor.select("turn")
 editor.destroy()
 ```
 
-With `toolbar: false`, there is no Edit button. The editor still opens. Use `editor.disable()` and `editor.enable()` from your own controls.
+With `toolbar: false`, there is no Edit button.
+The editor still opens.
+Use `editor.disable()` and `editor.enable()` from your own controls.
 
 ### Options
 

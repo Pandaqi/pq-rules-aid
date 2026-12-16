@@ -1,0 +1,38 @@
+---
+title: Avalon
+start: leader
+theme: pandaqi
+direction: down
+slug: avalon-turn
+players: 5-10
+time: 30
+complexity: medium
+tags: çıkarım, parti, oylama
+source: "https://www.indieboardsandcards.com/"
+cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho2GMg9S2-oZaC51J90YjPLxM=/fit-in/492x600/filters:strip_icc()/pic1398895.jpg"
+---
+
+Lider bir ekip önerir @leader
+  Takımı tartışın @discuss
+    Oy verin onaylayın veya reddedin @vote
+      [Onaylı] Ekip göreve devam ediyor @the-team-goes-on-the-mission --> @mission
+      [Reddedilmiş] Bir sonraki lider teklif ediyor @the-next-leader-proposes --> @leader
+  Görev gizlice yürütülüyor @mission
+    Kaç tane başarısız kart var? @fails
+      [Hiçbiri] İyi olan görevi kazanır @good-wins-the-mission --> @good
+      [Bir] Dördüncü görevin ikiye ihtiyacı olmadığı sürece kötülük kazanır @evil-wins-unless-mission-four-ne --> @evil
+      [İki veya daha fazla] Kötülük kazanır @evil-wins --> @evil
+  Görevleri sayın @good
+    Üç iyi görev mi? @goodwin
+      [Evet] Kötülük Merlin'e suikast düzenleyebilir @evil-may-assassinate-merlin --> @assassin
+      [HAYIR] Bir sonraki lider teklif ediyor @the-next-leader-proposes-2 --> @leader
+  Görevleri sayın @evil
+    Üç kötü görev mi? @evilwin
+      [Evet] Kötülük bir anda kazanır @evil-wins-at-once --> @end
+      [HAYIR] Bir sonraki lider teklif ediyor @the-next-leader-proposes-3 --> @leader
+  Suikastçı bir oyuncuyu adlandırıyor @assassin
+    Merlin'miydi? @merlin
+      [Evet] Kötülük kazanır @evil-wins-2 --> @end
+      [HAYIR] İyi galibiyetler @good-wins --> @end
+  Oyun bitti @end
+    [Yeni oyun] --> @leader

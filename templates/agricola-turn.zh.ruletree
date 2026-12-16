@@ -1,0 +1,37 @@
+---
+title: Agricola
+start: place
+theme: pandaqi
+direction: down
+slug: agricola-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: 版图, 农业, 策略
+source: "https://boardgamegeek.com/boardgame/31260/agricola"
+cover: "https://cf.geekdo-images.com/3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLllK6HGLr406rykMMFimUQ=/fit-in/246x300/filters:strip_icc()/pic1899157.jpg"
+---
+
+将一名家庭成员放在空的行动空间上 @place
+  采取行动 @action
+    [收集] 木材、粘土、芦苇、石头或食物 @wood-clay-reed-stone-or-food --> @again
+    [建造] 房间、围栏或改进 @rooms-fences-or-improvements --> @again
+    [犁地或播种] 准备田地和粮食 @prepare-fields-and-grain --> @again
+    [家庭或动物] 扩大你的家庭或饲养动物 @grow-your-family-or-take-animals --> @again
+  需要安置更多家庭成员吗？ @again {kind: decision}
+    [是的] 下一个玩家放置一个工人 @the-next-player-places-a-worker --> @place
+    [不] 收成 @harvest-2 --> @harvest
+  收成 @harvest
+    收割庄稼，然后养活家人 @feed
+      为每位成人支付 2 份食物，为每位新生儿支付 1 份食物 @enough
+        [足够的] 没有乞讨卡 @no-begging-card --> @breed
+        [不够] 拿乞讨卡，减3分 @take-a-begging-card-minus-3-poin --> @breed
+  饲养动物 @breed
+    每一对同一动物都会产下一个幼崽 @young
+      揭示下一轮的行动卡 @reveal-the-next-round-s-action-c --> @round
+  下一轮 @round
+    打了十四轮？ @over {kind: decision}
+      [不] --> @place
+      [是的] 对田地、牧场、动物、家庭和改进进行评分 @score-fields-pastures-animals-fa --> @score
+  最高分获胜 @score
+    [新游戏] --> @place

@@ -4,11 +4,14 @@
 
 All ten milestones are implemented and checked in this repository.
 
-- Typecheck, 319 unit tests, the package build, the gallery build and the docs build pass.
+- Typecheck, unit tests, the package build, the gallery build and the docs build pass.
 - The Playwright suite covers smoke, interaction, editor, print, gallery and the three generality demos.
 - The gallery has 102 trees for 100 distinct games.
+- All 102 trees exist in all 14 interface languages.
+- The gallery uses real cover images with a tree banner fallback. It also has a feedback dialog for reports and game requests.
+- Walk mode supports optional voice callouts with the Web Speech API.
 - Every template was read in this pass. The bulk-written trees had the most corrections.
-- The public docs were rewritten with a practical quickstart first.
+- The public docs have a practical quickstart first, live mounted tree examples and fresh screenshots.
 - `docs/guide/pandaqi.md` explains the pq-rulebook setup for pandaqi.com.
 
 Still manual, because they need accounts or a live site:
@@ -31,19 +34,15 @@ Still manual, because they need accounts or a live site:
 
 ## The tree backlog: 100 trees
 
-The backlog is done. The gallery has 102 trees for 100 distinct games:
+The backlog is done. The gallery has 102 trees for 100 distinct games.
 
-- every game in the Game Buddy catalogue (<https://buddy.pandaqi.com/templates.json>;
-  86 templates in December 2026, including 20 Pandaqi games);
-- extra Pandaqi games, such as The Game of Happiness;
-- classic games outside the catalogue, such as Agricola, Puerto Rico, Jaipur and Root.
+- Every game in the Game Buddy catalogue. See <https://buddy.pandaqi.com/templates.json>. It has 86 templates in December 2026, including 20 Pandaqi games.
+- Extra Pandaqi games, such as The Game of Happiness.
+- Classic games outside the catalogue, such as Agricola, Puerto Rico, Jaipur and Root.
 
-Each tree is a one-turn or one-round summary. The game page links its rules source. The
-trees are written from those sources, not copied; corrections are welcome. These trees
-are summaries, not official rules.
+Each tree is a one-turn or one-round summary. The game page links its rules source. The trees are written from those sources, not copied. Corrections are welcome. These trees are summaries, not official rules.
 
-The old strict-separation toggle is gone. Clean line separation is now the default; it
-needs no setting.
+The old strict-separation toggle is gone. Clean line separation is now the default. It needs no setting.
 
 ## Personal To-Do
 

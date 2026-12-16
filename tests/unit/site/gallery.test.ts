@@ -22,8 +22,10 @@ interface Entry {
   tags: string[];
   nodeCount: number;
   source: string;
+  cover?: string;
   file: string;
   direction: string;
+  variants?: Record<string, { file: string }>;
 }
 
 interface ManifestResult {
@@ -83,18 +85,39 @@ describe("gallery templates", () => {
     }
   });
 
-  test("every tree has a variant in every translated tree language", () => {
-    // The interface ships in fourteen languages. The tree texts themselves are
-    // translated in seven; the other languages show the English tree with a note.
-    const wanted = ["de", "es", "fr", "it", "nl", "pt"];
-    const entries = manifest.entries as (Entry & { variants?: Record<string, unknown> })[];
+  test("every tree has a variant in every one of the fourteen languages", () => {
+    const wanted = [
+      "en",
+      "nl",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "pt",
+      "id",
+      "tr",
+      "vi",
+      "pl",
+      "ja",
+      "zh",
+      "ko",
+    ];
+    const entries = manifest.entries;
     const missing: string[] = [];
     for (const entry of entries) {
-      for (const code of wanted) {
+      for (const code of wanted.slice(1)) {
         if (!entry.variants?.[code]) missing.push(`${entry.file}: ${code}`);
       }
     }
     expect(missing).toEqual([]);
+  });
+
+  test("covers are https links when present", () => {
+    const covered = manifest.entries.filter((entry) => entry.cover);
+    expect(covered.length).toBeGreaterThanOrEqual(90);
+    for (const entry of covered) {
+      expect(entry.cover!.startsWith("https://")).toBe(true);
+    }
   });
 });
 
@@ -138,6 +161,31 @@ describe("gallery HTML", () => {
 
   test("embedSource escapes the closing script tag", () => {
     expect(embedSource("a</script>b")).toBe("a<\\/script>b");
+  });
+
+  test("a game without a cover uses the tree banner fallback", () => {
+    const html = renderGamePage({ entry, source: "Start\n  Next" }) as string;
+    expect(html).toContain('class="game-cover" data-cover-wrap');
+    expect(html).toContain('class="tree-banner"');
+    expect(html).not.toContain('id="pq-game-cover-img"');
+    expect(html).toContain('property="og:image" content="https://rulesaid.pandaqi.com/og.svg"');
+  });
+
+  test("a game with a cover shows it on the page and in related and pager links", () => {
+    const covered = { ...entry, slug: "covered-test", cover: "https://example.com/cover.jpg" };
+    const other = { ...covered, slug: "other-test", title: "Other game" };
+    const html = renderGamePage({
+      entry: covered,
+      source: "Start\n  Next",
+      related: [other],
+      next: other,
+    }) as string;
+    expect(html).toContain('id="pq-game-cover-img"');
+    expect(html).toContain('src="https://example.com/cover.jpg"');
+    expect(html).toContain('alt="Cover of Bad &lt;&amp;&quot;&gt; title"');
+    expect(html).toContain('property="og:image" content="https://example.com/cover.jpg"');
+    expect(html).toContain('class="related-card"');
+    expect(html).toContain('class="cover-thumb" data-cover-wrap');
   });
 
   test("the index escapes titles and lists every game without JavaScript", () => {
@@ -193,6 +241,9 @@ describe("gallery build", () => {
         expect(html).toContain('class="rules-aid"');
         expect(html).toContain(`/trees/${game.file}`);
         expect(existsSync(join(out, "trees", game.file))).toBe(true);
+        for (const variant of Object.values(game.variants ?? {})) {
+          expect(existsSync(join(out, "trees", variant.file))).toBe(true);
+        }
       }
 
       const built = JSON.parse(readFileSync(join(out, "manifest.json"), "utf8")) as {
@@ -211,6 +262,34 @@ describe("gallery build", () => {
       for (const chunk of chunks) {
         expect(existsSync(join(out, chunk))).toBe(true);
       }
+    },
+    { timeout: 60_000 },
+  );
+
+  test(
+    "GALLERY_LANGS excludes tree translations from the build",
+    () => {
+      const out = mkdtempSync(join(tmpdir(), "pq-gallery-langs-"));
+      temporary.push(out);
+      const build = Bun.spawnSync([process.execPath, "run", "scripts/build-gallery.mjs"], {
+        cwd: ROOT,
+        env: { ...process.env, GALLERY_OUT: out, GALLERY_LANGS: "en,nl" },
+        stdout: "pipe",
+        stderr: "pipe",
+      });
+      if (build.exitCode !== 0) {
+        throw new Error(`build failed:\n${build.stdout.toString()}\n${build.stderr.toString()}`);
+      }
+      const treeFiles = readdirSync(join(out, "trees"));
+      expect(treeFiles.some((file) => /\.de\.ruletree/.test(file))).toBe(false);
+      expect(treeFiles.some((file) => /\.nl\.ruletree/.test(file))).toBe(true);
+      const built = JSON.parse(readFileSync(join(out, "manifest.json"), "utf8")) as {
+        games: Entry[];
+      };
+      for (const game of built.games) {
+        expect(Object.keys(game.variants ?? {}).every((code) => code === "nl")).toBe(true);
+      }
+      expect(build.stdout.toString()).toContain("tree languages: en, nl");
     },
     { timeout: 60_000 },
   );

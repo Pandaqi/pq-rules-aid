@@ -1,0 +1,42 @@
+---
+title: Coup
+start: turn
+theme: pandaqi
+direction: down
+slug: coup-turn
+players: 2-6
+time: 20
+complexity: light
+tags: blöf, çıkarım, kartlar
+source: "https://indieboardsandcards.com/our-games/coup/"
+cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg"
+---
+
+Bir eylem gerçekleştirin @turn
+  Bir eylem seçin @choose {note: Bu kart olmasa bile herhangi bir karakter eylemini talep edebilirsiniz.}
+    [gelir] Bir bozuk para al @take-one-coin --> @end
+    [dış yardım] İki para al @take-two-coins --> @aid
+    [darbe] Yedi jeton ödeyin ve bir kartı çıkarın @pay-seven-coins-and-remove-a-car --> @end
+    [karakter] Bir karakter eylemi talep edin @claim-a-character-action --> @claim
+  Dış yardım alın @aid
+    Duke'u engelleyen var mı? @block
+      [Evet] Bu tur jeton yok @no-coins-this-turn --> @end
+      [HAYIR] İki para al @take-two-coins-2 --> @end
+  Bir karakter talep edin @claim
+    Meydan okuyan var mı? @challenge
+      [Evet] Kartı açıkla @reveal
+        İddia doğru muydu? @truth
+          [Evet] Rakip bir kart kaybeder @the-challenger-loses-a-card --> @resolve
+          [HAYIR] Bir kartınızı kaybedersiniz @you-lose-a-card --> @end
+      [HAYIR] Eylemi çözümle @resolve-the-action --> @resolve
+  Eylemi çözümle @resolve
+    Engellenebilir mi? @canblock {note: Duke dış yardımı engeller, Contessa suikastı engeller, Kaptan veya Büyükelçi hırsızlığı engeller.}
+      [Evet] Engelleyen var mı? @blockit
+        [Evet] Engelleyici kartı ortaya çıkarır @counter
+          Blok doğru muydu? @blocktrue
+            [Evet] Eylem başarısız oluyor @the-action-fails --> @end
+            [HAYIR] Engelleyici bir kartını kaybeder, eylem çözümlenir @the-blocker-loses-a-card-the-act --> @end
+        [HAYIR] Eylem çözümleniyor @the-action-resolves --> @end
+      [HAYIR] Eylem çözümleniyor @the-action-resolves-2 --> @end
+  Sıranı sonlandır @end
+    [Sonraki oyuncu] --> @turn

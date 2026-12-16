@@ -1,0 +1,33 @@
+---
+title: Yahtzee
+start: roll
+theme: pandaqi
+direction: down
+slug: yahtzee-turn
+players: 2-6
+time: 30
+complexity: light
+tags: xúc xắc, gia đình
+source: "https://www.hasbro.com/en-us/product/yahtzee"
+cover: "https://cf.geekdo-images.com/dp-pJkUemCjhrwi9QItrPA__itemrep@2x/img/Yp66t1uvpr8lBELen49M2oJbuog=/fit-in/492x600/filters:strip_icc()/pic378237.jpg"
+---
+
+Đổ cả năm viên xúc xắc @roll
+  Giữ lại bất kỳ viên xúc xắc nào và cuộn lại @reroll
+    Cuộn lần nữa? @again
+      [Đúng] Lên đến hai cuộn nữa @up-to-two-more-rolls --> @reroll
+      [KHÔNG] Chọn một danh mục @choose-a-category --> @score
+  Chọn một danh mục @score
+    Ghi điểm ngay bây giờ hoặc gạch bỏ @pick
+      [Điểm] Viết giá trị vào một hộp mở @write-the-value-in-an-open-box --> @end
+      [Gạch bỏ] Viết số 0 và chặn hộp @write-zero-and-block-the-box --> @end
+  Kết thúc lượt của bạn @end
+    Mỗi hộp đầy? @over
+      [Đúng] Thêm tổng số @add-the-totals --> @final
+      [KHÔNG] Người chơi tiếp theo lăn @the-next-player-rolls --> @roll
+  Điểm cuối cùng @final
+    Phần trên 63 trở lên? @bonus
+      [KHÔNG] --> @winner
+      [Đúng] Thêm phần thưởng 35 điểm @add-the-35-point-bonus --> @winner
+  Điểm cao nhất sẽ thắng @winner
+    [Trò chơi mới] --> @roll

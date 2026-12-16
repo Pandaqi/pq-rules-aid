@@ -1,0 +1,29 @@
+---
+title: Spyfall
+start: question
+theme: pandaqi
+direction: down
+slug: spyfall-round
+players: 3-8
+time: 20
+complexity: light
+tags: parti, çıkarım, blöf
+source: "https://boardgamegeek.com/boardgame/166384/spyfall"
+cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnXRv8NnxohDUCpKAT26avDMCg=/fit-in/492x600/filters:strip_icc()/pic2453926.jpg"
+---
+
+Bir oyuncuya yer hakkında bir soru sorun @question
+  Sanki biliyormuş gibi cevap veriyorlar @answer
+    Konumun adını vermeyin @rule
+      Sıradaki oyuncu bir soru sorar @the-next-player-asks-a-question --> @question
+  Herkes istediği zaman oy kullanabilir @vote
+    Tablo bir oyuncuyu işaret ediyor @point
+      Bu oyuncu casus mu? @caught
+        [Evet] Casus, konum hakkında bir tahminde bulunur @the-spy-gets-one-guess-at-the-lo --> @guess
+        [HAYIR] Casus kazanır @the-spy-wins --> @stop
+  Casus yeri tahmin ediyor @guess
+    Doğru? @correct
+      [Evet] Casus kazanır @the-spy-wins-2 --> @stop
+      [HAYIR] Diğerleri kazanır @the-others-win --> @stop
+  Yuvarla @stop
+    [Yeni tur] --> @question

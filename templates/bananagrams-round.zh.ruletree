@@ -1,0 +1,34 @@
+---
+title: Bananagrams
+start: split
+theme: pandaqi
+direction: down
+slug: bananagrams-round
+players: 2-8
+time: 15
+complexity: light
+tags: 实时, 文字
+source: "https://en.wikipedia.org/wiki/Bananagrams"
+cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5uwOuTvWckl-KVidGD3uI=/fit-in/246x300/filters:strip_icc()/pic2463443.jpg"
+---
+
+将所有字母面朝下 @split
+  每个玩家拿一手起手牌 @take {note: 2-4 名玩家可使用 21 块瓷砖，5-6 名玩家可使用 15 块瓷砖，7-8 名玩家可使用 11 块瓷砖。}
+    --> @race
+  说“拆分”并开始 @race
+    构建您自己的单词网格 @build
+      每块瓷砖都用过吗？ @stuck {kind: decision}
+        [是的] 说“剥皮” @say-peel --> @peel
+        [不] 将一块瓷砖换成三块 @swap-one-tile-for-three --> @dump
+  从一堆瓷砖中剥下一块瓷砖 @peel
+    团子用完了吗？ @empty {kind: decision}
+      [是的] 每个人都检查网格 @everyone-checks-the-grids --> @check
+      [不] 每个人都将图块添加到他们的网格中 @everyone-adds-the-tile-to-their --> @build
+  将一块瓷砖换成三块 @dump
+    将瓷砖面朝下放回 @return-the-tile-face-down --> @race
+  检查每个网格 @check
+    有无效词吗？ @invalid {kind: decision}
+      [是的] 那个球员已经出局了 @that-player-is-out --> @winner
+      [不] 第一个有效的网格获胜 @the-first-valid-grid-wins --> @winner
+  第一个有效网格获胜者 @winner
+    [新一轮] --> @split

@@ -1,0 +1,34 @@
+---
+title: Bananagrams
+start: split
+theme: pandaqi
+direction: down
+slug: bananagrams-round
+players: 2-8
+time: 15
+complexity: light
+tags: リアルタイム, 言葉
+source: "https://en.wikipedia.org/wiki/Bananagrams"
+cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5uwOuTvWckl-KVidGD3uI=/fit-in/246x300/filters:strip_icc()/pic2463443.jpg"
+---
+
+すべての文字を裏向きにします @split
+  各プレイヤーがスターティングハンドを取ります @take {note: 2 ～ 4 人のプレイヤーの場合は 21 個のタイル、5 ～ 6 人の場合は 15 個、7 ～ 8 人の場合は 11 個のタイル。}
+    --> @race
+  「分割」と言って開始します @race
+    独自のワードグリッドを構築する @build
+      すべてのタイルを使用しましたか? @stuck
+        [はい] 「皮をむく」と言う @say-peel --> @peel
+        [いいえ] 1 つのタイルを 3 つのタイルと交換する @swap-one-tile-for-three --> @dump
+  束からタイルを剥がします @peel
+    束が尽きてしまったのか？ @empty {kind: decision}
+      [はい] 全員がグリッドをチェックします @everyone-checks-the-grids --> @check
+      [いいえ] 全員がタイルをグリッドに追加します @everyone-adds-the-tile-to-their --> @build
+  1 つのタイルを 3 つのタイルと交換する @dump
+    タイルを裏向きに戻します @return-the-tile-face-down --> @race
+  すべてのグリッドをチェックする @check
+    無効な単語はありますか? @invalid
+      [はい] あの選手はアウトだ @that-player-is-out --> @winner
+      [いいえ] 最初の有効なグリッドが勝ちます @the-first-valid-grid-wins --> @winner
+  勝者は最初の有効なグリッドです @winner
+    [新しいラウンド] --> @split

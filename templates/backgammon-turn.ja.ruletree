@@ -1,0 +1,31 @@
+---
+title: Backgammon
+start: roll
+theme: pandaqi
+direction: down
+slug: backgammon-turn
+players: 2
+time: 30
+complexity: medium
+tags: ボード, ダイス, 対決
+source: "https://buddy.pandaqi.com/template/backgammon/"
+cover: "https://cf.geekdo-images.com/PournqDRZ4mb9yFpJvAc_Q__itemrep@2x/img/Z0pqM1UgkQkSRX-__da0UC3gr1c=/fit-in/492x600/filters:strip_icc()/pic9098768.jpg"
+---
+
+2つのサイコロを振る @roll
+  ダブルス？ @doubles {kind: decision}
+    [はい] 各ダイスを 2 回プレイします @play-each-die-twice --> @move
+    [いいえ] 各ダイスを 1 回プレイします @play-each-die-once --> @move
+  チェッカーを移動する @move {note: 可能な場合は両方のサイコロを使用してください。 1 つのダイスのみが機能する場合は、より高いダイスをプレイします。}
+    [オープンポイント] そこに移動してください @move-there --> @again
+    [ブロット] 打ってバーに送る @hit-it-and-send-it-to-the-bar --> @bar
+    [みんな家にいる] チェッカーを外す @bear-a-checker-off --> @again
+    [ブロックされました] 別のチェッカーをプレイするかパスします @play-another-checker-or-pass --> @again
+  ヒットチェッカーはバーから再突入 @bar
+    他の移動の前に再入力してください @enter
+      次に、残りのサイコロを使用します @then-use-the-rest-of-the-dice --> @again
+  さらに動きますか？ @again {kind: decision}
+    [はい] 次のダイスを使用する @use-the-next-die --> @move
+    [いいえ] ターンを終了する @end-the-turn --> @end
+  ターンを終了する @end
+    [次のプレイヤー] --> @roll

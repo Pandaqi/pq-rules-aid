@@ -1,0 +1,32 @@
+---
+title: Perudo
+start: bid
+theme: pandaqi
+direction: down
+slug: perudo-round
+players: 2-6
+time: 30
+complexity: light
+tags: 주사위, 블러핑
+source: "https://boardgamegeek.com/boardgame/45/perudo"
+cover: "https://cf.geekdo-images.com/wX4cTWNjTG7XiGHGgSpiiw__itemrep@2x/img/jqv6Ta_SNfKqP7v_ZBym4gROf7o=/fit-in/492x600/filters:strip_icc()/pic8630033.png"
+---
+
+입찰하거나 전화하기 @bid
+  [매기다] 수량과 액면가의 이름을 지정하세요. @name-a-quantity-and-a-face-value --> @raise
+  [의심] 마지막 입찰에 도전하세요 @challenge-the-last-bid --> @reveal
+  입찰가 높이기 @raise
+    더 많은 양, 또는 같은 양이고 더 높은 면 @rule
+      에이스는 누군가가 입찰하기 전까지는 야생입니다. @aces
+        다음 플레이어가 입찰하거나 의심합니다. @the-next-player-bids-or-doubts --> @bid
+  모든 주사위 공개 @reveal
+    액면가를 세고, 거친 경우에는 에이스를 더합니다. @count
+      입찰이 사실인가요? @true
+        [예] 의심하는 사람은 주사위 하나를 잃습니다 @the-doubter-loses-a-die --> @end
+        [아니요] 입찰자는 주사위를 잃습니다 @the-bidder-loses-a-die --> @end
+  라운드 종료 @end
+    주사위는 한 명만 남았나요? @over
+      [예] 그 선수가 이긴다 @that-player-wins --> @stop
+      [아니요] 새로운 라운드가 시작됩니다 @a-new-round-starts --> @bid
+  게임 종료 @stop
+    [새로운 게임] --> @bid

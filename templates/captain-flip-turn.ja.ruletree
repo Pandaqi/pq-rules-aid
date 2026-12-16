@@ -1,0 +1,32 @@
+---
+title: Captain Flip
+start: flip
+theme: pandaqi
+direction: down
+slug: captain-flip-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 記憶, pandaqi, タイル
+source: "https://pandaqi.com/captain-flip/"
+cover: "https://pandaqi.com/captain-flip/assets/captain-flip-header.webp"
+---
+
+タイルを 1 つ裏返す @flip
+  どちら側が上ですか？ @side {kind: decision}
+    [心臓] ハートアクションを実行する @run-the-heart-action --> @action
+    [頭蓋骨] スカルアクションを実行する @run-the-skull-action --> @action
+  アクションを解決する @action
+    裏向きのタイルを得点しますか? @score
+      [はい] それをスコアパイルに移動します @move-it-to-your-score-pile --> @refill
+      [いいえ] 地図上に残しておいてください @leave-it-on-the-map --> @clear
+  隙間を表向きのタイルで埋めます @refill
+    フルフェイスアップの行または列? @clear
+      [いいえ] --> @end
+      [はい] それをクリアして裏向きのタイルを補充します @clear-it-and-refill-with-facedow --> @end
+  ターンを終了する @end
+    マップは空ですか？ @empty {kind: decision}
+      [はい] スコアパイルにすべてのタイルを追加します @add-every-tile-in-your-score-pil --> @winner
+      [いいえ] 次のプレイヤーが反転します @the-next-player-flips --> @flip
+  最も高いスコアが勝ち @winner
+    [新しいゲーム] --> @flip

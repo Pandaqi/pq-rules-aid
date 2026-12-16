@@ -1,0 +1,37 @@
+---
+title: Splendor Duel
+start: action
+theme: pandaqi
+direction: down
+slug: splendor-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: 卡牌, 对决, 引擎
+source: "https://boardgamegeek.com/boardgame/363641/splendor-duel"
+cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcAU4QBrEe_aa45DdzHcivR5P0=/fit-in/492x600/filters:strip_icc()/pic6929347.jpg"
+---
+
+采取一项行动 @action
+  [拿走代币] 最多获取三个令牌 @take-up-to-three-tokens --> @tokens
+  [买卡] 付出代价并接受它 @pay-its-cost-and-take-it --> @card
+  [预订] 持卡拿金 @hold-a-card-and-take-a-gold --> @reserve
+  拿走代币 @tokens
+    电路板从袋子中重新填充 @refill
+      结束你的回合 @end-your-turn --> @end
+  买卡 @card
+    它提供奖金和积分 @bonus
+      皇冠或奖励力量触发 @a-crown-or-bonus-power-triggers --> @end
+  预约卡 @reserve
+    其他玩家可以稍后购买 @the-other-player-may-buy-it-late --> @end
+  结束你的回合 @end
+    二十分？ @points {kind: decision}
+      [是的] 你赢了 @you-win --> @stop
+    十克朗？ @crowns {kind: decision}
+      [是的] 你赢了 @you-win-2 --> @stop
+    一种颜色有十个点？ @colour {kind: decision}
+      [是的] 你赢了 @you-win-3 --> @stop
+    还没赢？ @next {kind: decision}
+      [不] 其他玩家行动 @the-other-player-acts --> @action
+  游戏结束 @stop
+    [新游戏] --> @action

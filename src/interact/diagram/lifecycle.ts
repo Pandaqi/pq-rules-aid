@@ -28,6 +28,7 @@ export function setDoc(core: DiagramCore, doc: GraphDoc, diagnostics: Diagnostic
   core.state.walk = null;
   core.state.selected = null;
   core.state.path = [];
+  core.voice.stop();
   core.detailPinned = false;
   core.detail.close();
   core.walkBar.hide();
@@ -70,6 +71,7 @@ export function destroyDiagram(core: DiagramCore): void {
   if (core.introTimer) windowOf(core).clearTimeout(core.introTimer);
   if (core.smoothTimer) windowOf(core).clearTimeout(core.smoothTimer);
   if (core.ruleTimer) windowOf(core).clearTimeout(core.ruleTimer);
+  core.voice.destroy();
   core.toolbar = undefined;
   core.settingsPanel.close();
   core.detail.close();

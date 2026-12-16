@@ -1,0 +1,33 @@
+---
+title: Phase 10
+start: draw
+theme: pandaqi
+direction: down
+slug: phase-10-turn
+players: 2-6
+time: 45
+complexity: light
+tags: カード, 家族
+source: "https://www.mattelgames.com/"
+cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_qDwQgLXar5I9zP4SF-K_XPgM=/fit-in/492x600/filters:strip_icc()/pic7621070.png"
+---
+
+カードを1枚引く @draw
+  [デッキ] 山札の一番上のカードを取ります @take-the-top-card-of-the-deck --> @phase
+  [破棄] 捨て札の山の一番上のカードを取ります @take-the-top-card-of-the-discard --> @phase
+  フェーズを完了できますか? @phase
+    [はい] カードを置きます @lay-the-cards-down --> @hit
+    [いいえ] カードは手元に置いておく @keep-the-cards-in-hand --> @hit
+  ヒットまたはスキップ @hit
+    [打つ] カードをレイドフェイズに加える @add-a-card-to-a-laid-phase --> @discard
+    [スキップ] 叩かないでください @do-not-hit --> @discard
+  カードを1枚捨てる @discard
+    このターン出ましたか？ @out {kind: decision}
+      [はい] 他の手に残ったカードを得点する @score-the-cards-left-in-other-ha --> @next
+      [いいえ] 次のプレイヤーが引く @the-next-player-draws --> @draw
+  次のラウンド @next
+    フェーズ10を終了しますか？ @win {kind: decision}
+      [はい] 合計スコアが最も低い方が勝ち @lowest-total-score-wins --> @stop
+      [いいえ] 次のフェーズに進む @advance-to-the-next-phase --> @draw
+  ゲームオーバー @stop
+    [新しいゲーム] --> @draw

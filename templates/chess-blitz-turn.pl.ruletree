@@ -1,0 +1,26 @@
+---
+title: Chess
+start: move
+theme: pandaqi
+direction: down
+slug: chess-blitz-turn
+players: 2
+time: 10-60
+complexity: heavy
+tags: plansza, pojedynek
+source: "https://www.fide.com/"
+cover: "https://cf.geekdo-images.com/0_RWFMNapgr5yCrdhvGi_Q__itemrep@2x/img/dF65ixtsL8DCBab1acUS71fBauo=/fit-in/492x600/filters:strip_icc()/pic8785991.jpg"
+---
+
+Wykonaj jeden legalny ruch @move
+  Przesuń kawałek @piece
+    Czy daje czek? @check
+      [Tak] Przeciwnik musi odpowiedzieć na czek @the-opponent-must-answer-the-che --> @answer
+      [NIE] Przeciwnik porusza się @the-opponent-moves --> @move
+  Król jest pod kontrolą @answer
+    Przesuń króla, zablokuj lub schwytaj atakującego @out
+      Nie ma legalnego ruchu? @mate
+        [Tak] Mat kończy grę @checkmate-ends-the-game --> @end
+        [NIE] Przeciwnik porusza się @the-opponent-moves-2 --> @move
+  Koniec gry @end {note: Impas, powtórzenie lub porozumienie oznacza remis.}
+    [Nowa gra] --> @move

@@ -1,0 +1,29 @@
+---
+title: Magnetmen
+start: pick
+theme: pandaqi
+direction: down
+slug: magnetmen-turn
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, giấy, câu đố
+source: "https://pandaqi.com/magnetmen/"
+cover: "https://pandaqi.com/magnetmen/assets/magnetmen-header.webp"
+---
+
+Chọn một hình vuông chưa sử dụng @pick
+  Gạch chéo nó và vẽ biểu tượng của nó @collect
+    Kiểm tra các biểu tượng bạn đã giữ @block
+      Một bản sao chặn hàng xóm ngang @one-copy-blocks-horizontal-neigh
+      Hai bản sao chặn hàng xóm ngang và dọc @two-copies-block-horizontal-and
+      Ba hoặc nhiều hơn chặn tất cả tám người hàng xóm @three-or-more-block-all-eight-ne --> @full
+  Hàng tồn kho của bạn đã đầy? @full
+    [Đúng] Không còn lượt nào cho bạn nữa @no-more-turns-for-you --> @end
+    [KHÔNG] Người chơi tiếp theo chọn @the-next-player-picks --> @pick
+  Kết thúc lượt của bạn @end
+    Không ai có thể di chuyển? @over
+      [Đúng] Thêm các giá trị của Magnetmen đã thu thập của bạn @add-the-values-of-your-collected --> @score
+      [KHÔNG] Người chơi tiếp theo chọn @the-next-player-picks-2 --> @pick
+  Điểm cao nhất sẽ thắng @score
+    [Trò chơi mới] --> @pick

@@ -1,0 +1,29 @@
+---
+title: Jackbox Night
+start: pick
+theme: pandaqi
+direction: down
+slug: jackbox-night-round
+players: 2-8
+time: 45
+complexity: light
+tags: pesta, video game
+source: "https://buddy.pandaqi.com/template/jackbox-night/"
+---
+
+Pilih permainan Jackbox @pick
+  Buka ruangan di layar utama @room
+    Semua orang bergabung dengan kode kamar @join
+      Mulai permainan ketika semua pemain masuk @start --> @round
+  Mainkan putarannya @round
+    Ikuti petunjuk di ponsel Anda @prompt
+      Kirimkan jawaban, gambar, atau pilih sebelum penghitung waktu @submit
+        Layar utama menunjukkan hasilnya @the-main-screen-shows-the-result --> @score
+  Skor putarannya @score
+    Poin diberikan kepada jawaban dan suara terbaik @points
+      Putaran lagi? @more
+        [Ya] --> @round
+        [TIDAK] --> @final
+  Hasil akhir @final
+    [Permainan baru] --> @pick
+    Skor tertinggi menang malam itu @stop

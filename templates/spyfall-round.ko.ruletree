@@ -1,0 +1,29 @@
+---
+title: Spyfall
+start: question
+theme: pandaqi
+direction: down
+slug: spyfall-round
+players: 3-8
+time: 20
+complexity: light
+tags: 파티, 추리, 블러핑
+source: "https://boardgamegeek.com/boardgame/166384/spyfall"
+cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnXRv8NnxohDUCpKAT26avDMCg=/fit-in/492x600/filters:strip_icc()/pic2453926.jpg"
+---
+
+한 플레이어에게 장소에 대해 질문하기 @question
+  그들은 아는 듯이 대답한다 @answer
+    위치를 지정하지 마세요. @rule
+      다음 플레이어가 질문을 합니다. @the-next-player-asks-a-question --> @question
+  누구나 언제든지 투표를 요청할 수 있습니다. @vote
+    테이블은 한 명의 플레이어를 가리킵니다. @point
+      그 플레이어가 스파이인가요? @caught
+        [예] 스파이는 위치를 한 번 추측합니다. @the-spy-gets-one-guess-at-the-lo --> @guess
+        [아니요] 스파이가 승리한다 @the-spy-wins --> @stop
+  스파이가 위치를 추측하다 @guess
+    옳은? @correct
+      [예] 스파이가 승리한다 @the-spy-wins-2 --> @stop
+      [아니요] 다른 사람들이 승리 @the-others-win --> @stop
+  반올림 @stop
+    [새로운 라운드] --> @question

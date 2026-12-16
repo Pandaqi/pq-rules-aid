@@ -1,0 +1,30 @@
+---
+title: Dominoes
+start: play
+theme: pandaqi
+direction: down
+slug: dominoes-turn
+players: 2-4
+time: 20
+complexity: light
+tags: rodzinna, kafelek
+source: "https://buddy.pandaqi.com/template/dominoes/"
+cover: "https://cf.geekdo-images.com/7YdY99fgAanc04jyhqQ66w__itemrep/img/7We10bb8ryNMZC7aMXfnCjgRiW8=/fit-in/246x300/filters:strip_icc()/pic90585.jpg"
+---
+
+Zagraj pasującą płytkę @play
+  Czy płytka pasuje do otwartego końca? @match
+    [Tak] Umieść go na tym końcu @place-it-on-that-end --> @end
+    [NIE] Czerp z cmentarza @draw-from-the-boneyard --> @draw
+  Narysuj płytkę @draw
+    Czy to pasuje? @drawn
+      [Tak] Zagraj @play-it --> @end
+      [NIE] Dobierz ponownie lub spasuj, jeśli cmentarz jest pusty @draw-again-or-pass-if-the-boneya --> @draw
+  Zakończ swoją turę @end
+    Ręka pusta? @empty
+      [Tak] Wygrywasz rundę @you-win-the-round --> @stop
+      [NIE] Następny gracz gra @the-next-player-plays --> @play
+    Zablokowana gra? @blocked
+      [Tak] Wygrywa najniższa liczba pipsów @lowest-pip-count-wins --> @stop
+  Koniec gry @stop
+    [Nowa runda] --> @play

@@ -1,0 +1,31 @@
+---
+title: Istanbul
+start: move
+theme: pandaqi
+direction: down
+slug: istanbul-turn
+players: 2-5
+time: 60
+complexity: medium
+tags: papan, perdagangan, penempatan pekerja
+source: "https://boardgamegeek.com/boardgame/148949/istanbul"
+cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4DuykimLwk9ih0vhZchHmZRVw=/fit-in/492x600/filters:strip_icc()/pic1885326.jpg"
+---
+
+Pindahkan pedagang Anda satu atau dua ubin @move
+  Selesaikan tindakan ubin yang Anda lakukan @action
+    [Pasar] Membeli atau menjual barang @buy-or-sell-goods --> @goods
+    [Masjid atau air mancur] Dapatkan bonus @gain-a-bonus --> @bonus
+    [Kantor pos atau wainwright] Gunakan tindakan khusus @use-the-special-action --> @bonus
+  Membeli atau menjual barang @goods
+    Isi keranjang Anda dan bayar harganya @trade
+      Perhatikan bahwa harga pasar berubah @note-that-the-market-price-chang --> @end
+  Gunakan tindakan khusus @bonus
+    Ambil koin, kartu, atau gerakannya @effect
+      Akhiri giliran Anda @end-your-turn --> @end
+  Akhiri giliran Anda @end
+    Lima batu rubi? @rubies
+      [Ya] kamu menang @you-win --> @stop
+      [TIDAK] Pedagang selanjutnya bergerak @the-next-merchant-moves --> @move
+  Permainan selesai @stop
+    [Permainan baru] --> @move

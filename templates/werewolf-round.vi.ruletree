@@ -1,0 +1,32 @@
+---
+title: Werewolf
+start: night
+theme: pandaqi
+direction: down
+slug: werewolf-round
+players: 5-10
+time: 30
+complexity: light
+tags: suy luận, tiệc
+source: "https://en.wikipedia.org/wiki/Mafia_(party_game)"
+cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-mBDtpo1QJglYROHFVIwrkbaE=/fit-in/492x600/filters:strip_icc()/pic2453810.jpg"
+---
+
+Màn đêm buông xuống @night
+  Theo kịch bản đêm @script
+    Người sói thức dậy và chọn nạn nhân @wolves
+    Nhà tiên tri kiểm tra một người chơi @seer
+      Mọi người thức dậy @everyone-wakes --> @day
+  thảo luận trong ngày @day
+    Nói chuyện trong thời gian đã thỏa thuận @talk
+      Sau đó bỏ phiếu cho một người chơi @vote
+        Số phiếu bầu nhiều nhất đã được rút ra, tỷ số hòa do chủ nhà quyết định @the-most-votes-is-out-with-ties --> @check
+  Kiểm tra làng @check
+    Mỗi người sói ra ngoài? @good
+      [Đúng] Làng chiến thắng @the-village-wins --> @stop
+    Người sói ngang hàng với dân làng? @evil
+      [Đúng] Người sói chiến thắng @the-werewolves-win --> @stop
+    Chưa có người chiến thắng? @next
+      [Đúng] Màn đêm lại buông xuống @night-falls-again --> @night
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @night

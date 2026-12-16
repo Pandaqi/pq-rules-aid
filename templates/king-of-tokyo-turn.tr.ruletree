@@ -1,0 +1,32 @@
+---
+title: King of Tokyo
+start: roll
+theme: pandaqi
+direction: down
+slug: king-of-tokyo-turn
+players: 2-6
+time: 30
+complexity: light
+tags: zar, parti
+source: "https://www.ienjoygames.com/"
+cover: "https://cf.geekdo-images.com/m_RzXpHURC0_xLkvRSR_sw__itemrep@2x/img/3e4Rf5u2trvxizg5sqJIzCCp9MM=/fit-in/492x600/filters:strip_icc()/pic3043734.jpg"
+---
+
+Altı zar at @roll
+  Zarlardan herhangi birini saklayın ve geri kalanını yeniden atın @reroll
+    Tekrar yuvarlanmak mı? @again
+      [Evet] En fazla iki kez daha yeniden kaydedin @reroll-up-to-two-more-times --> @reroll
+      [HAYIR] Zarları çöz @resolve-the-dice --> @resolve
+  Zarları çöz @resolve
+    Pençeler hasar verir, kalpler iyileştirir @claw
+    Sayılar zafer puanı kazandırır @points
+    Enerji kart satın alıyor @energy --> @tokyo
+  Tokyo'da mı? @tokyo
+    [Evet] Pençeler diğer tüm oyunculara çarpıyor; iyileşemezsin @claws-hit-every-other-player-you --> @end
+    [HAYIR] Pençeler yalnızca Tokyo'yu vurdu; Tokyo'ya girerken sıranız biter @claws-hit-tokyo-only-entering-to --> @end
+  Sıranı sonlandır @end
+    Yirmi puan mı yoksa ayakta kalan son canavar mı? @win
+      [Evet] Sen kazandın @you-win --> @stop
+      [HAYIR] Bir sonraki oyuncu yuvarlanıyor @the-next-player-rolls --> @roll
+  Oyun bitti @stop
+    [Yeni oyun] --> @roll

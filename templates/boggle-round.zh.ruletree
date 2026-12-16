@@ -1,0 +1,28 @@
+---
+title: Boggle
+start: shake
+theme: pandaqi
+direction: down
+slug: boggle-round
+players: 2-8
+time: 15
+complexity: light
+tags: 派对, 文字
+source: "https://en.wikipedia.org/wiki/Boggle"
+cover: "https://cf.geekdo-images.com/dsI6-jUj8mzOuC6gL4e42w__itemrep@2x/img/aY-F7mJlSxH5aBFzl_yxfkRcrQE=/fit-in/492x600/filters:strip_icc()/pic7024967.jpg"
+---
+
+摇动立方体托盘 @shake
+  启动三分钟计时器 @timer
+    从相邻的字母中写出单词 @find
+      字母必须按顺序接触 @rule
+        一个单词中不能出现两次字母立方体 @once --> @stop
+时间到了 @stop
+  比较列表 @compare
+    两个列表中的一个词？ @duplicate {kind: decision}
+      [是的] 两者都划掉 @cross-it-off-both --> @score
+      [不] 保留这个词 @keep-the-word --> @score
+对单词进行评分 @score {note: 三个或四个字母得分为 1。五个字母得分为 2，六个字母得分为 3。七个字母得分为 5，八个或更多字母得分为 11。}
+  --> @next
+回合结束 @next
+  [下一轮] --> @shake

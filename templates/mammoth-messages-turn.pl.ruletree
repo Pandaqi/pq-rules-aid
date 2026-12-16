@@ -1,0 +1,30 @@
+---
+title: Mammoth Messages
+start: draw
+theme: pandaqi
+direction: down
+slug: mammoth-messages-turn
+players: 2-8
+time: 30
+complexity: light
+tags: kooperacyjna, rysowanie, pandaqi, imprezowa
+source: "https://pandaqi.com/mammoth-messages/"
+cover: "https://pandaqi.com/mammoth-messages/assets/mammoth-messages-header.webp"
+---
+
+Narysuj płytkę wyboru @draw
+  Zwróć uwagę na numer i kolor @choice
+    To są twoje dwa sekretne słowa @words
+      Odkryj maksymalnie pięć rysunków jaskini @reveal
+        Uruchom 60-sekundowy licznik czasu @timer
+          Tabela zgaduje @guess
+            Powiedz i dotknij oba słowa @answer
+              Obydwa poprawne? @correct
+                [Tak] Wynik 10 minus ujawnione rysunki @score-10-minus-the-drawings-you --> @end
+                [NIE] Wynik 0 w tej turze @score-0-for-this-turn --> @end
+  Zakończ turę @end
+    Dziesięć rund rozegranych? @over
+      [Tak] Dodaj punkty tabeli @add-the-table-s-points --> @score
+      [NIE] Następny gracz losuje płytkę @the-next-player-draws-a-tile --> @draw
+  Wynik tabeli @score
+    [Nowa gra] --> @draw

@@ -1,0 +1,30 @@
+---
+title: Rummy
+start: draw
+theme: pandaqi
+direction: down
+slug: rummy-turn
+players: 2-6
+time: 40
+complexity: light
+tags: kart, aile
+source: "https://buddy.pandaqi.com/template/rummy/"
+cover: "https://cf.geekdo-images.com/0dNnQyrYWHp5U4yaHUh-1w__itemrep@2x/img/fqt8td1cIYESajNvYYy1dXQRC54=/fit-in/492x600/filters:strip_icc()/pic1287045.jpg"
+---
+
+Bir kart çiz @draw
+  [Güverte] Stoktan çek @draw-from-the-stock --> @meld
+  [At] En üstteki atmayı al @take-the-top-discard --> @meld
+  Kartları eritebilir veya çıkarabilirsiniz @meld
+    Bir set aynı sıranın üç veya dört tanesinden oluşur @set
+    Bir koşu bir takım elbiseyle üç veya daha fazla @run
+      Uygunsa mevcut bir birleştirmeyi bırakın @lay-off-on-an-existing-meld-if-i --> @discard
+  Bir kartı atın @discard
+    Eliniz boş mu? @empty
+      [Evet] Turu kazandın @you-win-the-round --> @score
+      [HAYIR] Bir sonraki oyuncu berabere kalır @the-next-player-draws --> @draw
+  Turu puanla @score
+    Herkes ölü odununun değerini katar @points
+      100 puana ulaşan ilk oyuncu kaybeder @the-first-player-to-100-points-l --> @over
+  Oyun bitti @over
+    [Yeni oyun] --> @draw

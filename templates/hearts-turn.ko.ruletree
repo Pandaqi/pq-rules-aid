@@ -1,0 +1,38 @@
+---
+title: Hearts
+start: pass
+theme: pandaqi
+direction: down
+slug: hearts-turn
+players: 3-6
+time: 45
+complexity: light
+tags: 카드, 트릭 테이킹
+source: "https://buddy.pandaqi.com/template/hearts/"
+cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFYIstcz18R4hI2eVVQI9Vk=/fit-in/246x300/filters:strip_icc()/pic1393547.jpg"
+---
+
+세 장의 카드를 전달하세요 @pass
+  두 개의 클럽을 가진 플레이어가 리드합니다. @lead
+    가능하다면 따라가세요 @follow
+      [예] 클럽 플레이 @play-a-club --> @trick
+      [아니요] 아무 카드나 사용하세요 @play-any-card --> @trick
+    트릭이 끝납니다 @trick
+      LED 슈트의 가장 높은 카드가 승리합니다. @win
+        마지막 트릭? @last
+          [아니요] --> @broken
+          [예] 라운드를 세어보세요 @count-the-round --> @points
+        마음이 상했습니까? @broken
+          [예] 하트와 스페이드의 여왕이 이끌릴 수도 있습니다 @hearts-and-the-queen-of-spades-m --> @lead
+          [아니요] 마음이 아닌 카드를 이끌어라 @lead-a-card-that-is-not-a-heart --> @lead
+  라운드를 세어보세요 @points
+    각 하트는 1점, 스페이드의 여왕은 13점 @score
+      달을 쐈나요? @moon
+        [예] 당신은 0점, 나머지는 26점 @you-score-0-everyone-else-26 --> @next
+        [아니요] 카드 포인트 추가 @add-your-cards-points --> @next
+  반올림 @next
+    100에 도달한 사람이 있나요? @end
+      [예] 가장 낮은 점수가 승리합니다. @lowest-score-wins --> @stop
+      [아니요] 새로운 라운드를 진행하세요 @deal-a-new-round --> @pass
+  게임 종료 @stop
+    [새로운 게임] --> @pass

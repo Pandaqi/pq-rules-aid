@@ -1,0 +1,42 @@
+---
+title: Coup
+start: turn
+theme: pandaqi
+direction: down
+slug: coup-turn
+players: 2-6
+time: 20
+complexity: light
+tags: đánh lừa, suy luận, thẻ bài
+source: "https://indieboardsandcards.com/our-games/coup/"
+cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5XGsrRs-QKCSpzwE7nFqOg=/fit-in/246x300/filters:strip_icc()/pic2016054.jpg"
+---
+
+Hãy hành động @turn
+  Chọn một hành động @choose {note: Bạn có thể yêu cầu bất kỳ hành động nào của nhân vật, ngay cả khi không có thẻ đó.}
+    [thu nhập] Lấy một đồng xu @take-one-coin --> @end
+    [viện trợ nước ngoài] Lấy hai đồng xu @take-two-coins --> @aid
+    [cuộc đảo chính] Trả bảy xu và rút thẻ @pay-seven-coins-and-remove-a-car --> @end
+    [tính cách] Yêu cầu một hành động nhân vật @claim-a-character-action --> @claim
+  Nhận viện trợ nước ngoài @aid
+    Có ai cản đường Công tước không? @block
+      [Đúng] Không có xu ở lượt này @no-coins-this-turn --> @end
+      [KHÔNG] Lấy hai đồng xu @take-two-coins-2 --> @end
+  Yêu cầu một nhân vật @claim
+    Có ai thách đấu không? @challenge
+      [Đúng] Tiết lộ thẻ @reveal
+        Tuyên bố đó có đúng không? @truth
+          [Đúng] Người thách đấu bị mất một lá bài @the-challenger-loses-a-card --> @resolve
+          [KHÔNG] Bạn bị mất thẻ @you-lose-a-card --> @end
+      [KHÔNG] Giải quyết hành động @resolve-the-action --> @resolve
+  Giải quyết hành động @resolve
+    Nó có thể bị chặn? @canblock {note: Duke chặn viện trợ nước ngoài, Contessa chặn vụ ám sát, Đại úy hoặc Đại sứ chặn hành vi trộm cắp.}
+      [Đúng] Có ai chặn không? @blockit
+        [Đúng] Người chặn tiết lộ thẻ @counter
+          Khối có đúng không? @blocktrue
+            [Đúng] Hành động thất bại @the-action-fails --> @end
+            [KHÔNG] Người chặn mất thẻ, hành động được giải quyết @the-blocker-loses-a-card-the-act --> @end
+        [KHÔNG] Hành động giải quyết @the-action-resolves --> @end
+      [KHÔNG] Hành động giải quyết @the-action-resolves-2 --> @end
+  Kết thúc lượt của bạn @end
+    [Người chơi tiếp theo] --> @turn

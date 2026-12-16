@@ -1,0 +1,42 @@
+---
+title: 7 Wonders
+start: turn
+theme: pandaqi
+direction: right
+slug: seven-wonders-turn
+players: 3-7
+time: 45
+complexity: medium
+tags: chọn bài, thẻ bài, văn minh
+source: "https://www.rprod.com/en/games/7-wonders"
+cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2lgN2URAqsAtanK5XI72phN8=/fit-in/492x600/filters:strip_icc()/pic7149798.jpg"
+---
+
+Lần này bạn muốn làm gì? @turn
+  Nhìn vào bàn tay của bạn @look
+    Bạn muốn làm gì với thẻ của bạn? @choose
+      [xây dựng] --> @build
+      [vứt bỏ] --> @coins
+      [thắc mắc] --> @wonder
+Xây dựng thẻ @build
+  Trả chi phí cho ngân hàng và cho hàng xóm để lấy tài nguyên của họ @pay
+    [có thể trả tiền] Đặt thẻ @place-the-card --> @pass
+    [không thể trả tiền] Chọn một thẻ khác @choose-another-card --> @choose
+Bỏ đi để lấy ba đồng xu @coins
+  Lấy đồng xu @take-the-coins --> @pass
+Xây dựng một sân khấu kỳ diệu @wonder
+  Thanh toán chi phí sân khấu @pay-the-stage-cost --> @pass
+Đưa tay @pass
+  [1 tuổi] Vượt trái @pass-left --> @end
+  [2 tuổi] Vượt phải @pass-right --> @end
+  [3 tuổi] Vượt trái @pass-left-2 --> @end
+Cuối lượt @end
+  Thẻ thứ sáu chơi ở độ tuổi này? @age
+    [Đúng] Giải quyết xung đột quân sự @resolve-military-conflict --> @ageend
+    [KHÔNG] Người chơi tiếp theo chọn @the-next-player-chooses --> @turn
+Giải quyết tuổi @ageend
+  Tuổi thứ ba? @last
+    [Đúng] Điểm quân sự, tiền xu, kỳ quan, dân sự, khoa học và bang hội @score-military-coins-wonders-civ --> @score
+    [KHÔNG] Giải quyết tuổi tiếp theo @deal-the-next-age --> @turn
+Điểm cuối cùng @score
+  [Trò chơi mới] --> @turn

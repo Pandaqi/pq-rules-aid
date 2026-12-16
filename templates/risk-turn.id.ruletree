@@ -1,0 +1,34 @@
+---
+title: Risk
+start: reinforce
+theme: pandaqi
+direction: down
+slug: risk-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: papan, dadu, strategi
+source: "https://www.hasbro.com/en-us/product/risk"
+cover: "https://cf.geekdo-images.com/Oem1TTtSgxOghRFCoyWRPw__itemrep@2x/img/ukgjDD8MPf6qub_hYYp4z3PTHlw=/fit-in/492x600/filters:strip_icc()/pic4916782.jpg"
+---
+
+Perkuat wilayah Anda @reinforce
+  Tukarkan kartu dengan pasukan tambahan @trade
+    Tempatkan pasukan Anda @place
+      Serang wilayah tetangga @attack
+        Gulung dadu penyerang dan bek @roll
+          Bandingkan dadu tertinggi @compare
+            Mati yang lebih rendah kehilangan satu pasukan, terikat pada pembela @loss
+              Pembela tidak punya pasukan tersisa? @defender
+                [Ya] Ambil alih wilayah itu dan masuklah @take-the-territory-and-move-in --> @move
+                [TIDAK] Serang lagi atau berhenti @attack-again-or-stop --> @attack
+  Pindahkan pasukan ke wilayah baru @move
+    Setidaknya jumlah dadu yang Anda gunakan @rule
+      Perkuat satu perbatasan di akhir belokan @fortify-one-border-at-the-end-of --> @end
+  Akhiri giliran Anda @end
+    Menaklukkan suatu wilayah? Gambarlah sebuah kartu @card
+      Kendalikan setiap wilayah? @win
+        [Ya] kamu menang @you-win --> @stop
+        [TIDAK] Pemain berikutnya memperkuat @the-next-player-reinforces --> @reinforce
+  Permainan selesai @stop
+    [Permainan baru] --> @reinforce

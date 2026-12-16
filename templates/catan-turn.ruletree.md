@@ -10,6 +10,7 @@ time: 60-90
 complexity: medium
 tags: trade, dice, build
 source: https://www.catan.com/board-games
+cover: "https://cf.geekdo-images.com/0XODRpReiZBFUffEcqT5-Q__itemrep@2x/img/81lS9PRn2JwyE4br1l7Z5fgSyFo=/fit-in/492x600/filters:strip_icc()/pic9156909.png"
 ---
 
 # turn: What do you want to do on your turn?

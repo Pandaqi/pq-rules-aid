@@ -1,0 +1,33 @@
+---
+title: Mapped Out
+start: play
+theme: pandaqi
+direction: down
+slug: mapped-out-turn
+players: 2-5
+time: 30
+complexity: medium
+tags: ボード, pandaqi, タイル
+source: "https://pandaqi.com/mapped-out/"
+cover: "https://pandaqi.com/mapped-out/assets/mapped-out-header.webp"
+---
+
+1 つのマップ タイルをプレイする @play
+  共有マップ上に配置します @place
+    タイルの配置アクションを解決する @action
+      [明らかにする] 移動カードを公開する @reveal-a-movement-card --> @draw
+      [スワップ] 移動カードを別の移動カードと交換する @swap-one-movement-card-with-anot --> @draw
+      [勉強] いくつかの動きカードを見てください @look-at-several-movement-cards --> @draw
+  新しいタイルを描く @draw
+    8 枚の移動カードがすべて公開されますか、それともタイルが尽きますか? @over
+      [はい] マップフェーズが終了する @the-map-phase-ends --> @walk
+      [いいえ] 次のプレイヤーがタイルを置きます @the-next-player-places-a-tile --> @play
+  移動列を左から右に歩きます @walk
+    よく訪れた魚の種類を見つけてください @fish
+      繰り返しの訪問はカウントされません @repeat-visits-do-not-count --> @score
+  その魚種のスコア @score
+    その種類の魚ごとに 1 ポイント @one-point-per-fish-of-that-type
+      --> @winner
+      最も高いスコアが勝ち @highest-score-wins --> @winner
+  ゲームオーバー @winner
+    [新しいゲーム] --> @play

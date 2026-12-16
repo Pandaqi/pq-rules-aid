@@ -1,0 +1,30 @@
+---
+title: Mammoth Messages
+start: draw
+theme: pandaqi
+direction: down
+slug: mammoth-messages-turn
+players: 2-8
+time: 30
+complexity: light
+tags: 合作, 绘画, pandaqi, 派对
+source: "https://pandaqi.com/mammoth-messages/"
+cover: "https://pandaqi.com/mammoth-messages/assets/mammoth-messages-header.webp"
+---
+
+绘制选择的图块 @draw
+  注意数量和颜色 @choice
+    这是你的两个秘密 @words
+      揭示最多五个洞穴图画 @reveal
+        启动 60 秒计时器 @timer
+          表格猜测 @guess
+            说出并点按两个单词 @answer
+              两者都正确吗？ @correct {kind: decision}
+                [是的] 减去你展示的图画得 10 分 @score-10-minus-the-drawings-you --> @end
+                [不] 本回合得分为 0 @score-0-for-this-turn --> @end
+  结束回合 @end
+    打了十轮？ @over {kind: decision}
+      [是的] 添加表的点 @add-the-table-s-points --> @score
+      [不] 下一位玩家抓一张牌 @the-next-player-draws-a-tile --> @draw
+  表分数 @score
+    [新游戏] --> @draw

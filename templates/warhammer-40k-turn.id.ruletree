@@ -1,0 +1,33 @@
+---
+title: Warhammer 40,000
+start: command
+theme: pandaqi
+direction: down
+slug: warhammer-40k-turn
+players: 2
+time: 180
+complexity: heavy
+tags: tempur, strategi
+source: "https://www.warhammer.com/"
+cover: "https://cf.geekdo-images.com/NE25h_eODlU3RMeHIDB6Gg__itemrep@2x/img/oEoaskfGF3TKblrPjTMKnukpBRU=/fit-in/492x600/filters:strip_icc()/pic9680285.jpg"
+---
+
+Fase perintah @command
+  Dapatkan poin perintah dan uji guncangan pertempuran @gain
+    Gunakan siasat jika Anda mau @use-a-stratagem-if-you-like --> @move
+  Fase pergerakan @move
+    Bergerak, maju atau mundur @maneuver
+      Siapkan cadangan atau reposisi @set-up-reserves-or-reposition --> @shoot
+  Fase pengambilan gambar @shoot
+    Pilih unit, lalu target @target
+      Berguling untuk memukul, melukai, dan menyimpan @roll
+        Hapus model untuk setiap penyimpanan yang gagal @remove-models-for-each-failed-sa --> @charge
+  Fase pengisian daya @charge
+    Pindah ke rentang keterlibatan @dice
+      Lemparkan dua dadu dan capai target @roll-two-dice-and-reach-the-targ --> @fight
+  Fase pertarungan @fight
+    Model dalam jangkauan serangan, lalu konsolidasi @strike
+      Selesaikan serangan jarak dekat dengan dua cara @resolve-melee-attacks-both-ways --> @end
+  Akhiri giliran Anda @end
+    Periksa poin misi dan tujuan @score
+      [Pemain berikutnya] --> @command

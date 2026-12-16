@@ -1,0 +1,28 @@
+---
+title: Boggle
+start: shake
+theme: pandaqi
+direction: down
+slug: boggle-round
+players: 2-8
+time: 15
+complexity: light
+tags: 파티, 단어
+source: "https://en.wikipedia.org/wiki/Boggle"
+cover: "https://cf.geekdo-images.com/dsI6-jUj8mzOuC6gL4e42w__itemrep@2x/img/aY-F7mJlSxH5aBFzl_yxfkRcrQE=/fit-in/492x600/filters:strip_icc()/pic7024967.jpg"
+---
+
+큐브 트레이를 흔들어 보세요 @shake
+  3분 타이머 시작 @timer
+    인접한 글자로 단어 쓰기 @find
+      글자는 순서대로 닿아야 합니다 @rule
+        한 단어에 두 번 문자 큐브가 없습니다. @once --> @stop
+시간이 다 됐어 @stop
+  목록 비교 @compare
+    두 목록에 단어가 있나요? @duplicate
+      [예] 둘 다 건너 뛰세요 @cross-it-off-both --> @score
+      [아니요] 말씀을 지키라 @keep-the-word --> @score
+단어에 점수를 매기세요 @score {note: 3글자 또는 4글자 점수 1. 5글자 2점, 6글자 3점. 7글자 5점, 8글자 이상 11점.}
+  --> @next
+반올림 @next
+  [다음 라운드] --> @shake

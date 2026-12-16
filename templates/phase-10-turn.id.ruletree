@@ -1,0 +1,33 @@
+---
+title: Phase 10
+start: draw
+theme: pandaqi
+direction: down
+slug: phase-10-turn
+players: 2-6
+time: 45
+complexity: light
+tags: kartu, keluarga
+source: "https://www.mattelgames.com/"
+cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_qDwQgLXar5I9zP4SF-K_XPgM=/fit-in/492x600/filters:strip_icc()/pic7621070.png"
+---
+
+Gambar satu kartu @draw
+  [Dek] Ambil kartu teratas dari dek @take-the-top-card-of-the-deck --> @phase
+  [Membuang] Ambil kartu teratas dari tumpukan kartu buangan @take-the-top-card-of-the-discard --> @phase
+  Bisakah Anda menyelesaikan fase Anda? @phase
+    [Ya] Letakkan kartunya @lay-the-cards-down --> @hit
+    [TIDAK] Simpan kartunya di tangan @keep-the-cards-in-hand --> @hit
+  Pukul atau lewati @hit
+    [Memukul] Tambahkan kartu ke fase yang ditetapkan @add-a-card-to-a-laid-phase --> @discard
+    [Melewati] Jangan memukul @do-not-hit --> @discard
+  Buang satu kartu @discard
+    Keluar giliran ini? @out
+      [Ya] Skor kartu yang tersisa di tangan lain @score-the-cards-left-in-other-ha --> @next
+      [TIDAK] Pemain berikutnya menggambar @the-next-player-draws --> @draw
+  Putaran selanjutnya @next
+    Selesaikan fase 10? @win
+      [Ya] Total skor terendah menang @lowest-total-score-wins --> @stop
+      [TIDAK] Maju ke fase berikutnya @advance-to-the-next-phase --> @draw
+  Permainan selesai @stop
+    [Permainan baru] --> @draw

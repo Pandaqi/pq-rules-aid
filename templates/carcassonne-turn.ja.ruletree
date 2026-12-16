@@ -1,0 +1,25 @@
+---
+title: Carcassonne
+start: draw
+theme: pandaqi
+direction: down
+slug: carcassonne-turn
+players: 2-5
+time: 45
+complexity: light
+tags: タイル, 配置, 道
+source: "https://www.zmangames.com/en/games/carcassonne/"
+cover: "https://cf.geekdo-images.com/peUgu3A20LRmAXAMyDQfpQ__itemrep@2x/img/5X0usMdIui2cFTdbDSTBfCqNZr8=/fit-in/492x600/filters:strip_icc()/pic8621446.jpg"
+---
+
+タイルを描く @draw
+  すべての端が一致するように配置します @place {note: 配置できない場合は捨てて新たに引く。}
+    ミープルを配置しますか？ @meeple {kind: decision}
+      [はい] 道路、都市、回廊、農場を主張する @claim-a-road-city-cloister-or-fa --> @score
+      [いいえ] ミープルをサプライに残しておいてください @leave-the-meeple-in-the-supply --> @score
+  完了した機能のスコア付け @score
+    機能は完成しましたか? @complete
+      [はい] 得点してミープルを取り戻しましょう @score-it-and-take-the-meeple-bac --> @end
+      [いいえ] ミープルをその場に留めておく @keep-the-meeple-in-place --> @end
+  ターンを終了する @end
+    [次のプレイヤー] --> @draw

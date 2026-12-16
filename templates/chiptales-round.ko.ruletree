@@ -1,0 +1,41 @@
+---
+title: Chiptales
+start: choose
+theme: pandaqi
+direction: down
+slug: chiptales-round
+players: 2-9
+time: 30
+complexity: medium
+tags: 베팅, 카드, pandaqi
+source: "https://pandaqi.com/chiptales/"
+---
+
+게임을 선택하세요 @choose
+  [여섯 마리의 참새] 카드 패턴에 입찰 @bid-on-a-card-pattern --> @sparrows
+  [고귀한 홍수] 계약을 선택하고 지도를 구축하세요 @pick-contracts-and-build-the-map --> @flood
+  [피텐포커] 정장이나 숫자에 베팅하세요 @bet-on-a-suit-or-a-number --> @pieten
+  여섯 마리의 참새 @sparrows
+    도착하자마자 카드를 받으세요 @arrive
+      최종 패턴에 입찰 @bid
+        정확한? @exact
+          [예] 패턴 값을 입찰가로 나누어 점수를 매깁니다. @score-the-pattern-value-divided --> @check
+          [아니요] 10점을 잃습니다 @lose-10-points --> @check
+  고귀한 홍수 @flood
+    계약을 선택하세요 @contract
+      최대 5x5 크기의 공유 지도를 구축하세요. @build
+        계약이 충족되었나요? @met
+          [예] 점수 플러스 @score-plus --> @check
+          [아니요] 점수 마이너스 @score-minus --> @check
+  피텐포커 @pieten
+    같은 옷이나 같은 번호에 베팅하세요 @bet
+      공개 및 비교 @reveal
+        최고의 손이 냄비를 가져갑니다 @the-best-hand-takes-the-pot --> @check
+  끝을 확인하세요 @check
+    [여섯 마리의 참새] 500포인트 달성? @n-500-points-reached --> @end
+    [고귀한 홍수] 계약 덱이 비어 있나요? @contract-deck-empty --> @end
+    [피텐포커] 충분한 카드를 처리할 수 없습니까? @cannot-deal-enough-cards --> @end
+    [아니요] 다른 라운드를 플레이하세요 @play-another-round --> @choose
+  게임 종료 @end
+    총승수 최다 @stop
+      [새로운 게임] --> @choose

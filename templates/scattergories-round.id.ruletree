@@ -1,0 +1,29 @@
+---
+title: Scattergories
+start: letter
+theme: pandaqi
+direction: down
+slug: scattergories-round
+players: 2-6
+time: 30
+complexity: light
+tags: kata, pewaktu, pesta
+source: "https://www.hasbro.com/en-us/product/scattergories"
+cover: "https://cf.geekdo-images.com/eIL4hvMb7ZPgizc7BZOh-g__itemrep@2x/img/2IzmpOzkQM5CfUrAu5-cDcAZ_vQ=/fit-in/492x600/filters:strip_icc()/pic4994410.jpg"
+---
+
+Gulung surat itu sampai mati @letter
+  Mulai pengatur waktunya @timer
+    Tulis satu jawaban per kategori @write
+      Setiap jawaban harus dimulai dengan huruf @rule
+        Berhenti ketika penghitung waktu berakhir @stop-when-the-timer-ends --> @compare
+  Bandingkan daftarnya @compare
+    Coret jawaban yang cocok dengan pemain lain @duplicate
+      [Duplikat] Tidak ada gunanya untuk jawaban itu @no-point-for-that-answer --> @score
+      [Unik] Satu poin jika jawabannya diterima @one-point-if-the-answer-is-accep --> @score
+  Skor putarannya @score
+    Satu poin untuk setiap jawaban unik @points
+      Mainkan tiga putaran dengan kategori yang sama @play-three-rounds-with-the-same --> @end
+  Permainan selesai @end
+    Total kemenangan tertinggi @win
+      [Permainan baru] --> @letter

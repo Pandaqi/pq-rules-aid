@@ -1,0 +1,37 @@
+---
+title: Monopoly
+start: roll
+theme: pandaqi
+direction: down
+slug: monopoly-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: 版图, 骰子, 家庭
+source: "https://www.hasbro.com/en-us/product/monopoly"
+cover: "https://cf.geekdo-images.com/9nGoBZ0MRbi6rdH47sj2Qg__itemrep@2x/img/Zz16xaNMWZagI4qS2JrJmCTVsow=/fit-in/492x600/filters:strip_icc()/pic5786795.jpg"
+---
+
+掷骰子 @roll
+  移动那么多空间 @move
+    哪个空间？ @space {kind: decision}
+      [财产] 购买或将其留作拍卖 @buy-it-or-leave-it-for-auction --> @end
+      [租] 付给业主 @pay-the-owner --> @pay
+      [税] 向银行付款 @pay-the-bank --> @pay
+      [卡片] 抽奖机会或公益金 @draw-chance-or-community-chest --> @card
+      [去监狱] 移动到那里并结束转弯 @move-there-and-end-the-turn --> @end
+  解决卡 @card
+    按照卡片上的文字进行操作 @follow
+      结束回合 @end-the-turn --> @end
+  支付你所欠的钱 @pay
+    你能付钱吗？ @afford {kind: decision}
+      [是的] --> @end
+      [不] --> @bankrupt
+  结束你的回合 @end
+    双打？ @doubles {note: 连续三次双打会让你入狱。; kind: decision}
+      [是的] 再次滚动并移动 @roll-and-move-again --> @roll
+      [不] 下一个玩家滚动 @the-next-player-rolls --> @roll
+  破产 @bankrupt
+    你出去了；您的财产归银行或债权人所有 @you-are-out-your-property-goes-t --> @stop
+  最后站立的玩家 @stop
+    [新游戏] --> @roll

@@ -1,0 +1,26 @@
+---
+title: Cascadia
+start: pair
+theme: pandaqi
+direction: down
+slug: cascadia-turn
+players: 1-4
+time: 45
+complexity: medium
+tags: plansza, łamigłówka, strategia
+source: "https://www.alderac.com/cascadia/"
+cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk2bo_VuQ6kgX2bH9gFI9j0AM=/fit-in/492x600/filters:strip_icc()/pic5100691.jpg"
+---
+
+Weź płytkę siedliska i żeton dzikiej przyrody @pair
+  Umieść płytkę siedliska @tile {note: Musi dotykać innej płytki. Teren nie musi się zgadzać.}
+    Umieść żeton dzikiej przyrody @wildlife
+      Legalne siedlisko dla tego zwierzęcia? @legal
+        [Tak] Dodaj go do płytki @add-it-to-the-tile --> @end
+        [NIE] Odrzuć żeton lub wydaj żeton natury @discard-the-token-or-spend-a-nat --> @end
+  Zakończ swoją turę @end
+    Torba pusta? @empty
+      [Tak] Oceniaj siedliska, dziką przyrodę i bonusy @score-habitats-wildlife-and-bonu --> @score
+      [NIE] Wybiera następny gracz @the-next-player-chooses --> @pair
+  Najwyższy wynik wygrywa @score
+    [Nowa gra] --> @pair

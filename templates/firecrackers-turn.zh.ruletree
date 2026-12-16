@@ -1,0 +1,33 @@
+---
+title: Firecrackers
+start: reveal
+theme: pandaqi
+direction: down
+slug: firecrackers-turn
+players: 2-10
+time: 60
+complexity: medium
+tags: 卡牌, 牌组构筑, pandaqi, 赌运气
+source: "https://pandaqi.com/firecrackers/"
+cover: "https://pandaqi.com/firecrackers/assets/firecrackers-header.webp"
+---
+
+亮出顶牌或停止 @reveal
+  亮出一张牌 @card
+    解析其动作，然后添加相同颜色的数字 @sum
+      颜色总数达到10？ @boom {kind: decision}
+        [是的] 你爆炸并离开回合 @you-explode-and-leave-the-round --> @end
+        [不] 再次显示或停止 @reveal-again-or-stop --> @reveal
+  停下来拿硬币 @stop
+    每张翻开的牌都值 1 个硬币 @coins
+      从商店购买卡牌并放入你的弃牌中 @buy-cards-from-the-shop-into-you --> @end
+  结束你的回合 @end
+    大家都停下来了还是爆炸了？ @round {kind: decision}
+      [是的] 最后剩下的玩家成为消防大师 @the-last-player-left-becomes-fir --> @next
+      [不] 下一位玩家揭晓 @the-next-player-reveals --> @reveal
+  回合结束 @next
+    店里空无一人？ @shop {kind: decision}
+      [是的] 完成回合，然后添加所有牌组号码 @finish-the-round-then-add-all-de --> @score
+      [不] 新一轮开始 @a-new-round-starts --> @reveal
+  最高分获胜 @score
+    [新游戏] --> @reveal

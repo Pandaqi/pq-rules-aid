@@ -1,0 +1,29 @@
+---
+title: Wavelength
+start: clue
+theme: pandaqi
+direction: down
+slug: wavelength-round
+players: 3-12
+time: 30
+complexity: light
+tags: đánh lừa, đoán, tiệc
+source: "https://www.wavelength.zone/"
+cover: "https://cf.geekdo-images.com/z4fbPdmJg_5yphJEvql4ZA__itemrep@2x/img/SCljMA8gcFjqE3K62EM-8gha20o=/fit-in/492x600/filters:strip_icc()/pic4552862.png"
+---
+
+Nhà ngoại cảm vẽ ra mục tiêu và quang phổ @clue
+  Cho một manh mối @say
+    Nhóm của bạn quay số về mục tiêu @dial
+      Càng gần ghi được nhiều điểm hơn: bốn ở giữa, hai ở rìa @score
+        Đội kia có thể đoán @the-other-team-may-guess --> @guess
+  Đội kia có thể đoán trái hoặc phải @guess
+    Bên đúng? @side
+      [Đúng] Họ ghi được một điểm thưởng @they-score-one-bonus-point --> @check
+      [KHÔNG] Không có tiền thưởng @no-bonus --> @check
+  Kiểm tra điểm số @check
+    Đội đầu tiên lên mười? @over
+      [Đúng] Họ thắng @they-win --> @stop
+      [KHÔNG] Đội kia lần lượt đi @the-other-team-takes-a-turn --> @clue
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @clue

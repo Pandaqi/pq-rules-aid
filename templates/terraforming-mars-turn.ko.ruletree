@@ -1,0 +1,37 @@
+---
+title: Terraforming Mars
+start: actions
+theme: pandaqi
+direction: down
+slug: terraforming-mars-turn
+players: 1-5
+time: 120
+complexity: heavy
+tags: 보드, 엔진, 전략
+source: "https://fryxgames.se/product/terraforming-mars/"
+cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5xzO_pYlyq6hadbgf16utc28=/fit-in/492x600/filters:strip_icc()/pic3536616.jpg"
+---
+
+한두 가지 조치를 취하세요. @actions
+  [카드 놀이] 프로젝트 지불 및 해결 @pay-and-resolve-a-project --> @card
+  [블루카드를 사용하세요] 작업 실행 @run-its-action --> @effect
+  [마일스톤이나 보상을 청구하세요] 자원 소비 @spend-resources --> @end
+  [통과하다] 당신은 이 세대에서 끝났습니다 @you-are-done-for-this-generation --> @end
+  프로젝트 해결 @card
+    전역 매개변수를 높이거나 화성에 구축하세요. @raise
+      온도, 산소 또는 바다가 발전합니다. @temperature-oxygen-or-oceans-adv --> @end
+  블루카드를 사용하세요 @effect
+    작업을 해결한 후 다시 작업하거나 통과하세요. @resolve-its-action-then-act-agai --> @end
+  작업을 종료하세요 @end
+    모든 플레이어가 통과했나요? @allpassed
+      [예] --> @production
+      [아니요] 다음 플레이어가 행동합니다. @the-next-player-acts --> @actions
+  생산 단계 @production
+    에너지, 식물, 강철, 티타늄 및 열 수집 @produce
+      가능하다면 열과 식물을 전환하세요 @convert-heat-and-plants-if-you-c --> @over
+  행성을 확인해보세요 @over
+    세 가지 매개변수가 모두 최대인가요? @win
+      [예] Terraform 평가 및 점수를 추가하세요. @add-your-terraform-rating-and-sc --> @score
+      [아니요] 다음세대가 시작된다 @the-next-generation-starts --> @actions
+  최고 점수 승리 @score
+    [새로운 게임] --> @actions

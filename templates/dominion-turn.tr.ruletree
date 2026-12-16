@@ -1,0 +1,29 @@
+---
+title: Dominion
+start: turn
+theme: pandaqi
+direction: right
+slug: dominion-turn
+players: 2-4
+time: 30
+complexity: medium
+tags: deste inşası, kartlar, motor
+source: "https://www.riograndegames.com/games/dominion/"
+cover: "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__itemrep@2x/img/6pTUe8e0xuNPTFgNMYabr7zg4ks=/fit-in/492x600/filters:strip_icc()/pic394356.jpg"
+---
+
+Bu dönüşte ne yapmak istiyorsunuz? @turn
+  Eylem aşaması @actions {note: Tek bir eylemle başlarsınız. Kartlar size daha fazlasını verebilir.}
+    Bir eylem kartı oynayın @action
+      [Daha] Başka bir eylemi oynat @play-another-action --> @action
+      [Tamamlandı] Satın alma aşamasına geçin @go-to-the-buy-phase --> @buy
+Satın alma aşaması @buy
+  Hazine kartlarınızı oynayın @coins
+    Paralarınızı sayın @money
+      Bir kart satın al @pick
+        [satın almak] Bedelini öde ve at @pay-its-cost-and-discard-it --> @cleanup
+        [atlamak] Paralarınızı saklayın @keep-your-coins --> @cleanup
+Temizlemek @cleanup
+  Elinizi atın ve beş çizin @discard-your-hand-and-draw-five --> @end
+Sıranı sonlandır @end
+  [Sonraki oyuncu] --> @turn

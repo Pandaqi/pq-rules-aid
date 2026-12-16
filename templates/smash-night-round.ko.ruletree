@@ -1,0 +1,28 @@
+---
+title: Smash Night
+start: setup
+theme: pandaqi
+direction: down
+slug: smash-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: 파티, 비디오 게임
+source: "https://buddy.pandaqi.com/template/smash-night/"
+---
+
+규칙과 단계를 정하라 @setup
+  [재고] 모두가 합의된 삶을 얻습니다. @everyone-gets-the-agreed-lives --> @match
+  [시간] 합의된 시간을 플레이하세요 @play-the-agreed-minutes --> @match
+  [까치발] 첫 번째 쌍 설정 @set-the-first-pair --> @match
+  경기를 플레이하세요 @match
+    재고가 소진되거나 시간이 소진될 때까지 싸워보세요. @fight
+      상대를 KO시키고 자신의 주식을 지키세요 @ko-your-opponents-keep-your-own --> @result
+  결과를 기록하세요 @result
+    승자는 승점을 얻거나 점수를 얻습니다. @points
+      다음 경기는? @next
+        [예] --> @setup
+        [아니요] --> @final
+  결정적인 @final
+    [새로운 밤] --> @setup
+    가장 많은 점수 또는 대진표 승자가 밤을 차지합니다. @stop

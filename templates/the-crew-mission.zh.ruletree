@@ -1,0 +1,33 @@
+---
+title: The Crew
+start: lead
+theme: pandaqi
+direction: down
+slug: the-crew-mission
+players: 3-5
+time: 20
+complexity: medium
+tags: 卡牌, 合作, 吃墩
+source: "https://www.kosmos.de/"
+cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS88m5qgAXS-EN3F_4e07zwEc=/fit-in/492x600/filters:strip_icc()/pic5687013.jpg"
+---
+
+指挥官领衔第一招 @lead
+  如果可以的话请效仿 @follow
+    [是的] 打出一张主导花色的牌 @play-a-card-of-the-led-suit --> @trick
+    [不] 玩任意牌 @play-any-card --> @trick
+  每个玩家一次通讯 @talk
+    将一张卡片和一个令牌放在桌子上 @signal
+      卡片上写着这是您的哪一张 @the-card-says-which-one-of-yours --> @trick
+  诡计结束 @trick
+    最高王牌或最高领花色获胜 @winner
+      还剩卡吗？ @cards {kind: decision}
+        [不] --> @task
+        [是的] 胜者领先下一招 @the-winner-leads-the-next-trick --> @lead
+  检查任务 @task
+    每项任务都由正确的玩家赢得吗？ @complete {kind: decision}
+      [是的] 任务已完成 @the-mission-is-complete --> @stop
+      [不] 任务失败并重试 @the-mission-fails-and-is-retried --> @start
+  重试或更改任务 @start
+    [新使命] --> @lead
+  赢得使命 @stop

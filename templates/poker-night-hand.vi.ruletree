@@ -1,0 +1,32 @@
+---
+title: Poker
+start: deal
+theme: pandaqi
+direction: down
+slug: poker-night-hand
+players: 2-9
+time: 180
+complexity: medium
+tags: cược, thẻ bài
+source: "https://buddy.pandaqi.com/template/poker-night/"
+cover: "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__itemrep/img/IIsS7i2vl6oxHijl8GrGzIc7SHM=/fit-in/246x300/filters:strip_icc()/pic186610.jpg"
+---
+
+Chia hai quân bài tẩy @deal
+  Đăng rèm @blinds
+    Việc cá cược bắt đầu bên trái big blind @bet
+      [Nếp gấp] Bạn buông tay @you-leave-the-hand --> @end
+      [Gọi] Phù hợp với mức cược hiện tại @match-the-current-bet --> @flop
+      [Nâng lên] Thêm nhiều chip hơn @add-more-chips --> @flop
+  Flop: ba lá bài chung @flop
+    Cược lại rồi đến lượt @turn
+      Thêm một lá bài nữa, đặt cược lại @one-more-card-bet-again --> @river
+  Con sông: lá bài cuối cùng @river
+    Vòng cược cuối cùng @final-betting-round --> @showdown
+  Trận đấu @showdown
+    Thắng bài năm lá bài tốt nhất @best
+      Tách nồi nếu buộc @split-the-pot-if-tied --> @win
+  Nồi được thưởng @win
+    [Bàn tay tiếp theo] --> @deal
+  Bàn giao @end
+    [Bàn tay tiếp theo] --> @deal

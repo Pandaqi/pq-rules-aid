@@ -1,0 +1,34 @@
+---
+title: Darts
+start: throw
+theme: pandaqi
+direction: down
+slug: darts-turn
+players: 2-8
+time: 30
+complexity: light
+tags: bahis, parti
+source: "https://buddy.pandaqi.com/template/darts/"
+---
+
+Üç dart at @throw
+  Her dartı puanlayın @score
+    Nereye indi? @land
+      [Üçlü] Segmentin üç katı @three-times-the-segment --> @total
+      [Çift] Segmentin iki katı @twice-the-segment --> @total
+      [Bekar] Nominal değer @face-value --> @total
+      [Boğa] İç boğa için 25 veya 50 @n-25-or-50-for-the-inner-bull --> @total
+  Ziyaret toplamını ekleyin @total
+    501 mi oynuyorsun? @count
+      [Evet] Puanınızdan çıkarın @subtract-from-your-score --> @bust
+      [HAYIR] Puanınıza ekleyin @add-to-your-score --> @end
+  Skoru kontrol edin @bust
+    Sıfırın altına mı gittiniz yoksa 1'den mi ayrıldınız? @reset
+      [Evet] Ziyaretten hiçbir sonuç çıkmadı @the-visit-scores-nothing --> @end
+      [HAYIR] Çiftli sıfır mı? @win
+        [Evet] Bacağını kazandın @you-win-the-leg --> @stop
+        [HAYIR] Bir sonraki oyuncu atar @the-next-player-throws --> @throw
+  Ziyareti sonlandır @end
+    [Sonraki oyuncu] --> @throw
+  Oyun bitti @stop
+    [Yeni bacak] --> @throw

@@ -1,0 +1,33 @@
+---
+title: The Crew
+start: lead
+theme: pandaqi
+direction: down
+slug: the-crew-mission
+players: 3-5
+time: 20
+complexity: medium
+tags: kartu, kooperatif, trik kartu
+source: "https://www.kosmos.de/"
+cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS88m5qgAXS-EN3F_4e07zwEc=/fit-in/492x600/filters:strip_icc()/pic5687013.jpg"
+---
+
+Komandan memimpin trik pertama @lead
+  Ikutilah jika Anda bisa @follow
+    [Ya] Mainkan kartu dengan jenis yang dipimpin @play-a-card-of-the-led-suit --> @trick
+    [TIDAK] Mainkan kartu apa pun @play-any-card --> @trick
+  Satu komunikasi per pemain @talk
+    Letakkan satu kartu dan satu token di atas meja @signal
+      Kartu itu mengatakan milikmu yang mana @the-card-says-which-one-of-yours --> @trick
+  Triknya berakhir @trick
+    Trump tertinggi, atau setelan tertinggi, menang @winner
+      Kartu tersisa? @cards
+        [TIDAK] --> @task
+        [Ya] Pemenang memimpin trik berikutnya @the-winner-leads-the-next-trick --> @lead
+  Periksa tugasnya @task
+    Setiap tugas dimenangkan oleh pemain yang tepat? @complete
+      [Ya] Misi selesai @the-mission-is-complete --> @stop
+      [TIDAK] Misi gagal dan dicoba lagi @the-mission-fails-and-is-retried --> @start
+  Coba lagi atau ubah misi @start
+    [Misi baru] --> @lead
+  Misi menang @stop

@@ -1,0 +1,32 @@
+---
+title: Perudo
+start: bid
+theme: pandaqi
+direction: down
+slug: perudo-round
+players: 2-6
+time: 30
+complexity: light
+tags: ダイス, ブラフ
+source: "https://boardgamegeek.com/boardgame/45/perudo"
+cover: "https://cf.geekdo-images.com/wX4cTWNjTG7XiGHGgSpiiw__itemrep@2x/img/jqv6Ta_SNfKqP7v_ZBym4gROf7o=/fit-in/492x600/filters:strip_icc()/pic8630033.png"
+---
+
+入札するか電話する @bid
+  [入札] 数量と額面に名前を付けます @name-a-quantity-and-a-face-value --> @raise
+  [疑い] 最後の入札に挑戦する @challenge-the-last-bid --> @reveal
+  入札額を上げる @raise
+    より多くの量、または同じ量でより高い面 @rule
+      エースは誰かが入札するまでワイルドです @aces
+        次のプレイヤーが入札または疑念を抱く @the-next-player-bids-or-doubts --> @bid
+  すべてのサイコロを明らかにする @reveal
+    額面に加えてワイルドの場合はエースを数えます @count
+      入札は本当ですか？ @true {kind: decision}
+        [はい] 疑う者はダイスを失う @the-doubter-loses-a-die --> @end
+        [いいえ] 入札者はダイスを失います @the-bidder-loses-a-die --> @end
+  ラウンドを終了する @end
+    サイコロを持っているプレイヤーは 1 人だけですか? @over
+      [はい] そのプレイヤーが勝ちます @that-player-wins --> @stop
+      [いいえ] 新しいラウンドが始まります @a-new-round-starts --> @bid
+  ゲームオーバー @stop
+    [新しいゲーム] --> @bid

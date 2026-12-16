@@ -1,0 +1,34 @@
+---
+title: Scrabble
+start: play
+theme: pandaqi
+direction: down
+slug: scrabble-turn
+players: 2-4
+time: 60
+complexity: medium
+tags: 文字, 家庭
+source: "https://en.wikipedia.org/wiki/Scrabble"
+cover: "https://cf.geekdo-images.com/mVmmntn2oQd0PfFrWBvwIQ__itemrep@2x/img/vcGsi6l6XMyjIGctlmK9TVd6pQQ=/fit-in/492x600/filters:strip_icc()/pic404651.jpg"
+---
+
+从机架上播放一个单词 @play
+  它必须连接到黑板上的一个单词 @connect
+    有其他玩家挑战吗？ @challenge {kind: decision}
+      [是的] 查字典 @check-the-dictionary --> @check
+      [不] 对单词进行评分 @score-the-word --> @score
+  查字典 @check
+    有效吗？ @valid {kind: decision}
+      [是的] 挑战者失去回合 @the-challenger-loses-a-turn --> @score
+      [不] 你失去了一个回合并收回了瓷砖 @you-lose-a-turn-and-take-back-th --> @end
+  对单词进行评分 @score
+    添加字母值和高级方块 @points
+      使用所有七块瓷砖？添加 50 @use-all-seven-tiles-add-50 --> @end
+  结束你的回合 @end
+    退到七块牌 @draw
+      袋子空了，一个玩家用完了所有的牌？ @bag {kind: decision}
+        [是的] 比赛结束 @the-game-ends --> @final
+        [不] 下一位玩家上场 @the-next-player-plays --> @play
+  最终成绩 @final
+    减去手中剩余的牌 @win
+      最高分获胜 @highest-score-wins --> @win

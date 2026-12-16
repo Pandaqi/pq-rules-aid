@@ -1,0 +1,31 @@
+---
+title: Waterfall
+start: play
+theme: pandaqi
+direction: down
+slug: waterfall-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, thử vận may, ô
+source: "https://pandaqi.com/waterfall/"
+cover: "https://pandaqi.com/waterfall/assets/waterfall-header.webp"
+---
+
+Chơi bất kỳ số lượng bài tay nào @play
+  Tổng số của chúng bằng khoảng cách rơi của bạn @sum
+    Đối với mỗi không gian, chọn phía dưới bên trái hoặc phía dưới bên phải @fall
+      Thực hiện ô bạn hạ cánh @execute-the-tile-you-land-on --> @tile
+  Thực hiện ô xếp @tile
+    [Trống] Thoát khỏi thác nước và đặt lại lên trên cùng @exit-the-waterfall-and-reset-to --> @end
+    [Đá quý] Bạn có thể gửi nó vào ngân hàng sau @you-may-bank-it-later --> @score
+    [Chiếm lĩnh] Bạn không thể tham gia trừ khi cả hai lựa chọn đều bị chặn @you-may-not-enter-unless-both-ch --> @fall
+  Ghi điểm từ tay bạn @score
+    Tích trữ tối đa 2 ô tay phù hợp với viên đá quý bạn đã ghé thăm @bank
+      Điểm giá trị của họ ở cuối @their-values-score-at-the-end --> @end
+  Kết thúc lượt của bạn @end
+    Bộ bài trống hay đặt 20 ô? @over
+      [Đúng] Thêm giá trị ô ghi điểm của bạn @add-your-scored-tile-values --> @final
+      [KHÔNG] Người chơi tiếp theo chơi bài @the-next-player-plays-cards --> @play
+  Điểm cao nhất sẽ thắng @final
+    [Trò chơi mới] --> @play

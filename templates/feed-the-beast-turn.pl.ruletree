@@ -1,0 +1,27 @@
+---
+title: Feed the Beast
+start: place
+theme: pandaqi
+direction: down
+slug: feed-the-beast-turn
+players: 2-6
+time: 30
+complexity: light
+tags: plansza, rodzinna, pandaqi
+source: "https://pandaqi.com/feed-the-beast/"
+cover: "https://pandaqi.com/feed-the-beast/assets/feed-the-beast-header.webp"
+---
+
+Umieść jeden żeton jedzenia na bestii @place {note: Wyższy poziom może zastąpić niższy. Sprawdź menu przed złożeniem zamówienia.}
+  Czy jest w menu? @menu
+    [Tak] Odbierz nagrodę lub ulepsz żeton jedzenia @take-the-reward-or-upgrade-a-foo --> @reset
+    [NIE] Obniż poziom jednego pożywienia i dobierz żywność poziomu 1 @downgrade-one-food-and-draw-a-ti --> @reset
+  Bestia osiąga 10 jedzenia? @reset
+    [NIE] --> @end
+    [Tak] Zamień nowe menu, usuń jedzenie i uzupełnij rynek @swap-in-a-new-menu-clear-the-foo --> @end
+  Zakończ swoją turę @end
+    Twój magazyn żywności jest pusty? @win
+      [Tak] Od razu wygrywasz @you-win-at-once --> @stop
+      [NIE] Następny gracz umieszcza @the-next-player-places --> @place
+  Koniec gry @stop
+    [Nowa gra] --> @place

@@ -1,0 +1,32 @@
+---
+title: Poker
+start: deal
+theme: pandaqi
+direction: down
+slug: poker-night-hand
+players: 2-9
+time: 180
+complexity: medium
+tags: bahis, kart
+source: "https://buddy.pandaqi.com/template/poker-night/"
+cover: "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__itemrep/img/IIsS7i2vl6oxHijl8GrGzIc7SHM=/fit-in/246x300/filters:strip_icc()/pic186610.jpg"
+---
+
+İki kapalı kart dağıtın @deal
+  Panjurları yayınla @blinds
+    Bahisler büyük kör bahisin solundan başlar @bet
+      [Katlamak] Sen elini bırak @you-leave-the-hand --> @end
+      [Arama] Mevcut bahisle eşleş @match-the-current-bet --> @flop
+      [Artırmak] Daha fazla çip ekle @add-more-chips --> @flop
+  Flop: üç ortak kart @flop
+    Tekrar bahis yapın, sonra sıra @turn
+      Bir kart daha, tekrar bahis @one-more-card-bet-again --> @river
+  Nehir: son kart @river
+    Son bahis turu @final-betting-round --> @showdown
+  Hesaplaşma @showdown
+    En iyi beş kartlı el kazanır @best
+      Bağlıysa potu bölüş @split-the-pot-if-tied --> @win
+  Pot ödüllendirildi @win
+    [Sonraki el] --> @deal
+  Devretmek @end
+    [Sonraki el] --> @deal

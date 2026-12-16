@@ -1,0 +1,25 @@
+---
+title: Wingspan
+start: turn
+theme: pandaqi
+direction: right
+slug: wingspan-turn
+players: 1-5
+time: 40-70
+complexity: medium
+tags: chim, động cơ, xúc xắc
+source: "https://stonemaiergames.com/games/wingspan/"
+cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veohwKEtFpERbDq7xGMggHqLKX8=/fit-in/492x600/filters:strip_icc()/pic4458123.jpg"
+---
+
+Lần này bạn muốn làm gì? @turn
+  Chơi một con chim @played {note: Trả giá và đặt nó vào một môi trường sống.}
+    Giải quyết sức mạnh màu nâu của nó @resolve-its-brown-power --> @end
+  Đạt được thức ăn @food {note: Hãy chết từ người cho chim ăn.}
+    Giải quyết sức mạnh màu nâu trong hàng môi trường sống đó @resolve-the-brown-powers-in-that --> @end
+  Đẻ trứng @eggs {note: Lấy trứng từ một hàng môi trường sống.}
+    Giải quyết các quyền hạn màu nâu trong hàng đó @resolve-the-brown-powers-in-th-2 --> @end
+  Rút bài @draw {note: Lấy một trong ba lá bài ngửa hoặc hai lá bài từ bộ bài.}
+    Giải quyết các quyền hạn màu nâu trong hàng đó @resolve-the-brown-powers-in-th-3 --> @end
+Kết thúc lượt của bạn @end
+  [Người chơi tiếp theo] --> @turn

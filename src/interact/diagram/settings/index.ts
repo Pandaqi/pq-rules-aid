@@ -38,6 +38,7 @@ export function sanitize(core: DiagramCore, settings: ViewSettings): ViewSetting
     locale: localeFor(core, settings.locale || core.messages.locale),
     detail: settings.detail === "brief" ? "brief" : "full",
     loopbacks: settings.loopbacks === "full" ? "full" : "auto",
+    voice: settings.voice === true,
   };
 }
 
@@ -61,6 +62,10 @@ export function applySettingsAttributes(core: DiagramCore): void {
   core.state.locale = core.settings.locale;
   core.state.motion = resolveMotion(core, core.settings.motion);
   core.toolbar?.setSettingsVisible(core.settingsVisible);
+  core.toolbar?.setVoice(core.settings.voice);
+  core.voice?.setLocale(core.settings.locale);
+  core.voice?.setEnabled(core.settings.voice);
+  core.element.setAttribute("data-voice", String(core.settings.voice));
   applyHostLanguage(core);
 }
 

@@ -1,0 +1,30 @@
+---
+title: Mammoth Messages
+start: draw
+theme: pandaqi
+direction: down
+slug: mammoth-messages-turn
+players: 2-8
+time: 30
+complexity: light
+tags: hợp tác, vẽ, pandaqi, tiệc
+source: "https://pandaqi.com/mammoth-messages/"
+cover: "https://pandaqi.com/mammoth-messages/assets/mammoth-messages-header.webp"
+---
+
+Vẽ ô lựa chọn @draw
+  Lưu ý số lượng và màu sắc @choice
+    Đó là hai từ bí mật của bạn @words
+      Tiết lộ tới năm bản vẽ hang động @reveal
+        Bắt đầu hẹn giờ 60 giây @timer
+          Bảng đoán @guess
+            Nói và nhấn vào cả hai từ @answer
+              Cả hai đều đúng? @correct
+                [Đúng] Điểm 10 trừ những bức vẽ bạn tiết lộ @score-10-minus-the-drawings-you --> @end
+                [KHÔNG] Điểm 0 cho lượt này @score-0-for-this-turn --> @end
+  Kết thúc lượt @end
+    Mười vòng chơi? @over
+      [Đúng] Thêm điểm của bảng @add-the-table-s-points --> @score
+      [KHÔNG] Người chơi tiếp theo rút một ô @the-next-player-draws-a-tile --> @draw
+  Điểm bảng @score
+    [Trò chơi mới] --> @draw

@@ -1,0 +1,37 @@
+---
+title: Terraforming Mars
+start: actions
+theme: pandaqi
+direction: down
+slug: terraforming-mars-turn
+players: 1-5
+time: 120
+complexity: heavy
+tags: bàn cờ, động cơ, chiến thuật
+source: "https://fryxgames.se/product/terraforming-mars/"
+cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5xzO_pYlyq6hadbgf16utc28=/fit-in/492x600/filters:strip_icc()/pic3536616.jpg"
+---
+
+Thực hiện một hoặc hai hành động @actions
+  [Chơi bài] Thanh toán và giải quyết một dự án @pay-and-resolve-a-project --> @card
+  [Sử dụng thẻ xanh] Chạy hành động của nó @run-its-action --> @effect
+  [Yêu cầu một cột mốc quan trọng hoặc giải thưởng] Chi tiêu tài nguyên @spend-resources --> @end
+  [Vượt qua] Bạn đã xong việc cho thế hệ này @you-are-done-for-this-generation --> @end
+  Giải quyết dự án @card
+    Tăng thông số toàn cầu hoặc xây dựng trên sao Hỏa @raise
+      Nhiệt độ, oxy hoặc đại dương tiến lên @temperature-oxygen-or-oceans-adv --> @end
+  Sử dụng thẻ xanh @effect
+    Giải quyết hành động của nó, sau đó hành động lại hoặc bỏ qua @resolve-its-action-then-act-agai --> @end
+  Kết thúc hành động của bạn @end
+    Mọi người chơi đều vượt qua? @allpassed
+      [Đúng] --> @production
+      [KHÔNG] Người chơi tiếp theo hành động @the-next-player-acts --> @actions
+  Giai đoạn sản xuất @production
+    Thu thập năng lượng, nhà máy, thép, titan và nhiệt @produce
+      Chuyển đổi nhiệt và thực vật nếu bạn có thể @convert-heat-and-plants-if-you-c --> @over
+  Kiểm tra hành tinh @over
+    Tối đa cả ba tham số? @win
+      [Đúng] Thêm xếp hạng và điểm số địa hình của bạn @add-your-terraform-rating-and-sc --> @score
+      [KHÔNG] Thế hệ tiếp theo bắt đầu @the-next-generation-starts --> @actions
+  Điểm cao nhất sẽ thắng @score
+    [Trò chơi mới] --> @actions

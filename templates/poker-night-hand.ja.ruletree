@@ -1,0 +1,32 @@
+---
+title: Poker
+start: deal
+theme: pandaqi
+direction: down
+slug: poker-night-hand
+players: 2-9
+time: 180
+complexity: medium
+tags: ベット, カード
+source: "https://buddy.pandaqi.com/template/poker-night/"
+cover: "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__itemrep/img/IIsS7i2vl6oxHijl8GrGzIc7SHM=/fit-in/246x300/filters:strip_icc()/pic186610.jpg"
+---
+
+ホールカードを 2 枚配る @deal
+  ブラインドを設置してください @blinds
+    ビッグ ブラインドの左側からベッティングを開始します @bet
+      [折り畳み] あなたは手を離します @you-leave-the-hand --> @end
+      [電話] 現在の賭け金と一致する @match-the-current-bet --> @flop
+      [上げる] さらにチップを追加する @add-more-chips --> @flop
+  フロップ: 3 枚のコミュニティ カード @flop
+    もう一度賭けてからターン @turn
+      もう一枚、もう一度賭けてください @one-more-card-bet-again --> @river
+  リバー: 最後のカード @river
+    最終ベッティングラウンド @final-betting-round --> @showdown
+  対決 @showdown
+    ベスト 5 カード ハンドの勝ち @best
+      ポットが結ばれている場合は分割します @split-the-pot-if-tied --> @win
+  ポットが授与されました @win
+    [次の手] --> @deal
+  引き渡す @end
+    [次の手] --> @deal

@@ -1,0 +1,34 @@
+---
+title: Darts
+start: throw
+theme: pandaqi
+direction: down
+slug: darts-turn
+players: 2-8
+time: 30
+complexity: light
+tags: ベット, パーティー
+source: "https://buddy.pandaqi.com/template/darts/"
+---
+
+ダーツを3本投げる @throw
+  各ダーツのスコアを獲得する @score
+    どこに着陸したのですか？ @land {kind: decision}
+      [トリプル] セグメントの 3 倍 @three-times-the-segment --> @total
+      [ダブル] セグメントの 2 倍 @twice-the-segment --> @total
+      [シングル] 額面 @face-value --> @total
+      [ブル] 25、またはインナーブルの場合は 50 @n-25-or-50-for-the-inner-bull --> @total
+  訪問合計を追加します @total
+    501 をプレイしますか? @count
+      [はい] スコアから減算する @subtract-from-your-score --> @bust
+      [いいえ] スコアに追加 @add-to-your-score --> @end
+  スコアを確認する @bust
+    ゼロ以下になったのか、それとも 1 のままになったのか? @reset
+      [はい] 訪問しても何も得られない @the-visit-scores-nothing --> @end
+      [いいえ] ダブルでゼロ？ @win {kind: decision}
+        [はい] あなたは脚に勝ちます @you-win-the-leg --> @stop
+        [いいえ] 次のプレイヤーが投げる @the-next-player-throws --> @throw
+  訪問を終了する @end
+    [次のプレイヤー] --> @throw
+  ゲームオーバー @stop
+    [新しい脚] --> @throw

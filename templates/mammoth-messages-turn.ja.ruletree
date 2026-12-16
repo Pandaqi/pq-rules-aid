@@ -1,0 +1,30 @@
+---
+title: Mammoth Messages
+start: draw
+theme: pandaqi
+direction: down
+slug: mammoth-messages-turn
+players: 2-8
+time: 30
+complexity: light
+tags: 協力, お絵かき, pandaqi, パーティー
+source: "https://pandaqi.com/mammoth-messages/"
+cover: "https://pandaqi.com/mammoth-messages/assets/mammoth-messages-header.webp"
+---
+
+選択タイルを描画します @draw
+  番号と色に注意してください @choice
+    それはあなたの2つの秘密の言葉です @words
+      最大 5 つの洞窟の絵を公開する @reveal
+        60秒タイマーを開始します @timer
+          テーブルは推測します @guess
+            両方の単語を言ってタップします @answer
+              どちらも正しいですか？ @correct {kind: decision}
+                [はい] 公開した絵を差し引いた 10 点を獲得します @score-10-minus-the-drawings-you --> @end
+                [いいえ] このターンのスコアは 0 @score-0-for-this-turn --> @end
+  ターンを終了する @end
+    10ラウンドプレイしましたか？ @over {kind: decision}
+      [はい] テーブルのポイントを追加します @add-the-table-s-points --> @score
+      [いいえ] 次のプレイヤーがタイルを引きます @the-next-player-draws-a-tile --> @draw
+  テーブルスコア @score
+    [新しいゲーム] --> @draw

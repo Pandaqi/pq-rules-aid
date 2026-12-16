@@ -1,0 +1,32 @@
+---
+title: Keebble
+start: word
+theme: pandaqi
+direction: down
+slug: keebble-turn
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, 종이, 단어
+source: "https://pandaqi.com/keebble-games/"
+cover: "https://pandaqi.com/keebble-games/assets/keebble-games-header.webp"
+---
+
+손에서 한 단어를 연주하세요 @word
+  그리드의 스크래블 배치를 따르세요. @place
+    모음 점수 1, 자음 3 @score
+      다른 누구도 5점을 가질 수 없는 편지 @a-letter-nobody-else-holds-score --> @call
+  두 글자 불러 @call
+    둘 다 당신의 손에 추가 @hand
+      다른 모든 플레이어는 하나를 가져오거나 벽을 그립니다. @every-other-player-takes-one-or --> @others
+  다른 사람들은 반응한다 @others
+    빈 가장자리에 벽 그리기 @wall
+      10개의 가장자리 셀에 글자가 들어 있다고요? @late
+        [아니요] --> @end
+        [예] 이제부터 단어만 연주해 보세요 @only-play-words-from-now-on --> @end
+  차례를 종료하세요 @end
+    손이 비어 있나요? @empty
+      [예] 게임이 종료됩니다 @the-game-ends --> @winner
+      [아니요] 다음 플레이어가 단어를 재생합니다 @the-next-player-plays-a-word --> @word
+  최고 점수 승리 @winner
+    [새로운 게임] --> @word

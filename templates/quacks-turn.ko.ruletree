@@ -1,0 +1,35 @@
+---
+title: Quacks of Quedlinburg
+start: draw
+theme: pandaqi
+direction: down
+slug: quacks-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: 주머니 구성, 한 방 노리기
+source: "https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg"
+cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pCgJKI_O0UOz1_lM49Z7N_rxw=/fit-in/492x600/filters:strip_icc()/pic8780293.png"
+---
+
+가방에서 재료 1개 뽑기 @draw
+  당신의 가마솥에 그 가치를 더해보세요 @cauldron
+    총 가치가 7을 넘나요? @boom
+      [예] 당신의 냄비가 폭발합니다. 그리기 그만해 @your-pot-explodes-stop-drawing --> @buy
+      [아니요] 재료는 그대로 두고 다시 선택하세요 @keep-the-ingredient-and-choose-a --> @choice
+  다시 그리시겠어요? @choice
+    [예] --> @draw
+    [아니요] 멈춰서 점수를 매기세요 @stop-and-score --> @buy
+  재료 구매 @buy
+    새 타일에 코인을 사용하세요 @shop
+      다음 라운드를 위해 가방에 넣어두세요 @place-them-in-your-bag-for-the-n --> @end
+  차례를 종료하세요 @end
+    모든 플레이어가 양조를 했습니까? @round
+      [예] 라운드에 점수를 매기고 점쟁이 카드를 공개하세요 @score-the-round-and-reveal-the-f --> @next
+      [아니요] 다음 플레이어가 추첨합니다. @the-next-player-draws --> @draw
+  반올림 @next
+    9라운드 끝났나요? @over
+      [아니요] --> @draw
+      [예] 최고 점수 승리 @highest-score-wins --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @draw

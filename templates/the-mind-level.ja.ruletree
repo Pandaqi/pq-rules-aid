@@ -1,0 +1,34 @@
+---
+title: The Mind
+start: play
+theme: pandaqi
+direction: down
+slug: the-mind-level
+players: 2-4
+time: 20
+complexity: light
+tags: カード, 協力
+source: "https://www.pandasaurusgames.com/"
+cover: "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__itemrep@2x/img/MDdwMpfjxTZ8qKniSeChQRtQLEA=/fit-in/492x600/filters:strip_icc()/pic3979766.png"
+---
+
+カードをプレイするか待つか @play
+  自分のカードについて話してはいけない @rule
+    最も低いカードを最初にプレイする必要があります @order
+      プレイされたカードはすべてのハンドで最も低いですか? @lowest
+        [はい] それはテーブルの上に残ります @it-stays-on-the-table --> @next
+        [いいえ] 命が失われる @a-life-is-lost --> @life
+  次のカード @next
+    レベルオーバー？ @level {kind: decision}
+      [はい] 次のレベルに進む @advance-to-the-next-level --> @advance
+      [いいえ] 次のプレイヤーがカードをプレイします @the-next-player-plays-a-card --> @play
+  命を落とす @life
+    命は残っていない？ @lost {kind: decision}
+      [はい] チームは負けます @the-team-loses --> @stop
+      [いいえ] 回復してプレイを続ける @recover-and-keep-playing --> @next
+  次のレベル @advance
+    すべてのレベルが完了しましたか? @win
+      [はい] チームが勝ちます @the-team-wins --> @stop
+      [いいえ] 新しいレベルに挑戦してプレイする @deal-the-new-level-and-play --> @play
+  ゲームオーバー @stop
+    [新しいゲーム] --> @play

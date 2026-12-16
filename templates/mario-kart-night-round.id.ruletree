@@ -1,0 +1,30 @@
+---
+title: Mario Kart Night
+start: pick
+theme: pandaqi
+direction: down
+slug: mario-kart-night-round
+players: 2-8
+time: 60
+complexity: light
+tags: pesta, video game
+source: "https://buddy.pandaqi.com/template/mario-kart-night/"
+---
+
+Pilih mesin dan lacak @pick
+  Atur kelas dan item CC @setup
+    Semua orang memilih karakter dan kart @choose
+      Mulai balapan @start-the-race --> @race
+  Balapan @race
+    Selesaikan setiap putaran @lap
+      Gunakan item dan ambil jalan pintas @item
+        Melewati garis finis @cross-the-finish-line --> @tally
+  Hitunglah hasilnya @tally
+    Poin diberikan kepada yang finis teratas @points
+      Tuliskan poin-poinnya pada papan skor @write-the-points-on-the-scorepad --> @next
+  Balapan selanjutnya @next
+    Empat balapan selesai? @cup
+      [Ya] Tambahkan semua poin balapan @add-all-race-points --> @winner
+      [TIDAK] Pilih trek berikutnya @pick-the-next-track --> @pick
+  Pemenang piala @winner
+    [Cangkir baru] --> @pick

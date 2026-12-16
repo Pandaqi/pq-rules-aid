@@ -1,0 +1,33 @@
+---
+title: Phase 10
+start: draw
+theme: pandaqi
+direction: down
+slug: phase-10-turn
+players: 2-6
+time: 45
+complexity: light
+tags: thẻ bài, gia đình
+source: "https://www.mattelgames.com/"
+cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_qDwQgLXar5I9zP4SF-K_XPgM=/fit-in/492x600/filters:strip_icc()/pic7621070.png"
+---
+
+Rút một thẻ @draw
+  [Bộ bài] Lấy lá bài trên cùng của bộ bài @take-the-top-card-of-the-deck --> @phase
+  [Loại bỏ] Lấy lá bài trên cùng của đống bỏ đi @take-the-top-card-of-the-discard --> @phase
+  Bạn có thể hoàn thành giai đoạn của mình không? @phase
+    [Đúng] Đặt thẻ xuống @lay-the-cards-down --> @hit
+    [KHÔNG] Giữ thẻ trong tay @keep-the-cards-in-hand --> @hit
+  Nhấn hoặc bỏ qua @hit
+    [Đánh] Thêm thẻ vào giai đoạn đã đặt @add-a-card-to-a-laid-phase --> @discard
+    [Nhảy] Đừng đánh @do-not-hit --> @discard
+  Bỏ đi một thẻ @discard
+    Đã đi ra ở ngã rẽ này? @out
+      [Đúng] Điểm số thẻ còn lại trong tay khác @score-the-cards-left-in-other-ha --> @next
+      [KHÔNG] Người chơi tiếp theo rút bài @the-next-player-draws --> @draw
+  Vòng tiếp theo @next
+    Kết thúc giai đoạn 10? @win
+      [Đúng] Tổng điểm thấp nhất sẽ thắng @lowest-total-score-wins --> @stop
+      [KHÔNG] Tiến tới giai đoạn tiếp theo @advance-to-the-next-phase --> @draw
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @draw

@@ -1,0 +1,43 @@
+---
+title: Throneless Games
+start: game
+theme: pandaqi
+direction: down
+slug: throneless-games-round
+players: 4-10
+time: 20-30
+complexity: medium
+tags: kart, çıkarım, pandaqi, parti
+source: "https://pandaqi.com/throneless-games/"
+cover: "https://pandaqi.com/throneless-games/assets/throneless-games-header.webp"
+---
+
+Bir oyun seç @game
+  [Kral koltuğu] Komşunuza bir kart verin ve oy verin @give-a-card-to-your-neighbour-th --> @kingseat
+  [Küçük koltuk] Teller bir hayvanı çağırıyor @the-teller-calls-one-animal --> @smallseat
+  [Kraliçe koltuğu] Oylama sona erdiğinde Kraliçe koltuğunu koruyun @hold-the-queenseat-when-voting-e --> @queenseat
+  [Kaizer koltuk] En çok oyu alan Arayıcı kazanır @the-seeker-with-the-most-votes-w --> @kaizerseat
+  Kingseat: bir kart ver @kingseat {note: Kazanan Prens, eşleşen her Sadakat ile puan kazanır.}
+    Yön her turda değişir @give
+      Herkes gizlice oy veriyor @vote
+        En çok oyu alan Prens kazanır @the-prince-with-the-most-votes-w --> @actions
+  Kingseat: eylemler @actions
+    Kazanan kartlar Tell'e gidiyor @tell
+      Diğer oyuncular kendi hareketlerini kullanır veya koltukları ve el kartlarını değiştirirler @other-players-use-their-action-o --> @end
+  Küçük koltuk @smallseat
+    Teller kartsız başlıyor ve bir Hayvanı çağırıyor @call
+      Yalnızca Teller'ın elindeki gizli kartları sayın @count
+        En yaygın Hayvan galibiyetleri @common
+          Eğer adı Hayvan ise, Teller tek başına kazanır @alone
+  Kraliçe koltuğu @queenseat
+    Kimsenin oy veremeyeceği bir zamanda Kraliçe koltuğuna oturan kazanır @seatwin
+      Kazanmanın da doğru sadakate ihtiyacı var @the-win-needs-the-right-loyalty --> @end
+  Kaizer koltuk @kaizerseat
+    En çok oyu alan Arayıcı kazanır ve eşleşen Sadakatler de kazanır @seekerwin
+      Kazanmanın da doğru sadakate ihtiyacı var @the-win-needs-the-right-loyalt-2 --> @end
+  Yuvarla @end
+    Ellerin boş mu? @over
+      [Evet] Söz konusu oyunun kazanma koşulunu kontrol edin @check-the-win-condition-for-that --> @stop
+      [HAYIR] Bir sonraki oyuncu oy verir veya hareket eder @the-next-player-votes-or-acts --> @vote
+  Oyun bitti @stop
+    [Yeni oyun] --> @game

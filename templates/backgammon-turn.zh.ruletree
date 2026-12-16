@@ -1,0 +1,31 @@
+---
+title: Backgammon
+start: roll
+theme: pandaqi
+direction: down
+slug: backgammon-turn
+players: 2
+time: 30
+complexity: medium
+tags: 版图, 骰子, 对决
+source: "https://buddy.pandaqi.com/template/backgammon/"
+cover: "https://cf.geekdo-images.com/PournqDRZ4mb9yFpJvAc_Q__itemrep@2x/img/Z0pqM1UgkQkSRX-__da0UC3gr1c=/fit-in/492x600/filters:strip_icc()/pic9098768.jpg"
+---
+
+掷两个骰子 @roll
+  双打？ @doubles {kind: decision}
+    [是的] 每个骰子玩两次 @play-each-die-twice --> @move
+    [不] 每个骰子玩一次 @play-each-die-once --> @move
+  移动检查器 @move {note: 尽可能使用两个骰子。如果只有一个骰子有效，则玩较大的一个。}
+    [开点] 搬到那里 @move-there --> @again
+    [印迹] 打一下发到酒吧 @hit-it-and-send-it-to-the-bar --> @bar
+    [全部到家] 留下一张支票 @bear-a-checker-off --> @again
+    [被阻止] 玩另一个跳棋或过关 @play-another-checker-or-pass --> @again
+  命中检查器从酒吧重新进入 @bar
+    在任何其他移动之前重新输入 @enter
+      然后使用剩下的骰子 @then-use-the-rest-of-the-dice --> @again
+  更多动作？ @again {kind: decision}
+    [是的] 使用下一个骰子 @use-the-next-die --> @move
+    [不] 结束回合 @end-the-turn --> @end
+  结束回合 @end
+    [下一位玩家] --> @roll

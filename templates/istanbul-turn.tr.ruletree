@@ -1,0 +1,31 @@
+---
+title: Istanbul
+start: move
+theme: pandaqi
+direction: down
+slug: istanbul-turn
+players: 2-5
+time: 60
+complexity: medium
+tags: tahta, ticaret, işçi yerleştirme
+source: "https://boardgamegeek.com/boardgame/148949/istanbul"
+cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4DuykimLwk9ih0vhZchHmZRVw=/fit-in/492x600/filters:strip_icc()/pic1885326.jpg"
+---
+
+Satıcınızı bir veya iki taşı hareket ettirin @move
+  Üzerine geldiğiniz döşeme eylemini çözümleyin @action
+    [Pazar] Mal satın almak veya satmak @buy-or-sell-goods --> @goods
+    [Cami veya çeşme] Bonus kazanın @gain-a-bonus --> @bonus
+    [Postane veya Wainwright] Özel eylemi kullanın @use-the-special-action --> @bonus
+  Mal satın almak veya satmak @goods
+    Sepetinizi doldurun, bedelini ödeyin @trade
+      Piyasa fiyatının değiştiğini unutmayın @note-that-the-market-price-chang --> @end
+  Özel eylemi kullanın @bonus
+    Paralarını, kartlarını veya hareketini al @effect
+      Sıranı sonlandır @end-your-turn --> @end
+  Sıranı sonlandır @end
+    Beş yakut mu? @rubies
+      [Evet] Sen kazandın @you-win --> @stop
+      [HAYIR] Bir sonraki tüccar hamlesi @the-next-merchant-moves --> @move
+  Oyun bitti @stop
+    [Yeni oyun] --> @move

@@ -1,0 +1,31 @@
+---
+title: Waterfall
+start: play
+theme: pandaqi
+direction: down
+slug: waterfall-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, 한 방 노리기, 타일
+source: "https://pandaqi.com/waterfall/"
+cover: "https://pandaqi.com/waterfall/assets/waterfall-header.webp"
+---
+
+원하는 만큼의 핸드 카드를 플레이하세요 @play
+  그들의 숫자는 당신의 추락 거리를 합산합니다. @sum
+    각 공간에 대해 왼쪽 아래 또는 오른쪽 아래를 선택하세요. @fall
+      착지한 타일을 실행하세요. @execute-the-tile-you-land-on --> @tile
+  타일을 실행 @tile
+    [비어 있는] 폭포에서 나와 정상으로 재설정 @exit-the-waterfall-and-reset-to --> @end
+    [보석] 나중에 은행에 입금할 수도 있습니다 @you-may-bank-it-later --> @score
+    [가득차 있는] 두 가지 선택을 모두 차단하지 않으면 입장할 수 없습니다. @you-may-not-enter-unless-both-ch --> @fall
+  당신의 손에서 점수를 매기세요 @score
+    방문한 보석과 일치하는 손 타일을 최대 2개 보관하세요. @bank
+      그들의 가치는 결국 점수가 매겨진다 @their-values-score-at-the-end --> @end
+  차례를 종료하세요 @end
+    데크가 비어 있거나 타일 20개를 배치했습니까? @over
+      [예] 점수가 매겨진 타일 값을 추가하세요. @add-your-scored-tile-values --> @final
+      [아니요] 다음 플레이어가 카드를 사용합니다. @the-next-player-plays-cards --> @play
+  최고 점수 승리 @final
+    [새로운 게임] --> @play

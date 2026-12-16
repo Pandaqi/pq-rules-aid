@@ -1,0 +1,41 @@
+---
+title: Spades
+start: bid
+theme: pandaqi
+direction: down
+slug: spades-turn
+players: 4
+time: 45
+complexity: medium
+tags: カード, トリックテイキング
+source: "https://buddy.pandaqi.com/template/spades/"
+cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi1edj59TmCfYr2FZoIO-o=/fit-in/246x300/filters:strip_icc()/pic1977642.jpg"
+---
+
+手札を見て入札してください @bid
+  少なくとも 1 つのトリックを入札します @number
+    あなたのパートナーも入札します @partner
+      合計入札額がチームの目標です @the-combined-bid-is-the-team-tar --> @lead
+  最初のトリックをリードする @lead
+    可能であればそれに倣ってください @follow
+      [はい] そのスーツをプレイしてください @play-that-suit --> @play
+      [いいえ] スペードを含む任意のカードをプレイします @play-any-card-including-a-spade --> @play
+  トリックエンド @play
+    最も高いスペードの勝ち、またはリードされたスーツの中で最も高い勝ち @trick
+      カードは残っていますか？ @left {kind: decision}
+        [はい] 勝者が次のトリックをリードします @the-winner-leads-the-next-trick --> @lead
+        [いいえ] トリックを数える @count-the-tricks --> @score
+  トリックを数える @score
+    チームは入札しましたか？ @made {kind: decision}
+      [はい] 入札ごとに 10 ポイントとバッグを獲得します @score-10-per-bid-plus-bags --> @nil
+      [いいえ] 入札ごとに 10 が失われます @lose-10-per-bid --> @nil
+  ゼロ入札をチェックする @nil
+    誰も策略を講じなかった入札者はいますか？ @nils {kind: decision}
+      [はい] 100ポイント追加 @add-100-points --> @end
+      [いいえ] 100点を減算 @subtract-100-points --> @end
+  ラウンドオーバー @end
+    500達成した人いる？ @over {kind: decision}
+      [はい] そのチームが勝ちます @that-team-wins --> @stop
+      [いいえ] 新しいラウンドを扱う @deal-a-new-round --> @bid
+  ゲームオーバー @stop
+    [新しいゲーム] --> @bid

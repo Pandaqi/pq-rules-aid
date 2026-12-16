@@ -1,0 +1,26 @@
+---
+title: Cascadia
+start: pair
+theme: pandaqi
+direction: down
+slug: cascadia-turn
+players: 1-4
+time: 45
+complexity: medium
+tags: bàn cờ, câu đố, chiến thuật
+source: "https://www.alderac.com/cascadia/"
+cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk2bo_VuQ6kgX2bH9gFI9j0AM=/fit-in/492x600/filters:strip_icc()/pic5100691.jpg"
+---
+
+Lấy ô môi trường sống và mã thông báo động vật hoang dã @pair
+  Đặt ô môi trường sống @tile {note: Nó phải chạm vào một ô khác. Địa hình không cần phải phù hợp.}
+    Đặt mã thông báo động vật hoang dã @wildlife
+      Môi trường sống hợp pháp cho loài động vật đó? @legal
+        [Đúng] Thêm nó vào ô @add-it-to-the-tile --> @end
+        [KHÔNG] Loại bỏ mã thông báo hoặc sử dụng mã thông báo tự nhiên @discard-the-token-or-spend-a-nat --> @end
+  Kết thúc lượt của bạn @end
+    Túi rỗng? @empty
+      [Đúng] Điểm môi trường sống, động vật hoang dã và tiền thưởng @score-habitats-wildlife-and-bonu --> @score
+      [KHÔNG] Người chơi tiếp theo chọn @the-next-player-chooses --> @pair
+  Điểm cao nhất sẽ thắng @score
+    [Trò chơi mới] --> @pair

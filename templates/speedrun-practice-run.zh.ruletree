@@ -1,0 +1,33 @@
+---
+title: Speedrun Practice
+start: route
+theme: pandaqi
+direction: down
+slug: speedrun-practice-run
+players: 1
+time: 30
+complexity: light
+tags: 派对, 电子游戏
+source: "https://buddy.pandaqi.com/template/speedrun-practice/"
+---
+
+选择一条路线和一个分割集 @route
+  启动计时器 @start
+    播放第一部分 @section
+      达到分裂 @split
+        与您的最佳分档进行比较 @compare-with-your-best-split --> @next
+  下一节 @next
+    更多章节？ @more {kind: decision}
+      [是的] --> @section
+      [不] 停止计时器 @stop-the-timer --> @finish
+  运行完成 @finish
+    新的个人最佳成绩？ @pb {kind: decision}
+      [是的] 节省时间 @save-the-time --> @review
+      [不] 检查慢速路段 @check-the-slow-sections --> @review
+  回顾跑步 @review
+    注意损失并重置 @reset
+      另一种尝试？ @again {kind: decision}
+        [是的] --> @route
+        [不] 今天就停下来 @stop-for-today --> @stop
+  会议结束 @stop
+    [新会话] --> @route

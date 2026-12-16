@@ -1,0 +1,34 @@
+---
+title: Bidding Blocks
+start: deal
+theme: pandaqi
+direction: right
+slug: bidding-blocks-round
+players: 3-6
+time: 30
+complexity: medium
+tags: licytacja, lewy, budowanie
+source: "https://pandaqi.com/bidding-blocks/rules/"
+cover: "https://pandaqi.com/bidding-blocks/assets/bidding-blocks-header.webp"
+---
+
+Rozdaj osiem kart @deal
+  Licytuj lub pasuj @bid {note: Napisz OFERTĘ/KARTY: Twoje przypuszczenie i liczbę kart, które posiadałeś.}
+    [oferta] Powiedz, ile wyzwań wygrasz @say-how-many-challenges-you-will --> @play
+    [przechodzić] Następny gracz licytuje @the-next-player-bids --> @bid
+  Zagraj w wyzwanie @play
+    [razem] Wszyscy grają twarzą w dół na raz @everyone-plays-facedown-at-once --> @win
+    [z kolei] Zagraj w kolejności na wierzchu ostatniej karty @play-in-order-on-top-of-the-last --> @win
+  Kto wygra wyzwanie? @win
+    [najwyższa liczba] Wygrywa najwyższa pasująca karta @the-highest-matching-card-wins --> @next
+    [ostatnia karta] Ostatnia zagrana karta wygrywa @the-last-card-played-wins --> @next
+  Następne wyzwanie @next
+    Zostały karty? @left
+      [Tak] Zwycięzca zostaje dealerem @winner-becomes-the-dealer --> @play
+      [NIE] Punktuj rundę @score-the-round --> @score
+  Punktuj rundę @score
+    Pasuje do Twojej oferty? @match
+      [Dokładnie] 100 punktów podzielonych przez Twoje karty @n-100-points-divided-by-your-car --> @end
+      [odpada o jeden] 50 punktów podzielonych przez Twoje karty @n-50-points-divided-by-your-card --> @end
+      [gorzej] Brak punktów @no-points --> @end
+  Zakończ rundę @end

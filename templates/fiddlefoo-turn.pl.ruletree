@@ -1,0 +1,32 @@
+---
+title: Fiddlefoo
+start: card
+theme: pandaqi
+direction: down
+slug: fiddlefoo-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: karty, rodzinna, pandaqi
+source: "https://pandaqi.com/fiddlefoo/"
+cover: "https://pandaqi.com/fiddlefoo/assets/fiddlefoo-header.webp"
+---
+
+Dodaj jedną kartę do mapy @card
+  Musi łączyć się z inną kartą @connect
+    Udostępnić rząd z kartą w swoim kolorze? @row
+      [Tak] Nie może znajdować się obok tego koloru @it-must-not-sit-next-to-that-col --> @pair
+      [NIE] Wypróbuj inną kartę lub miejsce @try-another-card-or-place --> @card
+  Nowa para ustala zakres i różnicę nut @pair
+    Każdy może dać Ci karty @give
+      Karta tego koloru w zasięgu @a-card-of-that-colour-inside-the
+      Lub kartę z tą różnicą nut @or-a-card-with-that-note-differe
+        Karty trafiają do twojej ręki @the-cards-go-into-your-hand --> @end
+  Zakończ swoją turę @end
+    Twoja ręka jest pusta? @win
+      [Tak] Gra się kończy i wygrywasz @the-game-ends-and-you-win --> @score
+      [NIE] Następny gracz dodaje kartę @the-next-player-adds-a-card --> @card
+  Policz pozostałe nuty @score
+    Najmniej notatek wygrywa w kilku grach @fewest-notes-wins-over-several-g --> @stop
+  Koniec gry @stop
+    [Nowa gra] --> @card

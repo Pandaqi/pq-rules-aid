@@ -1,0 +1,35 @@
+---
+title: Skull
+start: place
+theme: pandaqi
+direction: down
+slug: skull-round
+players: 3-6
+time: 20
+complexity: light
+tags: blef, imprezowa
+source: "https://boardgamegeek.com/boardgame/92415/skull"
+cover: "https://cf.geekdo-images.com/GVbKORueiHezUaLfVZKlfQ__itemrep@2x/img/uN8Fuy8hVCPa_3e3bYcwlx4if9Y=/fit-in/492x600/filters:strip_icc()/pic9315848.jpg"
+---
+
+Połóż jeden dysk stroną zadrukowaną w dół @place
+  Każdy też kładzie po jednym dysku @others
+    Rozpoczyna się oferta otwarcia @bid
+      Najwyższa oferta wygrywa prawo do odwrócenia @flip
+        Odwróć tyle dysków, zaczynając od własnego stosu @attempt
+          Czaszka? @skull
+            [Tak] Stracisz płytę @you-lose-a-disc --> @lose
+            [NIE] Wszystkie dyski się odwróciły? @done
+              [Tak] Wygrywasz rundę @you-win-the-round --> @win
+              [NIE] Odwróć inny dysk @flip-another-disc --> @attempt
+  Wygraj rundę @win
+    Dwie wygrane rundy? @over
+      [Tak] Wygrywasz grę @you-win-the-game --> @stop
+      [NIE] Rozpocznij następną rundę @start-the-next-round --> @place
+  Zgub płytę @lose
+    Wybierz jeden ze swoich dysków, który chcesz odrzucić @discard
+      Nie ma już płyt? @out
+        [Tak] Jesteś nieobecny @you-are-out --> @stop
+        [NIE] Rozpocznij następną rundę @start-the-next-round-2 --> @place
+  Koniec gry @stop
+    [Nowa gra] --> @place

@@ -1,0 +1,31 @@
+---
+title: Spirit Island
+start: growth
+theme: pandaqi
+direction: down
+slug: spirit-island-turn
+players: 1-4
+time: 120
+complexity: heavy
+tags: kooperatif, strategi
+source: "https://greaterthangames.com/product/spirit-island/"
+cover: "https://cf.geekdo-images.com/kjCm4ZvPjIZxS-mYgSPy1g__itemrep@2x/img/-avAay86cuC29LAZVlTE84r5SSA=/fit-in/492x600/filters:strip_icc()/pic7013651.jpg"
+---
+
+Fase semangat: pilih opsi pertumbuhan @growth
+  Dapatkan energi, kartu, atau kehadiran @gain
+    Tempatkan kehadiran di pulau itu @presence
+      Ini membuka lebih banyak energi dan permainan kartu @it-unlocks-more-energy-and-card --> @powers
+  Pilih dan bayar kartu daya @powers
+    Kekuatan cepat teratasi sekarang @fast
+      Kekuatan lambat menunggu fase penyerbu @slow-powers-wait-for-the-invader --> @invaders
+  Fase penyerbu @invaders
+    Hancurkan, bangun, lalu jelajahi @invade
+      Pertahankan, hancurkan, atau dorong penjajah @defend
+        Penyakit busuk menyebar jika lahan tidak dipertahankan @blight-spreads-if-the-land-is-no --> @fear
+  Periksa ketakutan dan kondisi kemenangan @fear
+    Semua kota hancur, atau takut dek kosong? @win
+      [Ya] Roh menang @the-spirits-win --> @stop
+      [TIDAK] Fase semangat berikutnya dimulai @the-next-spirit-phase-starts --> @growth
+  Permainan selesai @stop
+    [Permainan baru] --> @growth

@@ -1,0 +1,29 @@
+---
+title: Dominion
+start: turn
+theme: pandaqi
+direction: right
+slug: dominion-turn
+players: 2-4
+time: 30
+complexity: medium
+tags: budowanie talii, karty, silnik
+source: "https://www.riograndegames.com/games/dominion/"
+cover: "https://cf.geekdo-images.com/j6iQpZ4XkemZP07HNCODBA__itemrep@2x/img/6pTUe8e0xuNPTFgNMYabr7zg4ks=/fit-in/492x600/filters:strip_icc()/pic394356.jpg"
+---
+
+Co chcesz zrobić w tej turze? @turn
+  Faza akcji @actions {note: Zaczynasz od jednej akcji. Karty mogą dać Ci więcej.}
+    Zagraj kartę akcji @action
+      [więcej] Zagraj w inną akcję @play-another-action --> @action
+      [zrobione] Przejdź do fazy zakupu @go-to-the-buy-phase --> @buy
+Kup fazę @buy
+  Zagraj w swoje karty skarbów @coins
+    Policz swoje monety @money
+      Kup jedną kartę @pick
+        [kupić] Zapłać jego koszt i odrzuć go @pay-its-cost-and-discard-it --> @cleanup
+        [pominąć] Zachowaj swoje monety @keep-your-coins --> @cleanup
+Posprzątać @cleanup
+  Odrzuć rękę i dobierz pięć @discard-your-hand-and-draw-five --> @end
+Zakończ swoją turę @end
+  [Następny gracz] --> @turn

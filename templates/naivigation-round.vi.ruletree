@@ -1,0 +1,30 @@
+---
+title: Naivigation
+start: place
+theme: pandaqi
+direction: down
+slug: naivigation-round
+players: 2-10
+time: 60
+complexity: medium
+tags: hợp tác, pandaqi, tiệc
+source: "https://pandaqi.com/naivigation/"
+cover: "https://pandaqi.com/naivigation/assets/naivigation-header.webp"
+---
+
+Xoay theo chiều kim đồng hồ @place
+  Đặt thẻ xe úp xuống dưới mã thông báo trống @put
+    Mọi người điền vào một chỗ @fill
+      Tiết lộ hướng dẫn từ trái sang phải @reveal
+        Di chuyển xe như hình @move-the-vehicle-as-shown --> @visit
+  Ghé thăm tất cả năm bộ sưu tập? @visit
+    [Đúng] Đội chiến thắng @the-team-wins --> @stop
+    [KHÔNG] Nhận sát thương hay chấp? @damage
+      [KHÔNG] --> @next
+      [Đúng] Tiết lộ thẻ sức khỏe tiếp theo; điểm chấp của nó vẫn ở lại @reveal-the-next-health-card-its --> @next
+  Người chơi điền vào ô đầu tiên sẽ bắt đầu vòng tiếp theo @next
+    Bộ bài sức khỏe trống rỗng? @lost
+      [KHÔNG] --> @place
+      [Đúng] Chiếc xe bị mất @the-vehicle-is-lost --> @stop
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @place

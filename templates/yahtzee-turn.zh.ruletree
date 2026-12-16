@@ -1,0 +1,33 @@
+---
+title: Yahtzee
+start: roll
+theme: pandaqi
+direction: down
+slug: yahtzee-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 骰子, 家庭
+source: "https://www.hasbro.com/en-us/product/yahtzee"
+cover: "https://cf.geekdo-images.com/dp-pJkUemCjhrwi9QItrPA__itemrep@2x/img/Yp66t1uvpr8lBELen49M2oJbuog=/fit-in/492x600/filters:strip_icc()/pic378237.jpg"
+---
+
+掷出所有五个骰子 @roll
+  保留所有骰子并重新掷骰子 @reroll
+    又滚了？ @again {kind: decision}
+      [是的] 最多还有两卷 @up-to-two-more-rolls --> @reroll
+      [不] 选择一个类别 @choose-a-category --> @score
+  选择一个类别 @score
+    立即得分或划掉 @pick
+      [分数] 将值写入打开的框中 @write-the-value-in-an-open-box --> @end
+      [划掉] 写零并封锁方框 @write-zero-and-block-the-box --> @end
+  结束你的回合 @end
+    每个盒子都装满了吗？ @over {kind: decision}
+      [是的] 添加总计 @add-the-totals --> @final
+      [不] 下一个玩家滚动 @the-next-player-rolls --> @roll
+  最终成绩 @final
+    上节63以上？ @bonus {kind: decision}
+      [不] --> @winner
+      [是的] 添加 35 点奖励 @add-the-35-point-bonus --> @winner
+  最高分获胜 @winner
+    [新游戏] --> @roll

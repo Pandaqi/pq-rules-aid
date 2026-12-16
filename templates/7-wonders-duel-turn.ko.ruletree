@@ -1,0 +1,29 @@
+---
+title: 7 Wonders Duel
+start: choose
+theme: pandaqi
+direction: down
+slug: 7-wonders-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: 카드, 결투, 전략
+source: "https://boardgamegeek.com/boardgame/173346/7-wonders-duel"
+cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm8FX7KX0xxieQowGXpPfJlh4=/fit-in/492x600/filters:strip_icc()/pic2576399.jpg"
+---
+
+사용 가능한 카드를 선택하세요 @choose
+  [건설하다] 비용을 지불하고 도시에 추가하세요 @pay-its-cost-and-add-it-to-your --> @resolve
+  [버리다] 코인 2개 + 옐로카드당 1개 가져가세요 @take-2-coins-plus-1-per-yellow-c --> @end
+  [궁금하다] 경이로움 속에 집어넣고 비용을 지불하세요 @tuck-it-under-a-wonder-and-pay-t --> @resolve
+  효과를 해결 @resolve
+    군대가 수도에 도달합니까? @military
+      [예] 단번에 승리하세요 @you-win-at-once --> @stop
+      [아니요] 6개의 다른 과학 기호? @science
+        [예] 단번에 승리하세요 @you-win-at-once-2 --> @stop
+        [아니요] 차례를 넘기다 @pass-the-turn --> @end
+  차례를 종료하세요 @end
+    다음 카드를 공개하고 다른 플레이어가 선택하게 합니다. @turn
+      [다음 플레이어] --> @choose
+  게임 종료 @stop
+    [새로운 게임] --> @choose

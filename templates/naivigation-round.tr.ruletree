@@ -1,0 +1,30 @@
+---
+title: Naivigation
+start: place
+theme: pandaqi
+direction: down
+slug: naivigation-round
+players: 2-10
+time: 60
+complexity: medium
+tags: iş birlikçi, pandaqi, parti
+source: "https://pandaqi.com/naivigation/"
+cover: "https://pandaqi.com/naivigation/assets/naivigation-header.webp"
+---
+
+Saat yönünde dönüş yapın @place
+  Boş bir talimat jetonunun altına bir araç kartını yüzü aşağı bakacak şekilde yerleştirin @put
+    Herkes bir slotu doldurur @fill
+      Talimatları soldan sağa gösterin @reveal
+        Aracı gösterildiği gibi hareket ettirin @move-the-vehicle-as-shown --> @visit
+  Beş koleksiyonun tamamını ziyaret etmek ister misiniz? @visit
+    [Evet] Takım kazanır @the-team-wins --> @stop
+    [HAYIR] Hasar mı aldınız yoksa bir handikap mı aldınız? @damage
+      [HAYIR] --> @next
+      [Evet] Bir sonraki sağlık kartını açın; onun handikapı kalıyor @reveal-the-next-health-card-its --> @next
+  İlk slotu dolduran oyuncu bir sonraki tura başlar @next
+    Sağlık güvertesi boş mu? @lost
+      [HAYIR] --> @place
+      [Evet] Araç kayboldu @the-vehicle-is-lost --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @place

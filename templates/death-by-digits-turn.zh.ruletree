@@ -1,0 +1,36 @@
+---
+title: Death by Digits
+start: action
+theme: pandaqi
+direction: down
+slug: death-by-digits-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 卡牌, 推理, pandaqi
+source: "https://pandaqi.com/death-by-digits/"
+cover: "https://pandaqi.com/death-by-digits/assets/death-by-digits-header.webp"
+---
+
+选择一项行动 @action
+  [猜测] 说出玩家最大或最小的牌 @name-a-player-s-highest-or-lowes --> @guess
+  [组合] 打出一张、两张或三张牌作为证据 @play-one-two-or-three-cards-to-t --> @combo
+  猜一张卡 @guess
+    正确的？ @right {kind: decision}
+      [是的] 拿卡 @take-the-card --> @end
+      [不] 什么也没发生 @nothing-happens --> @end
+  玩连击 @combo
+    你玩了什么？ @kind {kind: decision}
+      [一张卡] 偷取 3 张随机卡牌，除非有人叫停 @steal-3-random-cards-unless-some --> @end
+      [两张卡] 加或减中数并从证据中取 2 @add-or-subtract-to-the-midnumber --> @end
+      [三样各有千秋] 看一张谋杀卡 @look-at-one-murder-card --> @end
+  结束你的回合 @end
+    说出三个谋杀案的数字？ @optional {kind: decision}
+      [是的] 大声说出来 @say-them-out-loud --> @solve
+      [不] 下一个玩家行动 @the-next-player-acts --> @action
+  命名谋杀案 @solve
+    正确的？ @correct {kind: decision}
+      [是的] 你立刻就赢了 @you-win-at-once --> @stop
+      [不] 你已退出游戏 @you-are-out-of-the-game --> @stop
+  游戏结束 @stop
+    [新游戏] --> @action

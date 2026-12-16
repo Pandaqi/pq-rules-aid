@@ -1,0 +1,37 @@
+---
+title: Splendor Duel
+start: action
+theme: pandaqi
+direction: down
+slug: splendor-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: kart, düello, motor
+source: "https://boardgamegeek.com/boardgame/363641/splendor-duel"
+cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcAU4QBrEe_aa45DdzHcivR5P0=/fit-in/492x600/filters:strip_icc()/pic6929347.jpg"
+---
+
+Tek bir eylem gerçekleştirin @action
+  [Jeton al] En fazla üç jeton alın @take-up-to-three-tokens --> @tokens
+  [Bir kart satın al] Bedelini öde ve al @pay-its-cost-and-take-it --> @card
+  [Rezerv] Bir kart tutun ve bir altın alın @hold-a-card-and-take-a-gold --> @reserve
+  Jeton al @tokens
+    Tahta çantadan yeniden doldurulur @refill
+      Sıranı sonlandır @end-your-turn --> @end
+  Bir kart satın al @card
+    Bonus ve puan verir @bonus
+      Bir taç veya bonus güç tetiklenir @a-crown-or-bonus-power-triggers --> @end
+  Kart rezerve et @reserve
+    Diğer oyuncu daha sonra satın alabilir @the-other-player-may-buy-it-late --> @end
+  Sıranı sonlandır @end
+    Yirmi puan mı? @points
+      [Evet] Sen kazandın @you-win --> @stop
+    On kron mu? @crowns
+      [Evet] Sen kazandın @you-win-2 --> @stop
+    Tek renkte on puan mı? @colour
+      [Evet] Sen kazandın @you-win-3 --> @stop
+    Henüz galibiyet yok mu? @next
+      [HAYIR] Diğer oyuncu hareket eder @the-other-player-acts --> @action
+  Oyun bitti @stop
+    [Yeni oyun] --> @action

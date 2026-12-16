@@ -1,0 +1,41 @@
+---
+title: Castles of Burgundy
+start: die
+theme: pandaqi
+direction: down
+slug: castles-of-burgundy-turn
+players: 2-4
+time: 90
+complexity: heavy
+tags: ボード, ダイス, 戦略
+source: "https://boardgamegeek.com/boardgame/84876/castles-of-burgundy"
+cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0O2D2No1yQxb5YNSBKh3vgwU=/fit-in/492x600/filters:strip_icc()/pic8745814.jpg"
+---
+
+2 つのサイコロのうち 1 つを使用する @die
+  [タイルを取ります] ダイスと一致する倉庫タイルを取得します @take-a-depot-tile-that-matches-t --> @tile
+  [保留タイルを配置する] 一致するヘクスに配置します @place-it-on-a-matching-hex --> @place
+  [商品を販売する] 1 種類の商品をすべて販売する @sell-every-good-of-one-type --> @ship
+  タイルを取ります @tile
+    あなたの財産に追加してください @estate
+      今すぐ配置するか、後で使用するために保存しておいてください @place-it-now-or-keep-it-for-late --> @after
+  タイルを配置する @place
+    ヘクスはタイルと一致する必要があります @match
+      その効果を解決する @resolve-its-effect --> @after
+  商品を販売する @ship
+    タイルごとに 1 銀と 2 ～ 4 点を獲得します @bonus
+      合計にポイントを追加します @add-the-points-to-your-total --> @after
+  あなたの行動の後 @after
+    2番目のダイスが残っていますか？ @second {kind: decision}
+      [はい] 使ってください @use-it --> @die
+      [いいえ] 次のプレイヤーがロールします @the-next-player-rolls --> @next
+  次のプレイヤー @next
+    すべてのプレイヤーが両方のサイコロを使用しましたか? @round
+      [いいえ] --> @die
+      [はい] 商品を片付けて倉庫を補充する @clear-the-goods-and-refill-the-d --> @roundend
+  ラウンドの終了 @roundend
+    最終回終わった？ @over {kind: decision}
+      [いいえ] --> @die
+      [はい] 最も高いスコアが勝ち @highest-score-wins --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @die

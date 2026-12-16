@@ -1,0 +1,34 @@
+---
+title: Darts
+start: throw
+theme: pandaqi
+direction: down
+slug: darts-turn
+players: 2-8
+time: 30
+complexity: light
+tags: taruhan, pesta
+source: "https://buddy.pandaqi.com/template/darts/"
+---
+
+Lemparkan tiga anak panah @throw
+  Skor setiap anak panah @score
+    Di mana ia mendarat? @land
+      [Tiga kali lipat] Tiga kali segmennya @three-times-the-segment --> @total
+      [Dobel] Dua kali segmennya @twice-the-segment --> @total
+      [Lajang] Nilai nominal @face-value --> @total
+      [Banteng] 25, atau 50 untuk banteng bagian dalam @n-25-or-50-for-the-inner-bull --> @total
+  Tambahkan total kunjungan @total
+    Memainkan 501? @count
+      [Ya] Kurangi dari skor Anda @subtract-from-your-score --> @bust
+      [TIDAK] Tambahkan ke skor Anda @add-to-your-score --> @end
+  Periksa skornya @bust
+    Pergi ke bawah nol atau ke kiri 1? @reset
+      [Ya] Kunjungan ini tidak menghasilkan apa-apa @the-visit-scores-nothing --> @end
+      [TIDAK] Nol dengan ganda? @win
+        [Ya] Anda memenangkan pertandingan @you-win-the-leg --> @stop
+        [TIDAK] Pemain berikutnya melempar @the-next-player-throws --> @throw
+  Akhiri kunjungan @end
+    [Pemain berikutnya] --> @throw
+  Permainan selesai @stop
+    [Kaki baru] --> @throw

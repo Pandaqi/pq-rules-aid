@@ -1,0 +1,34 @@
+---
+title: Bananagrams
+start: split
+theme: pandaqi
+direction: down
+slug: bananagrams-round
+players: 2-8
+time: 15
+complexity: light
+tags: gerçek zamanlı, kelimeler
+source: "https://en.wikipedia.org/wiki/Bananagrams"
+cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5uwOuTvWckl-KVidGD3uI=/fit-in/246x300/filters:strip_icc()/pic2463443.jpg"
+---
+
+Tüm harfleri ters çevirin @split
+  Her oyuncu bir başlangıç ​​eli alır @take {note: 2-4 oyuncu için 21 taş, 5-6 oyuncu için 15, 7-8 oyuncu için 11 taş.}
+    --> @race
+  race @race
+    build @build
+      stuck @stuck {kind: decision}
+        [Evet] say-peel --> @peel
+        [HAYIR] swap-one-tile-for-three --> @dump
+  Demetten bir kiremit soyun @peel
+    empty @empty {kind: decision}
+      [Evet] Herkes ızgaraları kontrol ediyor @everyone-checks-the-grids --> @check
+      [HAYIR] Herkes kutucuğu kendi ızgarasına ekler @everyone-adds-the-tile-to-their --> @build
+  dump @dump
+    Döşemeyi yüzü aşağı bakacak şekilde döndürün @return-the-tile-face-down --> @race
+  check @check
+    invalid @invalid {kind: decision}
+      [Evet] that-player-is-out --> @winner
+      [HAYIR] İlk geçerli grid kazanır @the-first-valid-grid-wins --> @winner
+  Kazanan ilk geçerli griddir @winner
+    [Yeni tur] --> @split

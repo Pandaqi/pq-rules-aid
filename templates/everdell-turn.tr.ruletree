@@ -1,0 +1,35 @@
+---
+title: Everdell
+start: action
+theme: pandaqi
+direction: down
+slug: everdell-turn
+players: 1-4
+time: 60
+complexity: medium
+tags: tahta, motor, strateji
+source: "https://boardgamegeek.com/boardgame/199792/everdell"
+cover: "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__itemrep@2x/img/rCk5yWDLA7IBpIqBw8Sc0OOh7aE=/fit-in/492x600/filters:strip_icc()/pic3918905.png"
+---
+
+Tek bir eylem gerçekleştirin @action
+  [Bir işçi yerleştirin] Bir yere bir yaratık gönderin @send-a-critter-to-a-location --> @worker
+  [Kart oyna] Bedelini ödeyip şehrinize ekleyin @pay-its-cost-and-add-it-to-your --> @card
+  [Sezona hazırlanın] Gelecek sezona ilerlemek @advance-to-the-next-season --> @season
+  Bir işçi yerleştirin @worker
+    Kaynak kazanın veya kart çekin @gain
+      Yerler işgal edilebilir @locations-may-be-occupied --> @end
+  Kart oyna @card
+    Bir üretimi veya hedefi tetikleyebilir @trigger
+      Şehrinizde yer var mı? @room
+        [Evet] Sakla @keep-it --> @end
+        [HAYIR] Başka bir eylem seçin @choose-another-action --> @action
+  Sezona hazırlanın @season
+    Çalışanlarınızı kurtarın ve bonus kazanın @bonus
+      Şehrinizi ve kartlarınızı koruyun @keep-your-city-and-cards --> @end
+  Sıranı sonlandır @end
+    Tüm oyuncular kışa hazırlandı mı? @over
+      [Evet] Şehrinizi, etkinliklerinizi ve yolculuğunuzu puanlayın @score-your-city-events-and-journ --> @score
+      [HAYIR] Bir sonraki oyuncu harekete geçer @the-next-player-acts --> @action
+  En yüksek puanlı galibiyet @score
+    [Yeni oyun] --> @action

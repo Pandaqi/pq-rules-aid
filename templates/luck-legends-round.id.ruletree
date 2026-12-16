@@ -1,0 +1,30 @@
+---
+title: The Luck Legends
+start: roll
+theme: pandaqi
+direction: down
+slug: luck-legends-round
+players: 2-8
+time: 30
+complexity: light
+tags: dadu, pandaqi, strategi
+source: "https://pandaqi.com/the-luck-legends/"
+cover: "https://pandaqi.com/the-luck-legends/assets/the-luck-legends-header.webp"
+---
+
+Ambil kartu teratas dari dek dadu Anda sendiri @roll
+  Lihatlah secara rahasia, atau ungkapkan jika permainan mengatakan demikian @result
+    Selesaikan hasil permainan Anda @resolve
+      [Juara Kesempatan] Kosongkan tangan Anda terlebih dahulu @empty-your-hand-first --> @check
+      [Mati Putih Kecil] Pegang kartu terbanyak ketika seseorang kehabisan @hold-the-most-cards-when-someone --> @check
+      [Singa yang Beruntung] Raih 10 poin @reach-10-points --> @check
+      [Melempar Harimau] Kartu terbanyak ketika seseorang turun di bawah 2 @most-cards-when-someone-drops-be --> @check
+      [Kebodohan & Keberuntungan] Kebanyakan kesehatan ketika setiap tangan kosong @most-health-when-every-hand-is-e --> @check
+      [Kontrak Kekacauan] Mencapai 6 kontrak @reach-6-contracts --> @check
+      [Penipuan] Kartu terbanyak ketika seseorang turun ke 3 @most-cards-when-someone-is-down --> @check
+  Periksa bagian akhirnya @check
+    Permainan selesai? @over
+      [Ya] Pemenang permainan itu sudah ditentukan @that-game-s-winner-is-decided --> @stop
+      [TIDAK] Pemain berikutnya mengambil gilirannya @the-next-player-takes-their-turn --> @roll
+  Permainan selesai @stop
+    [Permainan baru] --> @roll

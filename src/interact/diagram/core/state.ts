@@ -118,6 +118,7 @@ export function initialSettings(core: SettingsSeed): ViewSettings {
       motion === "full" || motion === "reduced" || motion === "none" ? motion : "auto",
     locale: core.messages.locale,
     detail: core.options.brief ? "brief" : "full",
+    voice: core.options.voice === true,
     loopbacks:
       core.options.loopbacks ??
       (meta.loopbacks === "full"

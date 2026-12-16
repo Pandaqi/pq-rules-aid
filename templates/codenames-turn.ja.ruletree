@@ -1,0 +1,31 @@
+---
+title: Codenames
+start: clue
+theme: pandaqi
+direction: down
+slug: codenames-turn
+players: 4-8
+time: 20
+complexity: light
+tags: パーティー, 言葉
+source: "https://boardgamegeek.com/boardgame/178900/codenames"
+cover: "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__itemrep@2x/img/aunQPNKfQbrb3ok4ayEhC4osqkc=/fit-in/492x600/filters:strip_icc()/pic8907965.jpg"
+---
+
+スパイマスターがヒントを与える @clue
+  単語と数字を 1 つ言います @say
+    チームはその数字に 1 を加えた数まで推測する可能性があります @guess
+      どの言葉ですか？ @word {kind: decision}
+        [弊社代理店] それを覆い、もう一度推測するか、停止します @cover-it-and-guess-again-or-stop --> @again
+        [傍観者] ターンを終了する @end-the-turn --> @end
+        [彼らの代理人] ターンを終了します、彼らは近づいています @end-the-turn-they-are-closer --> @end
+        [暗殺者] 他のチームが勝ちます @the-other-team-wins --> @stop
+  また推測しますか？ @again {kind: decision}
+    [はい] --> @word
+    [いいえ] ターンを終了する @end-the-turn-2 --> @end
+  ターンを終了する @end
+    すべてのエージェントが対象ですか? @win
+      [はい] 私たちが勝ちます @we-win --> @stop
+      [いいえ] もう一人のスパイマスターが手がかりを与える @the-other-spymaster-gives-a-clue --> @clue
+  ゲームオーバー @stop
+    [新しいゲーム] --> @clue

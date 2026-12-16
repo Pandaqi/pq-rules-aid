@@ -1,0 +1,34 @@
+---
+title: Risk
+start: reinforce
+theme: pandaqi
+direction: down
+slug: risk-turn
+players: 2-6
+time: 120
+complexity: medium
+tags: 보드, 주사위, 전략
+source: "https://www.hasbro.com/en-us/product/risk"
+cover: "https://cf.geekdo-images.com/Oem1TTtSgxOghRFCoyWRPw__itemrep@2x/img/ukgjDD8MPf6qub_hYYp4z3PTHlw=/fit-in/492x600/filters:strip_icc()/pic4916782.jpg"
+---
+
+영토를 강화하세요 @reinforce
+  추가 군대를 위한 트레이드 카드 @trade
+    군대를 배치하세요 @place
+      이웃 영토를 공격하세요 @attack
+        공격자와 방어자 주사위를 굴립니다. @roll
+          가장 높은 주사위를 비교하세요 @compare
+            아래쪽 주사위는 군대 하나를 잃고 방어자와 연결됩니다. @loss
+              수비수는 남은 군대가 없나요? @defender
+                [예] 영토를 차지하고 입주하세요 @take-the-territory-and-move-in --> @move
+                [아니요] 다시 공격하거나 중지하세요 @attack-again-or-stop --> @attack
+  군대를 새로운 영토로 이동 @move
+    적어도 당신이 사용한 주사위의 수 @rule
+      턴 종료 시 국경 하나를 강화 @fortify-one-border-at-the-end-of --> @end
+  차례를 종료하세요 @end
+    영토를 정복했나요? 카드 뽑기 @card
+      모든 영토를 통제하시겠습니까? @win
+        [예] 당신이 승리 @you-win --> @stop
+        [아니요] 다음 플레이어가 강화합니다. @the-next-player-reinforces --> @reinforce
+  게임 종료 @stop
+    [새로운 게임] --> @reinforce

@@ -1,0 +1,35 @@
+---
+title: Everdell
+start: action
+theme: pandaqi
+direction: down
+slug: everdell-turn
+players: 1-4
+time: 60
+complexity: medium
+tags: 版图, 引擎, 策略
+source: "https://boardgamegeek.com/boardgame/199792/everdell"
+cover: "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__itemrep@2x/img/rCk5yWDLA7IBpIqBw8Sc0OOh7aE=/fit-in/492x600/filters:strip_icc()/pic3918905.png"
+---
+
+采取一项行动 @action
+  [安置一名工人] send-a-critter-to-a-location --> @worker
+  [打牌] 支付其费用并将其添加到您的城市 @pay-its-cost-and-add-it-to-your --> @card
+  [为季节做好准备] advance-to-the-next-season --> @season
+  安置一名工人 @worker
+    gain @gain
+      locations-may-be-occupied --> @end
+  打牌 @card
+    trigger @trigger
+      你所在的城市有房吗？ @room {kind: decision}
+        [是的] 保留它 @keep-it --> @end
+        [不] 选择另一个动作 @choose-another-action --> @action
+  为季节做好准备 @season
+    bonus @bonus
+      保留您的城市和卡 @keep-your-city-and-cards --> @end
+  结束你的回合 @end
+    over @over {kind: decision}
+      [是的] score-your-city-events-and-journ --> @score
+      [不] 下一个玩家行动 @the-next-player-acts --> @action
+  最高分获胜 @score
+    [新游戏] --> @action

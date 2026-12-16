@@ -1,0 +1,32 @@
+---
+title: Captain Flip
+start: flip
+theme: pandaqi
+direction: down
+slug: captain-flip-turn
+players: 2-6
+time: 30
+complexity: light
+tags: trí nhớ, pandaqi, ô
+source: "https://pandaqi.com/captain-flip/"
+cover: "https://pandaqi.com/captain-flip/assets/captain-flip-header.webp"
+---
+
+Lật một ô @flip
+  Bên nào lên? @side
+    [Trái tim] Chạy hành động trái tim @run-the-heart-action --> @action
+    [hộp sọ] Chạy hành động đầu lâu @run-the-skull-action --> @action
+  Giải quyết hành động @action
+    Ghi một ô úp mặt? @score
+      [Đúng] Di chuyển nó vào đống điểm của bạn @move-it-to-your-score-pile --> @refill
+      [KHÔNG] Để nó trên bản đồ @leave-it-on-the-map --> @clear
+  Lấp đầy khoảng trống bằng một viên gạch ngửa @refill
+    Một hàng hoặc cột ngửa đầy đủ? @clear
+      [KHÔNG] --> @end
+      [Đúng] Xóa nó và nạp lại bằng các ô úp xuống @clear-it-and-refill-with-facedow --> @end
+  Kết thúc lượt của bạn @end
+    Bản đồ có trống không? @empty
+      [Đúng] Thêm mọi ô trong đống điểm của bạn @add-every-tile-in-your-score-pil --> @winner
+      [KHÔNG] Người chơi tiếp theo lật @the-next-player-flips --> @flip
+  Điểm cao nhất sẽ thắng @winner
+    [Trò chơi mới] --> @flip

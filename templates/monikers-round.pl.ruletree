@@ -1,0 +1,32 @@
+---
+title: Monikers
+start: clue
+theme: pandaqi
+direction: down
+slug: monikers-round
+players: 4-12
+time: 45
+complexity: light
+tags: imprezowa, słowa
+source: "https://www.monikersgame.com/"
+cover: "https://cf.geekdo-images.com/XvWGuvDebUB5Vht9x00ZMg__itemrep@2x/img/EAlokov9-ti10KacqqrMqS6y8Eo=/fit-in/492x600/filters:strip_icc()/pic9147640.png"
+---
+
+Twój zespół odgaduje nazwę @clue {note: Runda trwa 60 sekund.}
+  Podaj wskazówki, nie podając nazwy @give
+    Twój zespół zgaduje, prawda? @right
+      [Tak] Zatrzymaj kartę i zgadnij inną @keep-the-card-and-guess-another --> @next
+      [NIE] Przechodzić; karta trafia do odrzucenia @pass-the-card-goes-to-the-discar --> @next
+  Następna karta @next
+    Pozostał czas? @repeat
+      [Tak] --> @clue
+      [NIE] Policz swoje karty @count-your-cards --> @tally
+  Podlicz rundę @tally
+    Zachowany jeden punkt za każdą kartę @score
+      Rozegraj trzy rundy: darmowe wskazówki, jedno słowo, szarady @play-three-rounds-free-clues-one --> @end
+  Zakończ rundę @end
+    Wszystkie trzy rundy ukończone? @over
+      [Tak] Najwyższe łączne wygrane @highest-total-wins --> @stop
+      [NIE] Startuje kolejna drużyna @the-next-team-starts --> @clue
+  Koniec gry @stop
+    [Nowa gra] --> @clue

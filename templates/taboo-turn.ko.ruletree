@@ -1,0 +1,29 @@
+---
+title: Taboo
+start: clue
+theme: pandaqi
+direction: down
+slug: taboo-turn
+players: 4-12
+time: 30
+complexity: light
+tags: 타이머, 턴, 파티
+source: "https://www.hasbro.com/en-us/product/taboo"
+cover: "https://cf.geekdo-images.com/TdOB9V-wTf0LenXk8QWo-A__itemrep@2x/img/HL-fbB54tu6F8zTzPeirD-MsGyg=/fit-in/492x600/filters:strip_icc()/pic8377520.jpg"
+---
+
+카드를 받고 타이머를 시작하세요 @clue
+  금지된 단어를 사용하지 않고 단어를 설명하세요. @describe
+    당신의 팀은 추측합니다 @guess
+      [옳은] 1점을 획득하세요 @score-one-point --> @next
+      [통과하다] 카드를 건너뛰세요. 아무 의미가 없습니다. @skip-the-card-no-point --> @next
+      [윙윙거리는 소리] 카드를 버리세요. 의미가 없습니다. @discard-the-card-no-point --> @next
+  다음 카드 @next
+    남은 시간은? @time
+      [예] --> @clue
+      [아니요] 다른 팀이 차례대로 진행됩니다. @the-other-team-takes-its-turn --> @other
+  턴을 종료한다 @other
+    카드 점수를 매기세요 @score
+      목표 점수에 먼저 도달하면 승리합니다. @first-to-the-target-score-wins --> @stop
+  게임 종료 @stop
+    [새로운 게임] --> @clue

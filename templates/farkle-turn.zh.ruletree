@@ -1,0 +1,34 @@
+---
+title: Farkle
+start: roll
+theme: pandaqi
+direction: down
+slug: farkle-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 骰子, 派对, 赌运气
+source: "https://buddy.pandaqi.com/template/farkle/"
+cover: "https://cf.geekdo-images.com/CKRu4CRpDan3G2tgvEEVrA__itemrep@2x/img/gsbfXZKqJD1fa7uAbDsCAqgtRNE=/fit-in/492x600/filters:strip_icc()/pic3624966.jpg"
+---
+
+掷骰子 @roll
+  预留至少一个得分骰子 @set
+    一分和五分，三分相同的分数 @score
+      哪个骰子得分？ @pick {kind: decision}
+        [一个一] 100分 @n-100-points --> @bank
+        [一个五] 50分 @n-50-points --> @bank
+        [三样各有千秋] 个位 1000，否则面值 x100 @n-1000-for-ones-face-value-x100 --> @bank
+        [顺子] 1500点 @n-1500-points --> @bank
+    再次银行还是滚动？ @bank {kind: decision}
+      [卷] 掷剩余的骰子 @reroll
+        没有骰子得分吗？ @bust {kind: decision}
+          [不] --> @set
+          [是的] 你失去了本回合的分数 @you-lose-this-turn-s-points --> @end
+      [银行] 保留积分 @keep-the-points --> @end
+  结束你的回合 @end
+    达到一万了？ @win {kind: decision}
+      [是的] 你赢了 @you-win --> @stop
+      [不] 下一个玩家滚动 @the-next-player-rolls --> @roll
+  游戏结束 @stop
+    [新游戏] --> @roll

@@ -1,0 +1,28 @@
+---
+title: Boggle
+start: shake
+theme: pandaqi
+direction: down
+slug: boggle-round
+players: 2-8
+time: 15
+complexity: light
+tags: tiệc, từ
+source: "https://en.wikipedia.org/wiki/Boggle"
+cover: "https://cf.geekdo-images.com/dsI6-jUj8mzOuC6gL4e42w__itemrep@2x/img/aY-F7mJlSxH5aBFzl_yxfkRcrQE=/fit-in/492x600/filters:strip_icc()/pic7024967.jpg"
+---
+
+Lắc khay hình khối @shake
+  Bắt đầu hẹn giờ ba phút @timer
+    Viết từ từ các chữ cái liền kề @find
+      Các chữ cái phải chạm theo thứ tự @rule
+        Không có khối chữ cái nào hai lần trong một từ @once --> @stop
+Đã hết thời gian @stop
+  So sánh các danh sách @compare
+    Một từ trong hai danh sách? @duplicate
+      [Đúng] Gạch bỏ cả hai @cross-it-off-both --> @score
+      [KHÔNG] Giữ lời @keep-the-word --> @score
+Chấm điểm các từ @score {note: Ba hoặc bốn chữ tính điểm 1. Năm điểm tính 2, sáu tính điểm 3. Bảy tính điểm 5, tám điểm trở lên tính 11.}
+  --> @next
+Làm tròn lại @next
+  [Vòng tiếp theo] --> @shake

@@ -1,0 +1,32 @@
+---
+title: Perudo
+start: bid
+theme: pandaqi
+direction: down
+slug: perudo-round
+players: 2-6
+time: 30
+complexity: light
+tags: zar, blöf
+source: "https://boardgamegeek.com/boardgame/45/perudo"
+cover: "https://cf.geekdo-images.com/wX4cTWNjTG7XiGHGgSpiiw__itemrep@2x/img/jqv6Ta_SNfKqP7v_ZBym4gROf7o=/fit-in/492x600/filters:strip_icc()/pic8630033.png"
+---
+
+Teklif verin veya arayın @bid
+  [Teklif etmek] Bir miktarı ve nominal değeri adlandırın @name-a-quantity-and-a-face-value --> @raise
+  [Şüphe] Son teklife meydan okuyun @challenge-the-last-bid --> @reveal
+  Teklifi yükseltin @raise
+    Daha yüksek miktar veya aynı miktar ve daha yüksek yüz @rule
+      Birisi onlara teklif verene kadar aslar vahşidir @aces
+        Bir sonraki oyuncu teklif verir veya şüphe eder @the-next-player-bids-or-doubts --> @bid
+  Tüm zarları ortaya çıkar @reveal
+    Nominal değeri artı çılgınsa asları sayın @count
+      Teklif doğru mu? @true
+        [Evet] Şüpheci bir zar kaybeder @the-doubter-loses-a-die --> @end
+        [HAYIR] Teklif veren bir zar kaybeder @the-bidder-loses-a-die --> @end
+  Turu sonlandır @end
+    Sadece bir oyuncunun zarı mı kaldı? @over
+      [Evet] O oyuncu kazanır @that-player-wins --> @stop
+      [HAYIR] Yeni bir tur başlıyor @a-new-round-starts --> @bid
+  Oyun bitti @stop
+    [Yeni oyun] --> @bid

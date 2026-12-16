@@ -1,0 +1,33 @@
+---
+title: Dixit
+start: teller
+theme: pandaqi
+direction: down
+slug: dixit-round
+players: 3-6
+time: 30
+complexity: light
+tags: thẻ bài, tiệc
+source: "https://www.libellud.com/"
+cover: "https://cf.geekdo-images.com/J0PlHArkZDJ57H-brXW2Fw__itemrep@2x/img/KLwExlTzRJJWirlhiyev9WV_pXQ=/fit-in/492x600/filters:strip_icc()/pic6738336.jpg"
+---
+
+Người kể chuyện đưa ra manh mối @teller
+  Nói một từ, cụm từ hoặc âm thanh @clue
+    Mỗi người chơi khác thêm một thẻ phù hợp @others
+      Xáo trộn và tiết lộ tất cả các thẻ @reveal
+        Mọi người khác bình chọn cho thẻ người kể chuyện @vote --> @score
+  Chấm điểm số phiếu bầu @score
+    Thẻ kể chuyện được một số người tìm thấy nhưng không phải tất cả? @normal
+      [Đúng] Người kể chuyện và người bình chọn đúng điểm 3 @storyteller-and-correct-voters-s --> @bonus
+      [KHÔNG] Mọi người khác được điểm 2 và người kể chuyện được điểm 0 @everyone-else-scores-2-and-the-s --> @bonus
+    Thẻ của người chơi sẽ giành được phiếu bầu? @bonus
+      [KHÔNG] --> @next
+      [Đúng] Người chơi đó ghi được 1 điểm cho mỗi phiếu bầu @that-player-scores-1-per-vote --> @next
+  Bắt đầu vòng tiếp theo @next
+    Người kể chuyện mới, chia lại sáu lá bài @deal
+      Sàn trống? @empty
+        [KHÔNG] --> @teller
+        [Đúng] Điểm cao nhất sẽ thắng @highest-score-wins --> @end
+  Trò chơi kết thúc @end
+    [Trò chơi mới] --> @teller

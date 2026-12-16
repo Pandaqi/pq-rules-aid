@@ -1,0 +1,38 @@
+---
+title: I Bid You Not
+start: add
+theme: pandaqi
+direction: down
+slug: i-bid-you-not-turn
+players: 3-6
+time: 45
+complexity: medium
+tags: 入札, カード, pandaqi, パズル
+source: "https://pandaqi.com/i-bid-you-not/"
+cover: "https://pandaqi.com/i-bid-you-not/assets/i-bid-you-not-header.webp"
+---
+
+より高いカードを追加するか、オファーをオークションにかける @add
+  [カードを追加する] オファーに大きな数字を設定します @place-a-higher-number-on-the-off --> @add
+  [オークション] みんなでこっそりカードを1枚選ぶ @everyone-secretly-picks-one-card --> @bids
+  入札を明らかにする @bids
+    高いものから低いものへ並べ替える @order
+      すべての入札はオファーの範囲内ですか? @invert
+        [はい] 順序を逆にする @invert-the-order --> @ask
+        [いいえ] 入札順に質問する @ask-in-bid-order --> @ask
+  尋ねてください: 誰がそのオファーを望んでいますか? @ask
+    [取ってください] すべてのオファーカードをスコアパイルに追加します @add-every-offer-card-to-your-sco --> @next
+    [合格] ランダムに得点されたカードを捨て、手札をオファーに追加します @pass
+      最後に残ったプレイヤーは？ @last {kind: decision}
+        [はい] --> @must
+        [いいえ] 次のプレイヤーに質問する @ask-the-next-player --> @ask
+  最後のプレイヤーはオファーを受け入れなければなりません @must
+    すべてのオファーカードをスコアパイルに追加します @add-every-offer-card-to-their-sc
+      最も低い入札者が次のオファーを開始します @the-lowest-bidder-starts-the-nex --> @next
+  次のオファー @next
+    1 つおきの入札は破棄されます @discard
+      プレイヤー全員がカードを使い果たしていますか？ @end {kind: decision}
+        [いいえ] --> @add
+        [はい] 最も高いスコアパイル値が勝ちとなります @highest-score-pile-value-wins --> @stop
+  ゲームオーバー @stop
+    [新しいゲーム] --> @add

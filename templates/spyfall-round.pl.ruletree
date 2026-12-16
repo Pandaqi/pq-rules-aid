@@ -1,0 +1,29 @@
+---
+title: Spyfall
+start: question
+theme: pandaqi
+direction: down
+slug: spyfall-round
+players: 3-8
+time: 20
+complexity: light
+tags: imprezowa, dedukcja, blef
+source: "https://boardgamegeek.com/boardgame/166384/spyfall"
+cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnXRv8NnxohDUCpKAT26avDMCg=/fit-in/492x600/filters:strip_icc()/pic2453926.jpg"
+---
+
+Zadaj jednemu z graczy pytanie na temat tego miejsca @question
+  Odpowiadają, jakby o tym wiedzieli @answer
+    Nie podawaj lokalizacji @rule
+      Następny gracz zadaje pytanie @the-next-player-asks-a-question --> @question
+  Każdy może w każdej chwili zarządzić głosowanie @vote
+    Tabela wskazuje na jednego gracza @point
+      Czy ten gracz jest szpiegiem? @caught
+        [Tak] Szpieg może tylko zgadnąć lokalizację @the-spy-gets-one-guess-at-the-lo --> @guess
+        [NIE] Szpieg wygrywa @the-spy-wins --> @stop
+  Szpieg odgaduje lokalizację @guess
+    Prawidłowy? @correct
+      [Tak] Szpieg wygrywa @the-spy-wins-2 --> @stop
+      [NIE] Inni wygrywają @the-others-win --> @stop
+  Zaokrąglić @stop
+    [Nowa runda] --> @question

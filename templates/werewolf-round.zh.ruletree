@@ -1,0 +1,32 @@
+---
+title: Werewolf
+start: night
+theme: pandaqi
+direction: down
+slug: werewolf-round
+players: 5-10
+time: 30
+complexity: light
+tags: 推理, 派对
+source: "https://en.wikipedia.org/wiki/Mafia_(party_game)"
+cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-mBDtpo1QJglYROHFVIwrkbaE=/fit-in/492x600/filters:strip_icc()/pic2453810.jpg"
+---
+
+夜幕降临 @night
+  遵循夜间脚本 @script
+    狼人醒来并选择受害者 @wolves
+    先知检查一名玩家 @seer
+      大家都醒了 @everyone-wakes --> @day
+  日间讨论 @day
+    在约定的时间进行交谈 @talk
+      然后投票给一名球员 @vote
+        票数最多已出，由主持人决定平局 @the-most-votes-is-out-with-ties --> @check
+  检查村庄 @check
+    狼人都出来了？ @good {kind: decision}
+      [是的] 村里赢了 @the-village-wins --> @stop
+    狼人与村民平等？ @evil {kind: decision}
+      [是的] 狼人获胜 @the-werewolves-win --> @stop
+    还没有赢家吗？ @next {kind: decision}
+      [是的] 夜幕又降临了 @night-falls-again --> @night
+  游戏结束 @stop
+    [新游戏] --> @night

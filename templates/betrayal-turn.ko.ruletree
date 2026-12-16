@@ -1,0 +1,35 @@
+---
+title: Betrayal
+start: explore
+theme: pandaqi
+direction: down
+slug: betrayal-turn
+players: 3-6
+time: 60
+complexity: medium
+tags: 보드, rpg
+source: "https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill"
+cover: "https://cf.geekdo-images.com/lqmt2Oti_qJS65XqHcB8AA__itemrep@2x/img/oDA3jWhBMIHKr1tEVkmmzTMXwi8=/fit-in/492x600/filters:strip_icc()/pic5146864.png"
+---
+
+원하는 속도에 맞춰 움직여 보세요 @explore
+  새로운 방을 탐험해보세요 @room
+    방 타일을 그려서 배치하세요. @place
+      이벤트, 아이템, 징조 방? @symbol
+        [이벤트 또는 아이템] 해당 카드를 뽑아 해결하세요. @draw-and-resolve-that-card --> @haunt
+        [전조] 징조를 그리고 헌트롤을 만들어 보세요 @draw-the-omen-and-make-a-haunt-r --> @haunt
+  헌트 롤을 만들어보세요 @haunt
+    징조 수보다 주사위 6개가 적습니까? @trigger
+      [예] 유령이 시작된다 @the-haunt-starts --> @hauntstart
+      [아니요] 다음 플레이어가 탐색합니다. @the-next-player-explores --> @explore
+  유령이 시작된다 @hauntstart
+    배신자는 시나리오를 읽는다 @scenario
+      모두가 자신의 새로운 역할을 맡는다 @everyone-takes-their-new-role --> @play
+  시나리오 플레이 @play
+    영웅들이 목표를 달성했나요? @heroes
+      [예] 영웅 승리 @heroes-win --> @end
+      [아니요] 배신자가 목표를 달성했다고요? @traitor
+        [예] 배신자가 승리한다 @the-traitor-wins --> @end
+        [아니요] 계속 플레이하세요 @keep-playing --> @play
+  게임 종료 @end
+    [새로운 게임] --> @explore

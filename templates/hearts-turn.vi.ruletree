@@ -1,0 +1,38 @@
+---
+title: Hearts
+start: pass
+theme: pandaqi
+direction: down
+slug: hearts-turn
+players: 3-6
+time: 45
+complexity: light
+tags: thẻ bài, ăn mẹo
+source: "https://buddy.pandaqi.com/template/hearts/"
+cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFYIstcz18R4hI2eVVQI9Vk=/fit-in/246x300/filters:strip_icc()/pic1393547.jpg"
+---
+
+Vượt qua ba thẻ @pass
+  Người chơi với hai câu lạc bộ dẫn đầu @lead
+    Hãy làm theo nếu bạn có thể @follow
+      [Đúng] Chơi một câu lạc bộ @play-a-club --> @trick
+      [KHÔNG] Chơi bất kỳ thẻ nào @play-any-card --> @trick
+    Thủ thuật kết thúc @trick
+      Thẻ cao nhất của bộ đồ dẫn đầu sẽ thắng @win
+        Thủ thuật cuối cùng? @last
+          [KHÔNG] --> @broken
+          [Đúng] Đếm vòng @count-the-round --> @points
+        Trái tim đã tan vỡ? @broken
+          [Đúng] Trái tim và nữ hoàng bích có thể được dẫn dắt @hearts-and-the-queen-of-spades-m --> @lead
+          [KHÔNG] Dẫn một lá bài không phải là trái tim @lead-a-card-that-is-not-a-heart --> @lead
+  Đếm vòng @points
+    Mỗi trái tim ghi 1, nữ hoàng bích 13 @score
+      Bắn mặt trăng? @moon
+        [Đúng] Bạn được 0 điểm, những người khác được 26 điểm @you-score-0-everyone-else-26 --> @next
+        [KHÔNG] Thêm điểm thẻ của bạn @add-your-cards-points --> @next
+  Làm tròn lại @next
+    Có người đạt tới 100? @end
+      [Đúng] Điểm thấp nhất sẽ thắng @lowest-score-wins --> @stop
+      [KHÔNG] Giải quyết một vòng mới @deal-a-new-round --> @pass
+  Trò chơi kết thúc @stop
+    [Trò chơi mới] --> @pass

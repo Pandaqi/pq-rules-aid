@@ -1,0 +1,34 @@
+---
+title: Maybe Games
+start: propose
+theme: pandaqi
+direction: down
+slug: maybe-games-round
+players: 3-6
+time: 30-60
+complexity: light
+tags: pandaqi, パーティー, 投票
+source: "https://pandaqi.com/maybe-games/"
+cover: "https://pandaqi.com/maybe-games/assets/maybe-games-header.webp"
+---
+
+あるプレイヤーがプロポーズする @propose
+  [たぶん映画] 市場から映画を売り込む @pitch-a-film-from-the-market --> @vote
+  [たぶんミッション] ミッションを用意する @prepare-a-mission --> @vote
+  [たぶん大臣] 2 ～ 5 枚の法律カードを提案する @propose-2-to-5-law-cards --> @vote
+全員が同時に投票する @vote
+  はい加算、いいえ減算 @tally
+    おそらく映画: 予算の達成は成功する @movies
+      [はい] はい、有権者は投票カードを集めます @yes-voters-collect-vote-cards --> @end
+      [いいえ] 支払いなし @no-payout --> @end
+    おそらくミッション：多数決で決まる @missions
+      [はい] はい、有権者はグリーンカードを取得します @yes-voters-take-green-cards --> @end
+      [いいえ] はい、有権者はレッドカードを受け取ります @yes-voters-take-red-cards --> @end
+    おそらく大臣：認められた法律は恒久的な規則になる @minister
+      先着25点の勝ち @first-to-25-points-wins --> @end
+  ラウンドを終了する @end
+    票が尽きた？ @over {kind: decision}
+      [はい] 最高の合計勝利数 @highest-total-wins --> @stop
+      [いいえ] 次のプレイヤーが提案します @the-next-player-proposes --> @propose
+  ゲームオーバー @stop
+    [新しいゲーム] --> @propose

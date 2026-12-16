@@ -1,0 +1,31 @@
+---
+title: Waterfall
+start: play
+theme: pandaqi
+direction: down
+slug: waterfall-turn
+players: 2-6
+time: 30
+complexity: medium
+tags: pandaqi, 赌运气, 板块
+source: "https://pandaqi.com/waterfall/"
+cover: "https://pandaqi.com/waterfall/assets/waterfall-header.webp"
+---
+
+打出任意数量的手牌 @play
+  他们的数字总和就是你的坠落距离 @sum
+    对于每个空间，选择左下或右下 @fall
+      执行你登陆的图块 @execute-the-tile-you-land-on --> @tile
+  执行图块 @tile
+    [空的] 退出瀑布并重置到顶部 @exit-the-waterfall-and-reset-to --> @end
+    [宝石] 您可以稍后存入银行 @you-may-bank-it-later --> @score
+    [占领] 除非两个选项都被阻止，否则您不能进入 @you-may-not-enter-unless-both-ch --> @fall
+  从你手中得分 @score
+    储存最多 2 张与您访问过的宝石相匹配的手牌 @bank
+      他们的价值观最终得分 @their-values-score-at-the-end --> @end
+  结束你的回合 @end
+    甲板是空的还是放置了 20 块瓷砖？ @over {kind: decision}
+      [是的] 添加您的得分图块值 @add-your-scored-tile-values --> @final
+      [不] 下一位玩家打牌 @the-next-player-plays-cards --> @play
+  最高分获胜 @final
+    [新游戏] --> @play

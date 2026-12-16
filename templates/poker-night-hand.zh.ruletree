@@ -1,0 +1,32 @@
+---
+title: Poker
+start: deal
+theme: pandaqi
+direction: down
+slug: poker-night-hand
+players: 2-9
+time: 180
+complexity: medium
+tags: 下注, 卡牌
+source: "https://buddy.pandaqi.com/template/poker-night/"
+cover: "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__itemrep/img/IIsS7i2vl6oxHijl8GrGzIc7SHM=/fit-in/246x300/filters:strip_icc()/pic186610.jpg"
+---
+
+发两张底牌 @deal
+  张贴百叶窗 @blinds
+    下注从大盲注左侧开始 @bet
+      [折叠] 你离开手 @you-leave-the-hand --> @end
+      [称呼] 匹配当前投注 @match-the-current-bet --> @flop
+      [增加] 添加更多筹码 @add-more-chips --> @flop
+  翻牌圈：三张公共牌 @flop
+    再次下注，然后转牌 @turn
+      再来一张牌，再赌一次 @one-more-card-bet-again --> @river
+  河牌：最后一张牌 @river
+    最后一轮投注 @final-betting-round --> @showdown
+  摊牌 @showdown
+    最好的五张牌获胜 @best
+      如果平局则平分锅 @split-the-pot-if-tied --> @win
+  奖池授予 @win
+    [下一手牌] --> @deal
+  交出 @end
+    [下一手牌] --> @deal

@@ -1,0 +1,33 @@
+---
+title: Warhammer 40,000
+start: command
+theme: pandaqi
+direction: down
+slug: warhammer-40k-turn
+players: 2
+time: 180
+complexity: heavy
+tags: 战斗, 策略
+source: "https://www.warhammer.com/"
+cover: "https://cf.geekdo-images.com/NE25h_eODlU3RMeHIDB6Gg__itemrep@2x/img/oEoaskfGF3TKblrPjTMKnukpBRU=/fit-in/492x600/filters:strip_icc()/pic9680285.jpg"
+---
+
+命令阶段 @command
+  获得指挥点并测试战斗冲击 @gain
+    如果你愿意，可以使用策略 @use-a-stratagem-if-you-like --> @move
+  运动阶段 @move
+    移动、前进或后退 @maneuver
+      设立储备或重新定位 @set-up-reserves-or-reposition --> @shoot
+  拍摄阶段 @shoot
+    选择一个单位，然后选择一个目标 @target
+      滚动以击中、缠绕并保存 @roll
+        删除每个失败保存的模型 @remove-models-for-each-failed-sa --> @charge
+  充电阶段 @charge
+    进入参与范围 @dice
+      掷两个骰子并到达目标 @roll-two-dice-and-reach-the-targ --> @fight
+  战斗阶段 @fight
+    范围内的模型罢工，然后整合 @strike
+      双向解决近战攻击 @resolve-melee-attacks-both-ways --> @end
+  结束你的回合 @end
+    检查任务点和目标 @score
+      [下一位玩家] --> @command

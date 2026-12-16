@@ -1,0 +1,33 @@
+---
+title: Firecrackers
+start: reveal
+theme: pandaqi
+direction: down
+slug: firecrackers-turn
+players: 2-10
+time: 60
+complexity: medium
+tags: kart, deste inşası, pandaqi, şansını zorla
+source: "https://pandaqi.com/firecrackers/"
+cover: "https://pandaqi.com/firecrackers/assets/firecrackers-header.webp"
+---
+
+Üstteki kartı açın veya durun @reveal
+  Bir kartı açığa çıkar @card
+    Eylemini çözümleyin, ardından aynı renkteki sayıları ekleyin @sum
+      Bir renk toplamı 10'a mı ulaşıyor? @boom
+        [Evet] Patlarsın ve turu terk edersin @you-explode-and-leave-the-round --> @end
+        [HAYIR] Tekrar ortaya çıkar veya dur @reveal-again-or-stop --> @reveal
+  Dur ve paraları al @stop
+    Ortaya çıkan her kart 1 jeton değerindedir @coins
+      Mağazadan kartları satın alın ve atın @buy-cards-from-the-shop-into-you --> @end
+  Sıranı sonlandır @end
+    Herkes durdu mu yoksa patladı mı? @round
+      [Evet] Kalan son oyuncu Firemaster olur @the-last-player-left-becomes-fir --> @next
+      [HAYIR] Sıradaki oyuncu ortaya çıkıyor @the-next-player-reveals --> @reveal
+  Yuvarla @next
+    Dükkan boş mu? @shop
+      [Evet] Turu bitirin, ardından tüm deste numaralarını ekleyin @finish-the-round-then-add-all-de --> @score
+      [HAYIR] Yeni bir tur başlıyor @a-new-round-starts --> @reveal
+  En yüksek puanlı galibiyet @score
+    [Yeni oyun] --> @reveal

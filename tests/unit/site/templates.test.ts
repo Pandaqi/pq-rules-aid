@@ -96,6 +96,9 @@ describe("gallery templates", () => {
       expect(COMPLEXITIES).toContain(meta.complexity);
       expect(meta.tags.split(",").map((tag) => tag.trim()).filter(Boolean).length).toBeGreaterThan(0);
       expect(meta.source.startsWith("https://")).toBe(true);
+      if (meta.cover !== undefined) {
+        expect(String(meta.cover).startsWith("https://")).toBe(true);
+      }
 
       expect(doc.format).toBe(format);
       expect(meta.format).toBeUndefined();
@@ -136,6 +139,16 @@ describe("gallery templates", () => {
       );
     });
   }
+
+  test("base templates carry remote cover images where a real cover exists", () => {
+    const base = ENTRIES.filter((entry) => !isLocaleVariant(entry.name));
+    const covered = base.filter((entry) => {
+      const cover = entry.result.doc.meta.cover;
+      return typeof cover === "string" && cover.startsWith("https://");
+    });
+    expect(covered.length).toBeGreaterThanOrEqual(90);
+    expect(covered.length).toBeLessThanOrEqual(base.length);
+  });
 
   test("both formats carry a labeled decision and an inline jump", () => {
     const ticketed = ENTRIES.find((entry) => entry.name === "ticket-to-ride-turn.ruletree.md");

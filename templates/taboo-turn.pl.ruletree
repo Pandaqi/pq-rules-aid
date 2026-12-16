@@ -1,0 +1,29 @@
+---
+title: Taboo
+start: clue
+theme: pandaqi
+direction: down
+slug: taboo-turn
+players: 4-12
+time: 30
+complexity: light
+tags: timer, tury, imprezowa
+source: "https://www.hasbro.com/en-us/product/taboo"
+cover: "https://cf.geekdo-images.com/TdOB9V-wTf0LenXk8QWo-A__itemrep@2x/img/HL-fbB54tu6F8zTzPeirD-MsGyg=/fit-in/492x600/filters:strip_icc()/pic8377520.jpg"
+---
+
+Weź kartę i uruchom stoper @clue
+  Opisz słowo, nie używając słów zakazanych @describe
+    Twój zespół zgaduje @guess
+      [Prawidłowy] Zdobądź jeden punkt @score-one-point --> @next
+      [Przechodzić] Pomiń kartę, nie ma sensu @skip-the-card-no-point --> @next
+      [Brzęczał] Odrzuć kartę, nie ma sensu @discard-the-card-no-point --> @next
+  Następna karta @next
+    Pozostał czas? @time
+      [Tak] --> @clue
+      [NIE] Druga drużyna wykonuje swoją turę @the-other-team-takes-its-turn --> @other
+  Zakończ turę @other
+    Punktuj karty @score
+      Kto pierwszy osiągnie docelowy wynik, wygrywa @first-to-the-target-score-wins --> @stop
+  Koniec gry @stop
+    [Nowa gra] --> @clue

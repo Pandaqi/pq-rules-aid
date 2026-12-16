@@ -1,0 +1,33 @@
+---
+title: Phase 10
+start: draw
+theme: pandaqi
+direction: down
+slug: phase-10-turn
+players: 2-6
+time: 45
+complexity: light
+tags: kart, aile
+source: "https://www.mattelgames.com/"
+cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_qDwQgLXar5I9zP4SF-K_XPgM=/fit-in/492x600/filters:strip_icc()/pic7621070.png"
+---
+
+Bir kart çek @draw
+  [Güverte] Destenin en üstündeki kartı alın @take-the-top-card-of-the-deck --> @phase
+  [At] Atılan destenin en üstündeki kartı alın @take-the-top-card-of-the-discard --> @phase
+  Aşamanızı tamamlayabilir misiniz? @phase
+    [Evet] Kartları yere koy @lay-the-cards-down --> @hit
+    [HAYIR] Kartları elinizde tutun @keep-the-cards-in-hand --> @hit
+  Vur veya atla @hit
+    [Vurmak] Hazırlama aşamasına bir kart ekleyin @add-a-card-to-a-laid-phase --> @discard
+    [Atlamak] Vurma @do-not-hit --> @discard
+  Bir kartı atın @discard
+    Bu sıra dışarı mı çıktınız? @out
+      [Evet] Diğer ellerde kalan kartları puanlayın @score-the-cards-left-in-other-ha --> @next
+      [HAYIR] Bir sonraki oyuncu berabere kalır @the-next-player-draws --> @draw
+  Sonraki tur @next
+    10. aşamayı bitirmek mi istiyorsunuz? @win
+      [Evet] En düşük toplam puanlı galibiyet @lowest-total-score-wins --> @stop
+      [HAYIR] Bir sonraki aşamaya ilerleyin @advance-to-the-next-phase --> @draw
+  Oyun bitti @stop
+    [Yeni oyun] --> @draw

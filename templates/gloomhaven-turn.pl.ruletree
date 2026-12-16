@@ -1,0 +1,36 @@
+---
+title: Gloomhaven
+start: cards
+theme: pandaqi
+direction: down
+slug: gloomhaven-turn
+players: 1-4
+time: 90
+complexity: heavy
+tags: kampania, rpg
+source: "https://cephalofair.com/"
+cover: "https://cf.geekdo-images.com/sZYp_3BTDGjh2unaZfZmuA__itemrep@2x/img/_5eoGwvQEYliktaChqOobdOkW2A=/fit-in/492x600/filters:strip_icc()/pic2437871.jpg"
+---
+
+Wybierz dwie karty i ustal inicjatywę @cards
+  Pierwsza działa najniższa inicjatywa @order
+    Zagraj górną akcję z jednej karty @top {note: Zagraj górę jednej karty i dół drugiej, w dowolnej kolejności.}
+      Poruszaj się, atakuj lub użyj akcji @act
+        Atak: narysuj modyfikator i porównaj @attack
+          Zadaj celowi obrażenia lub spudłuj @damage-the-target-or-miss-on-a-n --> @bottom
+  Zagraj dolną akcję drugiej karty @bottom
+    Lub skorzystaj z alternatywy dla górnej akcji @or-use-the-top-action-s-alternat
+      Następne w akcji są potwory @monsters-act-next --> @monsters
+  Potwory działają z własnej inicjatywy @monsters
+    Przejdź w stronę skupienia i ataku @monster
+      Otrzymaj obrażenia lub strać kartę, aby je zanegować @take-damage-or-lose-a-card-to-ne --> @end
+  Zakończ swoją turę @end
+    Odpoczynek, aby odzyskać karty? @rest
+      [NIE] --> @next
+      [Tak] Krótki odpoczynek powoduje utratę jednej karty, długi odpoczynek leczy 2 @short-rest-loses-one-card-long-r --> @next
+  Zaokrąglić @next
+    Cel scenariusza został osiągnięty? @goal
+      [Tak] Wygraj scenariusz @win-the-scenario --> @stop
+      [NIE] Wybierz ponownie dwie karty @choose-two-cards-again --> @cards
+  Scenariusz się skończył @stop
+    [Następny scenariusz] --> @cards

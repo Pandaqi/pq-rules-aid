@@ -9,6 +9,7 @@ import {
   type GalleryGame,
 } from "./shared";
 import { clearRecent, readRecent } from "./storage";
+import { coverThumb } from "./ui/covers";
 
 export function initRecent(): void {
   const section = byId("recent");
@@ -35,7 +36,7 @@ export function initRecent(): void {
         const meta = document.createElement("span");
         meta.className = "recent-item-meta";
         meta.textContent = rangeLabel(game);
-        link.append(title, meta);
+        link.append(coverThumb(game.cover), title, meta);
         return link;
       }),
     );

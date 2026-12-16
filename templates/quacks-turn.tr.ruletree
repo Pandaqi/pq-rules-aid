@@ -1,0 +1,35 @@
+---
+title: Quacks of Quedlinburg
+start: draw
+theme: pandaqi
+direction: down
+slug: quacks-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: çanta inşası, şansını zorla
+source: "https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg"
+cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pCgJKI_O0UOz1_lM49Z7N_rxw=/fit-in/492x600/filters:strip_icc()/pic8780293.png"
+---
+
+Çantanızdan bir malzeme çekin @draw
+  Kazanınıza değerini katın @cauldron
+    Toplam değer yedinin üzerinde mi? @boom
+      [Evet] Tencereniz patlar; çizmeyi bırak @your-pot-explodes-stop-drawing --> @buy
+      [HAYIR] Malzemeyi saklayın ve tekrar seçin @keep-the-ingredient-and-choose-a --> @choice
+  Tekrar mı çizeceksin? @choice
+    [Evet] --> @draw
+    [HAYIR] Dur ve gol at @stop-and-score --> @buy
+  Malzemeler satın alın @buy
+    Yeni döşemelere para harcayın @shop
+      Bir sonraki tur için bunları çantanıza koyun @place-them-in-your-bag-for-the-n --> @end
+  Sıranı sonlandır @end
+    Her oyuncu demlendi mi? @round
+      [Evet] Turu puanlayın ve falcı kartını açın @score-the-round-and-reveal-the-f --> @next
+      [HAYIR] Bir sonraki oyuncu berabere kalır @the-next-player-draws --> @draw
+  Yuvarla @next
+    Dokuzuncu tur tamamlandı mı? @over
+      [HAYIR] --> @draw
+      [Evet] En yüksek puanlı galibiyet @highest-score-wins --> @stop
+  Oyun bitti @stop
+    [Yeni oyun] --> @draw

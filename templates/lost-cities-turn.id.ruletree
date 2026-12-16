@@ -1,0 +1,32 @@
+---
+title: Lost Cities
+start: play
+theme: pandaqi
+direction: down
+slug: lost-cities-turn
+players: 2
+time: 30
+complexity: light
+tags: kartu, duel
+source: "https://boardgamegeek.com/boardgame/50/lost-cities"
+cover: "https://cf.geekdo-images.com/AL5D-dXabY-Lk3PqIFk_0g__itemrep@2x/img/w3OvRgmz974z6xE-DxSl9RbhMRI=/fit-in/492x600/filters:strip_icc()/pic4597095.jpg"
+---
+
+Mainkan atau buang satu kartu @play
+  [Bermain] Tambahkan kartu ke satu ekspedisi @add-a-card-to-one-expedition --> @expedition
+  [Membuang] Letakkan kartu di tumpukan sampahnya @put-a-card-on-its-discard-pile --> @draw
+  Tambahkan ke ekspedisi @expedition
+    Kartu harus naik dalam warna itu @ascend
+      Kartu taruhan harus didahulukan @a-wager-card-must-come-first --> @draw
+  Gambarlah sebuah kartu @draw {note: Bukan kartu yang baru saja Anda buang.}
+    [Dek] Gambarlah dari dek menghadap ke bawah @draw-from-the-face-down-deck --> @end
+    [Membuang] Ambil kartu teratas dari tumpukan kartu buangan mana pun @take-the-top-card-of-any-discard --> @end
+  Akhiri giliran Anda @end
+    Dek kosong? @over
+      [Ya] Skor setiap ekspedisi @score-each-expedition --> @score
+      [TIDAK] Pemain lain bermain @the-other-player-plays --> @play
+  Skor ekspedisi @score
+    Tambahkan kartu, kurangi 20, tambahkan 20 untuk delapan kartu, kalikan dengan taruhan ditambah satu @points
+      Total kemenangan tertinggi @highest-total-wins --> @winner
+  Permainan selesai @winner
+    [Babak baru] --> @play

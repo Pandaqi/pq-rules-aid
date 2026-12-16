@@ -1,0 +1,38 @@
+---
+title: I Bid You Not
+start: add
+theme: pandaqi
+direction: down
+slug: i-bid-you-not-turn
+players: 3-6
+time: 45
+complexity: medium
+tags: licytacja, karty, pandaqi, łamigłówka
+source: "https://pandaqi.com/i-bid-you-not/"
+cover: "https://pandaqi.com/i-bid-you-not/assets/i-bid-you-not-header.webp"
+---
+
+Dodaj wyższą kartę lub wylicytuj ofertę @add
+  [Dodaj kartę] Umieść w ofercie wyższą liczbę @place-a-higher-number-on-the-off --> @add
+  [Aukcja] Każdy w tajemnicy wybiera jedną kartę @everyone-secretly-picks-one-card --> @bids
+  Ujawnij oferty @bids
+    Sortuj od najwyższej do najniższej @order
+      Każda oferta mieszcząca się w zakresie oferty? @invert
+        [Tak] Odwróć kolejność @invert-the-order --> @ask
+        [NIE] Zapytaj w kolejności składania ofert @ask-in-bid-order --> @ask
+  Zapytaj: kto chce ofertę? @ask
+    [Weź to] Dodaj każdą kartę oferty do swojego stosu punktów @add-every-offer-card-to-your-sco --> @next
+    [Przechodzić] Odrzuć losowo punktowaną kartę, dodaj kartę do ręki do oferty @pass
+      Ostatni gracz opuścił? @last
+        [Tak] --> @must
+        [NIE] Zapytaj następnego gracza @ask-the-next-player --> @ask
+  Ostatni gracz musi przyjąć ofertę @must
+    Dodaj każdą kartę oferty do swojego stosu punktów @add-every-offer-card-to-their-sc
+      Oferent z najniższą ceną rozpoczyna następną ofertę @the-lowest-bidder-starts-the-nex --> @next
+  Następna oferta @next
+    Każda inna oferta jest odrzucana @discard
+      Wszystkim graczom skończyły się karty? @end
+        [NIE] --> @add
+        [Tak] Wygrywa najwyższa wartość stosu punktów @highest-score-pile-value-wins --> @stop
+  Koniec gry @stop
+    [Nowa gra] --> @add

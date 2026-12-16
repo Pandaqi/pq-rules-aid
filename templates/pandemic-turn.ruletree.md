@@ -10,6 +10,7 @@ time: 45
 complexity: medium
 tags: co-op, disease, actions
 source: https://www.zmangames.com/en/games/pandemic/
+cover: "https://cf.geekdo-images.com/S3ybV1LAp-8SnHIXLLjVqA__itemrep@2x/img/qnS9n-lo85ht2reXk7MsdbgeQfM=/fit-in/492x600/filters:strip_icc()/pic1534148.jpg"
 ---
 
 # turn: Take your turn

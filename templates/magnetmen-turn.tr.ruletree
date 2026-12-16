@@ -1,0 +1,29 @@
+---
+title: Magnetmen
+start: pick
+theme: pandaqi
+direction: down
+slug: magnetmen-turn
+players: 2-4
+time: 20
+complexity: light
+tags: pandaqi, kağıt, bulmaca
+source: "https://pandaqi.com/magnetmen/"
+cover: "https://pandaqi.com/magnetmen/assets/magnetmen-header.webp"
+---
+
+Kullanılmayan bir kare seç @pick
+  Üzerini çizin ve simgesini çizin @collect
+    Halihazırda elinizde tuttuğunuz simgeleri kontrol edin @block
+      Bir kopya yatay komşuları engeller @one-copy-blocks-horizontal-neigh
+      İki kopya yatay ve dikey komşuları engeller @two-copies-block-horizontal-and
+      Üç veya daha fazlası sekiz komşunun tümünü engelliyor @three-or-more-block-all-eight-ne --> @full
+  Envanteriniz dolu mu? @full
+    [Evet] Artık sana dönüş yok @no-more-turns-for-you --> @end
+    [HAYIR] Bir sonraki oyuncu seçer @the-next-player-picks --> @pick
+  Sıranı sonlandır @end
+    Kimse hareket edemiyor mu? @over
+      [Evet] Topladığınız Magnetmen'lerin değerlerini ekleyin @add-the-values-of-your-collected --> @score
+      [HAYIR] Bir sonraki oyuncu seçer @the-next-player-picks-2 --> @pick
+  En yüksek puanlı galibiyet @score
+    [Yeni oyun] --> @pick

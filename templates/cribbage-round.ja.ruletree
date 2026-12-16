@@ -1,0 +1,38 @@
+---
+title: Cribbage
+start: deal
+theme: pandaqi
+direction: down
+slug: cribbage-round
+players: 2
+time: 30
+complexity: medium
+tags: カード, 家族
+source: "https://buddy.pandaqi.com/template/cribbage/"
+cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eeteiM-fWtYmrNbEUnegCq1k8qs=/fit-in/492x600/filters:strip_icc()/pic121093.jpg"
+---
+
+それぞれ6枚のカードを配ります @deal
+  各プレイヤーは 2 枚をベビーベッドに捨てます @crib
+    スターターカード用にデッキをカットする @cut
+      彼のかかとは？ @heels {kind: decision}
+        [他の] --> @play
+        [ジャック] ディーラーのスコアは 2 @the-dealer-scores-2 --> @play
+  ペギングラウンドをプレイする @play
+    カウントが31以下になるようにカードを置く @card
+      任意のポイントを獲得する @count
+        [15] スコア 2 @score-2
+        [31] スコア 2 とリセット @score-2-and-reset
+        [ペア] ペアの場合は 2、3 つの場合は 6 @score-2-for-a-pair-6-for-three
+        [走る] 一気にランを決める @score-the-run-at-once
+      両プレイヤーともカードがありませんか? @out
+        [はい] --> @hands
+        [いいえ] 次のプレイヤーがカードを置きます @the-next-player-lays-a-card --> @card
+  手を数えてください @hands
+    ノンディーラーハンド、次にディーラーハンド、そしてクリブ @score
+      フィフティーン、ペア、ラン、フラッシュスコア @points
+        121にいる人いますか？ @win {kind: decision}
+          [はい] --> @end
+          [いいえ] 次の取引が始まります @the-next-deal-starts --> @deal
+  ゲームオーバー @end
+    [新しいゲーム] --> @deal

@@ -1,0 +1,42 @@
+---
+title: 7 Wonders
+start: turn
+theme: pandaqi
+direction: right
+slug: seven-wonders-turn
+players: 3-7
+time: 45
+complexity: medium
+tags: draftowanie, karty, cywilizacja
+source: "https://www.rprod.com/en/games/7-wonders"
+cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2lgN2URAqsAtanK5XI72phN8=/fit-in/492x600/filters:strip_icc()/pic7149798.jpg"
+---
+
+Co chcesz zrobić w tej turze? @turn
+  Spójrz na swoją rękę @look
+    Co chcesz zrobić ze swoją kartą? @choose
+      [zbudować] --> @build
+      [wyrzucać] --> @coins
+      [zastanawiać się] --> @wonder
+Zbuduj kartę @build
+  Zapłać jego koszt bankowi i sąsiadom za ich zasoby @pay
+    [mogę zapłacić] Umieść kartę @place-the-card --> @pass
+    [nie mogę zapłacić] Wybierz inną kartę @choose-another-card --> @choose
+Odrzuć za trzy monety @coins
+  Weź monety @take-the-coins --> @pass
+Zbuduj cudowną scenę @wonder
+  Zapłać koszt sceny @pay-the-stage-cost --> @pass
+Podaj rękę @pass
+  [Wiek 1] Przejdź w lewo @pass-left --> @end
+  [Wiek 2] Przejdź w prawo @pass-right --> @end
+  [Wiek 3] Przejdź w lewo @pass-left-2 --> @end
+Koniec tury @end
+  Szósta karta zagrana w tym wieku? @age
+    [Tak] Rozwiązać konflikt zbrojny @resolve-military-conflict --> @ageend
+    [NIE] Wybiera następny gracz @the-next-player-chooses --> @turn
+Rozwiąż wiek @ageend
+  Trzeci wiek? @last
+    [Tak] Zdobądź punkty za wojsko, monety, cuda, cywile, naukę i gildie @score-military-coins-wonders-civ --> @score
+    [NIE] Zajmij się następnym wiekiem @deal-the-next-age --> @turn
+Wynik końcowy @score
+  [Nowa gra] --> @turn

@@ -1,0 +1,30 @@
+---
+title: Dominoes
+start: play
+theme: pandaqi
+direction: down
+slug: dominoes-turn
+players: 2-4
+time: 20
+complexity: light
+tags: 가족, 타일
+source: "https://buddy.pandaqi.com/template/dominoes/"
+cover: "https://cf.geekdo-images.com/7YdY99fgAanc04jyhqQ66w__itemrep/img/7We10bb8ryNMZC7aMXfnCjgRiW8=/fit-in/246x300/filters:strip_icc()/pic90585.jpg"
+---
+
+일치하는 타일을 재생 @play
+  타일이 열린 끝과 일치합니까? @match
+    [예] 그 끝에 놓으십시오. @place-it-on-that-end --> @end
+    [아니요] 뼈대에서 그리기 @draw-from-the-boneyard --> @draw
+  타일 ​​그리기 @draw
+    일치합니까? @drawn
+      [예] 플레이해 보세요 @play-it --> @end
+      [아니요] 다시 뽑거나 묘지가 비어 있으면 패스하세요. @draw-again-or-pass-if-the-boneya --> @draw
+  차례를 종료하세요 @end
+    손이 비어 있나요? @empty
+      [예] 당신이 라운드에서 승리했습니다 @you-win-the-round --> @stop
+      [아니요] 다음 플레이어가 플레이합니다. @the-next-player-plays --> @play
+    차단된 게임? @blocked
+      [예] 가장 낮은 핍 수가 승리합니다. @lowest-pip-count-wins --> @stop
+  게임 종료 @stop
+    [새로운 라운드] --> @play

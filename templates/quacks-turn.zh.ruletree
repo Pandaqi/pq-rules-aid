@@ -1,0 +1,35 @@
+---
+title: Quacks of Quedlinburg
+start: draw
+theme: pandaqi
+direction: down
+slug: quacks-turn
+players: 2-4
+time: 45
+complexity: medium
+tags: 袋构筑, 赌运气
+source: "https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg"
+cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pCgJKI_O0UOz1_lM49Z7N_rxw=/fit-in/492x600/filters:strip_icc()/pic8780293.png"
+---
+
+从包里取出一种原料 @draw
+  为您的坩埚增加其价值 @cauldron
+    总价值超过七？ @boom {kind: decision}
+      [是的] 你的锅爆炸了；停止画画 @your-pot-explodes-stop-drawing --> @buy
+      [不] 保留成分再选择 @keep-the-ingredient-and-choose-a --> @choice
+  又画了？ @choice {kind: decision}
+    [是的] --> @draw
+    [不] 停下来得分 @stop-and-score --> @buy
+  购买食材 @buy
+    在新瓷砖上花费硬币 @shop
+      将它们放入包中以进行下一轮 @place-them-in-your-bag-for-the-n --> @end
+  结束你的回合 @end
+    每个玩家都酝酿过？ @round {kind: decision}
+      [是的] 得分并揭晓算命先生卡 @score-the-round-and-reveal-the-f --> @next
+      [不] 下一位玩家抽牌 @the-next-player-draws --> @draw
+  回合结束 @next
+    第九轮结束了？ @over {kind: decision}
+      [不] --> @draw
+      [是的] 最高分获胜 @highest-score-wins --> @stop
+  游戏结束 @stop
+    [新游戏] --> @draw

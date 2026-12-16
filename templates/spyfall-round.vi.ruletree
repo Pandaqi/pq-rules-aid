@@ -1,0 +1,29 @@
+---
+title: Spyfall
+start: question
+theme: pandaqi
+direction: down
+slug: spyfall-round
+players: 3-8
+time: 20
+complexity: light
+tags: tiệc, suy luận, đánh lừa
+source: "https://boardgamegeek.com/boardgame/166384/spyfall"
+cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnXRv8NnxohDUCpKAT26avDMCg=/fit-in/492x600/filters:strip_icc()/pic2453926.jpg"
+---
+
+Hỏi một người chơi một câu hỏi về địa điểm @question
+  Họ trả lời như thể họ biết điều đó @answer
+    Đừng nêu tên địa điểm @rule
+      Người chơi tiếp theo đặt câu hỏi @the-next-player-asks-a-question --> @question
+  Bất cứ ai cũng có thể kêu gọi biểu quyết bất cứ lúc nào @vote
+    Bàn chỉ vào một người chơi @point
+      Người chơi đó có phải là gián điệp không? @caught
+        [Đúng] Điệp viên được đoán một lần về địa điểm @the-spy-gets-one-guess-at-the-lo --> @guess
+        [KHÔNG] Điệp viên chiến thắng @the-spy-wins --> @stop
+  Điệp viên đoán vị trí @guess
+    Chính xác? @correct
+      [Đúng] Điệp viên chiến thắng @the-spy-wins-2 --> @stop
+      [KHÔNG] Những người khác giành chiến thắng @the-others-win --> @stop
+  Làm tròn lại @stop
+    [Vòng mới] --> @question

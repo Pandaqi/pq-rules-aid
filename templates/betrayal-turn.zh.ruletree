@@ -1,0 +1,35 @@
+---
+title: Betrayal
+start: explore
+theme: pandaqi
+direction: down
+slug: betrayal-turn
+players: 3-6
+time: 60
+complexity: medium
+tags: 版图, RPG
+source: "https://www.hasbro.com/en-us/product/betrayal-at-house-on-the-hill"
+cover: "https://cf.geekdo-images.com/lqmt2Oti_qJS65XqHcB8AA__itemrep@2x/img/oDA3jWhBMIHKr1tEVkmmzTMXwi8=/fit-in/492x600/filters:strip_icc()/pic5146864.png"
+---
+
+按照您的速度移动 @explore
+  探索新房间 @room
+    绘制房间瓷砖并放置 @place
+      事件、物品还是预兆室？ @symbol {kind: decision}
+        [事件或项目] 抽出并解决该卡 @draw-and-resolve-that-card --> @haunt
+        [预兆] 画出预兆并做一次鬼魂检定 @draw-the-omen-and-make-a-haunt-r --> @haunt
+  做一个鬼魂卷 @haunt
+    低于预兆的六个骰子算不算？ @trigger {kind: decision}
+      [是的] 闹鬼开始 @the-haunt-starts --> @hauntstart
+      [不] 下一位玩家探索 @the-next-player-explores --> @explore
+  闹鬼开始 @hauntstart
+    叛徒读剧本 @scenario
+      每个人都承担起新的角色 @everyone-takes-their-new-role --> @play
+  播放场景 @play
+    英雄们完成他们的目标了吗？ @heroes {kind: decision}
+      [是的] 英雄获胜 @heroes-win --> @end
+      [不] 叛徒的目的达到了吗？ @traitor {kind: decision}
+        [是的] 叛徒获胜 @the-traitor-wins --> @end
+        [不] 继续玩 @keep-playing --> @play
+  游戏结束 @end
+    [新游戏] --> @explore

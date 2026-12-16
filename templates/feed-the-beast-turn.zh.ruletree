@@ -1,0 +1,27 @@
+---
+title: Feed the Beast
+start: place
+theme: pandaqi
+direction: down
+slug: feed-the-beast-turn
+players: 2-6
+time: 30
+complexity: light
+tags: 版图, 家庭, pandaqi
+source: "https://pandaqi.com/feed-the-beast/"
+cover: "https://pandaqi.com/feed-the-beast/assets/feed-the-beast-header.webp"
+---
+
+将一枚食物标记放在野兽身上 @place {note: 较高层可以代替较低层。下单前请检查菜单。}
+  菜单上有吗？ @menu {kind: decision}
+    [是的] 领取奖励或升级食物代币 @take-the-reward-or-upgrade-a-foo --> @reset
+    [不] 降级一种食物并抽取一级食物 @downgrade-one-food-and-draw-a-ti --> @reset
+  野兽达到10个食物？ @reset {kind: decision}
+    [不] --> @end
+    [是的] 更换新菜单，清理食物并重新填满市场 @swap-in-a-new-menu-clear-the-foo --> @end
+  结束你的回合 @end
+    你的食物储藏室空了吗？ @win {kind: decision}
+      [是的] 你立刻就赢了 @you-win-at-once --> @stop
+      [不] 下一个玩家的位置 @the-next-player-places --> @place
+  游戏结束 @stop
+    [新游戏] --> @place

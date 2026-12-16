@@ -1,0 +1,37 @@
+---
+title: Splendor Duel
+start: action
+theme: pandaqi
+direction: down
+slug: splendor-duel-turn
+players: 2
+time: 30
+complexity: medium
+tags: カード, 対決, エンジン
+source: "https://boardgamegeek.com/boardgame/363641/splendor-duel"
+cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcAU4QBrEe_aa45DdzHcivR5P0=/fit-in/492x600/filters:strip_icc()/pic6929347.jpg"
+---
+
+一つの行動を起こす @action
+  [トークンを取得する] 最大 3 つのトークンを取得します @take-up-to-three-tokens --> @tokens
+  [カードを購入する] コストを払って受け取ってください @pay-its-cost-and-take-it --> @card
+  [予約する] カードをかざしてゴールドを獲得 @hold-a-card-and-take-a-gold --> @reserve
+  トークンを取得する @tokens
+    ボードは袋から補充されます @refill
+      ターンを終了する @end-your-turn --> @end
+  カードを購入する @card
+    ボーナスやポイントがもらえる @bonus
+      クラウンまたはボーナスパワートリガー @a-crown-or-bonus-power-triggers --> @end
+  カードを予約する @reserve
+    他のプレイヤーが後で購入する可能性があります @the-other-player-may-buy-it-late --> @end
+  ターンを終了する @end
+    ２０点？ @points {kind: decision}
+      [はい] あなたが勝ちます @you-win --> @stop
+    十冠？ @crowns {kind: decision}
+      [はい] あなたが勝ちます @you-win-2 --> @stop
+    1色で10点？ @colour {kind: decision}
+      [はい] あなたが勝ちます @you-win-3 --> @stop
+    まだ勝利はありませんか？ @next {kind: decision}
+      [いいえ] 他のプレイヤーが行動する @the-other-player-acts --> @action
+  ゲームオーバー @stop
+    [新しいゲーム] --> @action

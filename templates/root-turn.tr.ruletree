@@ -1,0 +1,28 @@
+---
+title: Root
+start: phase
+theme: pandaqi
+direction: down
+slug: root-turn
+players: 2-4
+time: 60
+complexity: heavy
+tags: asimetrik, tahta, strateji
+source: "https://boardgamegeek.com/boardgame/237182/root"
+cover: "https://cf.geekdo-images.com/JUAUWaVUzeBgzirhZNmHHw__itemrep@2x/img/ws8Cu10dtH9Dk0bzuc4xHmIKDEc=/fit-in/492x600/filters:strip_icc()/pic4254509.jpg"
+---
+
+Grubunuzun sırasını takip edin @phase
+  Kuş cıvıltısı @birdsong
+    Kaynak kazanın veya parçaları yerleştirin @gain-resources-or-place-pieces --> @daylight
+  Gün ışığı @daylight
+    Eylemler gerçekleştirin ve zanaat yapın @act
+      Her eylemin kendi kuralı vardır @each-action-has-its-own-rule --> @evening
+  Akşam @evening
+    Bir kart çekin, beşe kadar atın ve puan alın @draw-a-card-discard-down-to-five --> @end
+  Sıranı sonlandır @end
+    Başka bir grup 30 puana mı ulaştı? @over
+      [Evet] O grup kazanır @that-faction-wins --> @stop
+      [HAYIR] Bir sonraki grup sırasını alıyor @the-next-faction-takes-its-turn --> @phase
+  Oyun bitti @stop
+    [Yeni oyun] --> @phase

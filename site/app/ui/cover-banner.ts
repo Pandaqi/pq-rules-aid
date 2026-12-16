@@ -1,0 +1,4 @@
+/** One tree-banner drawing shared by the static pages and the gallery app. */
+export function treeBannerSvg(className = "tree-banner"): string {
+  return `<svg class="${className}" viewBox="0 0 96 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="26" y="8" width="44" height="20" rx="6" fill="currentColor" fill-opacity="0.14"/><path d="M48 28v14M48 42H28v14M48 42h20v14M28 56v14M68 56v14"/><rect x="14" y="70" width="24" height="18" rx="5" fill="currentColor" fill-opacity="0.1"/><rect x="36" y="70" width="24" height="18" rx="5" fill="currentColor" fill-opacity="0.1"/><rect x="58" y="70" width="24" height="18" rx="5" fill="currentColor" fill-opacity="0.1"/><rect x="30" y="96" width="36" height="16" rx="8" fill="currentColor" fill-opacity="0.14"/></svg>`;
+}

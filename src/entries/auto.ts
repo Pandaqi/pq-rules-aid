@@ -47,6 +47,7 @@ function dataOptions(element: HTMLElement, src: string | undefined): RulesAidOpt
         : "auto",
     toolbar: booleanOf(dataset.toolbar),
     settings: booleanOf(dataset.settings),
+    voice: booleanOf(dataset.voice, false),
     height: dataset.height,
     title: dataset.title,
     settingsKey: src,

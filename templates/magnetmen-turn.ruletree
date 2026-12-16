@@ -10,6 +10,7 @@ time: 20
 complexity: light
 tags: pandaqi, paper, puzzle
 source: https://pandaqi.com/magnetmen/
+cover: "https://pandaqi.com/magnetmen/assets/magnetmen-header.webp"
 ---
 
 Pick an unused square @pick

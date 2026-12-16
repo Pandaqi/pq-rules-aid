@@ -1,0 +1,30 @@
+---
+title: Mammoth Messages
+start: draw
+theme: pandaqi
+direction: down
+slug: mammoth-messages-turn
+players: 2-8
+time: 30
+complexity: light
+tags: kooperatif, menggambar, pandaqi, pesta
+source: "https://pandaqi.com/mammoth-messages/"
+cover: "https://pandaqi.com/mammoth-messages/assets/mammoth-messages-header.webp"
+---
+
+Gambarlah ubin pilihan @draw
+  Catat nomor dan warnanya @choice
+    Itulah dua kata rahasiamu @words
+      Mengungkapkan hingga lima gambar gua @reveal
+        Mulai pengatur waktu 60 detik @timer
+          Tabelnya menebak @guess
+            Ucapkan dan ketuk kedua kata @answer
+              Keduanya benar? @correct
+                [Ya] Skor 10 dikurangi gambar yang Anda ungkapkan @score-10-minus-the-drawings-you --> @end
+                [TIDAK] Skor 0 untuk giliran ini @score-0-for-this-turn --> @end
+  Akhiri giliran @end
+    Sepuluh putaran dimainkan? @over
+      [Ya] Tambahkan poin tabel @add-the-table-s-points --> @score
+      [TIDAK] Pemain berikutnya menggambar ubin @the-next-player-draws-a-tile --> @draw
+  Skor tabel @score
+    [Permainan baru] --> @draw

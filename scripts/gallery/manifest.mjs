@@ -92,6 +92,7 @@ export function readTemplate(directory, file) {
     .split(",")
     .map((tag) => tag.trim())
     .filter(Boolean);
+  const cover = String(meta.cover ?? "").trim();
 
   const require = (key, value, test, expectation) => {
     if (value === undefined || value === null || String(value).trim() === "") {
@@ -109,6 +110,7 @@ export function readTemplate(directory, file) {
   require("start", meta.start, null, "");
 
   if (!SLUG.test(slug)) problems.push(`${file}: slug "${slug}" must be lowercase a-z0-9-`);
+  if (cover && !/^https:\/\//.test(cover)) problems.push(`${file}: "cover" must start with https://`);
   if (!tags.length) problems.push(`${file}: tags must list at least one tag`);
   if (!FORMATS.has(format)) problems.push(`${file}: format "${format}" is not outline or headings`);
   if (format !== extensionFormat) {
@@ -158,6 +160,7 @@ export function readTemplate(directory, file) {
     tags,
     nodeCount,
     source: String(meta.source ?? "").trim(),
+    cover,
     file,
     direction,
     description: (meta.description ?? "").trim(),

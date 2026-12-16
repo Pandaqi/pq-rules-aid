@@ -19,11 +19,20 @@ The tree is scaled to one A4 page. The helper also does these things:
 - It opens the browser print dialog.
 - It restores the view after the dialog closes.
 
-The print stylesheet hides the tree toolbar and forces a black-on-white palette. It also removes node shadows and background images.
+The print stylesheet does three things:
 
-The library does not add a title, a player count, or a page URL. Add your own heading in HTML if you want one. Surrounding page content will print too, unless your own CSS hides it.
+- It hides the tree toolbar.
+- It forces a black-on-white palette.
+- It removes node shadows and background images.
 
-Close the **Display settings** panel, the detail card, and walk mode before you print. The toolbar hides itself; these panels do not.
+The library does not add a title, a player count or a page URL.
+Add your own heading in HTML if you want one.
+Surrounding page content prints too.
+Add your own CSS to hide it.
+
+Close the **Display settings** panel, the detail card and walk mode before you print.
+The toolbar hides itself.
+These panels do not.
 
 ## Page orientation
 
@@ -46,7 +55,9 @@ new RulesAid(host, { text, direction: "right" })
 
 The print helper always fits the tree on one page. There is no automatic page split.
 
-When the fit needs a scale below 0.55, a warning appears before the dialog opens. The text may be too small to read. These options help:
+When the fit needs a scale below 0.55, a warning appears before the dialog opens.
+The text may be too small to read.
+These options help:
 
 - Split the tree into two smaller trees.
 - Rotate the tree to a landscape direction.
@@ -98,18 +109,23 @@ The package has no PDF library and no server render. The browser print engine gi
 - Check the preview before you print a class set.
 - Keep the "not official rules" note when you print a summary of someone else's game.
 
-The page size is A4. The helper has no option for Letter or A3. Choose the paper in the print dialog if your printer needs another size, and check that the tree still fits.
+The page size is A4.
+The helper has no option for Letter or A3.
+Choose the paper in the print dialog if your printer needs another size.
+Check that the tree still fits.
 
 ## Print CSS for your page
 
-The tree uses `@media print` to hide its own toolbar and force a light palette. Add your own print block to hide the rest of the page:
+The tree uses `@media print` to hide its own toolbar.
+It also forces a light palette.
+Add your own print block to hide the rest of the page:
 
 ```css
 @media print {
   .site-header,
   .site-footer,
   .no-print {
-    display: none !important;
+    display: none !important
   }
 }
 ```
@@ -119,14 +135,16 @@ The host also gets the `pq-printing` class while the dialog is open. You can use
 ```css
 @media print {
   .pq-tree.pq-printing {
-    padding: 0;
+    padding: 0
   }
 }
 ```
 
 ## Gallery print
 
-A gallery page adds its own print header with the title, players, time, and page URL. It hides the navigation, filters, source block, and footer. A left-to-right tree prints in landscape.
+A gallery page adds its own print header with the title, players, time and page URL.
+It hides the navigation, filters, source block and footer.
+A left-to-right tree prints in landscape.
 
 ## Technical details
 

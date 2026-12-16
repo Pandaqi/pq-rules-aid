@@ -55,12 +55,27 @@ async function mountPreview(host: HTMLElement, game: GalleryGame): Promise<void>
 export function watchPreviews(hosts: HTMLElement[], games: GalleryGame[]): void {
   destroyPreviews();
   const bySlug = new Map(games.map((game) => [game.slug, game]));
-  const mount = (host: HTMLElement): void => {
+  const activate = (host: HTMLElement): void => {
     const game = bySlug.get(host.dataset.slug ?? "");
-    if (game) void mountPreview(host, game);
+    if (!game) return;
+    const image = host.querySelector<HTMLImageElement>("img[data-cover-img]");
+    if (!image) {
+      void mountPreview(host, game);
+      return;
+    }
+    let done = false;
+    const fallback = (): void => {
+      if (done) return;
+      done = true;
+      image.remove();
+      delete host.dataset.previewMounted;
+      void mountPreview(host, game);
+    };
+    image.addEventListener("error", fallback, { once: true });
+    if (image.complete && image.naturalWidth === 0 && image.getAttribute("src")) fallback();
   };
   if (typeof IntersectionObserver === "undefined") {
-    for (const host of hosts) mount(host);
+    for (const host of hosts) activate(host);
     return;
   }
   observer = new IntersectionObserver(
@@ -68,7 +83,7 @@ export function watchPreviews(hosts: HTMLElement[], games: GalleryGame[]): void 
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer?.unobserve(entry.target);
-        mount(entry.target as HTMLElement);
+        activate(entry.target as HTMLElement);
       }
     },
     { rootMargin: "300px 0px" },

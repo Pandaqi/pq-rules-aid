@@ -13,6 +13,7 @@ export const RULES_AID_ATTRIBUTES = [
   "height",
   "toolbar",
   "settings",
+  "voice",
   "locale",
   "motion",
   "format",
@@ -96,6 +97,7 @@ export class RulesAidElement extends ElementBase {
     } else if (name === "height") this.instance.setHeight(newValue ?? undefined);
     else if (name === "toolbar") this.instance.setToolbarVisible(readBoolean(this, "toolbar"));
     else if (name === "settings") this.instance.setSettingsVisible(readBoolean(this, "settings"));
+    else if (name === "voice") this.instance.setVoice(readBoolean(this, "voice", false));
     else if (name === "rulebook") this.toggleAttribute("data-rules-aid-rulebook", newValue !== null);
     else if (name === "brief") this.instance.setBrief(readBoolean(this, "brief", false));
     else if (name === "loopbacks") {
@@ -132,6 +134,7 @@ export class RulesAidElement extends ElementBase {
       locale: this.getAttribute("locale") ?? undefined,
       toolbar: readBoolean(this, "toolbar"),
       settings: readBoolean(this, "settings"),
+      voice: this.hasAttribute("voice") ? readBoolean(this, "voice", false) : undefined,
       height: this.getAttribute("height") ?? undefined,
       title: this.getAttribute("title") ?? undefined,
       brief: this.hasAttribute("brief") ? readBoolean(this, "brief", false) : undefined,

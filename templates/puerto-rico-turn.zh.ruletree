@@ -1,0 +1,44 @@
+---
+title: Puerto Rico
+start: role
+theme: pandaqi
+direction: down
+slug: puerto-rico-turn
+players: 3-5
+time: 90
+complexity: heavy
+tags: 版图, 经济, 策略
+source: "https://boardgamegeek.com/boardgame/3076/puerto-rico"
+cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGhB4hILkmPU5nRak34ryHhSBU=/fit-in/492x600/filters:strip_icc()/pic158548.jpg"
+---
+
+当前玩家选择一个角色 @role
+  每个人都可以采取角色行动 @choose
+    [定居者] 拿一块种植园瓷砖 @take-a-plantation-tile --> @place
+    [市长] 将殖民者放置在建筑物上 @place-colonists-on-buildings --> @place
+    [建设者] 选择者以折扣价购买；其他人付全额 @the-chooser-buys-at-a-discount-o --> @place
+    [工匠] 生产商品 @produce-goods --> @produce
+    [商] 卖得好 @sell-a-good --> @sell
+    [队长] 运送货物换取积分 @ship-goods-for-points --> @ship
+    [探矿者] 拿一个达布隆 @take-one-doubloon --> @end
+  采取角色行动 @place
+    按顺时针顺序解决 @resolve
+      角色选择者获得特权 @the-role-chooser-gets-the-privil --> @end
+  生产或销售 @produce
+    将货物添加到您的种植园 @goods
+      货物等待船长或贸易商 @goods-wait-for-the-captain-or-tr --> @end
+  卖得好 @sell
+    以达布隆为单位获取交易者的价格 @take-the-trader-s-price-in-doubl --> @end
+  运送货物 @ship
+    将货物装上船 @load
+      为运送的货物赚取胜利积分 @earn-victory-points-for-shipped --> @end
+  结束回合 @end
+    每个玩家都选择了一个角色？ @next {kind: decision}
+      [是的] 通过州长 @pass-the-governor --> @governor
+      [不] 下一个玩家选择一个角色 @the-next-player-chooses-a-role --> @role
+  新州长 @governor
+    市政厅空无一人还是胜利点数已满？ @over {kind: decision}
+      [不] --> @role
+      [是的] 添加建筑和奖励积分 @add-building-and-bonus-points --> @score
+  最高分获胜 @score
+    [新游戏] --> @role

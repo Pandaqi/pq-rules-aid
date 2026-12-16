@@ -1,0 +1,33 @@
+---
+title: Mapped Out
+start: play
+theme: pandaqi
+direction: down
+slug: mapped-out-turn
+players: 2-5
+time: 30
+complexity: medium
+tags: papan, pandaqi, ubin
+source: "https://pandaqi.com/mapped-out/"
+cover: "https://pandaqi.com/mapped-out/assets/mapped-out-header.webp"
+---
+
+Mainkan satu ubin peta @play
+  Tempatkan di peta bersama @place
+    Selesaikan tindakan tempat ubin @action
+      [Mengungkap] Buka kartu pergerakan @reveal-a-movement-card --> @draw
+      [Menukar] Tukar satu kartu pergerakan dengan kartu lainnya @swap-one-movement-card-with-anot --> @draw
+      [Belajar] Lihatlah beberapa kartu pergerakan @look-at-several-movement-cards --> @draw
+  Gambarlah ubin baru @draw
+    Kedelapan kartu pergerakan terungkap, atau ubin habis? @over
+      [Ya] Fase peta berakhir @the-map-phase-ends --> @walk
+      [TIDAK] Pemain berikutnya menempatkan ubin @the-next-player-places-a-tile --> @play
+  Jalani baris gerakan Anda dari kiri ke kanan @walk
+    Temukan jenis ikan yang paling sering Anda kunjungi @fish
+      Kunjungan berulang tidak dihitung @repeat-visits-do-not-count --> @score
+  Skor jenis ikan itu @score
+    Satu poin untuk setiap ikan jenis itu @one-point-per-fish-of-that-type
+      --> @winner
+      Skor tertinggi menang @highest-score-wins --> @winner
+  Permainan selesai @winner
+    [Permainan baru] --> @play

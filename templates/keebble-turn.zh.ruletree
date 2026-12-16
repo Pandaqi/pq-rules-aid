@@ -1,0 +1,32 @@
+---
+title: Keebble
+start: word
+theme: pandaqi
+direction: down
+slug: keebble-turn
+players: 2-6
+time: 20-60
+complexity: medium
+tags: pandaqi, 纸笔, 文字
+source: "https://pandaqi.com/keebble-games/"
+cover: "https://pandaqi.com/keebble-games/assets/keebble-games-header.webp"
+---
+
+从你的手中播放一个单词 @word
+  遵循拼字游戏在网格上的位置 @place
+    元音 1 分，辅音 3 分 @score
+      无人持有的一封信得分 5 @a-letter-nobody-else-holds-score --> @call
+  叫两个字母 @call
+    将两者都添加到你的手牌中 @hand
+      其他每个玩家都拿一张或画一堵墙 @every-other-player-takes-one-or --> @others
+  其他人回应 @others
+    在空边上画一面墙 @wall
+      十个边缘单元格可以容纳字母？ @late {kind: decision}
+        [不] --> @end
+        [是的] 从现在开始只玩文字 @only-play-words-from-now-on --> @end
+  结束你的回合 @end
+    你的手空着吗？ @empty {kind: decision}
+      [是的] 比赛结束 @the-game-ends --> @winner
+      [不] 下一个玩家播放一个单词 @the-next-player-plays-a-word --> @word
+  最高分获胜 @winner
+    [新游戏] --> @word

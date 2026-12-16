@@ -1,0 +1,41 @@
+---
+title: Castles of Burgundy
+start: die
+theme: pandaqi
+direction: down
+slug: castles-of-burgundy-turn
+players: 2-4
+time: 90
+complexity: heavy
+tags: plansza, kości, strategia
+source: "https://boardgamegeek.com/boardgame/84876/castles-of-burgundy"
+cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0O2D2No1yQxb5YNSBKh3vgwU=/fit-in/492x600/filters:strip_icc()/pic8745814.jpg"
+---
+
+Użyj jednej ze swoich dwóch kości @die
+  [Weź płytkę] Weź płytkę magazynu odpowiadającą kostce @take-a-depot-tile-that-matches-t --> @tile
+  [Umieść trzymaną płytkę] Umieść go na pasującym heksie @place-it-on-a-matching-hex --> @place
+  [Sprzedawaj towary] Sprzedawaj każdy towar jednego rodzaju @sell-every-good-of-one-type --> @ship
+  Weź płytkę @tile
+    Dodaj go do swojej posiadłości @estate
+      Umieść go teraz lub zachowaj na później @place-it-now-or-keep-it-for-late --> @after
+  Połóż płytkę @place
+    Heks musi pasować do płytki @match
+      Rozpatrz jego efekt @resolve-its-effect --> @after
+  Sprzedawaj towary @ship
+    Weź 1 srebro i 2 do 4 punktów za każdą płytkę @bonus
+      Dodaj punkty do sumy @add-the-points-to-your-total --> @after
+  Po twojej akcji @after
+    Pozostała druga kość? @second
+      [Tak] Użyj tego @use-it --> @die
+      [NIE] Następny gracz rzuca @the-next-player-rolls --> @next
+  Następny gracz @next
+    Wszyscy gracze użyli obu kości? @round
+      [NIE] --> @die
+      [Tak] Usuń towary i uzupełnij magazyny @clear-the-goods-and-refill-the-d --> @roundend
+  Koniec rundy @roundend
+    Ostatnia runda zakończona? @over
+      [NIE] --> @die
+      [Tak] Najwyższy wynik wygrywa @highest-score-wins --> @stop
+  Koniec gry @stop
+    [Nowa gra] --> @die

@@ -1,0 +1,36 @@
+---
+title: Decrypto
+start: code
+theme: pandaqi
+direction: down
+slug: decrypto-round
+players: 3-8
+time: 30
+complexity: medium
+tags: 추리, 파티
+source: "https://www.scorpionmasque.com/"
+cover: "https://cf.geekdo-images.com/hHZWXnUTMYDd_KTAM6Jwlw__itemrep@2x/img/PLfYCe9BTsXbYJvTSh57L-zgDe0=/fit-in/492x600/filters:strip_icc()/pic3759421.jpg"
+---
+
+힌트를 주는 사람은 세 자리 숫자의 코드를 씁니다. @code
+  해당 키워드에 대한 세 가지 단서를 말해보세요 @clues
+    팀이 코드를 추측합니다 @teamguess
+      주문 맞나요? @right
+        [예] 토큰 없음 @no-token --> @intercept
+        [아니요] 잘못된 의사소통 토큰을 가져가세요 @take-a-miscommunication-token --> @intercept
+  상대팀이 가로챌 수도 있음 @intercept
+    그들은 시도합니까? @try
+      [아니요] --> @check
+      [예] 추측한 이름을 지정합니다. @theirs
+        옳은? @caught
+          [예] 차단 토큰을 가져옵니다. @they-take-an-interception-token --> @check
+          [아니요] 아무 일도 일어나지 않는다 @nothing-happens --> @check
+  토큰을 확인하세요 @check
+    차단 토큰이 두 개인가요? @win
+      [예] 그 팀이 이긴다 @that-team-wins --> @stop
+    두 개의 잘못된 통신 토큰이 있습니까? @lose
+      [예] 그 팀은 졌어 @that-team-loses --> @stop
+    아직 끝나지 않았나요? @next
+      [예] 단서 제공자 전달 @pass-the-clue-giver --> @code
+  게임 종료 @stop
+    [새로운 게임] --> @code

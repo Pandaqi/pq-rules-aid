@@ -1,0 +1,27 @@
+---
+title: Magic
+start: untap
+theme: pandaqi
+direction: down
+slug: mtg-turn
+players: 2-4
+time: 30
+complexity: heavy
+tags: thẻ bài, đối đầu
+source: "https://magic.wizards.com/"
+cover: "https://cf.geekdo-images.com/CxJmNl4wR4InjqyNrMdBTw__itemrep/img/kBqgXHgOkEqyADW3Fk9c8KcCJRk=/fit-in/246x300/filters:strip_icc()/pic163749.jpg"
+---
+
+Mở khóa vĩnh viễn của bạn @untap
+  Rút thẻ @draw
+    Chơi một vùng đất nếu bạn có @land
+      Nhấn vào nó để lấy mana @tap-it-for-mana --> @cast
+  Truyền phép thuật @cast
+    Trả chi phí mana của họ @pay
+      Sinh vật, tức thời hoặc phép thuật giải quyết @creature-instant-or-sorcery-reso --> @combat
+  Di chuyển để chiến đấu @combat
+    Khai báo kẻ tấn công @attack
+      Người phòng thủ chặn, sau đó gây sát thương @damage
+        Người chơi ở mức 0 mạng sẽ thua @a-player-at-0-life-loses --> @end
+  Kết thúc lượt của bạn @end
+    [Người chơi tiếp theo] --> @untap

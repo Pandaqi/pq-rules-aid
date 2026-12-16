@@ -1,0 +1,33 @@
+---
+title: Dixit
+start: teller
+theme: pandaqi
+direction: down
+slug: dixit-round
+players: 3-6
+time: 30
+complexity: light
+tags: kart, parti
+source: "https://www.libellud.com/"
+cover: "https://cf.geekdo-images.com/J0PlHArkZDJ57H-brXW2Fw__itemrep@2x/img/KLwExlTzRJJWirlhiyev9WV_pXQ=/fit-in/492x600/filters:strip_icc()/pic6738336.jpg"
+---
+
+Hikaye anlatıcısı bir ipucu veriyor @teller
+  Bir kelime, ifade veya ses söyleyin @clue
+    Her oyuncu uygun bir kart ekler @others
+      Tüm kartları karıştırın ve açın @reveal
+        Diğer herkes hikaye anlatıcının kartına oy veriyor @vote --> @score
+  Oyları puanlayın @score
+    Hikâye Anlatıcısının Kartı Hepsi Değil de Bazıları Tarafından mı Bulundu? @normal
+      [Evet] Hikâye anlatıcısı ve doğru seçmenler 3 puan alıyor @storyteller-and-correct-voters-s --> @bonus
+      [HAYIR] Diğer herkes 2 puan alır ve hikaye anlatıcısı 0 puan alır @everyone-else-scores-2-and-the-s --> @bonus
+    Bir oyuncunun kartı oy kazanır mı? @bonus
+      [HAYIR] --> @next
+      [Evet] Bu oyuncu oy başına 1 puan alır @that-player-scores-1-per-vote --> @next
+  Sonraki tura başla @next
+    Yeni hikaye anlatıcısı, altı karta geri dönüş @deal
+      Güverte boş mu? @empty
+        [HAYIR] --> @teller
+        [Evet] En yüksek puanlı galibiyet @highest-score-wins --> @end
+  Oyun bitti @end
+    [Yeni oyun] --> @teller

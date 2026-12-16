@@ -1,0 +1,44 @@
+---
+title: Chiptales
+start: choose
+theme: pandaqi
+direction: down
+slug: chiptales-round
+players: 2-9
+time: 30
+complexity: medium
+tags: 下注, 卡牌, pandaqi
+source: "https://pandaqi.com/chiptales/"
+---
+
+选择游戏 @choose
+  [六麻雀] 出价卡图案 @bid-on-a-card-pattern --> @sparrows
+  [贵族洪流] 选择合同并构建地图 @pick-contracts-and-build-the-map --> @flood
+  [皮滕波克] 投注花色或数字 @bet-on-a-suit-or-a-number --> @pieten
+  六麻雀 @sparrows
+    当卡片到达时接收卡片 @arrive
+      对最终模式出价 @bid
+        精确的？ @exact {kind: decision}
+          [是的] 将模式值除以您的出价进行评分 @score-the-pattern-value-divided --> @check
+          [不] 损失10分 @lose-10-points --> @check
+  贵族洪流 @flood
+    选择合同 @contract
+      构建最大 5 x 5 的共享地图 @build
+        合同履行了吗？ @met {kind: decision}
+          [是的] 分数加 @score-plus --> @check
+          [不] 分数减 @score-minus --> @check
+  皮滕波克 @pieten
+    投注相同花色或相同号码 @bet
+      揭示并比较 @reveal
+        最好的牌拿下底池 @the-best-hand-takes-the-pot --> @check
+  检查结束 @check
+    [六麻雀] 500分达到了？ @n-500-points-reached {kind: decision}
+      --> @end
+    [贵族洪流] 合约甲板空了？ @contract-deck-empty {kind: decision}
+      --> @end
+    [皮滕波克] 发不出足够的牌？ @cannot-deal-enough-cards {kind: decision}
+      --> @end
+    [不] 再玩一轮 @play-another-round --> @choose
+  游戏结束 @end
+    最高总胜场数 @stop
+      [新游戏] --> @choose

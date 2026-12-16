@@ -1,0 +1,25 @@
+---
+title: Wingspan
+start: turn
+theme: pandaqi
+direction: right
+slug: wingspan-turn
+players: 1-5
+time: 40-70
+complexity: medium
+tags: burung, mesin, dadu
+source: "https://stonemaiergames.com/games/wingspan/"
+cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veohwKEtFpERbDq7xGMggHqLKX8=/fit-in/492x600/filters:strip_icc()/pic4458123.jpg"
+---
+
+Apa yang ingin Anda lakukan pada giliran ini? @turn
+  Mainkan seekor burung @played {note: Bayar biayanya dan letakkan di habitatnya.}
+    Atasi kekuatan coklatnya @resolve-its-brown-power --> @end
+  Dapatkan makanan @food {note: Ambil dadu dari pengumpan burung.}
+    Selesaikan kekuatan coklat di deretan habitat itu @resolve-the-brown-powers-in-that --> @end
+  Bertelur @eggs {note: Ambil telur dari satu baris habitat.}
+    Selesaikan kekuatan coklat di baris itu @resolve-the-brown-powers-in-th-2 --> @end
+  Menggambar kartu @draw {note: Ambil salah satu dari tiga kartu terbuka, atau dua dari tumpukan.}
+    Selesaikan kekuatan coklat di baris itu @resolve-the-brown-powers-in-th-3 --> @end
+Akhiri giliran Anda @end
+  [Pemain berikutnya] --> @turn
