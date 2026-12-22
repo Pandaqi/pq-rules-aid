@@ -23,7 +23,7 @@ Würfle den Buchstabenwürfel @letter
       [Einzigartig] Ein Punkt, wenn die Antwort gilt --> @score
   Werte die Runde @score
     Ein Punkt pro einzigartiger Antwort @points
-      Spiele drei Runden mit denselben Kategorien --> @end
+      Drei Runden, je mit neuem Buchstaben und neuer Liste --> @end
   Spiel vorbei @end
     Die höchste Gesamtsumme gewinnt @win
       [Neues Spiel] --> @letter

@@ -20,7 +20,7 @@ source: https://www.gamewright.com/sushi-go/
 #### [ja] Werte die Runde --> @score
 #### [nein] Wähle aus der neuen Hand --> @turn
 ## score: Werte die Runde
-note => Jede Karte zählt jetzt. Nigiri, Maki, Tempura, Sashimi und Teigtaschen zählen alle.
+note => Alle Karten außer Pudding werten. Pudding zählt ganz am Schluss.
 ### sets: Zähle deine Sätze
 #### Addiere Nigiri, Maki, Tempura, Sashimi und Teigtaschen --> @ending
 ### ending: Ist das die dritte Runde?

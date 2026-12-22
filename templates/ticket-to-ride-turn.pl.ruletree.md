@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI0
 # turn: Weź swoją kolej
 ## choose: Wybierz jedną akcję
 ### [rysować] draw: Losuj karty pociągów
-#### take-two-cards-or-one-face-up: Weź dwie karty lub jedną odkrytą --> @turn
+#### take-two-cards-or-one-face-up: Weź dwie karty. Odkryta lokomotywa liczy się za obie --> @turn
 ### [prawo] claim: Zajmij trasę
 #### [mogę zapłacić] play-the-matching-cards: Zagraj w pasujące karty --> @scored
 #### [nie mogę zapłacić] not-enough-cards: Za mało kart --> @turn

@@ -17,7 +17,7 @@ Realiza una acción @action
   [Comprar una carta] Paga su coste y llévatela --> @card
   [Reservar] Guarda una carta y coge un oro --> @reserve
   Coge fichas @tokens
-    El tablero se rellena desde la bolsa @refill
+    Rellena el tablero solo antes de tu acción @refill
       Termina tu turno --> @end
   Compra una carta @card
     Da bonificaciones y puntos @bonus

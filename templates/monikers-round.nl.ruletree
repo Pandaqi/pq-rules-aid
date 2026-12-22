@@ -16,7 +16,7 @@ Je team raadt de naam @clue {note: "De ronde duurt 60 seconden."}
   Geef aanwijzingen zonder de naam te zeggen @give
     Raadt je team het goed? @right
       [Ja] Houd de kaart en raad nog een naam --> @next
-      [Nee] Pas; de kaart gaat naar de aflegstapel --> @next
+      [Nee] Pas, de kaart gaat later terug in de stapel --> @next
   Volgende kaart @next
     Nog tijd over? @repeat
       [Ja] --> @clue

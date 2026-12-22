@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_Ynn
     謎の単語を一度当ててください @answer
       正しい？ @correct {kind: decision}
         [はい] 1点を獲得する @score-one-point --> @end
-        [いいえ] このラウンドでは意味がない @no-point-this-round --> @end
+        [いいえ] 得点なし。外すと次のカードも失う @no-point-this-round --> @end
   ラウンドを終了する @end
     時計回りに推測者を通過させます @rotate
       13ラウンドプレイした？ @over {kind: decision}

@@ -26,7 +26,7 @@ Gioca o scarta una carta @play
       [Sì] Segna ogni spedizione --> @score
       [No] Gioca l'altro giocatore --> @play
   Segna le spedizioni @score
-    Somma le carte, sottrai 20, aggiungi 20 per otto carte, moltiplica per le puntate più uno @points
+    Somma, togli 20, moltiplica per scommesse più uno, poi aggiungi 20 per otto carte @points
       Vince il totale più alto --> @winner
   Fine partita @winner
     [Nuovo round] --> @play

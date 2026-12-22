@@ -18,7 +18,7 @@ cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS
     [いいえ] 任意のカードをプレイする @play-any-card --> @trick
   プレイヤーごとに 1 つの通信 @talk
     カード1枚とトークン1枚をテーブルに置きます @signal
-      カードにはそれがあなたのものであることが書かれています @the-card-says-which-one-of-yours --> @trick
+      最高・最低・唯一のどれかを示す @the-card-says-which-one-of-yours --> @trick
   トリックは終わります @trick
     最も高い切り札、または最も高い主導訴訟が勝ちます @winner
       カードは残っていますか？ @cards {kind: decision}

@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4D
 ---
 
 Pindahkan pedagang Anda satu atau dua ubin @move
-  Selesaikan tindakan ubin yang Anda lakukan @action
+  Tinggalkan atau ambil asisten, lalu gunakan petak @action
     [Pasar] Membeli atau menjual barang @buy-or-sell-goods --> @goods
     [Masjid atau air mancur] Dapatkan bonus @gain-a-bonus --> @bonus
     [Kantor pos atau wainwright] Gunakan tindakan khusus @use-the-special-action --> @bonus
@@ -24,7 +24,7 @@ Pindahkan pedagang Anda satu atau dua ubin @move
     Ambil koin, kartu, atau gerakannya @effect
       Akhiri giliran Anda @end-your-turn --> @end
   Akhiri giliran Anda @end
-    Lima batu rubi? @rubies
+    Lima rubi? Enam jika berdua @rubies
       [Ya] kamu menang @you-win --> @stop
       [TIDAK] Pedagang selanjutnya bergerak @the-next-merchant-moves --> @move
   Permainan selesai @stop

@@ -14,8 +14,8 @@ source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
 
 Pioche un ingrédient de ton sac @draw
   Ajoute sa valeur à ton chaudron @cauldron
-    Le total dépasse sept ? @boom
-      [Oui] Ton chaudron explose ; arrête de piocher --> @buy
+    Les jetons blancs dépassent sept ? @boom
+      [Oui] Elle explose : points ou achat, pas les deux --> @buy
       [Non] Garde l'ingrédient et choisis encore --> @choice
   Piocher encore ? @choice
     [Oui] --> @draw

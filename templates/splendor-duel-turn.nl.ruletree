@@ -17,7 +17,7 @@ Neem één actie @action
   [Koop een kaart] Betaal de kosten en neem de kaart --> @card
   [Reserveer] Houd een kaart vast en pak een goud --> @reserve
   Pak fiches @tokens
-    Het bord vult aan uit de zak @refill
+    Vul het bord alleen vóór je actie bij @refill
       Beëindig je beurt --> @end
   Koop een kaart @card
     De kaart geeft bonussen en punten @bonus

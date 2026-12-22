@@ -14,8 +14,8 @@ cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pC
 
 Çantanızdan bir malzeme çekin @draw
   Kazanınıza değerini katın @cauldron
-    Toplam değer yedinin üzerinde mi? @boom
-      [Evet] Tencereniz patlar; çizmeyi bırak @your-pot-explodes-stop-drawing --> @buy
+    Beyaz pulların toplamı yediyi geçti mi? @boom
+      [Evet] Patlar: ya puan ya alışveriş @your-pot-explodes-stop-drawing --> @buy
       [HAYIR] Malzemeyi saklayın ve tekrar seçin @keep-the-ingredient-and-choose-a --> @choice
   Tekrar mı çizeceksin? @choice
     [Evet] --> @draw

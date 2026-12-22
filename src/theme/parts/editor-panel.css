@@ -1,0 +1,189 @@
+/* ---- Editor panel ------------------------------------------------------ */
+
+.pq-editor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 8;
+  width: min(360px, 94%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 0.8rem;
+  background: var(--pq-tree-panel-bg);
+  color: var(--pq-tree-panel-ink);
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.16);
+  font-size: 0.92em;
+}
+
+.pq-editor[hidden] {
+  display: none;
+}
+
+/* Above 720px the panel is a left rail: the canvas shrinks, so no node or
+   handle hides under the panel, and Display settings keeps the right side. */
+@media (min-width: 721px) {
+  .pq-stage.has-editor {
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  }
+
+  .pq-stage.has-editor .pq-editor {
+    position: static;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    max-height: 100%;
+  }
+
+  .pq-stage.has-editor .pq-canvas {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.pq-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.pq-editor-title {
+  margin: 0;
+  font-family: var(--pq-tree-font-heading);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.pq-editor-note {
+  margin: 0 0 0.45rem;
+  padding: 0.35rem 0.5rem;
+  border-inline-start: 3px solid var(--pq-tree-accent);
+  background: var(--pq-tree-surface-2);
+  border-radius: var(--pq-tree-radius-sm);
+  font-size: 0.85em;
+}
+
+.pq-editor-restore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  padding: 0.45rem;
+  border: 1px dashed var(--pq-tree-accent);
+  border-radius: var(--pq-tree-radius-sm);
+}
+
+.pq-editor-restore p {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.85em;
+}
+
+.pq-editor-message {
+  margin: 0 0 0.5rem;
+  color: var(--pq-tree-accent-strong);
+  font-size: 0.85em;
+}
+
+.pq-editor-action-block,
+.pq-editor-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.pq-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.pq-editor-actions--tools {
+  margin-block: 0.45rem;
+}
+
+.pq-editor-files summary,
+.pq-editor-help summary {
+  cursor: pointer;
+  color: var(--pq-tree-muted);
+  font-weight: 600;
+}
+
+.pq-editor-files,
+.pq-editor-example {
+  margin: 0.35rem 0;
+  padding: 0.45rem;
+  overflow: auto;
+  background: var(--pq-tree-surface-2);
+  border-radius: var(--pq-tree-radius-sm);
+  font-size: 0.9em;
+  white-space: pre;
+}
+
+.pq-editor-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: space-between;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--pq-tree-panel-border);
+}
+
+.pq-editor-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pq-editor-status[hidden] {
+  display: none;
+}
+
+/* One look for every field, whatever the host page styles. */
+.pq-editor :is(input:not([type="checkbox"], [type="radio"], [type="color"]), select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius-sm);
+  background: var(--pq-tree-panel-bg);
+  color: var(--pq-tree-panel-ink);
+  font: inherit;
+}
+
+.pq-editor textarea {
+  resize: vertical;
+}
+
+.pq-editor :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--pq-tree-accent);
+  outline-offset: 1px;
+}
+
+.pq-editor :is(label, fieldset) {
+  min-width: 0;
+}
+
+/* On a phone the panel sits under the tree instead of covering it. */
+@media (max-width: 720px) {
+  .pq-stage.has-editor .pq-editor {
+    position: static;
+    inset: auto;
+    width: auto;
+    max-height: 45vh;
+  }
+}

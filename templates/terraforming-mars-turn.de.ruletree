@@ -27,8 +27,8 @@ Führe eine oder zwei Aktionen aus @actions
       [Nein] Der nächste Spieler handelt --> @actions
       [Ja] --> @production
   Produktionsphase @production
-    Sammle Energie, Pflanzen, Stahl, Titan und Wärme @produce
-      Wandle Wärme und Pflanzen um, wenn du kannst --> @over
+    Restenergie wird Wärme, dann Ressourcen nehmen @produce
+      Dann neue Karten für die nächste Generation kaufen --> @over
   Prüfe den Planeten @over
     Sind alle drei Parameter maximal? @win
       [Ja] Addiere deine Terraforming-Wertung und werte --> @score

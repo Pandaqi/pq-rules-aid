@@ -18,7 +18,7 @@ De commandant begint de eerste slag @lead
     [Nee] Speel een kaart naar keuze --> @trick
   Eén communicatie per speler @talk
     Leg één kaart en één fiche op tafel @signal
-      De kaart zegt welke van jouw kaarten het is --> @trick
+      Geef aan: hoogste, laagste of enige --> @trick
   De slag eindigt @trick
     De hoogste troef, of de hoogste beginkleur, wint @winner
       Nog kaarten? @cards

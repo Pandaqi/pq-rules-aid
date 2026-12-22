@@ -22,7 +22,7 @@ cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjp
 #### [nie mogę zapłacić] choose-another-action: Wybierz inną akcję --> @turn
 ### [zarezerwować] reserve: Zarezerwuj kartę
 #### take-one-gold-token-too: Weź też jeden złoty żeton --> @check
-## check: Zakończ swoją turę
+## check: Koniec tury. Odwiedza cię pasujący arystokrata
 ### limit: Więcej niż dziesięć tokenów?
 #### [Tak] return-the-extra-tokens: Zwróć dodatkowe żetony --> @points
 #### [NIE] keep-your-tokens: Zachowaj swoje tokeny --> @points

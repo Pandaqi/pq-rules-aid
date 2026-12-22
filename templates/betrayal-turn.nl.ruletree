@@ -16,7 +16,7 @@ Beweeg tot je snelheid @explore
   Verken een nieuwe kamer @room
     Trek de kamertegel en leg hem neer @place
       Gebeurtenis-, voorwerp- of voortekenkamer? @symbol
-        [Gebeurtenis of voorwerp] Trek die kaart en los hem op --> @haunt
+        [Gebeurtenis of voorwerp] Trek en voer de kaart uit, dan is je beurt om --> @explore
         [Voorteken] Trek het voorteken en doe een haunt-worp --> @haunt
   Doe een haunt-worp @haunt
     Zes dobbelstenen onder het aantal voortekens? @trigger

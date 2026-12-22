@@ -18,12 +18,12 @@ cover: "https://cf.geekdo-images.com/aPSHJO0d0XOpQR5X-wJonw__itemrep@2x/img/PH6u
       1つのパターンライン上に配置します @line
         回線がいっぱいですか？ @full {kind: decision}
           [はい] ラウンド終了時に得点する @it-scores-at-the-end-of-the-roun --> @round
-          [いいえ] 余分なタイルは蓋に行きます @extra-tiles-go-to-the-lid --> @round
+          [いいえ] 次以降に持ち越し。あふれたタイルは床ラインへ @extra-tiles-go-to-the-lid --> @round
   すべての工場とセンターは空っぽですか？ @round {kind: decision}
     [はい] 壁に得点を入れる @score-the-wall --> @score
     [いいえ] 次のプレイヤーが選ぶ @the-next-player-picks --> @turn
   壁に得点を入れる @score
     各実線から 1 つのタイルを壁に移動します @wall
-      完了した各行、列、色にスコアを付けます @score-each-completed-row-column --> @refill
-  工場を補充する @refill
+      置いたタイルは隣接分も得点。床のタイルは減点 @score-each-completed-row-column --> @refill
+  壁の横列が完成していなければ工房を補充 @refill
     [新しいラウンド] --> @turn

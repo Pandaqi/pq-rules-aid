@@ -16,7 +16,7 @@ Muévete hasta tu velocidad @explore
   Explora una habitación nueva @room
     Roba la loseta de habitación y colócala @place
       ¿Habitación de evento, objeto o presagio? @symbol
-        [Evento u objeto] Roba y resuelve esa carta --> @haunt
+        [Evento u objeto] Roba y resuelve la carta, y pasa el turno --> @explore
         [Presagio] Roba el presagio y haz una tirada de presagio --> @haunt
   Haz una tirada de presagio @haunt
     ¿Seis dados por debajo del número de presagios? @trigger

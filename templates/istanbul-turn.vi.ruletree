@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4D
 ---
 
 Di chuyển thương gia của bạn một hoặc hai ô @move
-  Giải quyết hành động xếp ô mà bạn thực hiện @action
+  Để lại hoặc đón phụ tá, rồi dùng ô đó @action
     [Chợ] Mua hoặc bán hàng hóa @buy-or-sell-goods --> @goods
     [Nhà thờ Hồi giáo hoặc đài phun nước] Nhận tiền thưởng @gain-a-bonus --> @bonus
     [Bưu điện hoặc wainwright] Sử dụng hành động đặc biệt @use-the-special-action --> @bonus
@@ -24,7 +24,7 @@ Di chuyển thương gia của bạn một hoặc hai ô @move
     Lấy tiền xu, thẻ hoặc chuyển động của nó @effect
       Kết thúc lượt của bạn @end-your-turn --> @end
   Kết thúc lượt của bạn @end
-    Năm viên hồng ngọc? @rubies
+    Năm hồng ngọc? Hai người thì sáu @rubies
       [Đúng] Bạn thắng @you-win --> @stop
       [KHÔNG] Người bán tiếp theo di chuyển @the-next-merchant-moves --> @move
   Trò chơi kết thúc @stop

@@ -21,13 +21,13 @@ cover: "https://cf.geekdo-images.com/3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLl
   Thêm thành viên gia đình để đặt? @again
     [Đúng] Người chơi tiếp theo đặt một công nhân @the-next-player-places-a-worker --> @place
     [KHÔNG] Mùa gặt @harvest-2 --> @harvest
-  Mùa gặt @harvest
+  Thu hoạch, chỉ sau vòng 4, 7, 9, 11, 13 và 14 @harvest
     Hãy thu hoạch rồi nuôi sống gia đình bạn @feed
       Trả 2 suất ăn cho mỗi người lớn và 1 suất cho trẻ sơ sinh @enough
         [Đủ] Không có thẻ ăn xin @no-begging-card --> @breed
-        [Không đủ] Lấy thẻ ăn xin, trừ 3 điểm @take-a-begging-card-minus-3-poin --> @breed
+        [Không đủ] Mỗi thức ăn thiếu nhận một thẻ ăn xin, mỗi thẻ trừ 3 điểm @take-a-begging-card-minus-3-poin --> @breed
   Giống vật nuôi @breed
-    Mỗi cặp con vật giống nhau sẽ sinh ra một con non @young
+    Mỗi loại vật nuôi có từ hai con trở lên được thêm một con non @young
       Tiết lộ thẻ hành động của vòng tiếp theo @reveal-the-next-round-s-action-c --> @round
   Vòng tiếp theo @round
     Mười bốn vòng chơi? @over

@@ -23,7 +23,7 @@ De rader sluit de ogen @word
     Raad het mysterieuze woord één keer @answer
       Goed? @correct
         [Ja] Scoor één punt --> @end
-        [Nee] Geen punt deze ronde --> @end
+        [Nee] Geen punt. Fout raden kost ook de volgende kaart --> @end
   Beëindig de ronde @end
     Geef de rader door met de klok mee @rotate
       Dertien rondes gespeeld? @over

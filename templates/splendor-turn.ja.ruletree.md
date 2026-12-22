@@ -22,7 +22,7 @@ cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjp
 #### [支払えない] choose-another-action: 別のアクションを選択してください --> @turn
 ### [予約する] reserve: カードを予約する
 #### take-one-gold-token-too: ゴールドトークンも1つ受け取ります --> @check
-## check: ターンを終了する
+## check: 手番終了。条件を満たした貴族が訪れる
 ### limit: トークンは 10 個以上ですか?
 #### [はい] return-the-extra-tokens: 余分なトークンを返却する --> @points
 #### [いいえ] keep-your-tokens: トークンを保管しておいてください --> @points

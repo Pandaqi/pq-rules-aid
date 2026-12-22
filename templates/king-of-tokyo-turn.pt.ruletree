@@ -23,7 +23,7 @@ Role seis dados @roll
     Energia compra cartas @energy --> @tokyo
   Está em Tóquio? @tokyo
     [Sim] As garras atingem todos os outros jogadores; você não pode curar --> @end
-    [Não] As garras atingem apenas Tóquio; entrar em Tóquio encerra seu turno --> @end
+    [Não] As garras só atingem Tóquio. Se vazia, tem de entrar --> @end
   Encerre seu turno @end
     Vinte pontos ou o último monstro de pé? @win
       [Sim] Você vence --> @stop

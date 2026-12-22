@@ -24,9 +24,9 @@ Jogue três dardos @throw
       [Sim] Subtraia da sua pontuação --> @bust
       [Não] Some à sua pontuação --> @end
   Verifique a pontuação @bust
-    Ficou abaixo de zero ou sobrou 1? @reset
+    Abaixo de zero, resta 1 ou zero sem duplo? @reset
       [Sim] A visita não pontua --> @end
-      [Não] Zerou com um duplo? @win
+      [Não] Exatamente zero? @win
         [Sim] Você vence a perna --> @stop
         [Não] O próximo jogador joga --> @throw
   Encerre a visita @end

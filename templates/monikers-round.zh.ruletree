@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/XvWGuvDebUB5Vht9x00ZMg__itemrep@2x/img/EAlo
   提供线索但不说出名字 @give
     你的团队猜对了吗？ @right {kind: decision}
       [是的] 保留卡片并猜另一张 @keep-the-card-and-guess-another --> @next
-      [不] 经过;该卡将被丢弃 @pass-the-card-goes-to-the-discar --> @next
+      [不] 跳过，该牌稍后放回牌堆 @pass-the-card-goes-to-the-discar --> @next
   下一张卡 @next
     剩余时间？ @repeat {kind: decision}
       [是的] --> @clue

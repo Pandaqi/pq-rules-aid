@@ -19,7 +19,7 @@ cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eete
         [其他] --> @play
         [杰克] 庄家得2分 @the-dealer-scores-2 --> @play
   玩挂钩回合 @play
-    放置一张牌，使计数保持在 31 或更少 @card
+    出牌且总和不超过31。Go或最后一张得1分 @card
       任意得分 @count
         [15] 得分 2 @score-2
         [31] 得分 2 并重置 @score-2-and-reset
@@ -31,7 +31,7 @@ cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eete
   数数双手 @hands
     非庄家手牌，然后是庄家手牌，然后是婴儿床 @score
       十五、双人、跑垒和同花分数 @points
-        有人打121吗？ @win {kind: decision}
+        有人到121分？一到即胜 @win {kind: decision}
           [是的] --> @end
           [不] 下一笔交易开始 @the-next-deal-starts --> @deal
   游戏结束 @end

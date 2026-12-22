@@ -33,7 +33,7 @@ Berikan tangan @pass
 Akhir giliran @end
   Kartu keenam dimainkan pada usia ini? @age
     [Ya] Menyelesaikan konflik militer @resolve-military-conflict --> @ageend
-    [TIDAK] Pemain berikutnya memilih @the-next-player-chooses --> @turn
+    [TIDAK] Semua memilih lagi secara serentak @the-next-player-chooses --> @turn
 Selesaikan usia @ageend
   Usia ketiga? @last
     [Ya] Skor militer, koin, keajaiban, sipil, sains, dan guild @score-military-coins-wonders-civ --> @score

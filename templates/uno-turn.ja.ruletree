@@ -20,7 +20,7 @@ cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbj
     [なし] 代わりに描いてください @draw-instead --> @draw
 ワイルドカードをプレイする @wild
   色の名前を付ける @name-a-colour --> @action
-カードをプレイする @action
+カードを出す。残り1枚ならUNOと宣言 @action
   力があるのでしょうか？ @power {kind: decision}
     [はい] エフェクトを適用する @apply-the-effect --> @end
     [いいえ] 次のプレイヤー @next-player --> @end

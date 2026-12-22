@@ -18,7 +18,7 @@ Komandan memimpin trik pertama @lead
     [TIDAK] Mainkan kartu apa pun @play-any-card --> @trick
   Satu komunikasi per pemain @talk
     Letakkan satu kartu dan satu token di atas meja @signal
-      Kartu itu mengatakan milikmu yang mana @the-card-says-which-one-of-yours --> @trick
+      Tandai sebagai tertinggi, terendah, atau satu-satunya @the-card-says-which-one-of-yours --> @trick
   Triknya berakhir @trick
     Trump tertinggi, atau setelan tertinggi, menang @winner
       Kartu tersisa? @cards

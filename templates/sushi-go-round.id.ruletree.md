@@ -21,7 +21,7 @@ cover: "https://cf.geekdo-images.com/Fn3PSPZVxa3YurlorITQ1Q__itemrep@2x/img/_-D1
 #### [Ya] score-the-round: Skor putarannya --> @score
 #### [TIDAK] pick-from-the-new-hand: Pilih dari tangan baru --> @turn
 ## score: Skor putarannya
-note => Setiap kartu mendapat skor sekarang. Nigiri, maki, tempura, sashimi, dan pangsit semuanya dihitung.
+note => Hitung semua kecuali puding. Puding dinilai paling akhir.
 ### sets: Hitung set Anda
 #### add-up-nigiri-maki-tempura-sashi: Tambahkan nigiri, maki, tempura, sashimi, dan pangsit --> @ending
 ### ending: Apakah ini putaran ketiga?

@@ -17,6 +17,11 @@
   .source-block,
   .pager,
   .rules-note,
+  .tree-hint,
+  .tree-bar,
+  .print-dialog,
+  .related,
+  .recent,
   .hero,
   .why,
   .filters,
@@ -58,6 +63,18 @@
     font-style: italic;
   }
 
+  /* Leave room for the header so a tree never spills onto a second page. */
+  .page-game .pq-canvas svg {
+    max-width: 100% !important;
+    max-height: 220mm;
+  }
+
+  .page-game .rules-aid .pq-stage,
+  .page-game .rules-aid .pq-canvas {
+    margin: 0;
+    padding: 0;
+  }
+
   .rules-aid {
     border: 0;
     box-shadow: none;
@@ -67,5 +84,11 @@
   .rules-aid.pq-tree--host {
     padding: 0;
     height: auto !important;
+  }
+}
+
+@media print and (orientation: landscape) {
+  .page-game .pq-canvas svg {
+    max-height: 140mm;
   }
 }

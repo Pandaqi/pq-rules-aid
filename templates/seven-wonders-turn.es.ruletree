@@ -33,7 +33,7 @@ Pasa la mano @pass
 Fin del turno @end
   ¿Se ha jugado la sexta carta de esta edad? @age
     [sí] Resuelve el conflicto militar --> @ageend
-    [no] El siguiente jugador elige --> @turn
+    [no] Todos vuelven a elegir a la vez --> @turn
 Resuelve la edad @ageend
   ¿Tercera edad? @last
     [sí] Puntúa militar, monedas, maravillas, civil, ciencia y gremios --> @score

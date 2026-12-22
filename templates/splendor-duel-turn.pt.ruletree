@@ -17,7 +17,7 @@ Faça uma ação @action
   [Comprar uma carta] Pague seu custo e pegue-a --> @card
   [Reservar] Guarde uma carta e pegue um ouro --> @reserve
   Pegue fichas @tokens
-    O tabuleiro é reabastecido do saco @refill
+    Reabasteça o tabuleiro só antes da ação @refill
       Termine seu turno --> @end
   Compre uma carta @card
     Ela dá bônus e pontos @bonus

@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5X
   アクションを 1 つ選択してください @choose {note: そのカードがなくても、キャラクターのアクションを要求することができます。}
     [所得] ワンコインを取る @take-one-coin --> @end
     [海外援助] コインを2枚取ります @take-two-coins --> @aid
-    [クーデター] 7枚のコインを支払い、カードを1枚取り出します @pay-seven-coins-and-remove-a-car --> @end
+    [クーデター] 7コイン払い1人がカードを失う。10コインで強制 @pay-seven-coins-and-remove-a-car --> @end
     [キャラクター] キャラクターアクションを要求する @claim-a-character-action --> @claim
   外国からの援助を受ける @aid
     公爵とブロックする人はいますか？ @block {kind: decision}
@@ -32,7 +32,7 @@ cover: "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__itemrep/img/QRw3T5X
   アクションを解決する @resolve
     ブロックできますか? @canblock {note: デュークは外国援助を阻止し、コンテッサは暗殺を阻止し、船長や大使は窃盗を阻止する。}
       [はい] 誰かブロックしてる？ @blockit {kind: decision}
-        [はい] ブロッカーがカードを公開する @counter
+        [はい] ダウトされたら阻止側はカードを見せる @counter
           ブロックは本当だったのか？ @blocktrue {kind: decision}
             [はい] アクションは失敗します @the-action-fails --> @end
             [いいえ] ブロッカーはカードを失い、アクションは解決されます @the-blocker-loses-a-card-the-act --> @end

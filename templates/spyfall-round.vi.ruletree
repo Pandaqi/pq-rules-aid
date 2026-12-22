@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnX
 Hỏi một người chơi một câu hỏi về địa điểm @question
   Họ trả lời như thể họ biết điều đó @answer
     Đừng nêu tên địa điểm @rule
-      Người chơi tiếp theo đặt câu hỏi @the-next-player-asks-a-question --> @question
+      Người vừa trả lời hỏi tiếp @the-next-player-asks-a-question --> @question
   Bất cứ ai cũng có thể kêu gọi biểu quyết bất cứ lúc nào @vote
     Bàn chỉ vào một người chơi @point
       Người chơi đó có phải là gián điệp không? @caught

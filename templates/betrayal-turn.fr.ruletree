@@ -16,7 +16,7 @@ Déplace-toi jusqu'à ta vitesse @explore
   Explore une nouvelle pièce @room
     Pioche la tuile de pièce et pose-la @place
       Pièce Événement, Objet ou Ombre ? @symbol
-        [Événement ou objet] Pioche et résous cette carte --> @haunt
+        [Événement ou objet] Piochez et résolvez la carte, puis passez la main --> @explore
         [Ombre] Pioche l'ombre et lance le dé de hantise --> @haunt
   Lance le dé de hantise @haunt
     Six dés sous le nombre d'ombres ? @trigger

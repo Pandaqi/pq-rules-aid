@@ -23,7 +23,7 @@ Altı zar at @roll
     Enerji kart satın alıyor @energy --> @tokyo
   Tokyo'da mı? @tokyo
     [Evet] Pençeler diğer tüm oyunculara çarpıyor; iyileşemezsin @claws-hit-every-other-player-you --> @end
-    [HAYIR] Pençeler yalnızca Tokyo'yu vurdu; Tokyo'ya girerken sıranız biter @claws-hit-tokyo-only-entering-to --> @end
+    [HAYIR] Pençeler yalnız Tokyo'yu vurur. Boşsa girmek zorundasın @claws-hit-tokyo-only-entering-to --> @end
   Sıranı sonlandır @end
     Yirmi puan mı yoksa ayakta kalan son canavar mı? @win
       [Evet] Sen kazandın @you-win --> @stop

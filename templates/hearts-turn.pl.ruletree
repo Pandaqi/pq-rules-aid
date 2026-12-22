@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFY
 Podaj trzy karty @pass
   Gracz z dwójką trefl prowadzi @lead
     Podążaj za tym przykładem, jeśli możesz @follow
-      [Tak] Graj w klubie @play-a-club --> @trick
+      [Tak] Zagraj kartę w tym kolorze @play-a-club --> @trick
       [NIE] Zagraj dowolną kartę @play-any-card --> @trick
     Trik się kończy @trick
       Wygrywa najwyższa karta w kolorze prowadzącym @win

@@ -23,7 +23,7 @@ Rzuć kostką z literą @letter
       [Unikalny] Jeden punkt, jeśli odpowiedź zostanie zaakceptowana @one-point-if-the-answer-is-accep --> @score
   Punktuj rundę @score
     Jeden punkt za unikalną odpowiedź @points
-      Rozegraj trzy rundy z tymi samymi kategoriami @play-three-rounds-with-the-same --> @end
+      Trzy rundy, każda z nową literą i listą @play-three-rounds-with-the-same --> @end
   Koniec gry @end
     Najwyższe łączne wygrane @win
       [Nowa gra] --> @letter

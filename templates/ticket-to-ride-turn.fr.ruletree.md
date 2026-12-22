@@ -15,7 +15,7 @@ source: https://www.daysofwonder.com/tickettoride/
 # turn: À ton tour
 ## choose: Choisis une action
 ### [piocher] draw: Piocher des cartes train
-#### Prends deux cartes, ou une carte visible --> @turn
+#### Prenez deux cartes. Une locomotive visible compte pour deux --> @turn
 ### [revendiquer] claim: Revendiquer une route
 #### [peut payer] Joue les cartes correspondantes --> @scored
 #### [ne peut pas payer] Pas assez de cartes --> @turn

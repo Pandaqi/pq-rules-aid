@@ -14,8 +14,8 @@ cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pC
 
 从包里取出一种原料 @draw
   为您的坩埚增加其价值 @cauldron
-    总价值超过七？ @boom {kind: decision}
-      [是的] 你的锅爆炸了；停止画画 @your-pot-explodes-stop-drawing --> @buy
+    白色筹码总和超过7？ @boom {kind: decision}
+      [是的] 锅爆了：得分或购买只能选一 @your-pot-explodes-stop-drawing --> @buy
       [不] 保留成分再选择 @keep-the-ingredient-and-choose-a --> @choice
   又画了？ @choice {kind: decision}
     [是的] --> @draw

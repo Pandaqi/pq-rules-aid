@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
 ---
 
 Spójrz na swoją rękę i zalicytuj @bid
-  Zaoferuj przynajmniej jedną lewę @number
+  Zalicytuj liczbę lew albo zero @number
     Twój partner również licytuje @partner
       Łączna oferta jest celem zespołu @the-combined-bid-is-the-team-tar --> @lead
   Poprowadź pierwszą sztuczkę @lead
@@ -30,7 +30,7 @@ Spójrz na swoją rękę i zalicytuj @bid
       [Tak] Oceń 10 za każdą ofertę plus torby @score-10-per-bid-plus-bags --> @nil
       [NIE] Stracisz 10 na każdą ofertę @lose-10-per-bid --> @nil
   Sprawdź ofertę zerową @nil
-    Nil licytant nie wziął żadnych sztuczek? @nils
+    Jeśli ktoś licytował zero, czy nie wziął lewy? @nils
       [Tak] Dodaj 100 punktów @add-100-points --> @end
       [NIE] Odejmij 100 punktów @subtract-100-points --> @end
   Zaokrąglić @end

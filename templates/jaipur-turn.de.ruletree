@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/54043/jaipur
 ---
 
 Führe eine Aktion aus @action
-  [Nehmen] Nimm eine Karte vom Markt oder vom Stapel --> @market
+  [Nehmen] Eine Ware oder alle Kamele vom Markt nehmen --> @market
   [Verkaufen] Verkaufe eine oder mehrere Karten einer Ware --> @sell
   [Tauschen] Tausche Karten mit dem Markt --> @market
   Nimm eine Karte @market

@@ -15,7 +15,7 @@ source: https://www.daysofwonder.com/tickettoride/
 # turn: Fai il tuo turno
 ## choose: Scegli un'azione
 ### [pesca] draw: Pesca carte treno
-#### Prendi due carte, o una scoperta --> @turn
+#### Prendi due carte. Una locomotiva scoperta vale per due --> @turn
 ### [rivendica] claim: Rivendica un percorso
 #### [puoi pagare] Gioca le carte corrispondenti --> @scored
 #### [non puoi pagare] Carte insufficienti --> @turn

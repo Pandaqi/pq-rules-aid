@@ -14,8 +14,8 @@ source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
 
 Compre um ingrediente do seu saco @draw
   Adicione o valor ao seu caldeirão @cauldron
-    Valor total acima de sete? @boom
-      [Sim] Sua poção explode; pare de comprar --> @buy
+    As fichas brancas somam mais de sete? @boom
+      [Sim] Explode: pontos ou compras, não ambos --> @buy
       [Não] Mantenha o ingrediente e escolha de novo --> @choice
   Comprar de novo? @choice
     [Sim] --> @draw

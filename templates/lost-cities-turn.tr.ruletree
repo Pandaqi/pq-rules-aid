@@ -26,7 +26,7 @@ Bir kartı oynayın veya atın @play
       [Evet] Her keşif seferini puanlayın @score-each-expedition --> @score
       [HAYIR] Diğer oyuncu oynuyor @the-other-player-plays --> @play
   Keşif seferlerini puanlayın @score
-    Kartları toplayın, 20 çıkarın, sekiz kart için 20 ekleyin, bahis artı bir ile çarpın @points
+    Topla, 20 çıkar, bahis artı bir ile çarp, sekiz kartta 20 ekle @points
       En yüksek toplam galibiyet @highest-total-wins --> @winner
   Oyun bitti @winner
     [Yeni tur] --> @play

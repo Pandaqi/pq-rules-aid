@@ -14,8 +14,8 @@ cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pC
 
 Ambil satu bahan dari tas Anda @draw
   Tambahkan nilainya ke kuali Anda @cauldron
-    Nilai total di atas tujuh? @boom
-      [Ya] Panci Anda meledak; berhenti menggambar @your-pot-explodes-stop-drawing --> @buy
+    Total keping putih lebih dari tujuh? @boom
+      [Ya] Meledak: ambil poin atau belanja, bukan keduanya @your-pot-explodes-stop-drawing --> @buy
       [TIDAK] Simpan bahannya dan pilih lagi @keep-the-ingredient-and-choose-a --> @choice
   Menggambar lagi? @choice
     [Ya] --> @draw

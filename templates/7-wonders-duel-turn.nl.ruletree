@@ -23,7 +23,7 @@ Kies een beschikbare kaart @choose
         [Ja] Je wint meteen --> @stop
         [Nee] Geef de beurt door --> @end
   Beëindig je beurt @end
-    Draai de volgende kaart om en laat de andere speler kiezen @turn
+    Draai vrijgekomen kaarten om, dan kiest de ander @turn
       [Volgende speler] --> @choose
   Einde spel @stop
     [Nieuw spel] --> @choose

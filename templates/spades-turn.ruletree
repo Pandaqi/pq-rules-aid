@@ -14,7 +14,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
 ---
 
 Look at your hand and bid @bid
-  Bid at least one trick @number
+  Bid a number of tricks, or nil @number
     Your partner also bids @partner
       The combined bid is the team target --> @lead
   Lead the first trick @lead
@@ -31,7 +31,7 @@ Look at your hand and bid @bid
       [Yes] Score 10 per bid, plus bags --> @nil
       [No] Lose 10 per bid --> @nil
   Check the nil bid @nil
-    Nil bidder took no tricks? @nils
+    If someone bid nil, did they take no tricks? @nils
       [Yes] Add 100 points --> @end
       [No] Subtract 100 points --> @end
   Round over @end

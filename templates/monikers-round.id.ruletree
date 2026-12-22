@@ -16,7 +16,7 @@ Tim Anda menebak namanya @clue {note: Putaran ini berlangsung selama 60 detik.}
   Berikan petunjuk tanpa menyebutkan namanya @give
     Tim Anda menebak dengan benar? @right
       [Ya] Simpan kartunya dan tebak yang lain @keep-the-card-and-guess-another --> @next
-      [TIDAK] Lulus; kartu itu dibuang @pass-the-card-goes-to-the-discar --> @next
+      [TIDAK] Lewati, kartu kembali ke tumpukan nanti @pass-the-card-goes-to-the-discar --> @next
   Kartu berikutnya @next
     Waktu tersisa? @repeat
       [Ya] --> @clue

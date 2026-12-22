@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/XvWGuvDebUB5Vht9x00ZMg__itemrep@2x/img/EAlo
   이름을 말하지 않고 단서를 제공하세요 @give
     당신 팀의 추측이 맞나요? @right
       [예] 카드를 유지하고 다른 카드를 추측 @keep-the-card-and-guess-another --> @next
-      [아니요] 통과하다; 카드는 버려진 곳으로 간다 @pass-the-card-goes-to-the-discar --> @next
+      [아니요] 패스, 카드는 나중에 덱으로 돌아간다 @pass-the-card-goes-to-the-discar --> @next
   다음 카드 @next
     남은 시간은? @repeat
       [예] --> @clue

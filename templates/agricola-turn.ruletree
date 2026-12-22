@@ -22,13 +22,13 @@ Place a family member on an empty action space @place
   More family members to place? @again
     [Yes] The next player places a worker --> @place
     [No] Harvest --> @harvest
-  Harvest @harvest
+  Harvest, only after rounds 4, 7, 9, 11, 13 and 14 @harvest
     Take crops, then feed your family @feed
       Pay 2 food per adult and 1 per newborn @enough
         [Enough] No begging card --> @breed
-        [Not enough] Take a begging card, minus 3 points --> @breed
+        [Not enough] Take one begging card per missing food, minus 3 points each --> @breed
   Breed animals @breed
-    Every pair of the same animal gives one young @young
+    Each animal type with two or more gains one young @young
       Reveal the next round's action cards --> @round
   Next round @round
     Fourteen rounds played? @over

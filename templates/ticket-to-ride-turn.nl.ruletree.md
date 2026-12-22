@@ -15,7 +15,7 @@ source: https://www.daysofwonder.com/tickettoride/
 # turn: Neem je beurt
 ## choose: Kies één actie
 ### [pak] draw: Pak treinkaarten
-#### Pak twee kaarten, of één open kaart --> @turn
+#### Pak twee kaarten. Een open locomotief telt voor beide --> @turn
 ### [claim] claim: Claim een route
 #### [kan betalen] Speel de passende kaarten --> @scored
 #### [kan niet betalen] Niet genoeg kaarten --> @turn

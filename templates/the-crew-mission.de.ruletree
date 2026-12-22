@@ -18,7 +18,7 @@ Der Kommandant führt den ersten Stich an @lead
     [Nein] Spiele eine beliebige Karte --> @trick
   Eine Kommunikation pro Spieler @talk
     Lege eine Karte und einen Marker auf den Tisch @signal
-      Die Karte sagt, welche deiner Karten es ist --> @trick
+      Markiere sie als höchste, niedrigste oder einzige --> @trick
   Der Stich endet @trick
     Höchster Trumpf oder höchste angespielte Farbe gewinnt @winner
       Karten übrig? @cards

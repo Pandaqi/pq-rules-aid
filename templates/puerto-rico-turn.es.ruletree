@@ -37,7 +37,7 @@ El jugador actual elige un rol @role
       [sí] Pasa el gobernador --> @governor
       [no] El siguiente jugador elige un rol --> @role
   Nuevo gobernador @governor
-    ¿El ayuntamiento está vacío o se han agotado los puntos de victoria? @over
+    ¿Sin puntos o colonos, o una ciudad llena? @over
       [sí] Suma los puntos de edificios y bonificaciones --> @score
       [no] --> @role
   Gana la puntuación más alta @score

@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/hearts/
 Passe trois cartes @pass
   Le joueur qui a le deux de trèfle entame @lead
     Suis la couleur si tu peux @follow
-      [Oui] Joue un trèfle --> @trick
+      [Oui] Jouez une carte de cette couleur --> @trick
       [Non] Joue n'importe quelle carte --> @trick
     Le pli se termine @trick
       La carte la plus haute de la couleur entamée gagne @win

@@ -23,16 +23,16 @@ cover: "https://cf.geekdo-images.com/S3ybV1LAp-8SnHIXLLjVqA__itemrep@2x/img/qnS9
 ### [chia sẻ] share: Chia sẻ kiến ​​thức
 #### give-or-take-a-matching-card: Đưa hoặc nhận thẻ phù hợp --> @actions
 ### [xây dựng] build: Xây dựng trạm nghiên cứu
-#### spend-the-matching-card: Chi tiêu thẻ phù hợp --> @actions
+#### spend-the-matching-card: Bỏ lá bài của thành phố bạn đang đứng --> @actions
 ### [sự chữa bệnh] cure: Khám phá cách chữa trị
-#### spend-five-cards-of-one-colour-a: Dành năm thẻ cùng màu tại trạm nghiên cứu --> @actions
+#### spend-five-cards-of-one-colour-a: Bỏ năm lá cùng màu tại trạm nghiên cứu. Đủ bốn thuốc là thắng --> @actions
 ## draw: Rút hai thẻ người chơi
 ### epidemic: Vẽ một bệnh dịch?
 #### [Đúng] resolve-the-epidemic: Giải quyết dịch bệnh --> @infect
 #### [KHÔNG] continue: Tiếp tục --> @infect
 ## infect: Lây nhiễm các thành phố
-note => Lật thẻ dưới cùng của bộ bài lây nhiễm và thêm các hình khối.
-### ending: Bùng phát hay không còn quân bài?
+note => Lật từ đỉnh chồng lây nhiễm số lá bằng tốc độ lây nhiễm.
+### ending: Bùng phát lần tám, hoặc hết bài hay khối?
 #### [Đúng] the-game-ends: Trò chơi kết thúc --> @end
 #### [KHÔNG] next-player: Người chơi tiếp theo --> @turn
 ## end: Trò chơi kết thúc

@@ -3,6 +3,7 @@ import { getMessages, mergeMessages } from "../../../i18n/translate";
 import { LAYOUT_DEFAULTS } from "../../../layout";
 import type { ViewSettings } from "../../types";
 import type { InteractionState, MotionPreference, ResolvedMotion } from "../../types";
+import { cssPixels } from "./css-length";
 import { createMeasure, windowOf } from "./dom";
 import { mergeMessagePatches, preferredLocale } from "./messages";
 import type { DiagramEventMap, DiagramEventName } from "../../types";
@@ -86,9 +87,7 @@ export function initialSettings(core: SettingsSeed): ViewSettings {
     defaults?.motion ??
     "auto";
   const numeric = (name: string, fallback: number): number => {
-    const raw = token(core, name);
-    const value = parseFloat(raw);
-    return Number.isFinite(value) ? value : fallback;
+    return cssPixels(token(core, name)) ?? fallback;
   };
   return {
     theme: resolveTheme(theme),

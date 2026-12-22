@@ -23,9 +23,9 @@ Lemparkan tiga anak panah @throw
       [Ya] Kurangi dari skor Anda @subtract-from-your-score --> @bust
       [TIDAK] Tambahkan ke skor Anda @add-to-your-score --> @end
   Periksa skornya @bust
-    Pergi ke bawah nol atau ke kiri 1? @reset
+    Di bawah nol, sisa 1, atau nol tanpa dobel? @reset
       [Ya] Kunjungan ini tidak menghasilkan apa-apa @the-visit-scores-nothing --> @end
-      [TIDAK] Nol dengan ganda? @win
+      [TIDAK] Tepat nol? @win
         [Ya] Anda memenangkan pertandingan @you-win-the-leg --> @stop
         [TIDAK] Pemain berikutnya melempar @the-next-player-throws --> @throw
   Akhiri kunjungan @end

@@ -28,7 +28,7 @@ Umieść jednego robotnika na pustym polu @worker
       [Tak] Zbierz plony, przejdź ścieżkę pobudki i rozpocznij następny rok @harvest-advance-the-wake-up-trac --> @next
       [NIE] Następny gracz umieszcza robotnika @the-next-player-places-a-worke-2 --> @worker
   Nowy rok @next
-    Dwadzieścia pięć punktów czy więcej? @over
+    Dwadzieścia punktów lub więcej? @over
       [NIE] --> @worker
       [Tak] Najwyższy wynik wygrywa @the-highest-score-wins --> @stop
   Koniec gry @stop

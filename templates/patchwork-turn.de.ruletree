@@ -17,14 +17,14 @@ Wähle einen Flicken oder passe @choose
   [Passe] Nimm so viele Knöpfe, wie Felder vor dir liegen --> @advance
   Prüfe die Platzierung @fit
     Er darf keinen anderen Flicken überlappen @fitrule
-      Bedeckst du einen Knopf? Nimm so viele Knöpfe --> @advance
+      Knöpfe auf Flicken zahlen an Einkommensfeldern --> @advance
   Gehe auf der Zeitleiste vor @advance
     Über ein Knopf-Einkommen-Feld? @income
       [Ja] Nimm so viele Knöpfe, wie du bedeckst --> @end
       [Nein] --> @end
   Beende deinen Zug @end
-    Haben beide nacheinander gepasst? @over
-      [Ja] Zähle Knöpfe minus leere Felder --> @score
-      [Nein] Der andere Spieler wählt --> @choose
+    Beide am Ende der Zeitleiste? @over
+      [Ja] Knöpfe zählen, minus 2 pro leerem Feld --> @score
+      [Nein] Wer weiter hinten liegt, ist dran --> @choose
   Die höchste Punktzahl gewinnt @score
     [Neues Spiel] --> @choose

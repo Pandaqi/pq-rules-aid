@@ -13,7 +13,7 @@ source: https://buddy.pandaqi.com/template/spades/
 ---
 
 Guarda la tua mano e dichiara @bid
-  Dichiara almeno una presa @number
+  Dichiara un numero di prese, o nil @number
     Anche il tuo compagno dichiara @partner
       La dichiarazione combinata è l'obiettivo della squadra --> @lead
   Apri la prima presa @lead
@@ -30,7 +30,7 @@ Guarda la tua mano e dichiara @bid
       [Sì] Segna 10 per dichiarazione, più i sacchetti --> @nil
       [No] Perdi 10 per dichiarazione --> @nil
   Controlla la dichiarazione nil @nil
-    Chi ha dichiarato nil non ha fatto prese? @nils
+    Se qualcuno ha detto nil, zero prese? @nils
       [Sì] Aggiungi 100 punti --> @end
       [No] Sottrai 100 punti --> @end
   Round finito @end

@@ -19,7 +19,7 @@ Teile je sechs Karten aus @deal
         [Bube] Der Geber bekommt 2 Punkte --> @play
         [Andere] --> @play
   Spielt die Pegging-Runde @play
-    Lege eine Karte, sodass die Zählung bei 31 oder weniger bleibt @card
+    Karte legen, höchstens 31. Go oder letzte Karte zählt 1 @card
       Werte alle Punkte @count
         [15] 2 Punkte
         [31] 2 Punkte und zurück auf null
@@ -31,7 +31,7 @@ Teile je sechs Karten aus @deal
   Zählt die Hände @hands
     Erst die Hand des Nichtgebers, dann die des Gebers, dann die Krippe @score
       Fünfzehner, Paare, Folgen und die Farbe zählen @points
-        Hat jemand 121 erreicht? @win
+        Jemand bei 121? Gilt sofort beim Stecken @win
           [Ja] --> @end
           [Nein] Die nächste Ausgabe beginnt --> @deal
   Spiel vorbei @end

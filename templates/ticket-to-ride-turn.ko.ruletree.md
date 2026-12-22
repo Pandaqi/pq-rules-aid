@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI0
 # turn: 차례를 가져라
 ## choose: 하나의 작업을 선택하세요
 ### [그리다] draw: 기차 카드 뽑기
-#### take-two-cards-or-one-face-up: 두 장의 카드를 가져오거나 한 장을 앞면으로 가져옵니다. --> @turn
+#### take-two-cards-or-one-face-up: 카드 2장. 공개된 기관차는 2장으로 친다 --> @turn
 ### [주장하다] claim: 경로 신청
 #### [지불할 수 있다] play-the-matching-cards: 일치하는 카드를 재생 --> @scored
 #### [지불할 수 없다] not-enough-cards: 카드가 충분하지 않습니다. --> @turn

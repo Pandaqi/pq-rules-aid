@@ -23,7 +23,7 @@ Chi indovina chiude gli occhi @word
     Indovina la parola misteriosa una volta @answer
       Corretto? @correct
         [Sì] Segna un punto --> @end
-        [No] Nessun punto in questo round --> @end
+        [No] Nessun punto. Un errore costa anche la carta successiva --> @end
   Termina il round @end
     Passa il ruolo di chi indovina in senso orario @rotate
       Tredici round giocati? @over

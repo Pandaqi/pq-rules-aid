@@ -23,9 +23,9 @@ Ném ba phi tiêu @throw
       [Đúng] Trừ điểm của bạn @subtract-from-your-score --> @bust
       [KHÔNG] Thêm vào điểm số của bạn @add-to-your-score --> @end
   Kiểm tra điểm số @bust
-    Đã xuống dưới 0 hay sang trái 1? @reset
+    Dưới 0, còn 1, hoặc về 0 không bằng ô đôi? @reset
       [Đúng] Chuyến thăm không mang lại kết quả gì @the-visit-scores-nothing --> @end
-      [KHÔNG] Không với một đôi? @win
+      [KHÔNG] Đúng bằng 0? @win
         [Đúng] Bạn thắng ở chân @you-win-the-leg --> @stop
         [KHÔNG] Người chơi tiếp theo ném @the-next-player-throws --> @throw
   Kết thúc chuyến thăm @end

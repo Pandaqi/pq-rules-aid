@@ -23,16 +23,16 @@ cover: "https://cf.geekdo-images.com/S3ybV1LAp-8SnHIXLLjVqA__itemrep@2x/img/qnS9
 ### [udział] share: Podziel się wiedzą
 #### give-or-take-a-matching-card: Podaruj lub weź pasującą kartę --> @actions
 ### [zbudować] build: Zbuduj stację badawczą
-#### spend-the-matching-card: Wydaj pasującą kartę --> @actions
+#### spend-the-matching-card: Wydaj kartę miasta, w którym jesteś --> @actions
 ### [wyleczyć ] cure: Odkryj lekarstwo
-#### spend-five-cards-of-one-colour-a: Wydaj pięć kart jednego koloru na stacji badawczej --> @actions
+#### spend-five-cards-of-one-colour-a: Wydaj pięć kart jednego koloru w stacji badawczej. Cztery leki to wygrana --> @actions
 ## draw: Dobierz dwie karty graczy
 ### epidemic: Narysować epidemię?
 #### [Tak] resolve-the-epidemic: Rozwiązać epidemię --> @infect
 #### [NIE] continue: Kontynuować --> @infect
 ## infect: Infekować miasta
-note => Odwróć dolną kartę talii infekcji i dodaj kostki.
-### ending: Epidemia czy brak kart?
+note => Odkryj z wierzchu talii infekcji tyle kart, ile wynosi tempo zakażeń.
+### ending: Ósme ognisko albo brak kart lub kostek?
 #### [Tak] the-game-ends: Gra się kończy --> @end
 #### [NIE] next-player: Następny gracz --> @turn
 ## end: Koniec gry

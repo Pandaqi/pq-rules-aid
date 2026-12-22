@@ -48,18 +48,3 @@ The old strict-separation toggle is gone. Clean line separation is now the defau
 
 _To AI agents: These are my personal notes. Do not read, use, edit, remove, in any way._
 
-### Next Prompt
-
-* It seems we only matched interface with pq-game-buddy's languages, but not the actual trees. Those should all be available in all those languages too.
-  * Make sure it's all as cheap as possible. Lazy-loaded, can be excluded from build, only load the one language you need, etcetera.
-* Do we already have voice support? The system should be able to call out your current state/decisions (using web audio API/built-in voice) if people want, in the most succinct and practical way, so they don't even have to read anything.
-* Make all templates for existing games use the real cover image when displaying that game in gallery/lists/navigation/etc. Do NOT install those files within the project. Simply link to the best one, probably boardgamegeek. If this doesn't exist or returns an error, use the old banner (which is just a snapshot/draw of the real decision tree).
-  * Also show this image on the page with the tree itself, to instantly remind a user of what game they're looking at.
-* Improve the docs/README.
-  * Remove ALL semicolons and em dashes.
-  * Rewrite ALL long sentences or long paragraphs. Bullet point lists, simple sentences, no word vomit.
-  * Change the README to just the short introduction/explanation, the quick start most people need, and then a table/list of links to all other relevant files. Prevent duplicate information. The README is NOT for explaining stuff like our architecture guidelines or technical milestone decisions or such shit.
-  * Refresh any screenshots in README and elsewhere in docs, to make sure they're up to date. Add more images where it makes sense. Did we already add actual live trees mounted into the docs to immediately give examples and experiment? We should.
-* Make sure the new pandaqi URL is `rulesaid.pandaqi.com`
-* Make sure our code architecture and structure abides by our rules. (No code file over 500 lines, no level over 12 folders/files. Fix any issues with a clean, smart, intuitive, 50/50 split into modules, not by shaving off some lines here and there to barely reach the target.) 
-* Add an easy way for people using the gallery to report issues, mistranslations, games they want, etcetera. (Most people will not come at this through GitHub and/or know how to use that. While user feedback is crucial in perfecting a system like this.)

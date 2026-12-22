@@ -17,7 +17,7 @@ Joue une carte ou attends @play
     La plus petite carte doit être jouée en premier @order
       La carte jouée est-elle la plus petite de toutes les mains ? @lowest
         [Oui] Elle reste sur la table --> @next
-        [Non] Une vie est perdue --> @life
+        [Non] Perdez une vie et défaussez les cartes inférieures --> @life
   Carte suivante @next
     Niveau terminé ? @level
       [Oui] Passe au niveau suivant --> @advance

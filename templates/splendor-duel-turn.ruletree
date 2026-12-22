@@ -18,7 +18,7 @@ Take one action @action
   [Buy a card] Pay its cost and take it --> @card
   [Reserve] Hold a card and take a gold --> @reserve
   Take tokens @tokens
-    The board refills from the bag @refill
+    Refill the board only before your action @refill
       End your turn --> @end
   Buy a card @card
     It gives bonuses and points @bonus

@@ -23,7 +23,7 @@ Pilih kartu tersedia @choose
         [Ya] Anda menang sekaligus @you-win-at-once-2 --> @stop
         [TIDAK] Lewati giliran @pass-the-turn --> @end
   Akhiri giliran Anda @end
-    Buka kartu berikutnya, biarkan lawan memilih @turn
+    Buka kartu yang terbebas, lalu lawan memilih @turn
       [Pemain berikutnya] --> @choose
   Permainan selesai @stop
     [Permainan baru] --> @choose

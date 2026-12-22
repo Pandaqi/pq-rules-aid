@@ -24,9 +24,9 @@ Lance trois fléchettes @throw
       [Oui] Soustrais de ton score --> @bust
       [Non] Ajoute à ton score --> @end
   Vérifie le score @bust
-    Descendu sous zéro ou resté à 1 ? @reset
+    Sous zéro, reste 1 ou zéro sans double ? @reset
       [Oui] La volée ne marque rien --> @end
-      [Non] Zéro avec un double ? @win
+      [Non] Exactement zéro ? @win
         [Oui] Tu gagnes la manche --> @stop
         [Non] Le joueur suivant lance --> @throw
   Fin de la volée @end

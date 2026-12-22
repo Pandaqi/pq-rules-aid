@@ -24,9 +24,9 @@ Wirf drei Darts @throw
       [Ja] Ziehe von deinem Ergebnis ab --> @bust
       [Nein] Addiere zu deinem Ergebnis --> @end
   Prüfe das Ergebnis @bust
-    Unter null gefallen oder 1 übrig? @reset
+    Unter null, Rest 1 oder null ohne Doppel? @reset
       [Ja] Der Wurf zählt nicht --> @end
-      [Nein] Null mit einem Doppel? @win
+      [Nein] Genau null? @win
         [Ja] Du gewinnst das Leg --> @stop
         [Nein] Der nächste Spieler wirft --> @throw
   Beende den Wurf @end

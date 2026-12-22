@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4D
 ---
 
 Satıcınızı bir veya iki taşı hareket ettirin @move
-  Üzerine geldiğiniz döşeme eylemini çözümleyin @action
+  Bir yardımcı bırak ya da al, sonra karoyu kullan @action
     [Pazar] Mal satın almak veya satmak @buy-or-sell-goods --> @goods
     [Cami veya çeşme] Bonus kazanın @gain-a-bonus --> @bonus
     [Postane veya Wainwright] Özel eylemi kullanın @use-the-special-action --> @bonus
@@ -24,7 +24,7 @@ Satıcınızı bir veya iki taşı hareket ettirin @move
     Paralarını, kartlarını veya hareketini al @effect
       Sıranı sonlandır @end-your-turn --> @end
   Sıranı sonlandır @end
-    Beş yakut mu? @rubies
+    Beş yakut mu? İki kişide altı @rubies
       [Evet] Sen kazandın @you-win --> @stop
       [HAYIR] Bir sonraki tüccar hamlesi @the-next-merchant-moves --> @move
   Oyun bitti @stop

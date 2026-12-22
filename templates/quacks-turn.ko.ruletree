@@ -14,8 +14,8 @@ cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pC
 
 가방에서 재료 1개 뽑기 @draw
   당신의 가마솥에 그 가치를 더해보세요 @cauldron
-    총 가치가 7을 넘나요? @boom
-      [예] 당신의 냄비가 폭발합니다. 그리기 그만해 @your-pot-explodes-stop-drawing --> @buy
+    흰 칩 합계가 7을 넘었는가? @boom
+      [예] 폭발: 점수와 구매 중 하나만 @your-pot-explodes-stop-drawing --> @buy
       [아니요] 재료는 그대로 두고 다시 선택하세요 @keep-the-ingredient-and-choose-a --> @choice
   다시 그리시겠어요? @choice
     [예] --> @draw

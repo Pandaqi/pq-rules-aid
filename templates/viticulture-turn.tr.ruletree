@@ -28,7 +28,7 @@ Bir çalışanı boş bir alana yerleştirin @worker
       [Evet] Hasat yapın, uyanma yolunu ilerletin ve gelecek yıla başlayın @harvest-advance-the-wake-up-trac --> @next
       [HAYIR] Bir sonraki oyuncu bir işçiyi yerleştirir @the-next-player-places-a-worke-2 --> @worker
   Yılbaşı @next
-    Yirmi beş puan veya daha fazla mı? @over
+    Yirmi puan ve üstü mü? @over
       [HAYIR] --> @worker
       [Evet] En yüksek puanı alan kazanır @the-highest-score-wins --> @stop
   Oyun bitti @stop

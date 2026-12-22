@@ -97,7 +97,7 @@ import {
   setSettingsVisible as setDiagramSettingsVisible,
   setToolbarVisible as setDiagramToolbarVisible,
 } from "./diagram/actions";
-import { downloadPNG as exportPNG, downloadSVG as exportSVG, print as printTreeView } from "./diagram/export";
+import { downloadPNG as exportPNG, downloadSVG as exportSVG, print as printTreeView, watchBrowserPrint } from "./diagram/export";
 
 export type {
   DiagramChange,
@@ -201,6 +201,7 @@ export class Diagram {
     observe(c);
     observeMotion(c);
     rewriteOnFontLoad(c);
+    watchBrowserPrint(c);
     if (c.modeRequest === "walk" && this.hasWalk) playWalk(c);
     if (!localeReady(c, c.requestedLocale)) {
       element.setAttribute("data-i18n-pending", "");

@@ -16,7 +16,7 @@ Fais une action @turn
   Choisis une action @choose {note: "Tu peux annoncer n'importe quelle action de personnage, même sans cette carte."}
     [revenu] Prends une pièce --> @end
     [aide extérieure] Prends deux pièces --> @aid
-    [coup d'État] Paie sept pièces et retire une carte --> @end
+    [coup d'État] Payez 7 pièces : un joueur perd une carte. Obligatoire à 10 --> @end
     [personnage] Annonce une action de personnage --> @claim
   Prends une aide extérieure @aid
     Quelqu'un bloque avec le Duc ? @block
@@ -32,7 +32,7 @@ Fais une action @turn
   Résous l'action @resolve
     Peut-elle être bloquée ? @canblock {note: "Le Duc bloque l'aide extérieure, la Comtesse bloque l'assassinat, le Capitaine ou l'Ambassadeur bloque le vol."}
       [Oui] Quelqu'un bloque ? @blockit
-        [Oui] Le bloqueur révèle la carte @counter
+        [Oui] S'il est contesté, le bloqueur montre la carte @counter
           Le blocage était-il vrai ? @blocktrue
             [Oui] L'action échoue --> @end
             [Non] Le bloqueur perd une carte, l'action se résout --> @end

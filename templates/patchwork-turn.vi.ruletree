@@ -17,14 +17,14 @@ Chọn một bản vá hoặc vượt qua @choose
   [Vượt qua] Lấy các nút bằng khoảng trống phía trước @take-buttons-equal-to-the-spaces --> @advance
   Kiểm tra vị trí @fit
     Nó không được chồng lên một bản vá khác @fitrule
-      Che một nút? Lấy nhiều nút như vậy @covering-a-button-take-that-many --> @advance
+      Cúc trên mảnh vải trả ở ô thu nhập @covering-a-button-take-that-many --> @advance
   Nâng cao theo dõi thời gian @advance
     Vượt qua một không gian thu nhập nút? @income
       [KHÔNG] --> @end
       [Đúng] Lấy các nút bằng với các nút được che của bạn @take-buttons-equal-to-your-cover --> @end
   Kết thúc lượt của bạn @end
-    Cả hai người chơi đều vượt qua liên tiếp? @over
-      [Đúng] Nút tính điểm trừ khoảng trống @score-buttons-minus-empty-spaces --> @score
-      [KHÔNG] Người chơi khác chọn @the-other-player-chooses --> @choose
+    Cả hai đã đến cuối đường thời gian? @over
+      [Đúng] Đếm cúc, trừ 2 cho mỗi ô trống @score-buttons-minus-empty-spaces --> @score
+      [KHÔNG] Người đang ở phía sau đi tiếp @the-other-player-chooses --> @choose
   Điểm cao nhất sẽ thắng @score
     [Trò chơi mới] --> @choose

@@ -20,7 +20,7 @@ source: https://www.gamewright.com/sushi-go/
 #### [ja] Tel de ronde --> @score
 #### [nee] Pak uit de nieuwe hand --> @turn
 ## score: Tel de ronde
-note => Elke kaart scoort nu. Nigiri, maki, tempura, sashimi en dumplings tellen allemaal mee.
+note => Tel alles behalve pudding. Pudding telt helemaal aan het eind.
 ### sets: Tel je sets
 #### Tel nigiri, maki, tempura, sashimi en dumplings op --> @ending
 ### ending: Is dit de derde ronde?

@@ -14,8 +14,8 @@ source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
 
 Ziehe eine Zutat aus deinem Beutel @draw
   Addiere ihren Wert zu deinem Kessel @cauldron
-    Gesamtwert über sieben? @boom
-      [Ja] Dein Trank explodiert; höre auf zu ziehen --> @buy
+    Weiße Chips zusammen über sieben? @boom
+      [Ja] Er explodiert: Punkte oder Einkauf, nicht beides --> @buy
       [Nein] Behalte die Zutat und wähle erneut --> @choice
   Noch einmal ziehen? @choice
     [Ja] --> @draw

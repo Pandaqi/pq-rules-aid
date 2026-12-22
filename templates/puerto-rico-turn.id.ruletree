@@ -37,7 +37,7 @@ Pemain saat ini memilih peran @role
       [Ya] Lulus gubernur @pass-the-governor --> @governor
       [TIDAK] Pemain berikutnya memilih peran @the-next-player-chooses-a-role --> @role
   Gubernur baru @governor
-    Balai kota kosong atau poin kemenangan mencapai puncaknya? @over
+    Poin atau kolonis habis, atau kota penuh? @over
       [TIDAK] --> @role
       [Ya] Tambahkan poin bangunan dan bonus @add-building-and-bonus-points --> @score
   Skor tertinggi menang @score

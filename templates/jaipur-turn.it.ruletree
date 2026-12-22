@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/54043/jaipur
 ---
 
 Fai un'azione @action
-  [Prendi] Prendi una carta dal mercato o dal mazzo --> @market
+  [Prendi] Prendi una merce o tutti i cammelli dal mercato --> @market
   [Vendi] Vendi una o più carte di una merce --> @sell
   [Scambia] Scambia carte con il mercato --> @market
   Prendi una carta @market

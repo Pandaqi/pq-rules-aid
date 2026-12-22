@@ -18,13 +18,13 @@ cover: "https://cf.geekdo-images.com/kjCm4ZvPjIZxS-mYgSPy1g__itemrep@2x/img/-avA
       より多くのエネルギーとカードプレイのロックを解除します @it-unlocks-more-energy-and-card --> @powers
   パワーカードを選択して支払う @powers
     高速パワーは今すぐ解決されます @fast
-      遅い勢力はインベーダーフェーズを待つ @slow-powers-wait-for-the-invader --> @invaders
+      遅い能力は侵略者の行動後に解決 @slow-powers-wait-for-the-invader --> @invaders
   インベーダーフェーズ @invaders
     破壊し、構築し、そして探索する @invade
       侵略者を守り、破壊し、押しのけます @defend
         土地が守られなければ疫病が広がる @blight-spreads-if-the-land-is-no --> @fear
   恐怖心と勝利条件をチェック @fear
-    すべての都市が破壊されるか、それともデッキが空になるのが怖いですか？ @win {kind: decision}
+    テラーレベルの条件達成、または恐怖カード切れ？ @win {kind: decision}
       [はい] 精霊が勝つ @the-spirits-win --> @stop
       [いいえ] 次の精神フェイズが始まる @the-next-spirit-phase-starts --> @growth
   ゲームオーバー @stop

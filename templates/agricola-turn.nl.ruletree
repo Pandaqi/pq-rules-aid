@@ -21,13 +21,13 @@ Plaats een familielid op een lege actieruimte @place
   Nog familieleden te plaatsen? @again
     [Ja] De volgende speler plaatst een arbeider --> @place
     [Nee] Oogst --> @harvest
-  Oogst @harvest
+  Oogst, alleen na ronde 4, 7, 9, 11, 13 en 14 @harvest
     Neem gewassen en voed je familie @feed
       Betaal 2 voedsel per volwassene en 1 per nieuwkomer @enough
         [Genoeg] Geen bedelkaart --> @breed
-        [Niet genoeg] Pak een bedelkaart, min 3 punten --> @breed
+        [Niet genoeg] Eén bedelkaart per ontbrekend voedsel, elk min 3 punten --> @breed
   Fok dieren @breed
-    Elk paar van hetzelfde dier geeft één jong @young
+    Elke diersoort met minstens twee dieren krijgt één jong @young
       Onthul de actiekaarten van de volgende ronde --> @round
   Volgende ronde @round
     Veertien rondes gespeeld? @over

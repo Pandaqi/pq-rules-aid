@@ -18,7 +18,7 @@ Le commandant entame le premier pli @lead
     [Non] Joue n'importe quelle carte --> @trick
   Une communication par joueur @talk
     Pose une carte et un jeton sur la table @signal
-      La carte indique laquelle des tiennes c'est --> @trick
+      Indiquez : la plus haute, la plus basse ou la seule --> @trick
   Le pli se termine @trick
     Le plus haut atout, ou la plus haute carte demandée, gagne @winner
       Des cartes restent ? @cards

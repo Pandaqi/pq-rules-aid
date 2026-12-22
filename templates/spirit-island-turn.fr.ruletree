@@ -18,13 +18,13 @@ Phase des esprits : choisis une option de croissance @growth
       Elle débloque plus d'énergie et de cartes --> @powers
   Choisis et paie des cartes de pouvoir @powers
     Les pouvoirs rapides se résolvent maintenant @fast
-      Les pouvoirs lents attendent la phase des envahisseurs --> @invaders
+      Les pouvoirs lents agissent après les envahisseurs --> @invaders
   Phase des envahisseurs @invaders
     Les envahisseurs ravagent, construisent, puis explorent @invade
       Défends, détruis ou repousse les envahisseurs @defend
         La corruption se propage si la terre n'est pas défendue --> @fear
   Vérifie la peur et la condition de victoire @fear
-    Toutes les villes détruites, ou pioche de peur vide ? @win
+    Objectif du niveau de terreur atteint, ou pile de peur vide ? @win
       [Oui] Les esprits gagnent --> @stop
       [Non] La phase des esprits suivante commence --> @growth
   Fin de partie @stop

@@ -21,7 +21,7 @@ Würfle und ziehe @roll
       Frage jeden Spieler der Reihe nach @ask
         Der erste Spieler, der eine Karte zeigen kann, zeigt eine @show
           Markiere diese Karte auf deinem Blatt --> @end
-  Oder beschuldige jemanden @accuse {note: "Du darfst statt zu ziehen beschuldigen. Eine falsche Beschuldigung beendet dein Spiel."}
+  Oder beschuldige jemanden @accuse {note: "Du darfst jederzeit in deinem Zug anklagen. Liegst du falsch, kannst du nicht mehr gewinnen."}
     Nenne den wahren Verdächtigen, die Waffe und den Raum @truth
       Richtig? @correct
         [Ja] Du gewinnst --> @stop

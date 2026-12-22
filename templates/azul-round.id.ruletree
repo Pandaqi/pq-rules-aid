@@ -18,12 +18,12 @@ Pilih ubin @turn
       Tempatkan mereka pada satu garis pola @line
         Apakah salurannya penuh? @full
           [Ya] Ia mencetak gol di akhir ronde @it-scores-at-the-end-of-the-roun --> @round
-          [TIDAK] Ubin ekstra masuk ke tutupnya @extra-tiles-go-to-the-lid --> @round
+          [TIDAK] Tunggu ronde berikut. Ubin lebih masuk ke baris lantai @extra-tiles-go-to-the-lid --> @round
   Semua pabrik dan pusat kosong? @round
     [Ya] Skor dinding @score-the-wall --> @score
     [TIDAK] Pemain berikutnya memilih @the-next-player-picks --> @turn
   Skor dinding @score
     Pindahkan satu ubin dari setiap garis penuh ke dinding @wall
-      Skor setiap baris, kolom, dan warna yang telah selesai @score-each-completed-row-column --> @refill
-  Isi ulang pabrik @refill
+      Tiap ubin dinilai bersama tetangganya. Ubin lantai mengurangi poin @score-each-completed-row-column --> @refill
+  Jika belum ada baris dinding penuh, isi ulang pabrik @refill
     [Babak baru] --> @turn

@@ -18,7 +18,7 @@ El comandante abre la primera baza @lead
     [no] Juega cualquier carta --> @trick
   Una comunicación por jugador @talk
     Pon una carta y una ficha en la mesa @signal
-      La carta indica cuál de las tuyas es --> @trick
+      Márcala como la más alta, baja o única --> @trick
   La baza termina @trick
     Gana el triunfo más alto, o la carta más alta del palo de salida @winner
       ¿Quedan cartas? @cards

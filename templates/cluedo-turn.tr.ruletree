@@ -21,7 +21,7 @@ Yuvarla ve hareket ettir @roll
       Her oyuncuya sırayla sorun @ask
         Bir kart gösterebilen ilk oyuncu bir kart gösterir @show
           Bu kartı sayfanıza işaretleyin @mark-that-card-on-your-sheet --> @end
-  Ya da suçlamada bulunun @accuse {note: Hareket etmek yerine suçlayabilirsiniz. Asılsız bir suçlama oyununuzu sona erdirir.}
+  Ya da suçlamada bulunun @accuse {note: "Kendi sıranda her an suçlayabilirsin. Yanılırsan artık kazanamazsın."}
     Gerçek şüphelinin, silahın ve odanın adını verin @truth
       Doğru? @correct
         [Evet] Sen kazandın @you-win --> @stop

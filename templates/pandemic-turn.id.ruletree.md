@@ -23,16 +23,16 @@ cover: "https://cf.geekdo-images.com/S3ybV1LAp-8SnHIXLLjVqA__itemrep@2x/img/qnS9
 ### [membagikan] share: Berbagi pengetahuan
 #### give-or-take-a-matching-card: Memberi atau menerima kartu yang cocok --> @actions
 ### [membangun] build: Membangun stasiun penelitian
-#### spend-the-matching-card: Habiskan kartu yang cocok --> @actions
+#### spend-the-matching-card: Pakai kartu kota tempatmu berada --> @actions
 ### [menyembuhkan] cure: Temukan obatnya
-#### spend-five-cards-of-one-colour-a: Habiskan lima kartu dengan satu warna di stasiun penelitian --> @actions
+#### spend-five-cards-of-one-colour-a: Pakai lima kartu sewarna di pusat riset. Empat obat berarti menang --> @actions
 ## draw: Gambarlah dua kartu pemain
 ### epidemic: Menggambar epidemi?
 #### [Ya] resolve-the-epidemic: Atasi epidemi ini --> @infect
 #### [TIDAK] continue: Melanjutkan --> @infect
 ## infect: Menginfeksi kota
-note => Balikkan kartu terbawah dari dek infeksi dan tambahkan kubus.
-### ending: Wabah atau tidak ada kartu tersisa?
+note => Buka kartu dari atas tumpukan infeksi sebanyak tingkat infeksi.
+### ending: Wabah kedelapan, atau kartu atau kubus habis?
 #### [Ya] the-game-ends: Permainan berakhir --> @end
 #### [TIDAK] next-player: Pemain berikutnya --> @turn
 ## end: Permainan selesai

@@ -23,7 +23,7 @@ Gooi de letterdobbelsteen @letter
       [Uniek] Eén punt als het antwoord wordt goedgekeurd --> @score
   Tel de ronde @score
     Eén punt per uniek antwoord @points
-      Speel drie rondes met dezelfde categorieën --> @end
+      Drie rondes, elk met nieuwe letter en lijst --> @end
   Spel voorbij @end
     De hoogste totaalscore wint @win
       [Nieuw spel] --> @letter

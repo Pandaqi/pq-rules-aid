@@ -19,6 +19,9 @@ export class EditorPanel {
   private readonly document: Document;
   private messages: Messages;
   private state?: EditorPanelState;
+  private filesOpen = false;
+  private pressed = false;
+  private pending?: EditorPanelState;
   private readonly actions: EditorPanelActions;
   private readonly titleId = uniqueId("pq-editor-title");
 
@@ -30,6 +33,24 @@ export class EditorPanel {
     this.element.hidden = true;
     this.element.setAttribute("role", "region");
     this.element.setAttribute("aria-labelledby", this.titleId);
+    this.element.addEventListener("pointerdown", () => this.holdRender());
+  }
+
+  // Pressing a control blurs the text box on the canvas, which saves and asks
+  // for a rebuild. Rebuilding right then would swallow the click, so wait.
+  private holdRender(): void {
+    this.pressed = true;
+    const view = this.document.defaultView;
+    const release = (): void => {
+      view?.removeEventListener("pointerup", release);
+      view?.removeEventListener("pointercancel", release);
+      this.pressed = false;
+      view?.setTimeout(() => {
+        if (this.pending) this.render(this.pending);
+      }, 0);
+    };
+    view?.addEventListener("pointerup", release);
+    view?.addEventListener("pointercancel", release);
   }
 
   get isOpen(): boolean {
@@ -51,6 +72,8 @@ export class EditorPanel {
 
   render(state: EditorPanelState): void {
     this.state = state;
+    this.pending = this.pressed ? state : undefined;
+    if (this.pending) return;
     const focused = this.element.querySelector<HTMLElement>(":focus");
     const focusKey = focused?.dataset.field;
     const selection = this.element.scrollTop;
@@ -94,8 +117,6 @@ export class EditorPanel {
     }
 
     this.element.append(this.actions_row(state));
-    this.element.append(h(this.document, "p", "pq-editor-hint", this.t("editor.directHint")));
-
     if (state.connectFrom) {
       this.element.append(
         h(this.document, "p", "pq-editor-hint", this.t("editor.connectHint")),
@@ -149,7 +170,7 @@ export class EditorPanel {
     add(this.t("editor.redo"), () => this.actions.redo(), !state.canRedo);
     const id = state.selected;
     if (id) {
-      add(this.t("editor.addChild"), () => this.actions.addChild(id));
+      add(this.t("editor.addChild"), () => this.actions.addChild(id), false, true);
       add(
         state.connectFrom === id ? this.t("editor.cancelConnect") : this.t("editor.connect"),
         () => this.actions.connect(state.connectFrom === id ? null : id),
@@ -170,8 +191,6 @@ export class EditorPanel {
     format.addEventListener("change", () => {
       this.actions.setFormat(format.value === "headings" ? "headings" : "outline");
     });
-    row.append(format);
-
     const tools = h(this.document, "div", "pq-editor-actions pq-editor-actions--tools");
     const tool = (label: string, onClick: () => void): void => {
       const button = h(this.document, "button", "pq-button pq-button--small", label);
@@ -186,8 +205,19 @@ export class EditorPanel {
     tool(this.t("editor.print"), () => this.actions.print());
     tool(this.t("editor.svg"), () => this.actions.svg());
     tool(this.t("editor.png"), () => this.actions.png());
+    // Saving and exporting are occasional, so they stay folded until asked for.
+    const files = h(this.document, "details", "pq-editor-files");
+    files.open = this.filesOpen;
+    const formatRow = h(this.document, "label", "pq-editor-field", this.t("editor.format"));
+    formatRow.append(format);
+    // Remember the choice on click: "toggle" fires too late to survive a rebuild.
+    const summary = h(this.document, "summary", "", this.t("editor.files"));
+    summary.addEventListener("click", () => {
+      this.filesOpen = !files.open;
+    });
+    files.append(summary, tools, formatRow);
     const wrapper = h(this.document, "div", "pq-editor-action-block");
-    wrapper.append(row, tools);
+    wrapper.append(row, files);
     return wrapper;
   }
 
@@ -269,6 +299,7 @@ export class EditorPanel {
       "[label] --> @target",
     ].join("\n");
     details.append(
+      h(this.document, "p", "", this.t("editor.directHint")),
       h(this.document, "p", "", this.t("editor.helpOutline")),
       pre,
       h(this.document, "p", "", this.t("editor.helpHeadings")),

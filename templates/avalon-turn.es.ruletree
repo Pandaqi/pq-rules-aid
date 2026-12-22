@@ -16,7 +16,7 @@ El líder propone un equipo @leader
   Comentad el equipo @discuss
     Vota aprobar o rechazar @vote
       [Aprobado] El equipo va a la misión --> @mission
-      [Rechazado] El siguiente líder propone --> @leader
+      [Rechazado] Propone el siguiente. Cinco rechazos y gana el Mal --> @leader
   La misión se juega en secreto @mission
     ¿Cuántas cartas de fallo hay? @fails
       [Ninguna] El bien gana la misión --> @good

@@ -33,7 +33,7 @@ cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2
 回合结束 @end
   这个时代打出的第六张牌？ @age {kind: decision}
     [是的] 解决军事冲突 @resolve-military-conflict --> @ageend
-    [不] 下一个玩家选择 @the-next-player-chooses --> @turn
+    [不] 所有人同时再次选择 @the-next-player-chooses --> @turn
 解决年龄问题 @ageend
   三岁？ @last {kind: decision}
     [是的] 为军事、硬币、奇迹、民用、科学和行会评分 @score-military-coins-wonders-civ --> @score

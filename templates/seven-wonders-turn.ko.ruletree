@@ -33,7 +33,7 @@ cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2
 턴 종료 @end
   이 시대에 사용된 여섯 번째 카드는 무엇입니까? @age
     [예] 군사적 갈등 해결 @resolve-military-conflict --> @ageend
-    [아니요] 다음 플레이어가 선택합니다. @the-next-player-chooses --> @turn
+    [아니요] 모두가 동시에 다시 고른다 @the-next-player-chooses --> @turn
 나이를 해결하다 @ageend
   세 번째 나이? @last
     [예] 군사, 동전, 불가사의, 민간인, 과학 및 길드 점수를 획득하세요 @score-military-coins-wonders-civ --> @score

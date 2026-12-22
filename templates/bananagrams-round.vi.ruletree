@@ -21,14 +21,14 @@ Lật úp tất cả các chữ cái xuống @split
         [Đúng] Nói "Bóc" @say-peel --> @peel
         [KHÔNG] Đổi một ô lấy ba ô @swap-one-tile-for-three --> @dump
   Bóc một viên gạch từ bó @peel
-    Có phải bó đã hết? @empty
-      [Đúng] Mọi người kiểm tra lưới @everyone-checks-the-grids --> @check
+    Số ô còn lại ít hơn số người chơi? @empty
+      [Đúng] Hô Bananas rồi kiểm tra bảng chữ @everyone-checks-the-grids --> @check
       [KHÔNG] Mọi người thêm ô vào lưới của họ @everyone-adds-the-tile-to-their --> @build
   Đổi một ô lấy ba ô @dump
     Đưa viên gạch úp mặt xuống @return-the-tile-face-down --> @race
   Kiểm tra mọi lưới @check
     Có từ nào không hợp lệ không? @invalid
-      [Đúng] Cầu thủ đó đã ra ngoài @that-player-is-out --> @winner
-      [KHÔNG] Lưới hợp lệ đầu tiên sẽ thắng @the-first-valid-grid-wins --> @winner
+      [Đúng] Người đó bị loại, những người khác chơi tiếp @that-player-is-out --> @winner
+      [KHÔNG] Bảng chữ đó thắng @the-first-valid-grid-wins --> @winner
   Người chiến thắng là lưới hợp lệ đầu tiên @winner
     [Vòng mới] --> @split

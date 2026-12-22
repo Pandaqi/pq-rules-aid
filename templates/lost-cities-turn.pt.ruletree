@@ -26,7 +26,7 @@ Jogue ou descarte uma carta @play
       [Sim] Pontue cada expedição --> @score
       [Não] O outro jogador joga --> @play
   Pontue as expedições @score
-    Some as cartas, subtraia 20, some 20 por oito cartas, multiplique pelas apostas mais um @points
+    Some, subtraia 20, multiplique por apostas mais um e some 20 por oito cartas @points
       O maior total vence --> @winner
   Fim de jogo @winner
     [Nova rodada] --> @play

@@ -17,7 +17,7 @@ cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_q
   [버리다] 버린 카드 더미의 맨 위 카드를 가져옵니다. @take-the-top-card-of-the-discard --> @phase
   단계를 완료할 수 있나요? @phase
     [예] 카드를 내려놓으세요 @lay-the-cards-down --> @hit
-    [아니요] 카드를 손에 쥐고 보관하세요 @keep-the-cards-in-hand --> @hit
+    [아니요] 카드를 손에 쥐고 보관하세요 @keep-the-cards-in-hand --> @discard
   히트 또는 건너뛰기 @hit
     [때리다] 배치된 단계에 카드 추가 @add-a-card-to-a-laid-phase --> @discard
     [건너뛰다] 치지 마세요 @do-not-hit --> @discard

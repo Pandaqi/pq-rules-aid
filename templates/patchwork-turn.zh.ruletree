@@ -17,14 +17,14 @@ cover: "https://cf.geekdo-images.com/xNSaIHCKr_cc7Q2rQSSJPQ__itemrep@2x/img/3pWr
   [经过] 获取与前面空格相等的按钮 @take-buttons-equal-to-the-spaces --> @advance
   检查放置位置 @fit
     它不能与另一个补丁重叠 @fitrule
-      盖住按钮？拿那么多按钮 @covering-a-button-take-that-many --> @advance
+      布片上的纽扣在收入格结算 @covering-a-button-take-that-many --> @advance
   推进时间轨迹 @advance
     传递一个按钮收入空间？ @income {kind: decision}
       [不] --> @end
       [是的] 选取与您覆盖的按钮相同的按钮 @take-buttons-equal-to-your-cover --> @end
   结束你的回合 @end
-    两位选手连续通过？ @over {kind: decision}
-      [是的] 计分按钮减去空白 @score-buttons-minus-empty-spaces --> @score
-      [不] 其他玩家选择 @the-other-player-chooses --> @choose
+    双方都到达时间轨终点？ @over {kind: decision}
+      [是的] 纽扣数减去每个空格2分 @score-buttons-minus-empty-spaces --> @score
+      [不] 落后的玩家先行动 @the-other-player-chooses --> @choose
   最高分获胜 @score
     [新游戏] --> @choose

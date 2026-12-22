@@ -16,7 +16,7 @@ Podejmij działanie @turn
   Wybierz jedną akcję @choose {note: Możesz przejąć dowolną akcję postaci, nawet bez tej karty.}
     [dochód] Weź jedną monetę @take-one-coin --> @end
     [pomoc zagraniczna] Weź dwie monety @take-two-coins --> @aid
-    [wspaniały wyczyn] Zapłać siedem monet i usuń kartę @pay-seven-coins-and-remove-a-car --> @end
+    [wspaniały wyczyn] Zapłać 7 monet: ktoś traci kartę. Obowiązkowe przy 10 @pay-seven-coins-and-remove-a-car --> @end
     [charakter] Odbierz akcję postaci @claim-a-character-action --> @claim
   Weź pomoc zagraniczną @aid
     Czy ktoś blokuje księcia? @block
@@ -32,7 +32,7 @@ Podejmij działanie @turn
   Rozpatrz akcję @resolve
     Czy można to zablokować? @canblock {note: Duke blokuje pomoc zagraniczną, Contessa blokuje zabójstwo, Kapitan lub Ambasador blokuje kradzież.}
       [Tak] Ktoś blokuje? @blockit
-        [Tak] Blokujący odkrywa kartę @counter
+        [Tak] Jeśli ktoś sprawdza, blokujący pokazuje kartę @counter
           Czy blokada była prawdziwa? @blocktrue
             [Tak] Akcja kończy się niepowodzeniem @the-action-fails --> @end
             [NIE] Blokujący traci kartę, akcja zostaje rozpatrzona @the-blocker-loses-a-card-the-act --> @end

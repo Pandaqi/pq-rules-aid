@@ -16,7 +16,7 @@ Fai un'azione @turn
   Scegli un'azione @choose {note: "Puoi dichiarare qualsiasi azione di un personaggio, anche senza quella carta."}
     [reddito] Prendi una moneta --> @end
     [aiuto estero] Prendi due monete --> @aid
-    [colpo di stato] Paga sette monete e rimuovi una carta --> @end
+    [colpo di stato] Paga 7 monete: un giocatore perde una carta. Obbligatorio a 10 --> @end
     [personaggio] Dichiara l'azione di un personaggio --> @claim
   Prendi l'aiuto estero @aid
     Qualcuno blocca con il Duca? @block
@@ -32,7 +32,7 @@ Fai un'azione @turn
   Risolvi l'azione @resolve
     Può essere bloccata? @canblock {note: "Il Duca blocca l'aiuto estero, la Contessa blocca l'assassinio, il Capitano o l'Ambasciatore bloccano il furto."}
       [Sì] Qualcuno blocca? @blockit
-        [Sì] Chi blocca rivela la carta @counter
+        [Sì] Se contestato, chi blocca mostra la carta @counter
           Il blocco era vero? @blocktrue
             [Sì] L'azione fallisce --> @end
             [No] Chi blocca perde una carta, l'azione si risolve --> @end

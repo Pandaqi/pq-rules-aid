@@ -17,7 +17,7 @@ Chơi bài hoặc chờ đợi @play
     Lá bài thấp nhất phải được đánh trước @order
       Lá bài đã chơi có phải là lá bài thấp nhất trong mỗi ván bài không? @lowest
         [Đúng] Nó vẫn ở trên bàn @it-stays-on-the-table --> @next
-        [KHÔNG] Một cuộc đời đã mất @a-life-is-lost --> @life
+        [KHÔNG] Mất một mạng và bỏ mọi lá thấp hơn @a-life-is-lost --> @life
   Thẻ tiếp theo @next
     Vượt cấp độ? @level
       [Đúng] Tiến tới cấp độ tiếp theo @advance-to-the-next-level --> @advance

@@ -16,7 +16,7 @@ Bir eylem gerçekleştirin @turn
   Bir eylem seçin @choose {note: Bu kart olmasa bile herhangi bir karakter eylemini talep edebilirsiniz.}
     [gelir] Bir bozuk para al @take-one-coin --> @end
     [dış yardım] İki para al @take-two-coins --> @aid
-    [darbe] Yedi jeton ödeyin ve bir kartı çıkarın @pay-seven-coins-and-remove-a-car --> @end
+    [darbe] 7 altın öde: bir oyuncu kart kaybeder. 10 altında zorunlu @pay-seven-coins-and-remove-a-car --> @end
     [karakter] Bir karakter eylemi talep edin @claim-a-character-action --> @claim
   Dış yardım alın @aid
     Duke'u engelleyen var mı? @block
@@ -32,7 +32,7 @@ Bir eylem gerçekleştirin @turn
   Eylemi çözümle @resolve
     Engellenebilir mi? @canblock {note: Duke dış yardımı engeller, Contessa suikastı engeller, Kaptan veya Büyükelçi hırsızlığı engeller.}
       [Evet] Engelleyen var mı? @blockit
-        [Evet] Engelleyici kartı ortaya çıkarır @counter
+        [Evet] İtiraz edilirse engelleyen kartı gösterir @counter
           Blok doğru muydu? @blocktrue
             [Evet] Eylem başarısız oluyor @the-action-fails --> @end
             [HAYIR] Engelleyici bir kartını kaybeder, eylem çözümlenir @the-blocker-loses-a-card-the-act --> @end

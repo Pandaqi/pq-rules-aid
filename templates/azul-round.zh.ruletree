@@ -18,12 +18,12 @@ cover: "https://cf.geekdo-images.com/aPSHJO0d0XOpQR5X-wJonw__itemrep@2x/img/PH6u
       将它们放在一条图案线上 @line
         线路满了吗？ @full {kind: decision}
           [是的] 回合结束时得分 @it-scores-at-the-end-of-the-roun --> @round
-          [不] 额外的瓷砖放在盖子上 @extra-tiles-go-to-the-lid --> @round
+          [不] 留到以后。多出的瓷砖放到地板线 @extra-tiles-go-to-the-lid --> @round
   所有工厂和中心都空了？ @round {kind: decision}
     [是的] 在墙上划出分数 @score-the-wall --> @score
     [不] 下一位玩家选择 @the-next-player-picks --> @turn
   在墙上划出分数 @score
     将每条整线中的一块瓷砖移到墙上 @wall
-      对每个完成的行、列和颜色进行评分 @score-each-completed-row-column --> @refill
-  补充工厂 @refill
+      每块瓷砖与相邻瓷砖一起计分，地板上的扣分 @score-each-completed-row-column --> @refill
+  若墙上没有完整横行，补充工厂 @refill
     [新一轮] --> @turn

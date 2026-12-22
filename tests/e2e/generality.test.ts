@@ -259,6 +259,7 @@ test("the lore graph keeps its pins, shows Dutch chrome and reports the overlap 
   await page.waitForFunction(() => document.getElementById("status")?.textContent?.includes("Positie-afwijking 0.00 px"));
 
   // The display panel still works on a manual, paged graph.
+  await page.locator('[data-action="more"]').click();
   await page.locator('[data-action="settings"]').click();
   const slider = page.locator('[data-setting="fontSize"]');
   await slider.fill("19");

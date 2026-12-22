@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { writeCss } from "./css.mjs";
 import { gzipSync } from "node:zlib";
@@ -77,6 +77,8 @@ for (const code of localeCodes) {
 }
 
 writeCss(join(root, "src/theme/style.css"), join(root, "dist/style.css"));
+// Lets a strict TypeScript project `import "@pandaqi/pq-rules-aid/style.css"`.
+writeFileSync(join(root, "dist/style.css.d.ts"), "export {};\n");
 if (existsSync(join(root, "hugo"))) {
   cpSync(join(root, "hugo"), join(root, "dist/hugo"), { recursive: true });
 }

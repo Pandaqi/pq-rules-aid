@@ -28,7 +28,7 @@ Setze einen Arbeiter auf ein freies Feld @worker
       [Ja] Ernte, rücke auf der Aufwachleiste vor und starte das nächste Jahr --> @next
       [Nein] Der nächste Spieler setzt einen Arbeiter --> @worker
   Neues Jahr @next
-    Fünfundzwanzig Punkte oder mehr? @over
+    Zwanzig Punkte oder mehr? @over
       [Ja] Die höchste Punktzahl gewinnt --> @stop
       [Nein] --> @worker
   Spiel vorbei @stop

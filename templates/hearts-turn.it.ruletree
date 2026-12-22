@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/hearts/
 Passa tre carte @pass
   Inizia il giocatore con il due di fiori @lead
     Segui il seme se puoi @follow
-      [Sì] Gioca un fiori --> @trick
+      [Sì] Gioca una carta di quel seme --> @trick
       [No] Gioca qualsiasi carta --> @trick
     La presa finisce @trick
       Vince la carta più alta del seme giocato @win

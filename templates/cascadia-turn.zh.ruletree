@@ -19,7 +19,7 @@ cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk
         [是的] 将其添加到图块中 @add-it-to-the-tile --> @end
         [不] 丢弃代币，或花费自然代币 @discard-the-token-or-spend-a-nat --> @end
   结束你的回合 @end
-    袋子空了？ @empty {kind: decision}
+    栖息地板块堆已用完？ @empty {kind: decision}
       [是的] 对栖息地、野生动物和奖金进行评分 @score-habitats-wildlife-and-bonu --> @score
       [不] 下一个玩家选择 @the-next-player-chooses --> @pair
   最高分获胜 @score

@@ -16,7 +16,7 @@ Lider proponuje zespół @leader
   Omów zespół @discuss
     Głosuj za przyjęciem lub odrzuceniem @vote
       [Zatwierdzony] Zespół wyrusza na misję @the-team-goes-on-the-mission --> @mission
-      [Odrzucony] Następny lider proponuje @the-next-leader-proposes --> @leader
+      [Odrzucony] Kolejny lider. Pięć odrzuceń i wygrywa Zło @the-next-leader-proposes --> @leader
   Misja przebiega w tajemnicy @mission
     Ile kart nieudanych? @fails
       [Nic] Dobro wygrywa misję @good-wins-the-mission --> @good

@@ -38,7 +38,7 @@ The current player chooses a role @role
       [Yes] Pass the governor --> @governor
       [No] The next player chooses a role --> @role
   New governor @governor
-    Town hall empty or victory points topped? @over
+    Victory points or colonists run out, or a city full? @over
       [Yes] Add building and bonus points --> @score
       [No] --> @role
   Highest score wins @score

@@ -18,12 +18,12 @@ Pegue peças @turn
       Coloque-as em uma linha de padrão @line
         A linha está cheia? @full
           [Sim] Ela pontua no fim da rodada --> @round
-          [Não] As peças extras vão para a tampa --> @round
+          [Não] Fica para outra ronda. O excesso vai para a linha do chão --> @round
   Todas as fábricas e o centro estão vazios? @round
     [Sim] Pontue a parede --> @score
     [Não] O próximo jogador pega peças --> @turn
   Pontue a parede @score
     Mova uma peça de cada linha cheia para a parede @wall
-      Pontue cada linha, coluna e cor completas --> @refill
-  Reabasteça as fábricas @refill
+      Cada azulejo pontua com os vizinhos. Os do chão tiram pontos --> @refill
+  Se nenhuma linha da parede está completa, reabasteça as fábricas @refill
     [Nova rodada] --> @turn

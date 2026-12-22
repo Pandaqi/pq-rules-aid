@@ -15,7 +15,7 @@ source: https://boardgamegeek.com/boardgame/166384/spyfall
 Haz una pregunta a un jugador sobre el lugar @question
   Responde como si lo conociera @answer
     No nombres el lugar @rule
-      El siguiente jugador hace una pregunta --> @question
+      Quien respondió pregunta ahora --> @question
   Cualquiera puede pedir una votación en cualquier momento @vote
     La mesa señala a un jugador @point
       ¿Es ese jugador el espía? @caught

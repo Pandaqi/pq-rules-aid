@@ -24,9 +24,9 @@ Lanza tres dardos @throw
       [Sí] Resta de tu puntuación --> @bust
       [No] Suma a tu puntuación --> @end
   Comprueba la puntuación @bust
-    ¿Ha bajado de cero o ha dejado 1? @reset
+    ¿Bajo cero, resto 1 o cero sin doble? @reset
       [Sí] La tanda no puntúa --> @end
-      [No] ¿Cero con un doble? @win
+      [No] ¿Exactamente cero? @win
         [Sí] Ganas la manga --> @stop
         [No] El siguiente jugador lanza --> @throw
   Termina la tanda @end

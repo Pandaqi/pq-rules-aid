@@ -23,9 +23,9 @@ source: "https://buddy.pandaqi.com/template/darts/"
       [はい] スコアから減算する @subtract-from-your-score --> @bust
       [いいえ] スコアに追加 @add-to-your-score --> @end
   スコアを確認する @bust
-    ゼロ以下になったのか、それとも 1 のままになったのか? @reset
+    0未満、残り1、またはダブル以外で0？ @reset
       [はい] 訪問しても何も得られない @the-visit-scores-nothing --> @end
-      [いいえ] ダブルでゼロ？ @win {kind: decision}
+      [いいえ] ちょうど0？ @win {kind: decision}
         [はい] あなたは脚に勝ちます @you-win-the-leg --> @stop
         [いいえ] 次のプレイヤーが投げる @the-next-player-throws --> @throw
   訪問を終了する @end

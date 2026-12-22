@@ -14,7 +14,7 @@ cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veoh
 
 이번 차례에는 무엇을 하고 싶나요? @turn
   새 놀이 @played {note: 비용을 지불하고 서식지에 놓으십시오.}
-    브라운 파워를 해결하세요 @resolve-its-brown-power --> @end
+    흰색 '놓을 때' 능력을 사용 @resolve-its-brown-power --> @end
   식량 확보 @food {note: 새 모이통에서 주사위를 가져옵니다.}
     해당 서식지 열의 브라운 파워를 해결하세요. @resolve-the-brown-powers-in-that --> @end
   알을 낳다 @eggs {note: 한 서식지 행에서 알을 가져옵니다.}

@@ -30,7 +30,7 @@ cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0
       [Evet] Kullan onu @use-it --> @die
       [HAYIR] Bir sonraki oyuncu yuvarlanıyor @the-next-player-rolls --> @next
   Sonraki oyuncu @next
-    Tüm oyuncular her iki zarı da mı kullandı? @round
+    Bu aşamada beş tur oynandı mı? @round
       [HAYIR] --> @die
       [Evet] Malları temizleyin ve depoları yeniden doldurun @clear-the-goods-and-refill-the-d --> @roundend
   Turun sonu @roundend

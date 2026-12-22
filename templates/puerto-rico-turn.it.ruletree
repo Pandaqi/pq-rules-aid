@@ -37,7 +37,7 @@ Il giocatore di turno sceglie un ruolo @role
       [Sì] Passa il governatore --> @governor
       [No] Il prossimo giocatore sceglie un ruolo --> @role
   Nuovo governatore @governor
-    Municipio vuoto o punti vittoria esauriti? @over
+    Finiti punti o coloni, o una città piena? @over
       [Sì] Aggiungi i punti degli edifici e i bonus --> @score
       [No] --> @role
   Vince il punteggio più alto @score

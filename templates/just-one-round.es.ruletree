@@ -23,7 +23,7 @@ El adivinador cierra los ojos @word
     Adivina la palabra misteriosa una vez @answer
       ¿Correcto? @correct
         [Sí] Suma un punto --> @end
-        [No] Sin punto esta ronda --> @end
+        [No] Sin punto. Fallar cuesta además la siguiente carta --> @end
   Termina la ronda @end
     Pasa el turno del adivinador en sentido horario @rotate
       ¿Se han jugado trece rondas? @over

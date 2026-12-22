@@ -18,12 +18,12 @@ Nimm Plättchen @turn
       Lege sie auf eine Musterreihe @line
         Ist die Reihe voll? @full
           [Ja] Sie zählt am Ende der Runde --> @round
-          [Nein] Überzählige Plättchen kommen in den Deckel --> @round
+          [Nein] Sie wartet auf später. Überzählige kommen auf die Bodenleiste --> @round
   Alle Manufakturen und die Mitte leer? @round
     [Ja] Werte die Wand --> @score
     [Nein] Der nächste Spieler nimmt --> @turn
   Werte die Wand @score
     Versetze ein Plättchen von jeder vollen Reihe an die Wand @wall
-      Werte jede vollständige Reihe, Spalte und Farbe --> @refill
-  Fülle die Manufakturen nach @refill
+      Jede Fliese punktet mit ihren Nachbarn. Bodenfliesen kosten Punkte --> @refill
+  Ist keine Wandreihe voll, die Manufakturen auffüllen @refill
     [Neue Runde] --> @turn

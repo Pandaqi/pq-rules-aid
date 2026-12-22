@@ -18,12 +18,12 @@ Elige losetas @turn
       Colócalas en una línea de patrón @line
         ¿Está llena la línea? @full
           [Sí] Puntúa al final de la ronda --> @round
-          [No] Las losetas sobrantes van a la tapa --> @round
+          [No] Espera a otra ronda. Las sobrantes van a la línea del suelo --> @round
   ¿Están vacías todas las fábricas y el centro? @round
     [Sí] Puntúa el muro --> @score
     [No] El siguiente jugador elige --> @turn
   Puntúa el muro @score
     Mueve una loseta de cada línea llena al muro @wall
-      Puntúa cada fila, columna y color completos --> @refill
-  Rellena las fábricas @refill
+      Cada azulejo puntúa con sus vecinos. Los del suelo restan puntos --> @refill
+  Si no hay fila completa en el muro, rellena las factorías @refill
     [Nueva ronda] --> @turn

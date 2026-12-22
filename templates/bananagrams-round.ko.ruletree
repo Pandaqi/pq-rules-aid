@@ -21,14 +21,14 @@ cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5
         [예] "\"껍질을 벗겨\"라고 말하세요" @say-peel --> @peel
         [아니요] 타일 ​​1개를 3개로 교환 @swap-one-tile-for-three --> @dump
   무리에서 타일을 껍질을 벗기다 @peel
-    무리가 다 떨어졌나요? @empty
-      [예] 모두가 그리드를 확인합니다 @everyone-checks-the-grids --> @check
+    남은 타일이 인원수보다 적은가? @empty
+      [예] 바나나를 외치고 낱말판을 확인 @everyone-checks-the-grids --> @check
       [아니요] 모든 사람이 그리드에 타일을 추가합니다. @everyone-adds-the-tile-to-their --> @build
   타일 ​​1개를 3개로 교환 @dump
     타일을 뒤집어 놓습니다. @return-the-tile-face-down --> @race
   모든 그리드를 확인하세요 @check
     잘못된 단어가 있나요? @invalid
-      [예] 그 선수는 나갔어 @that-player-is-out --> @winner
-      [아니요] 첫 번째 유효한 그리드가 승리합니다. @the-first-valid-grid-wins --> @winner
+      [예] 그 사람은 탈락, 나머지는 계속 @that-player-is-out --> @winner
+      [아니요] 그 낱말판의 승리 @the-first-valid-grid-wins --> @winner
   승자는 첫 번째 유효한 그리드입니다. @winner
     [새로운 라운드] --> @split

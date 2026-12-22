@@ -60,10 +60,7 @@ export function addToolbarButton(
   button.setAttribute("aria-label", spec.label);
   button.title = spec.label;
   button.addEventListener("click", () => spec.onClick(), { signal: core.abort.signal });
-  const group =
-    core.toolbar.element.querySelector(".pq-toolbar-group:last-of-type") ??
-    core.toolbar.element;
-  group.append(button);
+  core.toolbar.element.append(button);
   return {
     remove: () => button.remove(),
     setLabel: (label: string) => {
@@ -123,10 +120,8 @@ export function setHelpOpen(core: DiagramCore, open: boolean): void {
   if (!open && hadFocus) focusToolbarButton(core, "help");
 }
 
-function focusToolbarButton(core: DiagramCore, action: string): void {
-  core.toolbar?.element
-    .querySelector<HTMLButtonElement>(`[data-action="${action}"]`)
-    ?.focus();
+function focusToolbarButton(core: DiagramCore, action: ToolbarAction): void {
+  core.toolbar?.focus(action);
 }
 
 export function onToolbarAction(core: DiagramCore, action: ToolbarAction): void {

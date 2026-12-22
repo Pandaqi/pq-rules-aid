@@ -17,7 +17,7 @@ cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcA
   [买卡] 付出代价并接受它 @pay-its-cost-and-take-it --> @card
   [预订] 持卡拿金 @hold-a-card-and-take-a-gold --> @reserve
   拿走代币 @tokens
-    电路板从袋子中重新填充 @refill
+    只能在行动前补充版图 @refill
       结束你的回合 @end-your-turn --> @end
   买卡 @card
     它提供奖金和积分 @bonus

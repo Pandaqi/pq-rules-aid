@@ -17,7 +17,7 @@ Thực hiện một hành động @action
   [Mua thẻ] Trả giá và nhận nó @pay-its-cost-and-take-it --> @card
   [Dự trữ] Giữ một thẻ và lấy vàng @hold-a-card-and-take-a-gold --> @reserve
   Lấy token @tokens
-    Bảng nạp lại từ túi @refill
+    Chỉ nạp bàn trước hành động @refill
       Kết thúc lượt của bạn @end-your-turn --> @end
   Mua thẻ @card
     Nó mang lại tiền thưởng và điểm @bonus

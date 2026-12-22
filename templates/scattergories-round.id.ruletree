@@ -23,7 +23,7 @@ Gulung surat itu sampai mati @letter
       [Unik] Satu poin jika jawabannya diterima @one-point-if-the-answer-is-accep --> @score
   Skor putarannya @score
     Satu poin untuk setiap jawaban unik @points
-      Mainkan tiga putaran dengan kategori yang sama @play-three-rounds-with-the-same --> @end
+      Tiga ronde, masing-masing huruf dan daftar baru @play-three-rounds-with-the-same --> @end
   Permainan selesai @end
     Total kemenangan tertinggi @win
       [Permainan baru] --> @letter

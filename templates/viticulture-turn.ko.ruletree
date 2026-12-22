@@ -28,7 +28,7 @@ cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSY
       [예] 수확하고, 각성 트랙을 진행하고 다음 해를 시작하세요 @harvest-advance-the-wake-up-trac --> @next
       [아니요] 다음 플레이어가 일꾼을 배치합니다. @the-next-player-places-a-worke-2 --> @worker
   새해 @next
-    25점 이상인가요? @over
+    20점 이상인가? @over
       [아니요] --> @worker
       [예] 가장 높은 점수가 승리합니다. @the-highest-score-wins --> @stop
   게임 종료 @stop

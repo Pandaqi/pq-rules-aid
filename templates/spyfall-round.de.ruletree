@@ -15,7 +15,7 @@ source: https://boardgamegeek.com/boardgame/166384/spyfall
 Stelle einem Spieler eine Frage zum Ort @question
   Er antwortet, als kenne er ihn @answer
     Nenne den Ort nicht @rule
-      Der nächste Spieler stellt eine Frage --> @question
+      Wer geantwortet hat, fragt als Nächstes --> @question
   Jeder darf jederzeit eine Abstimmung verlangen @vote
     Der Tisch zeigt auf einen Spieler @point
       Ist dieser Spieler der Spion? @caught

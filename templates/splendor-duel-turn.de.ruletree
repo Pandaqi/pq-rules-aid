@@ -17,7 +17,7 @@ Führe eine Aktion aus @action
   [Karte kaufen] Bezahle ihre Kosten und nimm sie --> @card
   [Reservieren] Halte eine Karte und nimm eine Goldmünze --> @reserve
   Nimm Edelsteine @tokens
-    Das Brett wird aus dem Beutel aufgefüllt @refill
+    Das Brett nur vor der Aktion auffüllen @refill
       Beende deinen Zug --> @end
   Kaufe eine Karte @card
     Sie gibt Boni und Punkte @bonus

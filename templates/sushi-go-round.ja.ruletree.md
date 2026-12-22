@@ -22,7 +22,7 @@ kind => decision
 #### [はい] score-the-round: ラウンドを得点する --> @score
 #### [いいえ] pick-from-the-new-hand: 新しい手から選ぶ --> @turn
 ## score: ラウンドを得点する
-note => すべてのカードが得点するようになりました。にぎり、巻き、天ぷら、刺身、餃子などすべてが重要です。
+note => プリン以外を数える。プリンは最後に得点。
 ### sets: セットを数える
 #### add-up-nigiri-maki-tempura-sashi: にぎり、巻き、天ぷら、刺身、餃子を追加 --> @ending
 ### ending: これで3回戦目かな？

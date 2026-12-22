@@ -18,7 +18,7 @@ cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS
     [不] 玩任意牌 @play-any-card --> @trick
   每个玩家一次通讯 @talk
     将一张卡片和一个令牌放在桌子上 @signal
-      卡片上写着这是您的哪一张 @the-card-says-which-one-of-yours --> @trick
+      标明是最大、最小或唯一的一张 @the-card-says-which-one-of-yours --> @trick
   诡计结束 @trick
     最高王牌或最高领花色获胜 @winner
       还剩卡吗？ @cards {kind: decision}

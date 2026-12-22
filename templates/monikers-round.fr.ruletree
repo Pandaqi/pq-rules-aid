@@ -16,7 +16,7 @@ Ton équipe devine le nom @clue {note: "La manche dure 60 secondes."}
   Donne des indices sans dire le nom @give
     Ton équipe devine juste ? @right
       [Oui] Garde la carte et devine encore --> @next
-      [Non] Passe ; la carte va à la défausse --> @next
+      [Non] Passez, la carte retourne plus tard dans le paquet --> @next
   Carte suivante @next
     Du temps reste ? @repeat
       [Oui] --> @clue

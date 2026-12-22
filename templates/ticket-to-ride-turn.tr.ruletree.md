@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI0
 # turn: Sıranı al
 ## choose: Bir eylem seçin
 ### [çizmek] draw: Tren kartlarını çizin
-#### take-two-cards-or-one-face-up: İki kart alın veya bir tanesi açık olsun --> @turn
+#### take-two-cards-or-one-face-up: İki kart çek. Açık lokomotif ikisi yerine geçer --> @turn
 ### [iddia] claim: Bir rota talep edin
 #### [ödeyebilirim] play-the-matching-cards: Eşleşen kartları oynayın --> @scored
 #### [ödeyemiyorum] not-enough-cards: Yeterli kart yok --> @turn

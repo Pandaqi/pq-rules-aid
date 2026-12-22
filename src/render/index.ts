@@ -1,6 +1,6 @@
 export { render, estimateTextWidth } from "./render";
 export type { RenderOptions } from "./render";
-export { printTree } from "./print";
+export { preparePrint, printTree } from "./print";
 export type { PrintOptions } from "./print";
 export {
   exportSvgString,

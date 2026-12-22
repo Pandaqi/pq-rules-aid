@@ -19,7 +19,7 @@ Weź płytkę siedliska i żeton dzikiej przyrody @pair
         [Tak] Dodaj go do płytki @add-it-to-the-tile --> @end
         [NIE] Odrzuć żeton lub wydaj żeton natury @discard-the-token-or-spend-a-nat --> @end
   Zakończ swoją turę @end
-    Torba pusta? @empty
+    Stosy kafli siedlisk puste? @empty
       [Tak] Oceniaj siedliska, dziką przyrodę i bonusy @score-habitats-wildlife-and-bonu --> @score
       [NIE] Wybiera następny gracz @the-next-player-chooses --> @pair
   Najwyższy wynik wygrywa @score

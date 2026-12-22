@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
 ---
 
 看你的手牌并出价 @bid
-  至少叫一招 @number
+  叫一个墩数，或叫零墩 @number
     您的合作伙伴也出价 @partner
       组合出价是团队目标 @the-combined-bid-is-the-team-tar --> @lead
   领先第一招 @lead
@@ -30,7 +30,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
       [是的] 每次出价得分 10 分，另加行李 @score-10-per-bid-plus-bags --> @nil
       [不] 每次出价损失 10 @lose-10-per-bid --> @nil
   检查零出价 @nil
-    零出价者没有耍花招？ @nils {kind: decision}
+    若有人叫零墩，是否一墩未得？ @nils {kind: decision}
       [是的] 加100分 @add-100-points --> @end
       [不] 减100分 @subtract-100-points --> @end
   回合结束 @end

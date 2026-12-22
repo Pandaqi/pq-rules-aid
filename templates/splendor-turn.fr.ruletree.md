@@ -21,7 +21,7 @@ source: https://www.spacecowboys.fr/splendor
 #### [ne peut pas payer] Choisis une autre action --> @turn
 ### [réserver] reserve: Réserver une carte
 #### Prends aussi un jeton or --> @check
-## check: Termine ton tour
+## check: Fin du tour. Un noble satisfait vous rend visite
 ### limit: Plus de dix jetons ?
 #### [oui] Rends les jetons en trop --> @points
 #### [non] Garde tes jetons --> @points

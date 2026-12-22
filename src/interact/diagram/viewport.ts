@@ -14,6 +14,13 @@ export function fit(
   options: { maxScale?: number; minScale?: number } = {},
 ): void {
   if (!core.layoutResult || !core.svg) return;
+  // Walking is about one step: an automatic refit must not shrink it to a speck.
+  const step = core.state.mode === "walk" ? core.state.walk?.current : undefined;
+  if (step && options.maxScale === undefined) {
+    core.state.userZoomed = false;
+    centerOn(core, step);
+    return;
+  }
   const width = canvasWidth(core);
   const height = canvasHeight(core);
   const bounds = core.layoutResult.bounds;
@@ -61,6 +68,12 @@ export function centerOn(core: DiagramCore, id: NodeId, smooth = false): void {
   const box = core.layoutResult?.boxes.get(id);
   if (!box || !core.layoutResult) return;
   const bounds = core.layoutResult.bounds;
+  // While walking, the current step is shown at reading size (or as large as it
+  // fits), unless the reader chose a zoom themselves.
+  if (core.state.mode === "walk" && !core.state.userZoomed) {
+    const readable = Math.min(1, (canvasWidth(core) - 32) / box.w, (canvasHeight(core) - 32) / box.h);
+    core.state.zoom = clamp(readable, ZOOM_MIN, ZOOM_MAX);
+  }
   const zoom = core.state.zoom;
   core.state.pan = {
     x: canvasWidth(core) / 2 - (box.x + box.w / 2 - bounds.x) * zoom,

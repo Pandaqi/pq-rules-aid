@@ -27,8 +27,8 @@ cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5
       [はい] --> @production
       [いいえ] 次のプレイヤーが行動します @the-next-player-acts --> @actions
   生産段階 @production
-    エネルギー、植物、鉄、チタン、熱を集める @produce
-      可能であれば熱と植物を変換します @convert-heat-and-plants-if-you-c --> @over
+    残りエネルギーは熱になり、その後産出 @produce
+      次の世代のカードを購入 @convert-heat-and-plants-if-you-c --> @over
   惑星をチェックしてください @over
     3 つのパラメータはすべて最大ですか? @win
       [はい] Terraform の評価とスコアを追加します @add-your-terraform-rating-and-sc --> @score

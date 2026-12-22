@@ -22,7 +22,7 @@ kind => decision
 #### [是的] score-the-round: 本轮得分 --> @score
 #### [不] pick-from-the-new-hand: 从新手手上挑选 --> @turn
 ## score: 本轮得分
-note => 现在每张牌都会得分。握寿司、卷寿司、天妇罗、生鱼片和饺子都算在内。
+note => 除布丁外全部计分。布丁在最后结算。
 ### sets: 数一下你的组数
 #### add-up-nigiri-maki-tempura-sashi: 添加握寿司、寿司卷、天妇罗、生鱼片和饺子 --> @ending
 ### ending: 这是第三轮吗？

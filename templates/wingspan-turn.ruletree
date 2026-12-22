@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veoh
 
 What do you want to do this turn? @turn
   Play a bird @played {note: "Pay its cost and place it in a habitat."}
-    Resolve its brown power --> @end
+    Use its white "when played" power --> @end
   Gain food @food {note: "Take a die from the birdfeeder."}
     Resolve the brown powers in that habitat row --> @end
   Lay eggs @eggs {note: "Take eggs from one habitat row."}

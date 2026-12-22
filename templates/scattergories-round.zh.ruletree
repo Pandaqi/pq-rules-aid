@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/eIL4hvMb7ZPgizc7BZOh-g__itemrep@2x/img/2Izm
       [独特的] 如果答案被接受则加一分 @one-point-if-the-answer-is-accep --> @score
   本轮得分 @score
     每个独特答案得一分 @points
-      进行三轮相同类别的比赛 @play-three-rounds-with-the-same --> @end
+      进行三轮，每轮换新字母和新清单 @play-three-rounds-with-the-same --> @end
   游戏结束 @end
     最高总胜场数 @win
       [新游戏] --> @letter

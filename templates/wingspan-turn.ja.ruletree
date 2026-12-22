@@ -14,7 +14,7 @@ cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veoh
 
 このターンで何をしたいですか？ @turn {kind: decision}
   鳥を演じる @played {note: コストを支払って生息地に置きます。}
-    茶色のパワーを解決する @resolve-its-brown-power --> @end
+    白の「出したとき」能力を使う @resolve-its-brown-power --> @end
   食べ物を得る @food {note: 鳥の餌箱からサイコロを取り出します。}
     その生息地の列の茶色のパワーを解決する @resolve-the-brown-powers-in-that --> @end
   卵を産む @eggs {note: 1つの生息地の列から卵を取り出します。}

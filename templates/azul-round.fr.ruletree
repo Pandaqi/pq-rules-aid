@@ -18,12 +18,12 @@ Prends des tuiles @turn
       Place-les sur une ligne de motif @line
         La ligne est-elle pleine ? @full
           [Oui] Elle marque à la fin de la manche --> @round
-          [Non] Les tuiles en trop vont au couvercle --> @round
+          [Non] Elle attend une autre manche. Le surplus va sur la ligne de plancher --> @round
   Toutes les fabriques et le centre sont vides ? @round
     [Oui] Compte le mur --> @score
     [Non] Le joueur suivant choisit --> @turn
   Compte le mur @score
     Déplace une tuile de chaque ligne pleine vers le mur @wall
-      Compte chaque ligne, colonne et couleur complétée --> @refill
-  Remplis les fabriques @refill
+      Chaque tuile marque avec ses voisines. Celles au sol coûtent des points --> @refill
+  Si aucune ligne du mur n'est complète, remplissez les fabriques @refill
     [Nouvelle manche] --> @turn

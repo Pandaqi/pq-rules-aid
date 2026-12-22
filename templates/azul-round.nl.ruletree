@@ -18,12 +18,12 @@ Pak tegels @turn
       Leg ze op één patroonrij @line
         Is de rij vol? @full
           [Ja] Hij scoort aan het einde van de ronde --> @round
-          [Nee] Extra tegels gaan naar het deksel --> @round
+          [Nee] Hij wacht op later. Overschot gaat naar de vloerrij --> @round
   Alle fabrieken en het midden leeg? @round
     [Ja] Scoor de muur --> @score
     [Nee] De volgende speler pakt --> @turn
   Scoor de muur @score
     Verplaats één tegel van elke volle rij naar de muur @wall
-      Scoor elke voltooide rij, kolom en kleur --> @refill
-  Vul de fabrieken weer @refill
+      Elke tegel scoort met zijn buren. Vloertegels kosten punten --> @refill
+  Is geen muurrij vol, vul dan de fabrieken @refill
     [Nieuwe ronde] --> @turn

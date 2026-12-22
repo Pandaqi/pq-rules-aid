@@ -17,7 +17,7 @@ cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcA
   [カードを購入する] コストを払って受け取ってください @pay-its-cost-and-take-it --> @card
   [予約する] カードをかざしてゴールドを獲得 @hold-a-card-and-take-a-gold --> @reserve
   トークンを取得する @tokens
-    ボードは袋から補充されます @refill
+    盤の補充はアクションの前だけ @refill
       ターンを終了する @end-your-turn --> @end
   カードを購入する @card
     ボーナスやポイントがもらえる @bonus

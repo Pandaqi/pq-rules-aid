@@ -23,17 +23,17 @@ cover: "https://cf.geekdo-images.com/S3ybV1LAp-8SnHIXLLjVqA__itemrep@2x/img/qnS9
 ### [分享] share: 分享知识
 #### give-or-take-a-matching-card: 给予或拿走一张匹配的卡片 --> @actions
 ### [建造] build: 建立研究站
-#### spend-the-matching-card: 消费配套卡 --> @actions
+#### spend-the-matching-card: 弃掉你所在城市的牌 --> @actions
 ### [治愈] cure: 发现治疗方法
-#### spend-five-cards-of-one-colour-a: 在研究站花费五张一种颜色的卡片 --> @actions
+#### spend-five-cards-of-one-colour-a: 在研究所弃五张同色牌。研出四种解药即胜利 --> @actions
 ## draw: 抽两张玩家卡
 ### epidemic: 画流行病？
 kind => decision
 #### [是的] resolve-the-epidemic: 解决疫情 --> @infect
 #### [不] continue: 继续 --> @infect
 ## infect: 感染城市
-note => 翻转感染牌的底牌并添加立方体。
-### ending: 爆发还是没牌了？
+note => 从感染牌堆顶翻开等于感染率的牌。
+### ending: 第八次爆发，或牌或方块用尽？
 kind => decision
 #### [是的] the-game-ends: 比赛结束 --> @end
 #### [不] next-player: 下一位玩家 --> @turn

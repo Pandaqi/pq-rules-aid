@@ -14,7 +14,7 @@ cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegc
 ---
 
 Take one action @action
-  [Take] Take one card from the market or the deck --> @market
+  [Take] Take one goods card, or all camels, from the market --> @market
   [Sell] Sell one or more cards of one good --> @sell
   [Exchange] Swap cards with the market --> @market
   Take a card @market

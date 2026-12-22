@@ -23,7 +23,7 @@ Cuộn thư chết @letter
       [Độc nhất] Một điểm nếu câu trả lời được chấp nhận @one-point-if-the-answer-is-accep --> @score
   Ghi điểm vòng đấu @score
     Một điểm cho mỗi câu trả lời duy nhất @points
-      Chơi ba vòng với cùng loại @play-three-rounds-with-the-same --> @end
+      Ba vòng, mỗi vòng chữ cái và danh sách mới @play-three-rounds-with-the-same --> @end
   Trò chơi kết thúc @end
     Tổng số trận thắng cao nhất @win
       [Trò chơi mới] --> @letter

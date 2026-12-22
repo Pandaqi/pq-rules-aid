@@ -23,7 +23,7 @@ Mektubu yuvarlayıp ölmek @letter
       [Eşsiz] Cevap kabul edilirse bir puan @one-point-if-the-answer-is-accep --> @score
   Turu puanla @score
     Benzersiz yanıt başına bir puan @points
-      Aynı kategorilerle üç tur oynayın @play-three-rounds-with-the-same --> @end
+      Üç tur, her birinde yeni harf ve liste @play-three-rounds-with-the-same --> @end
   Oyun bitti @end
     En yüksek toplam galibiyet @win
       [Yeni oyun] --> @letter

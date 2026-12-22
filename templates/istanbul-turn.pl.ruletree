@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4D
 ---
 
 Przesuń swojego kupca o jedno lub dwa pola @move
-  Rozpatrz akcję kafelka, na którym lądujesz @action
+  Zostaw lub zabierz pomocnika, potem użyj kafla @action
     [Rynek] Kupuj lub sprzedawaj towary @buy-or-sell-goods --> @goods
     [Meczet lub fontanna] Zdobądź bonus @gain-a-bonus --> @bonus
     [Poczta lub wainwright] Użyj akcji specjalnej @use-the-special-action --> @bonus
@@ -24,7 +24,7 @@ Przesuń swojego kupca o jedno lub dwa pola @move
     Weź jego monety, karty lub ruch @effect
       Zakończ swoją turę @end-your-turn --> @end
   Zakończ swoją turę @end
-    Pięć rubinów? @rubies
+    Pięć rubinów? Sześć przy dwóch graczach @rubies
       [Tak] Wygrywasz @you-win --> @stop
       [NIE] Następny kupiec porusza się @the-next-merchant-moves --> @move
   Koniec gry @stop

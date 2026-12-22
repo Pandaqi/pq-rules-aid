@@ -33,7 +33,7 @@ Podaj rękę @pass
 Koniec tury @end
   Szósta karta zagrana w tym wieku? @age
     [Tak] Rozwiązać konflikt zbrojny @resolve-military-conflict --> @ageend
-    [NIE] Wybiera następny gracz @the-next-player-chooses --> @turn
+    [NIE] Wszyscy znów wybierają jednocześnie @the-next-player-chooses --> @turn
 Rozwiąż wiek @ageend
   Trzeci wiek? @last
     [Tak] Zdobądź punkty za wojsko, monety, cuda, cywile, naukę i gildie @score-military-coins-wonders-civ --> @score

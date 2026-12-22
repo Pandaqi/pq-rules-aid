@@ -23,7 +23,7 @@ Escolha uma carta disponível @choose
         [Sim] Você vence na hora --> @stop
         [Não] Passe o turno --> @end
   Encerre seu turno @end
-    Revele a próxima carta e deixe o outro jogador escolher @turn
+    Vire as cartas destapadas e o adversário escolhe @turn
       [Próximo jogador] --> @choose
   Fim de jogo @stop
     [Novo jogo] --> @choose

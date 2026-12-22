@@ -26,7 +26,7 @@ Zagraj lub odrzuć jedną kartę @play
       [Tak] Punktuj każdą wyprawę @score-each-expedition --> @score
       [NIE] Drugi gracz gra @the-other-player-plays --> @play
   Oceniaj wyprawy @score
-    Dodaj karty, odejmij 20, dodaj 20, aby uzyskać osiem kart, pomnóż przez zakłady plus jeden @points
+    Zsumuj, odejmij 20, pomnóż przez zakłady plus jeden, potem dodaj 20 za osiem kart @points
       Najwyższe łączne wygrane @highest-total-wins --> @winner
   Koniec gry @winner
     [Nowa runda] --> @play

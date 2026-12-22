@@ -27,8 +27,8 @@ Neem één of twee acties @actions
       [Nee] De volgende speler doet een actie --> @actions
       [Ja] --> @production
   Productiefase @production
-    Verzamel energie, planten, staal, titanium en warmte @produce
-      Zet warmte en planten om als je kunt --> @over
+    Resterende energie wordt warmte, dan produceren @produce
+      Koop dan nieuwe kaarten voor de volgende generatie --> @over
   Controleer de planeet @over
     Alle drie de waarden op maximaal? @win
       [Ja] Tel je terraformrating en scoor --> @score

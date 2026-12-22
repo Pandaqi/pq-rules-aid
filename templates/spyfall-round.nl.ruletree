@@ -15,7 +15,7 @@ source: https://boardgamegeek.com/boardgame/166384/spyfall
 Stel één speler een vraag over de plek @question
   Die antwoordt alsof hij de plek kent @answer
     Noem de locatie niet @rule
-      De volgende speler stelt een vraag --> @question
+      Wie antwoordde stelt de volgende vraag --> @question
   Iedereen mag op elk moment om een stemming vragen @vote
     De tafel wijst één speler aan @point
       Is die speler de spion? @caught

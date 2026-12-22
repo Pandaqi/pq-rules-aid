@@ -1,3 +1,4 @@
+import { ToolbarMenu } from "./toolbar-menu";
 import type { Messages } from "../../i18n/types";
 import { translate } from "../../i18n/translate";
 import type { ViewKind } from "../types";
@@ -44,6 +45,7 @@ export class Toolbar {
   private searchOpen = false;
   private helpOpen = false;
   private voice = false;
+  private menu?: ToolbarMenu;
 
   constructor(document: Document, messages: Messages, options: ToolbarOptions) {
     this.document = document;
@@ -125,27 +127,29 @@ export class Toolbar {
     viewGroup.setAttribute("aria-label", this.t("toolbar.groupView"));
     this.add(viewGroup, "view-tree", "tree");
     this.add(viewGroup, "view-list", "list");
+    viewGroup.classList.add("pq-toolbar-group--view");
     this.element.append(viewGroup);
 
-    const zoomGroup = h(this.document, "div", "pq-toolbar-group");
+    const zoomGroup = h(this.document, "div", "pq-toolbar-group pq-toolbar-group--zoom");
     zoomGroup.setAttribute("role", "group");
     zoomGroup.setAttribute("aria-label", this.t("toolbar.groupZoom"));
-    this.add(zoomGroup, "fit", "fit");
     this.add(zoomGroup, "zoom-out", "zoomOut");
+    this.add(zoomGroup, "fit", "fit");
     this.add(zoomGroup, "zoom-in", "zoomIn");
     this.element.append(zoomGroup);
 
-    const actionGroup = h(this.document, "div", "pq-toolbar-group");
+    // Only finding a step stays in the bar. Everything rarer sits behind "More".
+    const actionGroup = h(this.document, "div", "pq-toolbar-group pq-toolbar-group--actions");
     actionGroup.setAttribute("role", "group");
     actionGroup.setAttribute("aria-label", this.t("toolbar.groupActions"));
-    this.add(actionGroup, "rotate", "rotate");
-    this.add(actionGroup, "fullscreen", "fullscreen");
     this.add(actionGroup, "search", "search");
-    this.add(actionGroup, "help", "help");
-    this.add(actionGroup, "settings", "settings");
-    this.add(actionGroup, "voice", "voice");
-    this.add(actionGroup, "print", "print");
+    this.menu = new ToolbarMenu(this.document, this.t("toolbar.more"));
+    for (const action of ["rotate", "fullscreen", "settings", "voice", "help", "print"] as const) {
+      this.add(this.menu.list, action, action);
+    }
+    this.buttons.splice(this.buttons.indexOf(this.labels.rotate!), 0, this.menu.toggle);
     if (this.labels.voice) this.labels.voice.hidden = !this.options.voice;
+    actionGroup.append(this.menu.toggle, this.menu.list);
     this.element.append(actionGroup);
 
     if (this.options.walk) {
@@ -213,6 +217,7 @@ export class Toolbar {
       const button = this.labels[action];
       if (button) setControlLabel(button, this.t(map[action]));
     }
+    this.menu?.setLabel(this.t("toolbar.more"));
     this.updatePlay();
     this.element
       .querySelectorAll<HTMLElement>(".pq-toolbar-group[role='group']")
@@ -253,6 +258,14 @@ export class Toolbar {
     this.labels.voice?.setAttribute("aria-pressed", String(this.voice));
   }
 
+  /** Focus a button, or "More" when the button is tucked inside it. */
+  focus(action: ToolbarAction): void {
+    const button = this.labels[action];
+    if (!button) return;
+    const target = button.closest("[hidden]") ? this.menu?.toggle : button;
+    target?.focus();
+  }
+
   private visibleButtons(): HTMLButtonElement[] {
     return this.buttons.filter(
       (button) => !button.hidden && !button.closest<HTMLElement>("[hidden]"),
@@ -277,8 +290,19 @@ export class Toolbar {
     const index = visible.indexOf(button);
     if (index < 0) return;
     let next = -1;
-    if (event.key === "ArrowRight") next = (index + 1) % visible.length;
-    else if (event.key === "ArrowLeft") next = (index - 1 + visible.length) % visible.length;
+    const menu = this.menu;
+    if (event.key === "Escape" && menu?.isOpen) {
+      event.preventDefault();
+      event.stopPropagation();
+      menu.close();
+      menu.toggle.focus();
+      return;
+    }
+    const inMenu = !!menu?.list.contains(button);
+    const forward = event.key === "ArrowRight" || (inMenu && event.key === "ArrowDown");
+    const back = event.key === "ArrowLeft" || (inMenu && event.key === "ArrowUp");
+    if (forward) next = (index + 1) % visible.length;
+    else if (back) next = (index - 1 + visible.length) % visible.length;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = visible.length - 1;
     if (next < 0) return;

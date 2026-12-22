@@ -19,7 +19,7 @@ Deel ieder zes kaarten @deal
         [Boer] De deler scoort 2 --> @play
         [Anders] --> @play
   Speel de pegging-ronde @play
-    Leg een kaart die de telling op 31 of minder houdt @card
+    Speel tot hooguit 31. Go of laatste kaart is 1 @card
       Scoor eventuele punten @count
         [15] Scoor 2
         [31] Scoor 2 en begin opnieuw
@@ -31,7 +31,7 @@ Deel ieder zes kaarten @deal
   Tel de handen @hands
     Eerst de niet-deler, dan de deler, dan de krib @score
       Vijftienen, paren, rijen en de flush scoren @points
-        Iemand op 121? @win
+        Iemand op 121? Wint meteen bij het pinnen @win
           [Ja] --> @end
           [Nee] De volgende deal begint --> @deal
   Einde spel @end

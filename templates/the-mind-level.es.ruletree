@@ -17,7 +17,7 @@ Juega una carta o espera @play
     La carta más baja debe jugarse primero @order
       ¿Es la carta jugada la más baja de todas las manos? @lowest
         [sí] Se queda en la mesa --> @next
-        [no] Se pierde una vida --> @life
+        [no] Perdéis una vida y descartáis las cartas menores --> @life
   Siguiente carta @next
     ¿Ha terminado el nivel? @level
       [sí] Pasa al siguiente nivel --> @advance

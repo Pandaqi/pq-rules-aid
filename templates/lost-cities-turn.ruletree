@@ -27,7 +27,7 @@ Play or discard one card @play
       [Yes] Score each expedition --> @score
       [No] The other player plays --> @play
   Score the expeditions @score
-    Add the cards, subtract 20, add 20 for eight cards, multiply by wagers plus one @points
+    Add the cards, subtract 20, multiply by wagers plus one, then add 20 for eight cards @points
       Highest total wins --> @winner
   Game over @winner
     [New round] --> @play

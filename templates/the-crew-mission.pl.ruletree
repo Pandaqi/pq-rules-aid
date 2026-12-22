@@ -18,7 +18,7 @@ Dowódca prowadzi pierwszą lewę @lead
     [NIE] Zagraj dowolną kartę @play-any-card --> @trick
   Jedna komunikacja na gracza @talk
     Połóż jedną kartę i jeden żeton na stole @signal
-      Na karcie jest napisane, który z twoich jest @the-card-says-which-one-of-yours --> @trick
+      Zaznacz: najwyższa, najniższa albo jedyna @the-card-says-which-one-of-yours --> @trick
   Trik się kończy @trick
     Wygrywa najwyższy atut lub najwyższy kolor prowadzony @winner
       Zostały karty? @cards

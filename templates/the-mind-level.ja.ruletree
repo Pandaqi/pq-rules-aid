@@ -17,7 +17,7 @@ cover: "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__itemrep@2x/img/MDdw
     最も低いカードを最初にプレイする必要があります @order
       プレイされたカードはすべてのハンドで最も低いですか? @lowest
         [はい] それはテーブルの上に残ります @it-stays-on-the-table --> @next
-        [いいえ] 命が失われる @a-life-is-lost --> @life
+        [いいえ] ライフを1失い、より小さいカードを捨てる @a-life-is-lost --> @life
   次のカード @next
     レベルオーバー？ @level {kind: decision}
       [はい] 次のレベルに進む @advance-to-the-next-level --> @advance

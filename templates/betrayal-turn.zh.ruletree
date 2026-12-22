@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/lqmt2Oti_qJS65XqHcB8AA__itemrep@2x/img/oDA3
   探索新房间 @room
     绘制房间瓷砖并放置 @place
       事件、物品还是预兆室？ @symbol {kind: decision}
-        [事件或项目] 抽出并解决该卡 @draw-and-resolve-that-card --> @haunt
+        [事件或项目] 抽取并结算该卡，然后结束回合 @draw-and-resolve-that-card --> @explore
         [预兆] 画出预兆并做一次鬼魂检定 @draw-the-omen-and-make-a-haunt-r --> @haunt
   做一个鬼魂卷 @haunt
     低于预兆的六个骰子算不算？ @trigger {kind: decision}

@@ -16,7 +16,7 @@ Lider bir ekip önerir @leader
   Takımı tartışın @discuss
     Oy verin onaylayın veya reddedin @vote
       [Onaylı] Ekip göreve devam ediyor @the-team-goes-on-the-mission --> @mission
-      [Reddedilmiş] Bir sonraki lider teklif ediyor @the-next-leader-proposes --> @leader
+      [Reddedilmiş] Sıradaki lider. Beş retten sonra Kötüler kazanır @the-next-leader-proposes --> @leader
   Görev gizlice yürütülüyor @mission
     Kaç tane başarısız kart var? @fails
       [Hiçbiri] İyi olan görevi kazanır @good-wins-the-mission --> @good

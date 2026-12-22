@@ -37,7 +37,7 @@ Der aktuelle Spieler wählt eine Rolle @role
       [Ja] Gib den Gouverneur weiter --> @governor
       [Nein] Der nächste Spieler wählt eine Rolle --> @role
   Neuer Gouverneur @governor
-    Rathaus leer oder Siegpunkte aufgebraucht? @over
+    Siegpunkte oder Kolonisten aufgebraucht, oder eine Stadt voll? @over
       [Ja] Addiere Gebäude- und Bonuspunkte --> @score
       [Nein] --> @role
   Die höchste Punktzahl gewinnt @score

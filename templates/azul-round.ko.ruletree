@@ -18,12 +18,12 @@ cover: "https://cf.geekdo-images.com/aPSHJO0d0XOpQR5X-wJonw__itemrep@2x/img/PH6u
       하나의 패턴 라인에 배치 @line
         줄이 꽉 찼나요? @full
           [예] 라운드가 끝나면 득점이 됩니다 @it-scores-at-the-end-of-the-roun --> @round
-          [아니요] 여분의 타일은 뚜껑으로 이동 @extra-tiles-go-to-the-lid --> @round
+          [아니요] 다음 라운드로 넘긴다. 넘친 타일은 바닥 줄로 @extra-tiles-go-to-the-lid --> @round
   모든 공장과 센터가 비어 있습니까? @round
     [예] 벽에 점수를 매기세요 @score-the-wall --> @score
     [아니요] 다음 플레이어가 선택합니다. @the-next-player-picks --> @turn
   벽에 점수를 매기세요 @score
     각 전체 라인에서 하나의 타일을 벽으로 이동합니다. @wall
-      완성된 각 행, 열 및 색상에 점수를 매깁니다. @score-each-completed-row-column --> @refill
-  공장을 다시 채우다 @refill
+      놓은 타일은 이웃과 함께 득점. 바닥 타일은 감점 @score-each-completed-row-column --> @refill
+  벽의 가로줄이 완성되지 않았으면 공장을 채운다 @refill
     [새로운 라운드] --> @turn

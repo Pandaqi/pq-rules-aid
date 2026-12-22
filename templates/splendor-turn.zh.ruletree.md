@@ -22,7 +22,7 @@ cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjp
 #### [无法付款] choose-another-action: 选择另一个动作 --> @turn
 ### [预订] reserve: 预约卡
 #### take-one-gold-token-too: 也拿走一枚金币 --> @check
-## check: 结束你的回合
+## check: 结束回合。满足条件的贵族来访
 ### limit: 十多个令牌？
 kind => decision
 #### [是的] return-the-extra-tokens: 返回额外的令牌 --> @points

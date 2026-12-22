@@ -17,7 +17,7 @@ Fais une action @action
   [Acheter une carte] Paie son coût et prends-la --> @card
   [Réserver] Garde une carte et prends un jeton or --> @reserve
   Prends des jetons @tokens
-    Le plateau se remplit depuis le sac @refill
+    Remplissez le plateau seulement avant l'action @refill
       Termine ton tour --> @end
   Achète une carte @card
     Elle donne des bonus et des points @bonus

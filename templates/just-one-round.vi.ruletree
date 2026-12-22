@@ -23,7 +23,7 @@ Người đoán nhắm mắt lại @word
     Đoán từ bí ẩn một lần @answer
       Chính xác? @correct
         [Đúng] Ghi một điểm @score-one-point --> @end
-        [KHÔNG] Không có điểm ở vòng này @no-point-this-round --> @end
+        [KHÔNG] Không có điểm. Đoán sai còn mất thẻ kế tiếp @no-point-this-round --> @end
   Kết thúc vòng đấu @end
     Vượt qua người đoán theo chiều kim đồng hồ @rotate
       Mười ba vòng chơi? @over

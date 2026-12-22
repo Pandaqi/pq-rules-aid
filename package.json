@@ -53,7 +53,10 @@
       "types": "./dist/entries/global.d.ts",
       "default": "./dist/entries/global.js"
     },
-    "./style.css": "./dist/style.css",
+    "./style.css": {
+      "types": "./dist/style.css.d.ts",
+      "default": "./dist/style.css"
+    },
     "./hugo/*": "./dist/hugo/*",
     "./package.json": "./package.json",
     "./*": "./dist/*"

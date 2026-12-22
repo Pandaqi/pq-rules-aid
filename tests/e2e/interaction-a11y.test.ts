@@ -91,7 +91,9 @@ test("motion settings override the system preference", { timeout: 20000 }, async
   });
   await page.goto(harness.url("/examples/basic.html"));
   await page.waitForSelector('.pq-node[data-node-id="turn"]');
+  await page.locator('[data-action="more"]').click();
   await page.locator('[data-action="settings"]').click();
+  await page.locator(".pq-settings-more summary").click();
   await page.locator('[data-setting="motion"]').selectOption("full");
   await page.locator('[data-action="play"]').click();
   expect(

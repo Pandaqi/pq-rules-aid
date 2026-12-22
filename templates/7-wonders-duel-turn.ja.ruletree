@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm
         [はい] 一気に勝ちますよ @you-win-at-once-2 --> @stop
         [いいえ] ターンを渡す @pass-the-turn --> @end
   ターンを終了する @end
-    次のカードを公開し、他のプレイヤーに選ばせます @turn
+    覆いがなくなったカードを表にし、相手が選ぶ @turn
       [次のプレイヤー] --> @choose
   ゲームオーバー @stop
     [新しいゲーム] --> @choose

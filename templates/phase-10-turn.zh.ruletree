@@ -17,7 +17,7 @@ cover: "https://cf.geekdo-images.com/jvHGs95ShI8VEhDBdxKs6w__itemrep@2x/img/1Z_q
   [丢弃] 取出弃牌堆最上面的一张牌 @take-the-top-card-of-the-discard --> @phase
   你能完成你的阶段吗？ @phase {kind: decision}
     [是的] 将卡片放下 @lay-the-cards-down --> @hit
-    [不] 保持卡片在手 @keep-the-cards-in-hand --> @hit
+    [不] 保持卡片在手 @keep-the-cards-in-hand --> @discard
   点击或跳过 @hit
     [打] 将一张牌添加到已放置阶段 @add-a-card-to-a-laid-phase --> @discard
     [跳过] 请勿打 @do-not-hit --> @discard

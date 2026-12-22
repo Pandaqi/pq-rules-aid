@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
 ---
 
 Lihatlah tangan Anda dan tawaran @bid
-  Tawaran setidaknya satu trik @number
+  Tawar jumlah trik, atau nil @number
     Mitra Anda juga menawar @partner
       Tawaran gabungan adalah target tim @the-combined-bid-is-the-team-tar --> @lead
   Pimpin trik pertama @lead
@@ -30,7 +30,7 @@ Lihatlah tangan Anda dan tawaran @bid
       [Ya] Skor 10 per tawaran, ditambah tas @score-10-per-bid-plus-bags --> @nil
       [TIDAK] Kalah 10 per tawaran @lose-10-per-bid --> @nil
   Periksa tawaran nihil @nil
-    Penawar nihil tidak melakukan trik? @nils
+    Jika ada yang nil, apakah tanpa trik? @nils
       [Ya] Tambahkan 100 poin @add-100-points --> @end
       [TIDAK] Kurangi 100 poin @subtract-100-points --> @end
   Berbalik @end

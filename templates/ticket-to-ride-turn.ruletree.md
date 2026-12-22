@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI0
 # turn: Take your turn
 ## choose: Choose one action
 ### [draw] draw: Draw train cards
-#### Take two cards, or one face-up --> @turn
+#### Take two cards. A face-up locomotive counts as both --> @turn
 ### [claim] claim: Claim a route
 #### [can pay] Play the matching cards --> @scored
 #### [cannot pay] Not enough cards --> @turn

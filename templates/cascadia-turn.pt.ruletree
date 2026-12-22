@@ -19,7 +19,7 @@ Pegue uma peça de habitat e um marcador de vida selvagem @pair
         [Sim] Adicione-o à peça --> @end
         [Não] Descarte o marcador ou gaste um marcador de natureza --> @end
   Encerre seu turno @end
-    O saco está vazio? @empty
+    Acabaram as pilhas de peças? @empty
       [Sim] Pontue habitats, vida selvagem e bônus --> @score
       [Não] O próximo jogador escolhe --> @pair
   Quem tem mais pontos vence @score

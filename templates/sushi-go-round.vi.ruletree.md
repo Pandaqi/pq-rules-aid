@@ -21,7 +21,7 @@ cover: "https://cf.geekdo-images.com/Fn3PSPZVxa3YurlorITQ1Q__itemrep@2x/img/_-D1
 #### [Đúng] score-the-round: Ghi điểm vòng đấu --> @score
 #### [KHÔNG] pick-from-the-new-hand: Chọn từ bàn tay mới --> @turn
 ## score: Ghi điểm vòng đấu
-note => Bây giờ mọi thẻ đều ghi điểm. Nigiri, maki, tempura, sashimi và bánh bao đều được tính.
+note => Đếm mọi lá trừ pudding. Pudding tính ở cuối cùng.
 ### sets: Đếm bộ của bạn
 #### add-up-nigiri-maki-tempura-sashi: Thêm nigiri, maki, tempura, sashimi và bánh bao --> @ending
 ### ending: Đây có phải là vòng thứ ba?

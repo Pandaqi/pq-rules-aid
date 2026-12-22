@@ -18,13 +18,13 @@ Fase dos espíritos: escolha uma opção de crescimento @growth
       Isso libera mais energia e jogadas de cartas --> @powers
   Escolha e pague cartas de poder @powers
     Poderes rápidos resolvem agora @fast
-      Poderes lentos esperam a fase dos invasores --> @invaders
+      Os poderes lentos resolvem-se após os invasores --> @invaders
   Fase dos invasores @invaders
     Devastação, construção e depois exploração @invade
       Defenda, destrua ou empurre invasores @defend
         A praga se espalha se a terra não for defendida --> @fear
   Confira o medo e a condição de vitória @fear
-    Todas as cidades destruídas ou baralho de medo vazio? @win
+    Meta do nível de terror cumprida, ou baralho de medo vazio? @win
       [Sim] Os espíritos vencem --> @stop
       [Não] Começa a próxima fase dos espíritos --> @growth
   Fim de jogo @stop

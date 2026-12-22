@@ -16,7 +16,7 @@ Pemimpin mengusulkan sebuah tim @leader
   Diskusikan tim @discuss
     Pilih menyetujui atau menolak @vote
       [Disetujui] Tim menjalankan misi @the-team-goes-on-the-mission --> @mission
-      [Ditolak] Pemimpin berikutnya mengusulkan @the-next-leader-proposes --> @leader
+      [Ditolak] Pemimpin berikutnya. Lima penolakan, kubu Jahat menang @the-next-leader-proposes --> @leader
   Misi ini berjalan secara rahasia @mission
     Berapa banyak kartu yang gagal? @fails
       [Tidak ada] Bagus memenangkan misinya @good-wins-the-mission --> @good

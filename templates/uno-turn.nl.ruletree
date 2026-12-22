@@ -20,7 +20,7 @@ Wat wil je spelen? @turn
     [geen] Pak in plaats daarvan een kaart --> @draw
 Speel een wild card @wild
   Noem een kleur --> @action
-Speel de kaart @action
+Speel de kaart. Roep UNO bij nog één kaart @action
   Heeft de kaart een effect? @power
     [ja] Voer het effect uit --> @end
     [nee] Volgende speler --> @end

@@ -23,7 +23,7 @@ Tira el dado de letras @letter
       [Única] Un punto si se acepta la respuesta --> @score
   Puntúa la ronda @score
     Un punto por respuesta única @points
-      Jugad tres rondas con las mismas categorías --> @end
+      Tres rondas, cada una con letra y lista nuevas --> @end
   Fin de la partida @end
     Gana la puntuación total más alta @win
       [Nueva partida] --> @letter

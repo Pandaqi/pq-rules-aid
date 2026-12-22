@@ -24,9 +24,9 @@ Lancia tre freccette @throw
       [Sì] Sottrai dal tuo punteggio --> @bust
       [No] Aggiungi al tuo punteggio --> @end
   Controlla il punteggio @bust
-    Sei andato sotto zero o è rimasto 1? @reset
+    Sotto zero, resto 1 o zero senza doppio? @reset
       [Sì] Il turno non segna nulla --> @end
-      [No] Zero con un doppio? @win
+      [No] Esattamente zero? @win
         [Sì] Vinci il leg --> @stop
         [No] Lancia il giocatore successivo --> @throw
   Termina il turno @end

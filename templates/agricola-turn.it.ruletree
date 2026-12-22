@@ -21,13 +21,13 @@ Colloca un membro della famiglia su uno spazio azione libero @place
   Altri membri della famiglia da collocare? @again
     [Sì] Il giocatore successivo colloca un lavoratore --> @place
     [No] Raccolto --> @harvest
-  Raccolto @harvest
+  Raccolto, solo dopo i turni 4, 7, 9, 11, 13 e 14 @harvest
     Raccogli i raccolti, poi sfama la famiglia @feed
       Paga 2 cibo per ogni adulto e 1 per ogni neonato @enough
         [Basta] Nessuna carta mendicante --> @breed
-        [Non basta] Prendi una carta mendicante, meno 3 punti --> @breed
+        [Non basta] Una carta elemosina per ogni cibo mancante, meno 3 punti ciascuna --> @breed
   Alleva gli animali @breed
-    Ogni coppia dello stesso animale dà un piccolo @young
+    Ogni tipo di animale con almeno due capi ottiene un cucciolo @young
       Rivela le carte azione del round successivo --> @round
   Round successivo @round
     Quattordici round giocati? @over

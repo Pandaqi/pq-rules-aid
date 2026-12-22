@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/XvWGuvDebUB5Vht9x00ZMg__itemrep@2x/img/EAlo
   名前を言わずにヒントを与える @give
     あなたのチームはそう推測していますか？ @right {kind: decision}
       [はい] カードを保持して別のカードを推測します @keep-the-card-and-guess-another --> @next
-      [いいえ] 合格;カードは捨て札になります @pass-the-card-goes-to-the-discar --> @next
+      [いいえ] パス。カードは後で山札に戻る @pass-the-card-goes-to-the-discar --> @next
   次のカード @next
     残り時間？ @repeat {kind: decision}
       [はい] --> @clue

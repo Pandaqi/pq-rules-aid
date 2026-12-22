@@ -17,14 +17,14 @@ Escolha um retalho ou passe @choose
   [Passar] Ganhe botões iguais aos espaços à frente --> @advance
   Confira a colocação @fit
     Ele não pode sobrepor outro retalho @fitrule
-      Cobriu um botão? Ganhe essa quantidade de botões --> @advance
+      Os botões dos retalhos rendem nas casas de rendimento --> @advance
   Avance na trilha de tempo @advance
     Passou por um espaço de renda de botões? @income
       [Sim] Ganhe botões iguais aos seus botões cobertos --> @end
       [Não] --> @end
   Termine seu turno @end
-    Os dois jogadores passaram seguidos? @over
-      [Sim] Some os botões menos os espaços vazios --> @score
-      [Não] O outro jogador escolhe --> @choose
+    Ambos no fim da pista? @over
+      [Sim] Conte os botões, menos 2 por espaço vazio --> @score
+      [Não] Joga quem estiver mais atrás --> @choose
   Quem tiver mais pontos vence @score
     [Novo jogo] --> @choose

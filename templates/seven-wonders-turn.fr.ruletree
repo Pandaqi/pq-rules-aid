@@ -33,7 +33,7 @@ Passe la main @pass
 Fin du tour @end
   Sixième carte de cet âge jouée ? @age
     [Oui] Résous le conflit militaire --> @ageend
-    [Non] Le joueur suivant choisit --> @turn
+    [Non] Tout le monde choisit de nouveau, en même temps --> @turn
 Résous l'âge @ageend
   Troisième âge ? @last
     [Oui] Compte le militaire, les pièces, les merveilles, le civil, la science et les guildes --> @score

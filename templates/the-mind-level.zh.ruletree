@@ -17,7 +17,7 @@ cover: "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__itemrep@2x/img/MDdw
     必须先打出最小的牌 @order
       打出的牌是每手牌中最低的吗？ @lowest {kind: decision}
         [是的] 它留在桌子上 @it-stays-on-the-table --> @next
-        [不] 一条生命就这样失去了 @a-life-is-lost --> @life
+        [不] 失去一条命，弃掉所有更小的牌 @a-life-is-lost --> @life
   下一张卡 @next
     等级过了？ @level {kind: decision}
       [是的] 晋级到下一个级别 @advance-to-the-next-level --> @advance

@@ -23,7 +23,7 @@ Mevcut bir kartı seçin @choose
         [Evet] Bir anda kazanırsın @you-win-at-once-2 --> @stop
         [HAYIR] Dönüşü geç @pass-the-turn --> @end
   Sıranı sonlandır @end
-    Bir sonraki kartı açın ve diğer oyuncunun seçmesine izin verin @turn
+    Açılan kartları çevir, sonra rakip seçer @turn
       [Sonraki oyuncu] --> @choose
   Oyun bitti @stop
     [Yeni oyun] --> @choose

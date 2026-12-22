@@ -412,7 +412,9 @@ export class EditorGestures {
     field.value = node.text;
     field.rows = 2;
     field.style.insetInlineStart = `${rect.left - host.left}px`;
-    field.style.insetBlockStart = `${rect.top - host.top}px`;
+    // A new step can sit below the visible tree; keep its text box reachable.
+    const lowest = host.height - Math.max(32, rect.height) - 8;
+    field.style.insetBlockStart = `${Math.max(0, Math.min(rect.top - host.top, lowest))}px`;
     field.style.width = `${Math.max(80, rect.width)}px`;
     field.style.height = `${Math.max(32, rect.height)}px`;
     field.style.fontSize = `${fontSize * zoom}px`;
@@ -446,7 +448,8 @@ export class EditorGestures {
       }
     });
     field.addEventListener("blur", () => finish(true));
-    field.focus();
+    // Scrolling the clipped tree box to the field would shove the whole editor.
+    field.focus({ preventScroll: true });
     field.select();
   }
 

@@ -21,13 +21,13 @@ Coloca a un miembro de la familia en un espacio de acción vacío @place
   ¿Quedan miembros de la familia por colocar? @again
     [Sí] El siguiente jugador coloca a un trabajador --> @place
     [No] Cosecha --> @harvest
-  Cosecha @harvest
+  Cosecha, solo tras las rondas 4, 7, 9, 11, 13 y 14 @harvest
     Toma las cosechas y luego alimenta a tu familia @feed
       Paga 2 de comida por adulto y 1 por recién nacido @enough
         [Suficiente] Sin carta de mendigo --> @breed
-        [Insuficiente] Toma una carta de mendigo: −3 puntos --> @breed
+        [Insuficiente] Una carta de mendicidad por cada comida que falte, menos 3 puntos cada una --> @breed
   Cría animales @breed
-    Cada pareja del mismo animal da una cría @young
+    Cada tipo de animal con dos o más obtiene una cría @young
       Revela las cartas de acción de la siguiente ronda --> @round
   Siguiente ronda @round
     ¿Se han jugado catorce rondas? @over

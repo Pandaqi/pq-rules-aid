@@ -21,14 +21,14 @@ cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5
         [是的] 说“剥皮” @say-peel --> @peel
         [不] 将一块瓷砖换成三块 @swap-one-tile-for-three --> @dump
   从一堆瓷砖中剥下一块瓷砖 @peel
-    团子用完了吗？ @empty {kind: decision}
-      [是的] 每个人都检查网格 @everyone-checks-the-grids --> @check
+    剩余字母块少于玩家人数？ @empty {kind: decision}
+      [是的] 喊 Bananas，然后检查字阵 @everyone-checks-the-grids --> @check
       [不] 每个人都将图块添加到他们的网格中 @everyone-adds-the-tile-to-their --> @build
   将一块瓷砖换成三块 @dump
     将瓷砖面朝下放回 @return-the-tile-face-down --> @race
   检查每个网格 @check
     有无效词吗？ @invalid {kind: decision}
-      [是的] 那个球员已经出局了 @that-player-is-out --> @winner
-      [不] 第一个有效的网格获胜 @the-first-valid-grid-wins --> @winner
+      [是的] 该玩家出局，其他人继续 @that-player-is-out --> @winner
+      [不] 该字阵获胜 @the-first-valid-grid-wins --> @winner
   第一个有效网格获胜者 @winner
     [新一轮] --> @split

@@ -28,7 +28,7 @@ cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSY
       [Đúng] Thu hoạch, nâng cao lộ trình thức tỉnh và bắt đầu vào năm sau @harvest-advance-the-wake-up-trac --> @next
       [KHÔNG] Người chơi tiếp theo đặt một công nhân @the-next-player-places-a-worke-2 --> @worker
   năm mới @next
-    Hai mươi lăm điểm trở lên? @over
+    Từ hai mươi điểm trở lên? @over
       [KHÔNG] --> @worker
       [Đúng] Điểm cao nhất sẽ thắng @the-highest-score-wins --> @stop
   Trò chơi kết thúc @stop

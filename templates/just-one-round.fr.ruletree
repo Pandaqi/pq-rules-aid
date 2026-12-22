@@ -23,7 +23,7 @@ Le devineur ferme les yeux @word
     Devine le mot mystère une fois @answer
       Correct ? @correct
         [Oui] Marque un point --> @end
-        [Non] Aucun point cette manche --> @end
+        [Non] Aucun point. Une erreur coûte aussi la carte suivante --> @end
   Termine la manche @end
     Passe le devineur dans le sens horaire @rotate
       Treize manches jouées ? @over

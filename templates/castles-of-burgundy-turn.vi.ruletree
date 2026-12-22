@@ -30,7 +30,7 @@ Sử dụng một trong hai con xúc xắc của bạn @die
       [Đúng] Sử dụng nó @use-it --> @die
       [KHÔNG] Người chơi tiếp theo lăn @the-next-player-rolls --> @next
   Người chơi tiếp theo @next
-    Tất cả người chơi đều sử dụng cả hai viên xúc xắc? @round
+    Đã chơi năm vòng trong giai đoạn này? @round
       [KHÔNG] --> @die
       [Đúng] Dọn dẹp hàng hóa và nạp lại kho @clear-the-goods-and-refill-the-d --> @roundend
   Kết thúc vòng đấu @roundend

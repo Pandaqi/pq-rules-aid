@@ -19,7 +19,7 @@ Bagikan masing-masing enam kartu @deal
         [Lainnya] --> @play
         [Mendongkrak] Dealer mendapat skor 2 @the-dealer-scores-2 --> @play
   Mainkan putaran pengelompokan @play
-    Letakkan kartu yang menghitung 31 atau kurang @card
+    Letakkan kartu, maksimal 31. Go atau kartu terakhir bernilai 1 @card
       Skor poin apa pun @count
         [15] Skor 2 @score-2
         [31] Skor 2 dan setel ulang @score-2-and-reset
@@ -31,7 +31,7 @@ Bagikan masing-masing enam kartu @deal
   Hitung tangannya @hands
     Tangan non-dealer, lalu tangan dealer, lalu boks @score
       Lima belas, berpasangan, lari dan skor flush @points
-        Ada yang di 121? @win
+        Ada yang 121? Menang begitu dicatat @win
           [Ya] --> @end
           [TIDAK] Kesepakatan berikutnya dimulai @the-next-deal-starts --> @deal
   Permainan selesai @end

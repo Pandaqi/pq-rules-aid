@@ -24,7 +24,7 @@ The guesser closes their eyes @word
     Guess the mystery word once @answer
       Correct? @correct
         [Yes] Score one point --> @end
-        [No] No point this round --> @end
+        [No] No point. A wrong guess also costs the next card --> @end
   End the round @end
     Pass the guesser clockwise @rotate
       Thirteen rounds played? @over

@@ -23,7 +23,7 @@ Tahminci gözlerini kapatır @word
     Gizemli kelimeyi bir kez tahmin et @answer
       Doğru? @correct
         [Evet] Bir puan al @score-one-point --> @end
-        [HAYIR] Bu turun bir anlamı yok @no-point-this-round --> @end
+        [HAYIR] Puan yok. Yanlış tahmin sonraki kartı da götürür @no-point-this-round --> @end
   Turu sonlandır @end
     Tahminciyi saat yönünde geçirin @rotate
       On üç tur oynandı mı? @over

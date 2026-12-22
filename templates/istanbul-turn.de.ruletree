@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/148949/istanbul
 ---
 
 Bewege deinen Händler ein oder zwei Felder @move
-  Führe die Aktion des Feldes aus, auf dem du landest @action
+  Gehilfen ablegen oder aufnehmen, dann das Feld nutzen @action
     [Markt] Kaufe oder verkaufe Waren --> @goods
     [Moschee oder Brunnen] Erhalte einen Bonus --> @bonus
     [Post oder Stellmacher] Nutze die Sonderaktion --> @bonus
@@ -24,7 +24,7 @@ Bewege deinen Händler ein oder zwei Felder @move
     Nimm seine Münzen, Karten oder Bewegung @effect
       Beende deinen Zug --> @end
   Beende deinen Zug @end
-    Fünf Rubine? @rubies
+    Fünf Rubine? Zu zweit sechs @rubies
       [Ja] Du gewinnst --> @stop
       [Nein] Der nächste Händler zieht --> @move
   Spiel vorbei @stop

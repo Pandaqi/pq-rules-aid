@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/hearts/
 Pasa tres cartas @pass
   Empieza el jugador con el dos de tréboles @lead
     Sigue el palo si puedes @follow
-      [Sí] Juega un trébol --> @trick
+      [Sí] Juega una carta de ese palo --> @trick
       [No] Juega cualquier carta --> @trick
     Termina la baza @trick
       Gana la carta más alta del palo de salida @win

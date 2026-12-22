@@ -16,7 +16,7 @@ Sua equipe adivinha o nome @clue {note: "A rodada dura 60 segundos."}
   Dê dicas sem dizer o nome @give
     Sua equipe acertou? @right
       [Sim] Mantenha a carta e adivinhe outra --> @next
-      [Não] Passe; a carta vai para o descarte --> @next
+      [Não] Passe, e a carta volta depois ao baralho --> @next
   Próxima carta @next
     Ainda há tempo? @repeat
       [Sim] --> @clue

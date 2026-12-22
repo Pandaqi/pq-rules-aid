@@ -18,7 +18,7 @@ Draw one card @draw
   [Discard] Take the top card of the discard pile --> @phase
   Can you complete your phase? @phase
     [Yes] Lay the cards down --> @hit
-    [No] Keep the cards in hand --> @hit
+    [No] Keep the cards in hand --> @discard
   Hit or skip @hit
     [Hit] Add a card to a laid phase --> @discard
     [Skip] Do not hit --> @discard

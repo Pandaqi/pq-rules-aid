@@ -16,7 +16,7 @@ Ambil tindakan @turn
   Pilih satu tindakan @choose {note: Anda dapat mengklaim tindakan karakter apa pun, bahkan tanpa kartu tersebut.}
     [penghasilan] Ambil satu koin @take-one-coin --> @end
     [bantuan luar negeri] Ambil dua koin @take-two-coins --> @aid
-    [kup] Bayar tujuh koin dan keluarkan satu kartu @pay-seven-coins-and-remove-a-car --> @end
+    [kup] Bayar 7 koin: satu pemain kehilangan kartu. Wajib di 10 koin @pay-seven-coins-and-remove-a-car --> @end
     [karakter] Klaim tindakan karakter @claim-a-character-action --> @claim
   Ambil bantuan luar negeri @aid
     Adakah yang memblokir Duke? @block
@@ -32,7 +32,7 @@ Ambil tindakan @turn
   Selesaikan tindakan tersebut @resolve
     Bisakah itu diblokir? @canblock {note: Duke memblokir bantuan asing, Contessa memblokir pembunuhan, Kapten atau Duta Besar memblokir pencurian.}
       [Ya] Ada yang memblokir? @blockit
-        [Ya] Pemblokir mengungkapkan kartunya @counter
+        [Ya] Jika ditantang, pemblokir menunjukkan kartu @counter
           Apakah pemblokiran itu benar? @blocktrue
             [Ya] Tindakannya gagal @the-action-fails --> @end
             [TIDAK] Pemblokir kehilangan kartu, tindakan terselesaikan @the-blocker-loses-a-card-the-act --> @end

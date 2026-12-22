@@ -28,7 +28,7 @@ Tempatkan satu pekerja di ruang kosong @worker
       [Ya] Panen, majukan jalur bangun dan mulai tahun depan @harvest-advance-the-wake-up-trac --> @next
       [TIDAK] Pemain berikutnya menempatkan pekerja @the-next-player-places-a-worke-2 --> @worker
   Tahun Baru @next
-    Dua puluh lima poin atau lebih? @over
+    Dua puluh poin atau lebih? @over
       [TIDAK] --> @worker
       [Ya] Skor tertinggi menang @the-highest-score-wins --> @stop
   Permainan selesai @stop

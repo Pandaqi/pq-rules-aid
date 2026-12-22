@@ -21,7 +21,7 @@ Role e mova @roll
       Pergunte a cada jogador, na ordem @ask
         O primeiro jogador que puder mostrar uma carta mostra uma @show
           Marque aquela carta na sua folha --> @end
-  Ou faça uma acusação @accuse {note: "Você pode acusar em vez de mover. Uma acusação falsa encerra seu jogo."}
+  Ou faça uma acusação @accuse {note: "Pode acusar em qualquer momento da sua vez. Se errar, já não pode ganhar."}
     Nomeie o verdadeiro suspeito, arma e cômodo @truth
       Acertou? @correct
         [Sim] Você vence --> @stop

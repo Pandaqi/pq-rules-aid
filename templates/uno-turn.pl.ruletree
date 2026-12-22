@@ -20,7 +20,7 @@ W co chcesz zagrać? @turn
     [nic] Zamiast tego narysuj @draw-instead --> @draw
 Zagraj dziką kartą @wild
   Nazwij kolor @name-a-colour --> @action
-Zagraj w kartę @action
+Zagraj kartę. Krzyknij UNO, gdy zostaje jedna @action
   Czy ma moc? @power
     [Tak] Zastosuj efekt @apply-the-effect --> @end
     [NIE] Następny gracz @next-player --> @end

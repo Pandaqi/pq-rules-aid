@@ -37,7 +37,7 @@ cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGh
       [예] 주지사를 통과 @pass-the-governor --> @governor
       [아니요] 다음 플레이어가 역할을 선택합니다. @the-next-player-chooses-a-role --> @role
   신임 주지사 @governor
-    마을회관이 비어 있거나 승점이 초과되었나요? @over
+    승점이나 이주민이 바닥났거나 도시가 찼는가? @over
       [아니요] --> @role
       [예] 건물 및 보너스 포인트 추가 @add-building-and-bonus-points --> @score
   최고 점수 승리 @score

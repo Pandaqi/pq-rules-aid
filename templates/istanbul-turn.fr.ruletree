@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/148949/istanbul
 ---
 
 Déplace ton marchand d'une ou deux tuiles @move
-  Résous l'action de la tuile où tu t'arrêtes @action
+  Déposez ou reprenez un assistant, puis utilisez la tuile @action
     [Marché] Achète ou vends des marchandises --> @goods
     [Mosquée ou fontaine] Gagne un bonus --> @bonus
     [Poste ou charron] Utilise l'action spéciale --> @bonus
@@ -24,7 +24,7 @@ Déplace ton marchand d'une ou deux tuiles @move
     Prends ses pièces, cartes ou déplacements @effect
       Termine ton tour --> @end
   Termine ton tour @end
-    Cinq rubis ? @rubies
+    Cinq rubis ? Six à deux joueurs @rubies
       [Oui] Tu gagnes --> @stop
       [Non] Le marchand suivant se déplace --> @move
   Fin de partie @stop

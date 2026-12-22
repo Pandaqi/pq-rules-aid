@@ -18,7 +18,7 @@ Play a card or wait @play
     The lowest card must be played first @order
       Is the played card the lowest in every hand? @lowest
         [Yes] It stays on the table --> @next
-        [No] A life is lost --> @life
+        [No] Lose a life and discard all lower cards --> @life
   Next card @next
     Level over? @level
       [Yes] Advance to the next level --> @advance

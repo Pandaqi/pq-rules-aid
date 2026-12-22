@@ -37,7 +37,7 @@ O jogador atual escolhe um papel @role
       [Sim] Passe o governador --> @governor
       [Não] O próximo jogador escolhe um papel --> @role
   Novo governador @governor
-    Acabaram os colonos ou os pontos de vitória? @over
+    Acabaram pontos ou colonos, ou cidade cheia? @over
       [Sim] Adicione pontos de construção e bônus --> @score
       [Não] --> @role
   Quem tiver mais pontos vence @score

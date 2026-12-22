@@ -30,7 +30,7 @@ cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0
       [예] 그것을 사용 @use-it --> @die
       [아니요] 다음 플레이어가 굴립니다. @the-next-player-rolls --> @next
   다음 선수 @next
-    모든 플레이어가 두 주사위를 모두 사용했습니까? @round
+    이 단계에서 5라운드를 마쳤는가? @round
       [아니요] --> @die
       [예] 물품을 비우고 창고를 다시 채우세요 @clear-the-goods-and-refill-the-d --> @roundend
   라운드 종료 @roundend

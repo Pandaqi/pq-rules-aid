@@ -30,7 +30,7 @@ cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0
       [はい] 使ってください @use-it --> @die
       [いいえ] 次のプレイヤーがロールします @the-next-player-rolls --> @next
   次のプレイヤー @next
-    すべてのプレイヤーが両方のサイコロを使用しましたか? @round
+    このフェイズで5ラウンド終えた？ @round
       [いいえ] --> @die
       [はい] 商品を片付けて倉庫を補充する @clear-the-goods-and-refill-the-d --> @roundend
   ラウンドの終了 @roundend

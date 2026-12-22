@@ -19,7 +19,7 @@ Rozdaj po sześć kart każdemu @deal
         [Inny] --> @play
         [Podnośnik] Krupier zdobywa 2 @the-dealer-scores-2 --> @play
   Zagraj w rundę ustalania @play
-    Połóż kartę, która utrzymuje liczbę na poziomie 31 lub mniej @card
+    Zagraj, nie przekraczając 31. Go lub ostatnia karta to 1 @card
       Zdobądź dowolne punkty @count
         [15] Wynik 2 @score-2
         [31] Zdobądź 2 punkty i zresetuj @score-2-and-reset
@@ -31,7 +31,7 @@ Rozdaj po sześć kart każdemu @deal
   Policz ręce @hands
     Rozdanie niebędące rozdającym, następnie rozdanie rozdającego, a następnie łóżeczko @score
       Piętnastki, pary, runy i wynik do koloru @points
-        Jest ktoś w 121? @win
+        Ktoś ma 121? Wygrywa od razu po zdobyciu @win
           [Tak] --> @end
           [NIE] Rozpoczyna się następna transakcja @the-next-deal-starts --> @deal
   Koniec gry @end

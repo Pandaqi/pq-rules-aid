@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm
         [예] 단번에 승리하세요 @you-win-at-once-2 --> @stop
         [아니요] 차례를 넘기다 @pass-the-turn --> @end
   차례를 종료하세요 @end
-    다음 카드를 공개하고 다른 플레이어가 선택하게 합니다. @turn
+    드러난 카드를 뒤집고 상대가 고른다 @turn
       [다음 플레이어] --> @choose
   게임 종료 @stop
     [새로운 게임] --> @choose

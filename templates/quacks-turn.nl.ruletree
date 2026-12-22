@@ -14,8 +14,8 @@ source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
 
 Trek één ingrediënt uit je zak @draw
   Voeg de waarde toe aan je ketel @cauldron
-    Totaal boven zeven? @boom
-      [Ja] Je brouwsel ontploft; stop met trekken --> @buy
+    Witte fiches samen boven zeven? @boom
+      [Ja] Hij ontploft: punten of kopen, niet beide --> @buy
       [Nee] Houd het ingrediënt en kies opnieuw --> @choice
   Nog een keer trekken? @choice
     [Ja] --> @draw

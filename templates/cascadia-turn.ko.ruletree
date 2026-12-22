@@ -19,7 +19,7 @@ cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk
         [예] 타일에 추가하세요. @add-it-to-the-tile --> @end
         [아니요] 토큰을 버리거나 자연 토큰을 사용합니다. @discard-the-token-or-spend-a-nat --> @end
   차례를 종료하세요 @end
-    가방이 비어 있나요? @empty
+    서식지 타일 더미가 비었는가? @empty
       [예] 서식지, 야생동물 및 보너스 점수를 획득하세요 @score-habitats-wildlife-and-bonu --> @score
       [아니요] 다음 플레이어가 선택합니다. @the-next-player-chooses --> @pair
   최고 점수 승리 @score

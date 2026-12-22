@@ -21,14 +21,14 @@ cover: "https://cf.geekdo-images.com/1QjYPI4bXx4OUMJPlrsNBA__itemrep/img/X_jDNQ5
         [はい] 「皮をむく」と言う @say-peel --> @peel
         [いいえ] 1 つのタイルを 3 つのタイルと交換する @swap-one-tile-for-three --> @dump
   束からタイルを剥がします @peel
-    束が尽きてしまったのか？ @empty {kind: decision}
-      [はい] 全員がグリッドをチェックします @everyone-checks-the-grids --> @check
+    残りのタイルは人数より少ない？ @empty {kind: decision}
+      [はい] 「バナナ」と宣言して盤面を確認 @everyone-checks-the-grids --> @check
       [いいえ] 全員がタイルをグリッドに追加します @everyone-adds-the-tile-to-their --> @build
   1 つのタイルを 3 つのタイルと交換する @dump
     タイルを裏向きに戻します @return-the-tile-face-down --> @race
   すべてのグリッドをチェックする @check
     無効な単語はありますか? @invalid
-      [はい] あの選手はアウトだ @that-player-is-out --> @winner
-      [いいえ] 最初の有効なグリッドが勝ちます @the-first-valid-grid-wins --> @winner
+      [はい] その人は脱落し、他の人は続ける @that-player-is-out --> @winner
+      [いいえ] その盤面の勝ち @the-first-valid-grid-wins --> @winner
   勝者は最初の有効なグリッドです @winner
     [新しいラウンド] --> @split

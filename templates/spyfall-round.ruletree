@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnX
 Ask one player a question about the place @question
   They answer as if they know it @answer
     Do not name the location @rule
-      The next player asks a question --> @question
+      Whoever answered asks next --> @question
   Anyone may call a vote at any time @vote
     The table points at one player @point
       Is that player the spy? @caught

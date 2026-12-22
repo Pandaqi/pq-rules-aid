@@ -291,14 +291,15 @@ export function drawNode(
     const pill = svgElement(document, "rect");
     pill.setAttribute("class", "pq-node-more-bg");
     pill.setAttribute("x", String(box.w - badgeWidth - 4));
-    pill.setAttribute("y", String(box.h - badgeHeight - 4));
+    // The badge straddles the bottom edge, so it never covers a label.
+    pill.setAttribute("y", String(box.h - badgeHeight / 2));
     pill.setAttribute("width", String(badgeWidth));
     pill.setAttribute("height", String(badgeHeight));
     pill.setAttribute("rx", String(badgeHeight / 2));
     const label = svgElement(document, "text");
     label.setAttribute("class", "pq-node-more-text");
     label.setAttribute("x", String(box.w - badgeWidth / 2 - 4));
-    label.setAttribute("y", String(box.h - badgeHeight / 2 - 2));
+    label.setAttribute("y", String(box.h + 2));
     label.setAttribute("text-anchor", "middle");
     label.setAttribute("dominant-baseline", "central");
     label.textContent = moreText;

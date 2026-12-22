@@ -17,7 +17,7 @@ Compre uma carta @draw
   [Descarte] Pegue a carta de cima da pilha de descarte --> @phase
   Você consegue completar sua fase? @phase
     [Sim] Baixe as cartas --> @hit
-    [Não] Mantenha as cartas na mão --> @hit
+    [Não] Mantenha as cartas na mão --> @discard
   Bata ou passe @hit
     [Bater] Adicione uma carta a uma fase baixada --> @discard
     [Passar] Não bata --> @discard

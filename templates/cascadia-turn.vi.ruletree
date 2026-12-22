@@ -19,7 +19,7 @@ Lấy ô môi trường sống và mã thông báo động vật hoang dã @pair
         [Đúng] Thêm nó vào ô @add-it-to-the-tile --> @end
         [KHÔNG] Loại bỏ mã thông báo hoặc sử dụng mã thông báo tự nhiên @discard-the-token-or-spend-a-nat --> @end
   Kết thúc lượt của bạn @end
-    Túi rỗng? @empty
+    Đã hết chồng ô sinh cảnh? @empty
       [Đúng] Điểm môi trường sống, động vật hoang dã và tiền thưởng @score-habitats-wildlife-and-bonu --> @score
       [KHÔNG] Người chơi tiếp theo chọn @the-next-player-chooses --> @pair
   Điểm cao nhất sẽ thắng @score

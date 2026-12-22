@@ -18,13 +18,13 @@ Ruh aşaması: bir büyüme seçeneği seçin @growth
       Daha fazla enerjinin ve kart oyunlarının kilidini açar @it-unlocks-more-energy-and-card --> @powers
   Güç kartlarını seçin ve ödeyin @powers
     Hızlı güçler artık çözülüyor @fast
-      Yavaş güçler istilacı aşamayı bekliyor @slow-powers-wait-for-the-invader --> @invaders
+      Yavaş güçler istilacılardan sonra işler @slow-powers-wait-for-the-invader --> @invaders
   İstilacı aşaması @invaders
     Yıkın, inşa edin ve keşfedin @invade
       İstilacıları savunun, yok edin veya itin @defend
         Toprak savunulmazsa felaket yayılır @blight-spreads-if-the-land-is-no --> @fear
   Korkuyu ve kazanma koşulunu kontrol edin @fear
-    Bütün şehirler yıkıldı mı, yoksa korku güvertesi boş mu? @win
+    Terör seviyesi hedefi tamam mı, korku destesi bitti mi? @win
       [Evet] Ruhlar kazanır @the-spirits-win --> @stop
       [HAYIR] Bir sonraki ruh aşaması başlıyor @the-next-spirit-phase-starts --> @growth
   Oyun bitti @stop

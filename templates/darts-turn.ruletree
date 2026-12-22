@@ -24,9 +24,9 @@ Throw three darts @throw
       [Yes] Subtract from your score --> @bust
       [No] Add to your score --> @end
   Check the score @bust
-    Went below zero or left 1? @reset
+    Below zero, left on 1, or zero without a double? @reset
       [Yes] The visit scores nothing --> @end
-      [No] Zero with a double? @win
+      [No] Exactly zero? @win
         [Yes] You win the leg --> @stop
         [No] The next player throws --> @throw
   End the visit @end

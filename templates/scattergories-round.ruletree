@@ -24,7 +24,7 @@ Roll the letter die @letter
       [Unique] One point if the answer is accepted --> @score
   Score the round @score
     One point per unique answer @points
-      Play three rounds with the same categories --> @end
+      Play three rounds, each with a new letter and list --> @end
   Game over @end
     Highest total wins @win
       [New game] --> @letter

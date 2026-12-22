@@ -37,7 +37,7 @@ De huidige speler kiest een rol @role
       [Ja] Geef de gouverneur door --> @governor
       [Nee] De volgende speler kiest een rol --> @role
   Nieuwe gouverneur @governor
-    Stadhuis leeg of overwinningspunten vol? @over
+    Punten of kolonisten op, of een stad vol? @over
       [Ja] Tel gebouw- en bonupunten --> @score
       [Nee] --> @role
   De hoogste score wint @score

@@ -21,14 +21,14 @@ Tüm harfleri ters çevirin @split
         [Evet] say-peel --> @peel
         [HAYIR] swap-one-tile-for-three --> @dump
   Demetten bir kiremit soyun @peel
-    empty @empty {kind: decision}
-      [Evet] Herkes ızgaraları kontrol ediyor @everyone-checks-the-grids --> @check
+    Kalan taş oyuncu sayısından az mı? @empty {kind: decision}
+      [Evet] Bananas diye bağır, sonra tabloyu kontrol edin @everyone-checks-the-grids --> @check
       [HAYIR] Herkes kutucuğu kendi ızgarasına ekler @everyone-adds-the-tile-to-their --> @build
   dump @dump
     Döşemeyi yüzü aşağı bakacak şekilde döndürün @return-the-tile-face-down --> @race
   check @check
     invalid @invalid {kind: decision}
-      [Evet] that-player-is-out --> @winner
-      [HAYIR] İlk geçerli grid kazanır @the-first-valid-grid-wins --> @winner
+      [Evet] O oyuncu elenir, diğerleri devam eder --> @winner
+      [HAYIR] O tablo kazanır @the-first-valid-grid-wins --> @winner
   Kazanan ilk geçerli griddir @winner
     [Yeni tur] --> @split

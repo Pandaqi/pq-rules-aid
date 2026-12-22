@@ -18,12 +18,12 @@ Chọn gạch @turn
       Đặt chúng trên một dòng mẫu @line
         Đường dây có đầy đủ không? @full
           [Đúng] Nó ghi điểm vào cuối vòng @it-scores-at-the-end-of-the-roun --> @round
-          [KHÔNG] Gạch bổ sung đi đến nắp @extra-tiles-go-to-the-lid --> @round
+          [KHÔNG] Để vòng sau. Gạch thừa xuống hàng sàn @extra-tiles-go-to-the-lid --> @round
   Tất cả các nhà máy và trung tâm đều trống rỗng? @round
     [Đúng] Ghi điểm vào tường @score-the-wall --> @score
     [KHÔNG] Người chơi tiếp theo chọn @the-next-player-picks --> @turn
   Ghi điểm vào tường @score
     Di chuyển một ô từ mỗi dòng đầy đủ vào tường @wall
-      Chấm điểm từng hàng, cột và màu sắc đã hoàn thành @score-each-completed-row-column --> @refill
-  Nạp lại các nhà máy @refill
+      Mỗi viên ghi điểm cùng các viên kề. Gạch ở sàn bị trừ điểm @score-each-completed-row-column --> @refill
+  Nếu chưa hàng tường nào đầy, hãy nạp lại nhà máy @refill
     [Vòng mới] --> @turn

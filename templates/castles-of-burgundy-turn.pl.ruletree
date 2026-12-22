@@ -30,7 +30,7 @@ Użyj jednej ze swoich dwóch kości @die
       [Tak] Użyj tego @use-it --> @die
       [NIE] Następny gracz rzuca @the-next-player-rolls --> @next
   Następny gracz @next
-    Wszyscy gracze użyli obu kości? @round
+    Rozegrano pięć rund w tej fazie? @round
       [NIE] --> @die
       [Tak] Usuń towary i uzupełnij magazyny @clear-the-goods-and-refill-the-d --> @roundend
   Koniec rundy @roundend

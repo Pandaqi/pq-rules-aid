@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho
   팀에 대해 토론하세요 @discuss
     투표 승인 또는 거부 @vote
       [승인됨] 팀이 임무를 수행합니다. @the-team-goes-on-the-mission --> @mission
-      [거부됨] 차기 리더가 제안한다 @the-next-leader-proposes --> @leader
+      [거부됨] 다음 대장이 제안. 5번 부결되면 악의 승리 @the-next-leader-proposes --> @leader
   임무는 비밀리에 진행된다 @mission
     실패 카드는 몇 장입니까? @fails
       [없음] 좋은 임무를 승리 @good-wins-the-mission --> @good

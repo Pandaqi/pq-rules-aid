@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/zdagMskTF7wJBPjX74XsRw__itemrep@2x/img/MfMm
         [是的] 你立刻就赢了 @you-win-at-once-2 --> @stop
         [不] 通过转弯 @pass-the-turn --> @end
   结束你的回合 @end
-    展示下一张牌并让其他玩家选择 @turn
+    翻开露出的牌，然后对手选择 @turn
       [下一位玩家] --> @choose
   游戏结束 @stop
     [新游戏] --> @choose

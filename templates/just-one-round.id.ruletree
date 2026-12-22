@@ -23,7 +23,7 @@ Penebak menutup mata mereka @word
     Tebak kata misterinya sekali @answer
       Benar? @correct
         [Ya] Skor satu poin @score-one-point --> @end
-        [TIDAK] Tidak ada gunanya pada putaran ini @no-point-this-round --> @end
+        [TIDAK] Tidak ada poin. Tebakan salah juga membuang kartu berikutnya @no-point-this-round --> @end
   Akhiri putarannya @end
     Berikan penebak searah jarum jam @rotate
       Tiga belas putaran dimainkan? @over

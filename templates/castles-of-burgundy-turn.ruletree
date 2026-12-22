@@ -31,7 +31,7 @@ Use one of your two dice @die
       [Yes] Use it --> @die
       [No] The next player rolls --> @next
   The next player @next
-    All players used both dice? @round
+    Five rounds played in this phase? @round
       [Yes] Clear the goods and refill the depots --> @roundend
       [No] --> @die
   End of the round @roundend

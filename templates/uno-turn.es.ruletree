@@ -20,7 +20,7 @@ source: https://www.mattelgames.com/en-us/cards/uno
     [ninguna] Roba en su lugar --> @draw
 Juega un comodín @wild
   Nombra un color --> @action
-Juega la carta @action
+Juega la carta. Grita UNO si te queda una @action
   ¿Tiene un poder? @power
     [sí] Aplica el efecto --> @end
     [no] Siguiente jugador --> @end

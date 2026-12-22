@@ -16,7 +16,7 @@ Doe een actie @turn
   Kies één actie @choose {note: "Je mag elke karakteractie claimen, ook zonder die kaart."}
     [inkomen] Pak één munt --> @end
     [buitenlandse hulp] Pak twee munten --> @aid
-    [staatsgreep] Betaal zeven munten en verwijder een kaart --> @end
+    [staatsgreep] Betaal 7 munten: iemand verliest een kaart. Verplicht bij 10 --> @end
     [karakter] Claim een karakteractie --> @claim
   Pak buitenlandse hulp @aid
     Blokkeert iemand met de Hertog? @block
@@ -32,7 +32,7 @@ Doe een actie @turn
   Los de actie op @resolve
     Kan hij geblokkeerd worden? @canblock {note: "Hertog blokkeert buitenlandse hulp, Contessa blokkeert moord, Kapitein of Ambassadeur blokkeert stelen."}
       [Ja] Blokkeert iemand? @blockit
-        [Ja] De blokkeerder onthult de kaart @counter
+        [Ja] Bij twijfel toont de blokkeerder de kaart @counter
           Was de blokkade waar? @blocktrue
             [Ja] De actie mislukt --> @end
             [Nee] De blokkeerder verliest een kaart, de actie gaat door --> @end

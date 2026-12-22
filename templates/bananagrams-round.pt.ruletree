@@ -21,14 +21,14 @@ Vire todas as letras para baixo @split
         [Sim] Diga "Peel" --> @peel
         [Não] Troque uma peça por três --> @dump
   Pegue uma peça do monte @peel
-    O monte acabou? @empty
-      [Sim] Todos conferem as grades --> @check
+    Restam menos peças do que jogadores? @empty
+      [Sim] Grite Bananas e verifiquem a grelha --> @check
       [Não] Todos adicionam a peça à sua grade --> @build
   Troque uma peça por três @dump
     Devolva a peça virada para baixo --> @race
   Confira cada grade @check
     Alguma palavra inválida? @invalid
-      [Sim] Esse jogador sai --> @winner
-      [Não] A primeira grade válida vence --> @winner
+      [Sim] Esse jogador sai e os outros continuam --> @winner
+      [Não] Essa grelha vence --> @winner
   Vence a primeira grade válida @winner
     [Nova rodada] --> @split

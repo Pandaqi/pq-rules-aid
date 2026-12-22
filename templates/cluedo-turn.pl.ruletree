@@ -21,7 +21,7 @@ Rzuć i ruszaj @roll
       Zapytaj po kolei każdego gracza @ask
         Pierwszy gracz, który może pokazać kartę, pokazuje ją @show
           Zaznacz tę kartę na swoim arkuszu @mark-that-card-on-your-sheet --> @end
-  Albo złóż oskarżenie @accuse {note: Zamiast się ruszać, możesz oskarżać. Fałszywe oskarżenie kończy twoją grę.}
+  Albo złóż oskarżenie @accuse {note: "Możesz oskarżyć w dowolnej chwili swojej tury. Jeśli się mylisz, nie możesz już wygrać."}
     Podaj prawdziwego podejrzanego, broń i pomieszczenie @truth
       Prawidłowy? @correct
         [Tak] Wygrywasz @you-win --> @stop

@@ -17,7 +17,7 @@ Mainkan kartu atau tunggu @play
     Kartu terendah harus dimainkan terlebih dahulu @order
       Apakah kartu yang dimainkan adalah yang terendah di setiap tangan? @lowest
         [Ya] Itu tetap di atas meja @it-stays-on-the-table --> @next
-        [TIDAK] Ada kehidupan yang hilang @a-life-is-lost --> @life
+        [TIDAK] Kehilangan nyawa dan buang semua kartu lebih rendah @a-life-is-lost --> @life
   Kartu berikutnya @next
     Naik level? @level
       [Ya] Maju ke tingkat berikutnya @advance-to-the-next-level --> @advance

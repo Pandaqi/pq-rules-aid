@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegc
 ---
 
 Thực hiện một hành động @action
-  [Lấy] Lấy một thẻ từ thị trường hoặc bộ bài @take-one-card-from-the-market-or --> @market
+  [Lấy] Lấy một thẻ hàng hoặc toàn bộ lạc đà ở chợ @take-one-card-from-the-market-or --> @market
   [Bán] Bán một hoặc nhiều thẻ của một hàng hóa @sell-one-or-more-cards-of-one-go --> @sell
   [Trao đổi] Trao đổi thẻ với thị trường @swap-cards-with-the-market --> @market
   Lấy một thẻ @market

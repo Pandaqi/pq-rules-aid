@@ -23,9 +23,9 @@ source: "https://buddy.pandaqi.com/template/darts/"
       [예] 점수에서 빼기 @subtract-from-your-score --> @bust
       [아니요] 점수에 추가하세요 @add-to-your-score --> @end
   점수를 확인하세요 @bust
-    0 아래로 갔거나 1을 남겼나요? @reset
+    0 미만, 1점 남음, 또는 더블 없이 0인가? @reset
       [예] 방문은 점수가 없습니다 @the-visit-scores-nothing --> @end
-      [아니요] 더블이 있는 0? @win
+      [아니요] 정확히 0인가? @win
         [예] 당신이 다리를 이겼어요 @you-win-the-leg --> @stop
         [아니요] 다음 플레이어가 던집니다. @the-next-player-throws --> @throw
   방문을 종료합니다 @end

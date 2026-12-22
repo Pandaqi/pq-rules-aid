@@ -14,7 +14,7 @@ cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veoh
 
 Bu dönüşte ne yapmak istiyorsunuz? @turn
   Bir kuş oyna @played {note: Bedelini ödeyin ve bir yaşam alanına yerleştirin.}
-    Kahverengi gücünü çöz @resolve-its-brown-power --> @end
+    Beyaz "oynanınca" gücünü kullan @resolve-its-brown-power --> @end
   Yiyecek kazan @food {note: Kuş besleyiciden bir zar alın.}
     O habitat sırasındaki kahverengi güçleri çözün @resolve-the-brown-powers-in-that --> @end
   Yumurta bırak @eggs {note: Yumurtaları bir habitat sırasından alın.}

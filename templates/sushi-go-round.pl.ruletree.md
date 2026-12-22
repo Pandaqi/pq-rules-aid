@@ -21,7 +21,7 @@ cover: "https://cf.geekdo-images.com/Fn3PSPZVxa3YurlorITQ1Q__itemrep@2x/img/_-D1
 #### [Tak] score-the-round: Punktuj rundę --> @score
 #### [NIE] pick-from-the-new-hand: Wybierz z nowej ręki --> @turn
 ## score: Punktuj rundę
-note => Każda karta jest teraz punktowana. Liczą się nigiri, maki, tempura, sashimi i kluski.
+note => Policz wszystko oprócz puddingu. Pudding na samym końcu.
 ### sets: Licz swoje zestawy
 #### add-up-nigiri-maki-tempura-sashi: Dodaj nigiri, maki, tempurę, sashimi i kluski --> @ending
 ### ending: Czy to już trzecia runda?

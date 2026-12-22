@@ -22,7 +22,7 @@ cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjp
 #### [지불할 수 없다] choose-another-action: 다른 작업을 선택하세요 --> @turn
 ### [예약하다] reserve: 카드 예약
 #### take-one-gold-token-too: 금토큰도 하나 가져가세요 --> @check
-## check: 차례를 종료하세요
+## check: 차례 종료. 조건을 채운 귀족이 방문한다
 ### limit: 토큰이 10개 이상인가요?
 #### [예] return-the-extra-tokens: 추가 토큰을 반환하세요. --> @points
 #### [아니요] keep-your-tokens: 토큰을 보관하세요 --> @points

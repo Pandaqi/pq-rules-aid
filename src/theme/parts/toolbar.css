@@ -1,0 +1,237 @@
+/* ---- Toolbar ---------------------------------------------------------- */
+
+/*
+ * One calm row: what you look at on the left, how you look at it on the right.
+ * Only the primary action has a fill. Everything else is quiet until used.
+ */
+.pq-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem;
+  background: var(--pq-tree-toolbar-bg);
+  color: var(--pq-tree-toolbar-ink);
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius);
+}
+
+.pq-tree--host .pq-toolbar {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  margin-bottom: 0.5rem;
+}
+
+.pq-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.pq-toolbar-group--zoom {
+  margin-inline-start: auto;
+}
+
+.pq-toolbar-group--actions {
+  position: relative;
+  padding-inline-start: 0.4rem;
+  border-inline-start: 1px solid var(--pq-tree-panel-border);
+}
+
+.pq-button,
+.pq-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius-sm);
+  background: var(--pq-tree-button-bg);
+  color: var(--pq-tree-toolbar-ink);
+  font: inherit;
+  font-size: 0.875em;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background var(--pq-tree-duration) var(--pq-tree-ease),
+    border-color var(--pq-tree-duration) var(--pq-tree-ease);
+}
+
+.pq-toolbar button {
+  border-color: transparent;
+  background: transparent;
+}
+
+.pq-button:hover,
+.pq-toolbar button:hover {
+  background: var(--pq-tree-button-hover);
+}
+
+.pq-toolbar :focus-visible,
+.pq-button:focus-visible,
+.pq-field :focus-visible {
+  outline: 2px solid var(--pq-tree-focus);
+  outline-offset: 2px;
+}
+
+.pq-toolbar button[aria-pressed="true"],
+.pq-toolbar button[aria-expanded="true"] {
+  background: var(--pq-tree-accent-soft);
+  color: var(--pq-tree-accent-strong);
+}
+
+/* The view switch reads as one control with two positions. */
+.pq-toolbar-group--view {
+  padding: 2px;
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius-sm);
+}
+
+.pq-toolbar .pq-toolbar-group--view button {
+  min-height: 2rem;
+}
+
+/* Icons say enough here; the name stays for screen readers and tooltips. */
+.pq-toolbar-group--zoom .pq-control-label,
+.pq-toolbar-group--actions > button .pq-control-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pq-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  width: max-content;
+  min-width: 13rem;
+  max-width: 80vw;
+  padding: 0.35rem;
+  background: var(--pq-tree-panel-bg);
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+
+.pq-menu[hidden] {
+  display: none;
+}
+
+.pq-toolbar .pq-menu button {
+  justify-content: flex-start;
+  width: 100%;
+  font-weight: 500;
+  text-align: start;
+}
+
+.pq-toolbar .pq-menu button[hidden] {
+  display: none;
+}
+
+.pq-toolbar .pq-menu button:hover {
+  background: var(--pq-tree-button-hover);
+}
+
+.pq-control-icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.pq-control-label {
+  pointer-events: none;
+}
+
+.pq-button--primary,
+.pq-toolbar button.pq-button--primary {
+  background: var(--pq-tree-accent);
+  border-color: var(--pq-tree-accent);
+  color: var(--pq-tree-on-accent);
+}
+
+.pq-button--primary:hover,
+.pq-toolbar button.pq-button--primary:hover {
+  background: var(--pq-tree-accent-strong);
+  border-color: var(--pq-tree-accent-strong);
+}
+
+.pq-toolbar select,
+.pq-field input,
+.pq-field select {
+  font: inherit;
+  font-size: 0.875em;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--pq-tree-panel-border);
+  border-radius: var(--pq-tree-radius-sm);
+  background: var(--pq-tree-button-bg);
+  color: var(--pq-tree-toolbar-ink);
+}
+
+.pq-settings-more summary {
+  padding: 0.4rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pq-settings-more[open] {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* ---- Small screens ---------------------------------------------------- */
+
+@media (max-width: 519px) {
+  .pq-toolbar {
+    gap: 0.25rem;
+  }
+
+  .pq-toolbar button {
+    min-width: 2.1rem;
+    padding-inline: 0.35rem;
+  }
+
+  .pq-toolbar-group {
+    gap: 0;
+    padding-inline: 0.1rem;
+  }
+
+  .pq-toolbar-group--view .pq-control-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pq-toolbar-group--walk {
+    flex: 1 1 100%;
+  }
+
+  .pq-toolbar-group--walk button {
+    width: 100%;
+  }
+
+  /* The step bar already has Exit walk: a second one only takes a row. */
+  .pq-tree[data-mode="walk"] .pq-toolbar-group--walk {
+    display: none;
+  }
+}

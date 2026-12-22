@@ -21,13 +21,13 @@ Bir aile üyesini boş bir eylem alanına yerleştirin @place
   Yerleştirilecek daha fazla aile üyesi mi var? @again
     [Evet] Bir sonraki oyuncu bir işçiyi yerleştirir @the-next-player-places-a-worker --> @place
     [HAYIR] Hasat @harvest-2 --> @harvest
-  Hasat @harvest
+  Hasat, yalnızca 4, 7, 9, 11, 13 ve 14. turlardan sonra @harvest
     Mahsul topla, sonra aileni doyur @feed
       Yetişkin başına 2, yenidoğan başına 1 yiyecek ödeyin @enough
         [Yeterli] Yalvarma kartı yok @no-begging-card --> @breed
-        [Yeterli değil] Bir dilencilik kartı alın, eksi 3 puan @take-a-begging-card-minus-3-poin --> @breed
+        [Yeterli değil] Eksik her yiyecek için bir dilenme kartı, her biri eksi 3 puan @take-a-begging-card-minus-3-poin --> @breed
   Cins hayvanlar @breed
-    Aynı hayvanın her çifti bir yavru verir @young
+    İki veya daha fazlası olan her hayvan türü bir yavru verir @young
       Bir sonraki turun aksiyon kartlarını ortaya çıkarın @reveal-the-next-round-s-action-c --> @round
   Sonraki tur @round
     On dört tur oynandı mı? @over

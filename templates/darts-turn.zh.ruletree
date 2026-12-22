@@ -23,9 +23,9 @@ source: "https://buddy.pandaqi.com/template/darts/"
       [是的] 从你的分数中减去 @subtract-from-your-score --> @bust
       [不] 添加到您的分数 @add-to-your-score --> @end
   检查分数 @bust
-    低于零还是剩下 1？ @reset {kind: decision}
+    低于零、剩1分，或非双倍归零？ @reset {kind: decision}
       [是的] 这次访问没有任何收获 @the-visit-scores-nothing --> @end
-      [不] 零加双？ @win {kind: decision}
+      [不] 正好为零？ @win {kind: decision}
         [是的] 你赢了腿 @you-win-the-leg --> @stop
         [不] 下一个玩家投掷 @the-next-player-throws --> @throw
   结束访问 @end

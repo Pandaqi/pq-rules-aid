@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/lqmt2Oti_qJS65XqHcB8AA__itemrep@2x/img/oDA3
   새로운 방을 탐험해보세요 @room
     방 타일을 그려서 배치하세요. @place
       이벤트, 아이템, 징조 방? @symbol
-        [이벤트 또는 아이템] 해당 카드를 뽑아 해결하세요. @draw-and-resolve-that-card --> @haunt
+        [이벤트 또는 아이템] 그 카드를 뽑아 해결하고 차례를 넘긴다 @draw-and-resolve-that-card --> @explore
         [전조] 징조를 그리고 헌트롤을 만들어 보세요 @draw-the-omen-and-make-a-haunt-r --> @haunt
   헌트 롤을 만들어보세요 @haunt
     징조 수보다 주사위 6개가 적습니까? @trigger

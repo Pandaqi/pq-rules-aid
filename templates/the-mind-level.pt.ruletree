@@ -17,7 +17,7 @@ Jogue uma carta ou espere @play
     A carta mais baixa deve ser jogada primeiro @order
       A carta jogada é a mais baixa de todas as mãos? @lowest
         [Sim] Ela fica na mesa --> @next
-        [Não] Uma vida é perdida --> @life
+        [Não] Perdem uma vida e descartam as cartas mais baixas --> @life
   Próxima carta @next
     Nível concluído? @level
       [Sim] Avance para o próximo nível --> @advance

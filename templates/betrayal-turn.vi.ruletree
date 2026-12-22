@@ -16,7 +16,7 @@ Di chuyển theo tốc độ của bạn @explore
   Khám phá một căn phòng mới @room
     Vẽ gạch phòng và đặt nó @place
       Phòng sự kiện, vật phẩm hay điềm báo? @symbol
-        [Sự kiện hoặc vật phẩm] Rút và giải quyết thẻ đó @draw-and-resolve-that-card --> @haunt
+        [Sự kiện hoặc vật phẩm] Rút và thực hiện thẻ đó rồi hết lượt @draw-and-resolve-that-card --> @explore
         [Điềm báo] Vẽ điềm báo và làm cuộn ám ảnh @draw-the-omen-and-make-a-haunt-r --> @haunt
   Tạo một cuộn ám ảnh @haunt
     Sáu viên xúc xắc dưới số lượng điềm báo? @trigger

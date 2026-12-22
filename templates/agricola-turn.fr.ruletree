@@ -21,13 +21,13 @@ Place un membre de la famille sur un espace d'action libre @place
   D'autres membres de la famille à placer ? @again
     [Oui] Le joueur suivant place un ouvrier --> @place
     [Non] Récolte --> @harvest
-  Récolte @harvest
+  Récolte, seulement après les manches 4, 7, 9, 11, 13 et 14 @harvest
     Prends les cultures, puis nourris ta famille @feed
       Paie 2 nourritures par adulte et 1 par nouveau-né @enough
         [Assez] Aucune carte de mendicité --> @breed
-        [Pas assez] Prends une carte de mendicité, moins 3 points --> @breed
+        [Pas assez] Une carte mendicité par nourriture manquante, moins 3 points chacune --> @breed
   Élève les animaux @breed
-    Chaque paire du même animal donne un petit @young
+    Chaque espèce avec au moins deux animaux gagne un petit @young
       Révèle les cartes d'action de la manche suivante --> @round
   Manche suivante @round
     Quatorze manches jouées ? @over

@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnX
 プレイヤーの 1 人にその場所について質問する @question
   彼らはまるで知っているかのように答える @answer
     場所の名前を出さないでください @rule
-      次のプレイヤーが質問します @the-next-player-asks-a-question --> @question
+      答えた人が次に質問 @the-next-player-asks-a-question --> @question
   誰でもいつでも投票できます @vote
     テーブルは 1 人のプレイヤーを指します @point
       あのプレイヤーはスパイですか？ @caught {kind: decision}

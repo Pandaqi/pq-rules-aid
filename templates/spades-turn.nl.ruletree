@@ -13,7 +13,7 @@ source: https://buddy.pandaqi.com/template/spades/
 ---
 
 Bekijk je hand en bied @bid
-  Bied minstens één slag @number
+  Bied een aantal slagen, of nul @number
     Je partner biedt ook @partner
       Het gecombineerde bod is het doel van het team --> @lead
   Begin de eerste slag @lead
@@ -30,7 +30,7 @@ Bekijk je hand en bied @bid
       [Ja] Scoor 10 per bod, plus zakken --> @nil
       [Nee] Verlies 10 per bod --> @nil
   Controleer het nulbod @nil
-    Heeft de nulbidder geen slagen? @nils
+    Bij een nulbod: geen slag gehaald? @nils
       [Ja] Tel 100 punten erbij --> @end
       [Nee] Trek 100 punten af --> @end
   Ronde voorbij @end

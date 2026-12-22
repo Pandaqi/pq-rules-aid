@@ -17,7 +17,7 @@ Your team guesses the name @clue {note: "The round lasts 60 seconds."}
   Give clues without saying the name @give
     Your team guesses right? @right
       [Yes] Keep the card and guess another --> @next
-      [No] Pass; the card goes to the discard --> @next
+      [No] Pass, and the card returns to the deck later --> @next
   Next card @next
     Time left? @repeat
       [Yes] --> @clue

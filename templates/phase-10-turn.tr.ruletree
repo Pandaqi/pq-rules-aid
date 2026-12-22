@@ -17,7 +17,7 @@ Bir kart çek @draw
   [At] Atılan destenin en üstündeki kartı alın @take-the-top-card-of-the-discard --> @phase
   Aşamanızı tamamlayabilir misiniz? @phase
     [Evet] Kartları yere koy @lay-the-cards-down --> @hit
-    [HAYIR] Kartları elinizde tutun @keep-the-cards-in-hand --> @hit
+    [HAYIR] Kartları elinizde tutun @keep-the-cards-in-hand --> @discard
   Vur veya atla @hit
     [Vurmak] Hazırlama aşamasına bir kart ekleyin @add-a-card-to-a-laid-phase --> @discard
     [Atlamak] Vurma @do-not-hit --> @discard

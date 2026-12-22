@@ -17,7 +17,7 @@ Gambar satu kartu @draw
   [Membuang] Ambil kartu teratas dari tumpukan kartu buangan @take-the-top-card-of-the-discard --> @phase
   Bisakah Anda menyelesaikan fase Anda? @phase
     [Ya] Letakkan kartunya @lay-the-cards-down --> @hit
-    [TIDAK] Simpan kartunya di tangan @keep-the-cards-in-hand --> @hit
+    [TIDAK] Simpan kartunya di tangan @keep-the-cards-in-hand --> @discard
   Pukul atau lewati @hit
     [Memukul] Tambahkan kartu ke fase yang ditetapkan @add-a-card-to-a-laid-phase --> @discard
     [Melewati] Jangan memukul @do-not-hit --> @discard

@@ -13,7 +13,7 @@ source: https://buddy.pandaqi.com/template/spades/
 ---
 
 Olhe sua mão e faça seu lance @bid
-  Aposte pelo menos uma vaza @number
+  Aposte um número de vazas, ou nil @number
     Seu parceiro também aposta @partner
       O lance combinado é a meta da equipe --> @lead
   Lidere a primeira vaza @lead
@@ -30,7 +30,7 @@ Olhe sua mão e faça seu lance @bid
       [Sim] Marque 10 por lance, mais sacos --> @nil
       [Não] Perca 10 por lance --> @nil
   Confira o lance nil @nil
-    Quem apostou nil não fez vazas? @nils
+    Se alguém apostou nil, ficou sem vazas? @nils
       [Sim] Some 100 pontos --> @end
       [Não] Subtraia 100 pontos --> @end
   Fim da rodada @end

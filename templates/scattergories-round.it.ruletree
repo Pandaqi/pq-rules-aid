@@ -23,7 +23,7 @@ Tira il dado delle lettere @letter
       [Unica] Un punto se la risposta è accettata --> @score
   Punteggia il round @score
     Un punto per ogni risposta unica @points
-      Gioca tre round con le stesse categorie --> @end
+      Tre round, ognuno con lettera e lista nuove --> @end
   Fine della partita @end
     Vince il totale più alto @win
       [Nuova partita] --> @letter

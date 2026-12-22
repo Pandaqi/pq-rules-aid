@@ -20,7 +20,7 @@ O que você quer jogar? @turn
     [nenhuma] Compre em vez disso --> @draw
 Jogue uma carta curinga @wild
   Diga uma cor --> @action
-Jogue a carta @action
+Jogue a carta. Grite UNO se sobrar uma @action
   Ela tem um poder? @power
     [sim] Aplique o efeito --> @end
     [não] Próximo jogador --> @end

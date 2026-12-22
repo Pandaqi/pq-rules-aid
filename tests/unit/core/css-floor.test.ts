@@ -32,3 +32,13 @@ describe("CSS floor", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("Pandaqi theme", () => {
+  test("every colour follows a page token, so dark mode never leaves a light fill", () => {
+    const source = readFileSync(join(ROOT, "src/theme/parts/tokens.css"), "utf8");
+    const block = source.slice(source.indexOf('.pq-tree[data-theme="pandaqi"] {'));
+    const declarations = block.slice(0, block.indexOf("}")).split(";");
+    const fixed = declarations.filter((line) => /^\s*--pq-tree-[\w-]+:\s*(#|rgb)/m.test(line));
+    expect(fixed).toEqual([]);
+  });
+});

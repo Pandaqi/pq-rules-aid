@@ -16,7 +16,7 @@ Mova até o seu limite de velocidade @explore
   Explore um novo cômodo @room
     Compre a peça do cômodo e coloque-a @place
       Cômodo de evento, item ou presságio? @symbol
-        [Evento ou item] Compre e resolva aquela carta --> @haunt
+        [Evento ou item] Tire e resolva a carta e passe a vez --> @explore
         [Presságio] Compre o presságio e faça uma rolagem de assombração --> @haunt
   Faça uma rolagem de assombração @haunt
     Seis dados abaixo do número de presságios? @trigger

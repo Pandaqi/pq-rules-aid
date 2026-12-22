@@ -19,7 +19,7 @@ Chia mỗi người sáu lá bài @deal
         [Khác] --> @play
         [Jack] Nhà cái đạt điểm 2 @the-dealer-scores-2 --> @play
   Chơi vòng chốt @play
-    Đặt một thẻ giữ số đếm ở mức 31 hoặc ít hơn @card
+    Đánh sao cho không quá 31. Go hoặc lá cuối được 1 @card
       Ghi điểm bất kỳ @count
         [15] Điểm 2 @score-2
         [31] Điểm 2 và đặt lại @score-2-and-reset
@@ -31,7 +31,7 @@ Chia mỗi người sáu lá bài @deal
   Đếm tay @hands
     Bàn tay không phải của người chia bài, rồi bàn tay của người chia bài, rồi bàn tay của người chia bài @score
       Mười lăm, cặp, chạy và điểm số @points
-        Có ai ở 121 không? @win
+        Ai đạt 121? Thắng ngay khi ghi đủ @win
           [Đúng] --> @end
           [KHÔNG] Thỏa thuận tiếp theo bắt đầu @the-next-deal-starts --> @deal
   Trò chơi kết thúc @end

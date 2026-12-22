@@ -19,7 +19,7 @@ Her birine altı kart dağıtın @deal
         [Diğer] --> @play
         [Jack] Dağıtıcı 2 puan alır @the-dealer-scores-2 --> @play
   Sabitleme turunu oynayın @play
-    Sayıyı 31 veya daha az tutacak bir kart yerleştirin @card
+    31'i aşmadan oyna. Go ya da son kart 1 puan @card
       Herhangi bir puan toplayın @count
         [15] Puan 2 @score-2
         [31] 2 puan alın ve sıfırlayın @score-2-and-reset
@@ -31,7 +31,7 @@ Her birine altı kart dağıtın @deal
   Elleri say @hands
     Dağıtıcı olmayan el, sonra dağıtıcının eli, sonra beşik @score
       On beşler, çiftler, koşular ve floş skoru @points
-        121'de kimse var mı? @win
+        121 olan var mı? Ulaştığı an kazanır @win
           [Evet] --> @end
           [HAYIR] Bir sonraki anlaşma başlıyor @the-next-deal-starts --> @deal
   Oyun bitti @end

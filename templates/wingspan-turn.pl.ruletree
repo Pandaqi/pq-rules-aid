@@ -14,7 +14,7 @@ cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veoh
 
 Co chcesz zrobić w tej turze? @turn
   Zagraj w ptaka @played {note: Zapłać jego koszt i umieść go w siedlisku.}
-    Rozwiąż jego brązową moc @resolve-its-brown-power --> @end
+    Użyj białej zdolności „przy zagraniu” @resolve-its-brown-power --> @end
   Zdobądź jedzenie @food {note: Weź kostkę z karmnika dla ptaków.}
     Rozpatrz brązowe zdolności w tym rzędzie siedlisk @resolve-the-brown-powers-in-that --> @end
   Nieść się @eggs {note: Weź jaja z jednego rzędu siedliska.}

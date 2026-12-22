@@ -23,7 +23,7 @@ Lance le dé de lettre @letter
       [Unique] Un point si la réponse est acceptée --> @score
   Compte la manche @score
     Un point par réponse unique @points
-      Jouez trois manches avec les mêmes catégories --> @end
+      Trois manches, chacune avec nouvelle lettre et liste --> @end
   Fin de partie @end
     Le meilleur total gagne @win
       [Nouvelle partie] --> @letter

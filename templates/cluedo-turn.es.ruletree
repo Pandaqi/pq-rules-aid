@@ -21,7 +21,7 @@ Tira y muévete @roll
       Pregunta a cada jugador por turno @ask
         El primer jugador que pueda mostrar una carta, la muestra @show
           Marca esa carta en tu hoja --> @end
-  O haz una acusación @accuse {note: "Puedes acusar en lugar de moverte. Una acusación falsa termina tu partida."}
+  O haz una acusación @accuse {note: "Puedes acusar en cualquier momento de tu turno. Si fallas, ya no puedes ganar."}
     Nombra al verdadero sospechoso, arma y habitación @truth
       ¿Correcto? @correct
         [Sí] Ganas --> @stop

@@ -17,7 +17,7 @@ Spiele eine Karte oder warte @play
     Die niedrigste Karte muss zuerst gespielt werden @order
       Ist die gespielte Karte in allen Händen die niedrigste? @lowest
         [Ja] Sie bleibt auf dem Tisch --> @next
-        [Nein] Ein Leben geht verloren --> @life
+        [Nein] Ein Leben weg, alle niedrigeren Karten abwerfen --> @life
   Nächste Karte @next
     Level vorbei? @level
       [Ja] Gehe zum nächsten Level --> @advance

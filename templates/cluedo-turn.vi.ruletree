@@ -21,7 +21,7 @@ Cuộn và di chuyển @roll
       Lần lượt hỏi từng người chơi @ask
         Người chơi đầu tiên có thể đưa một lá bài ra @show
           Đánh dấu thẻ đó trên tờ giấy của bạn @mark-that-card-on-your-sheet --> @end
-  Hoặc tố cáo @accuse {note: Bạn có thể buộc tội thay vì di chuyển. Một lời buộc tội sai sẽ kết thúc trò chơi của bạn.}
+  Hoặc tố cáo @accuse {note: "Bạn có thể buộc tội bất cứ lúc nào trong lượt. Nếu sai, bạn không còn thắng được."}
     Nêu tên nghi phạm thực sự, vũ khí và căn phòng @truth
       Chính xác? @correct
         [Đúng] Bạn thắng @you-win --> @stop

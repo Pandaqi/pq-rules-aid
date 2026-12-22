@@ -17,14 +17,14 @@ Wybierz łatkę lub przepustkę @choose
   [Przechodzić] Weź przyciski równe spacji dalej @take-buttons-equal-to-the-spaces --> @advance
   Sprawdź umiejscowienie @fit
     Nie może nakładać się na inny plaster @fitrule
-      Zakrywanie przycisku? Weź tyle przycisków @covering-a-button-take-that-many --> @advance
+      Guziki na łatach płacą na polach dochodu @covering-a-button-take-that-many --> @advance
   Przesuwaj ścieżkę czasu @advance
     Przekaż przestrzeń dochodu przycisku? @income
       [NIE] --> @end
       [Tak] Weź guziki równe zakrytym guzikom @take-buttons-equal-to-your-cover --> @end
   Zakończ swoją turę @end
-    Obaj gracze spasowali z rzędu? @over
-      [Tak] Przyciski punktacji minus puste spacje @score-buttons-minus-empty-spaces --> @score
-      [NIE] Drugi gracz wybiera @the-other-player-chooses --> @choose
+    Obaj gracze na końcu toru? @over
+      [Tak] Policz guziki, minus 2 za puste pole @score-buttons-minus-empty-spaces --> @score
+      [NIE] Rusza gracz, który jest bardziej z tyłu @the-other-player-chooses --> @choose
   Najwyższy wynik wygrywa @score
     [Nowa gra] --> @choose

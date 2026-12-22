@@ -30,7 +30,7 @@ Use um dos seus dois dados @die
       [Sim] Use-o --> @die
       [Não] O próximo jogador rola os dados --> @next
   O próximo jogador @next
-    Todos os jogadores usaram os dois dados? @round
+    Jogaram-se cinco rondas nesta fase? @round
       [Sim] Limpe as mercadorias e reabasteça os depósitos --> @roundend
       [Não] --> @die
   Fim da rodada @roundend

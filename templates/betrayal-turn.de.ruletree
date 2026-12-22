@@ -16,7 +16,7 @@ Bewege dich bis zu deiner Geschwindigkeit @explore
   Erkunde einen neuen Raum @room
     Ziehe das Raumplättchen und lege es ab @place
       Ereignis-, Gegenstands- oder Omenraum? @symbol
-        [Ereignis oder Gegenstand] Ziehe die Karte und führe sie aus --> @haunt
+        [Ereignis oder Gegenstand] Karte ziehen, abhandeln, dann ist der Zug vorbei --> @explore
         [Omen] Ziehe das Omen und mache einen Spukwurf --> @haunt
   Mache einen Spukwurf @haunt
     Sechs Würfel unter der Omenzahl? @trigger

@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI0
 # turn: 順番を決めてください
 ## choose: アクションを 1 つ選択してください
 ### [描く] draw: 電車カードを引く
-#### take-two-cards-or-one-face-up: カードを 2 枚、または 1 枚を表向きに取ります --> @turn
+#### take-two-cards-or-one-face-up: 2枚引く。表の機関車を取ると1枚のみ --> @turn
 ### [請求] claim: ルートを主張する
 #### [支払うことができます] play-the-matching-cards: 一致するカードをプレイします --> @scored
 #### [支払えない] not-enough-cards: カードが足りません --> @turn

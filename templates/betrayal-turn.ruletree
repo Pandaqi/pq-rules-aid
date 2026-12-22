@@ -17,7 +17,7 @@ Move up to your speed @explore
   Explore a new room @room
     Draw the room tile and place it @place
       Event, item or omen room? @symbol
-        [Event or item] Draw and resolve that card --> @haunt
+        [Event or item] Draw and resolve that card, then pass the turn --> @explore
         [Omen] Draw the omen and make a haunt roll --> @haunt
   Make a haunt roll @haunt
     Six dice below the omen count? @trigger

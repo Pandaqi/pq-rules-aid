@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho
   チームについて話し合う @discuss
     承認または拒否を投票する @vote
       [承認された] チームはミッションを遂行します @the-team-goes-on-the-mission --> @mission
-      [拒否されました] 次期リーダーが提案 @the-next-leader-proposes --> @leader
+      [拒否されました] 次のリーダーへ。5回否決で悪の勝利 @the-next-leader-proposes --> @leader
   ミッションは秘密裏に実行される @mission
     失敗カードは何枚ありますか？ @fails {kind: decision}
       [なし] 善はミッションに勝利する @good-wins-the-mission --> @good

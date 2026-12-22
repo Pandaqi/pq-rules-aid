@@ -34,10 +34,11 @@ function readViewBox(svg: SVGSVGElement): ViewBox {
 }
 
 /**
- * Print one tree on one A4 page. A tree that needs a scale below 0.55 gets a
- * visible hint before the dialog opens. Returns the scale that was used.
+ * Size one tree for one A4 page. A tree that needs a scale below 0.55 gets a
+ * visible hint. The caller opens the dialog; `afterprint` restores the screen.
+ * Returns the scale that was used, or 0 when there is nothing to size.
  */
-export function printTree(
+export function preparePrint(
   container: HTMLElement,
   svg: SVGSVGElement,
   direction: Direction,
@@ -103,10 +104,23 @@ export function printTree(
   };
 
   view.addEventListener("afterprint", cleanup, { once: true });
+  return scale;
+}
+
+/** Print one tree on one A4 page and return the scale that was used. */
+export function printTree(
+  container: HTMLElement,
+  svg: SVGSVGElement,
+  direction: Direction,
+  options: PrintOptions = {},
+): number {
+  const view = options.window ?? container.ownerDocument?.defaultView ?? undefined;
+  const scale = preparePrint(container, svg, direction, options);
+  if (!view || !scale) return scale;
   try {
     view.print();
   } catch {
-    cleanup();
+    view.dispatchEvent(new (view as Window & typeof globalThis).Event("afterprint"));
   }
   return scale;
 }

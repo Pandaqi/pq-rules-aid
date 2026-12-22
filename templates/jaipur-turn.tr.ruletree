@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegc
 ---
 
 Tek bir eylem gerçekleştirin @action
-  [Almak] Marketten veya desteden bir kart alın @take-one-card-from-the-market-or --> @market
+  [Almak] Pazardan bir mal ya da tüm develeri al @take-one-card-from-the-market-or --> @market
   [Satmak] Bir malın bir veya daha fazla kartını sat @sell-one-or-more-cards-of-one-go --> @sell
   [Değişme] Kartları pazarla değiştirin @swap-cards-with-the-market --> @market
   Bir kart al @market

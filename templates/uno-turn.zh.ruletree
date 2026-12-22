@@ -20,7 +20,7 @@ cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbj
     [没有任何] 改为绘制 @draw-instead --> @draw
 打出外卡 @wild
   命名一种颜色 @name-a-colour --> @action
-打牌 @action
+出牌。只剩一张时喊 UNO @action
   它有力量吗？ @power {kind: decision}
     [是的] 应用效果 @apply-the-effect --> @end
     [不] 下一位玩家 @next-player --> @end

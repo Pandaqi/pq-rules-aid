@@ -20,7 +20,7 @@ source: https://www.gamewright.com/sushi-go/
 #### [sim] Pontue a rodada --> @score
 #### [não] Escolha da nova mão --> @turn
 ## score: Pontue a rodada
-note => Toda carta pontua agora. Nigiri, maki, tempura, sashimi e bolinhos contam.
+note => Conte tudo menos o pudim. O pudim pontua no fim.
 ### sets: Conte seus conjuntos
 #### Some nigiri, maki, tempura, sashimi e bolinhos --> @ending
 ### ending: Esta é a terceira rodada?

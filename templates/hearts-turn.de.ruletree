@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/hearts/
 Gib drei Karten weiter @pass
   Der Spieler mit der Kreuz-Zwei beginnt @lead
     Folge der Farbe, wenn du kannst @follow
-      [Ja] Spiele ein Kreuz --> @trick
+      [Ja] Eine Karte dieser Farbe spielen --> @trick
       [Nein] Spiele eine beliebige Karte --> @trick
     Der Stich endet @trick
       Die höchste Karte der angespielten Farbe gewinnt @win

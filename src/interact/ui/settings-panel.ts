@@ -127,52 +127,58 @@ export class SettingsPanel {
 
     const form = h(this.document, "form", "pq-settings-form");
     form.addEventListener("submit", (event) => event.preventDefault());
-    form.append(this.selectField("theme", "settings.theme", this.themeOptions()));
+    const fold = h(this.document, "details", "pq-settings-more");
+    fold.append(h(this.document, "summary", "", this.t("settings.layout")));
+    const select = (key: keyof ViewSettings, label: string, options: [string, string][]) =>
+      this.selectField(key, label, options);
+    const number = (key: NumberKey): HTMLElement =>
+      this.numberField(NUMBER_FIELDS.find((field) => field.key === key)!);
+
     form.append(
-      this.selectField(
-        "direction",
-        "settings.direction",
-        DIRECTIONS.map((value) => [value, this.t(`direction.${value}`)]),
-      ),
-    );
-    for (const field of NUMBER_FIELDS) form.append(this.numberField(field));
-    form.append(
-      this.selectField(
-        "edgeStyle",
-        "settings.edgeStyle",
-        EDGES.map((value) => [value, this.t(`edge.${value}`)]),
-      ),
-    );
-    form.append(
-      this.selectField(
+      select("theme", "settings.theme", this.themeOptions()),
+      number("fontSize"),
+      select(
         "detail",
         "settings.detail",
         DETAILS.map((value) => [value, this.t(`settings.detail.${value}`)]),
       ),
     );
-    form.append(
-      this.selectField(
-        "loopbacks",
-        "settings.loopbacks",
-        LOOPBACKS.map((value) => [value, this.t(`loopbacks.${value}`)]),
-      ),
-    );
-    form.append(
-      this.selectField(
-        "motion",
-        "settings.motion",
-        MOTIONS.map((value) => [value, this.t(`motion.${value}`)]),
-      ),
-    );
     if (this.locales.length > 1) {
       form.append(
-        this.selectField(
+        select(
           "locale",
           "settings.locale",
           this.locales.map((value) => [value, localeName(value)]),
         ),
       );
     }
+    fold.append(
+      select(
+        "direction",
+        "settings.direction",
+        DIRECTIONS.map((value) => [value, this.t(`direction.${value}`)]),
+      ),
+      number("maxNodeWidth"),
+      number("rankGap"),
+      number("siblingGap"),
+      number("padding"),
+      select(
+        "edgeStyle",
+        "settings.edgeStyle",
+        EDGES.map((value) => [value, this.t(`edge.${value}`)]),
+      ),
+      select(
+        "loopbacks",
+        "settings.loopbacks",
+        LOOPBACKS.map((value) => [value, this.t(`loopbacks.${value}`)]),
+      ),
+      select(
+        "motion",
+        "settings.motion",
+        MOTIONS.map((value) => [value, this.t(`motion.${value}`)]),
+      ),
+    );
+    form.append(fold);
 
     const footer = h(this.document, "div", "pq-settings-actions");
     const reset = h(this.document, "button", "pq-button", this.t("settings.reset"));

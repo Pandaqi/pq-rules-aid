@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/m_RzXpHURC0_xLkvRSR_sw__itemrep@2x/img/3e4R
     Thẻ mua năng lượng @energy --> @tokyo
   Ở Tokyo? @tokyo
     [Đúng] Móng vuốt đánh mọi người chơi khác; bạn không thể chữa lành @claws-hit-every-other-player-you --> @end
-    [KHÔNG] Móng vuốt chỉ đánh vào Tokyo; vào Tokyo kết thúc lượt của bạn @claws-hit-tokyo-only-entering-to --> @end
+    [KHÔNG] Vuốt chỉ đánh vào Tokyo. Nếu trống, bạn phải vào @claws-hit-tokyo-only-entering-to --> @end
   Kết thúc lượt của bạn @end
     Hai mươi điểm hay con quái vật cuối cùng đứng vững? @win
       [Đúng] Bạn thắng @you-win --> @stop

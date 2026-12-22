@@ -18,7 +18,7 @@ Người chỉ huy dẫn đầu chiêu trò đầu tiên @lead
     [KHÔNG] Chơi bất kỳ thẻ nào @play-any-card --> @trick
   Một giao tiếp cho mỗi người chơi @talk
     Đặt một thẻ và một mã thông báo lên bàn @signal
-      Tấm thẻ cho biết đó là ai trong số bạn @the-card-says-which-one-of-yours --> @trick
+      Đánh dấu là cao nhất, thấp nhất hoặc duy nhất @the-card-says-which-one-of-yours --> @trick
   Thủ thuật kết thúc @trick
     Con át chủ bài cao nhất, hoặc bộ đồ dẫn đầu cao nhất, sẽ thắng @winner
       Thẻ còn lại? @cards

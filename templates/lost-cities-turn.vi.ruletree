@@ -26,7 +26,7 @@ Chơi hoặc loại bỏ một thẻ @play
       [Đúng] Điểm mỗi chuyến thám hiểm @score-each-expedition --> @score
       [KHÔNG] Người chơi khác chơi @the-other-player-plays --> @play
   Điểm các cuộc thám hiểm @score
-    Cộng các quân bài, trừ 20, cộng 20 cho 8 quân bài, nhân với số tiền cược cộng một @points
+    Cộng bài, trừ 20, nhân số cược cộng một, rồi cộng 20 nếu có tám lá @points
       Tổng số trận thắng cao nhất @highest-total-wins --> @winner
   Trò chơi kết thúc @winner
     [Vòng mới] --> @play

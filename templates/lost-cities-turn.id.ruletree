@@ -26,7 +26,7 @@ Mainkan atau buang satu kartu @play
       [Ya] Skor setiap ekspedisi @score-each-expedition --> @score
       [TIDAK] Pemain lain bermain @the-other-player-plays --> @play
   Skor ekspedisi @score
-    Tambahkan kartu, kurangi 20, tambahkan 20 untuk delapan kartu, kalikan dengan taruhan ditambah satu @points
+    Jumlahkan, kurangi 20, kalikan taruhan plus satu, lalu tambah 20 untuk delapan kartu @points
       Total kemenangan tertinggi @highest-total-wins --> @winner
   Permainan selesai @winner
     [Babak baru] --> @play

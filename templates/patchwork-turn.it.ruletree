@@ -17,14 +17,14 @@ Scegli una toppa o passa @choose
   [Passa] Prendi bottoni pari agli spazi davanti --> @advance
   Controlla il piazzamento @fit
     Non deve sovrapporsi a un'altra toppa @fitrule
-      Copri un bottone? Prendi altrettanti bottoni --> @advance
+      I bottoni sulle pezze rendono nelle caselle di rendita --> @advance
   Avanza sul tracciato del tempo @advance
     Passi uno spazio di reddito? @income
       [Sì] Prendi bottoni pari ai tuoi bottoni coperti --> @end
       [No] --> @end
   Termina il tuo turno @end
-    Entrambi i giocatori hanno passato di fila? @over
-      [Sì] Punteggia i bottoni meno gli spazi vuoti --> @score
-      [No] L'altro giocatore sceglie --> @choose
+    Entrambi alla fine del percorso? @over
+      [Sì] Conta i bottoni, meno 2 per casella vuota --> @score
+      [No] Tocca a chi è più indietro --> @choose
   Vince il punteggio più alto @score
     [Nuova partita] --> @choose

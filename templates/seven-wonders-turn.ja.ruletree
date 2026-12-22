@@ -33,7 +33,7 @@ cover: "https://cf.geekdo-images.com/35h9Za_JvMMMtx_92kT0Jg__itemrep@2x/img/C1Q2
 ターンの終了 @end
   この時代に使われた6枚目のカード？ @age {kind: decision}
     [はい] 軍事紛争を解決する @resolve-military-conflict --> @ageend
-    [いいえ] 次のプレイヤーが選択します @the-next-player-chooses --> @turn
+    [いいえ] 全員が同時にもう一度選ぶ @the-next-player-chooses --> @turn
 年齢を解決する @ageend
   三歳？ @last {kind: decision}
     [はい] 軍事、コイン、不思議、民間、科学、ギルドのスコアを獲得 @score-military-coins-wonders-civ --> @score

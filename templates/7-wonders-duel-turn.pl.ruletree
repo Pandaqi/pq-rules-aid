@@ -23,7 +23,7 @@ Wybierz dostępną kartę @choose
         [Tak] Od razu wygrywasz @you-win-at-once-2 --> @stop
         [NIE] Przekaż turę @pass-the-turn --> @end
   Zakończ swoją turę @end
-    Odkryj kolejną kartę i pozwól drugiemu graczowi wybrać @turn
+    Odkryj odsłonięte karty, potem wybiera rywal @turn
       [Następny gracz] --> @choose
   Koniec gry @stop
     [Nowa gra] --> @choose

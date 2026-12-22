@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/148949/istanbul
 ---
 
 Verplaats je koopman één of twee tegels @move
-  Los de actie van de tegel op waar je eindigt @action
+  Zet een knecht af of haal hem op, gebruik dan de tegel @action
     [Markt] Koop of verkoop goederen --> @goods
     [Moskee of fontein] Pak een bonus --> @bonus
     [Postkantoor of wagenmaker] Gebruik de speciale actie --> @bonus
@@ -24,7 +24,7 @@ Verplaats je koopman één of twee tegels @move
     Pak de munten, kaarten of beweging @effect
       Beëindig je beurt --> @end
   Beëindig je beurt @end
-    Vijf robijnen? @rubies
+    Vijf robijnen? Zes met twee spelers @rubies
       [Ja] Je wint --> @stop
       [Nee] De volgende koopman verplaatst --> @move
   Einde spel @stop

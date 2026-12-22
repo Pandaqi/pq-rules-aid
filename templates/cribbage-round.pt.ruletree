@@ -19,7 +19,7 @@ Distribua seis cartas para cada um @deal
         [Valete] O distribuidor marca 2 --> @play
         [Outra] --> @play
   Jogue a rodada de contagem @play
-    Coloque uma carta que mantenha a contagem em 31 ou menos @card
+    Jogue sem passar de 31. Go ou última carta vale 1 @card
       Marque os pontos @count
         [15] Marque 2
         [31] Marque 2 e reinicie
@@ -31,7 +31,7 @@ Distribua seis cartas para cada um @deal
   Conte as mãos @hands
     Primeiro a mão de quem não distribuiu, depois a do distribuidor, depois o berço @score
       Quinze, pares, sequências e flush pontuam @points
-        Alguém chegou a 121? @win
+        Alguém com 121? Vence no momento em que marca @win
           [Sim] --> @end
           [Não] Começa a próxima distribuição --> @deal
   Fim de jogo @end

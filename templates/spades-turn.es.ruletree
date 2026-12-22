@@ -13,7 +13,7 @@ source: https://buddy.pandaqi.com/template/spades/
 ---
 
 Mira tu mano y apuesta @bid
-  Apuesta al menos una baza @number
+  Apuesta un número de bazas, o nil @number
     Tu pareja también apuesta @partner
       La apuesta combinada es el objetivo del equipo --> @lead
   Abre la primera baza @lead
@@ -30,7 +30,7 @@ Mira tu mano y apuesta @bid
       [sí] Suma 10 por apuesta, más las bolsas --> @nil
       [no] Resta 10 por apuesta --> @nil
   Comprueba la apuesta nula @nil
-    ¿El que apostó nulo no se llevó ninguna baza? @nils
+    Si alguien apostó nil, ¿no hizo bazas? @nils
       [sí] Suma 100 puntos --> @end
       [no] Resta 100 puntos --> @end
   Ronda terminada @end

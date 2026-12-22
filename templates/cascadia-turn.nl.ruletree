@@ -19,7 +19,7 @@ Pak een leefgebiedtegel en een wildteken @pair
         [Ja] Voeg het toe aan de tegel --> @end
         [Nee] Leg het teken weg, of geef een natuurtoken uit --> @end
   Beëindig je beurt @end
-    Is de zak leeg? @empty
+    Tegelstapels op? @empty
       [Ja] Scoor leefgebieden, dieren en bonussen --> @score
       [Nee] De volgende speler kiest --> @pair
   Hoogste score wint @score

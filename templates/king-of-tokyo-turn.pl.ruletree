@@ -23,7 +23,7 @@ Rzuć sześcioma kostkami @roll
     Energia kupuje karty @energy --> @tokyo
   W Tokio? @tokyo
     [Tak] Pazury uderzają każdego innego gracza; nie możesz leczyć @claws-hit-every-other-player-you --> @end
-    [NIE] Pazury uderzyły tylko w Tokio; wejście do Tokio kończy twoją turę @claws-hit-tokyo-only-entering-to --> @end
+    [NIE] Pazury biją tylko Tokio. Gdy puste, musisz wejść @claws-hit-tokyo-only-entering-to --> @end
   Zakończ swoją turę @end
     Dwadzieścia punktów czy ostatni stojący potwór? @win
       [Tak] Wygrywasz @you-win --> @stop

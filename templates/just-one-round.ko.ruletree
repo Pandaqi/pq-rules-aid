@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_Ynn
     수수께끼의 단어를 한 번 맞춰보세요 @answer
       옳은? @correct
         [예] 1점을 획득하세요 @score-one-point --> @end
-        [아니요] 이번 라운드에는 의미가 없습니다 @no-point-this-round --> @end
+        [아니요] 점수 없음. 틀리면 다음 카드도 잃는다 @no-point-this-round --> @end
   라운드 종료 @end
     추측자를 시계 방향으로 전달 @rotate
       13라운드가 진행됐나요? @over

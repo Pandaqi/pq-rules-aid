@@ -16,7 +16,7 @@ Führe eine Aktion aus @turn
   Wähle eine Aktion @choose {note: "Du darfst jede Charakteraktion behaupten, auch ohne diese Karte."}
     [Einkommen] Nimm eine Münze --> @end
     [Auslandshilfe] Nimm zwei Münzen --> @aid
-    [Putsch] Zahle sieben Münzen und entferne eine Karte --> @end
+    [Putsch] 7 Münzen: jemand verliert eine Karte. Ab 10 Münzen Pflicht --> @end
     [Charakter] Behaupte eine Charakteraktion --> @claim
   Nimm Auslandshilfe @aid
     Blockt jemand mit dem Herzog? @block
@@ -32,7 +32,7 @@ Führe eine Aktion aus @turn
   Führe die Aktion aus @resolve
     Kann sie geblockt werden? @canblock {note: "Der Herzog blockt Auslandshilfe, die Contessa blockt Attentat, der Kapitän oder der Botschafter blockt Stehlen."}
       [Ja] Blockt jemand? @blockit
-        [Ja] Der Blockende deckt die Karte auf @counter
+        [Ja] Bei Anzweiflung zeigt der Blockende die Karte @counter
           War der Block wahr? @blocktrue
             [Ja] Die Aktion schlägt fehl --> @end
             [Nein] Der Blockende verliert eine Karte, die Aktion wird ausgeführt --> @end

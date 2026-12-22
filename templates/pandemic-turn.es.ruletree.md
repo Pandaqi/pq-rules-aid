@@ -22,16 +22,16 @@ source: https://www.zmangames.com/en/games/pandemic/
 ### [compartir] share: Comparte conocimiento
 #### Da o coge una carta que coincida --> @actions
 ### [construir] build: Construye una estación de investigación
-#### Gasta la carta que coincida --> @actions
+#### Gasta la carta de la ciudad donde estás --> @actions
 ### [curar] cure: Descubre una cura
-#### Gasta cinco cartas de un color en una estación de investigación --> @actions
+#### Gasta cinco cartas de un color en un centro. Con cuatro curas ganáis --> @actions
 ## draw: Roba dos cartas de jugador
 ### epidemic: ¿Robas una epidemia?
 #### [sí] Resuelve la epidemia --> @infect
 #### [no] Continúa --> @infect
 ## infect: Infecta ciudades
-note => Voltéa la carta inferior del mazo de infección y añade cubos.
-### ending: ¿Brote o no quedan cartas?
+note => Revela de arriba del mazo de infección tantas cartas como la tasa de infección.
+### ending: ¿Octavo brote, o sin cartas o cubos?
 #### [sí] La partida termina --> @end
 #### [no] Siguiente jugador --> @turn
 ## end: Fin de la partida

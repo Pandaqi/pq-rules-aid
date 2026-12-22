@@ -23,7 +23,7 @@ Choisis une carte disponible @choose
         [Oui] Tu gagnes immédiatement --> @stop
         [Non] Passe le tour --> @end
   Termine ton tour @end
-    Révèle la carte suivante et laisse l'autre joueur choisir @turn
+    Retournez les cartes libérées, puis l'adversaire choisit @turn
       [Joueur suivant] --> @choose
   Fin de partie @stop
     [Nouvelle partie] --> @choose

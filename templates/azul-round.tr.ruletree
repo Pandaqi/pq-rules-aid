@@ -18,12 +18,12 @@ Fayans seç @turn
       Bunları bir desen çizgisine yerleştirin @line
         Hat dolu mu? @full
           [Evet] Turun sonunda gol atıyor @it-scores-at-the-end-of-the-roun --> @round
-          [HAYIR] Ekstra parçalar kapağa gider @extra-tiles-go-to-the-lid --> @round
+          [HAYIR] Sonraki turu bekler. Fazlalar zemin sırasına gider @extra-tiles-go-to-the-lid --> @round
   Bütün fabrikalar ve merkez boş mu? @round
     [Evet] Duvarı puanla @score-the-wall --> @score
     [HAYIR] Bir sonraki oyuncu seçer @the-next-player-picks --> @turn
   Duvarı puanla @score
     Her tam çizgiden bir döşemeyi duvara taşıyın @wall
-      Tamamlanan her satırı, sütunu ve rengi puanlayın @score-each-completed-row-column --> @refill
-  Fabrikaları yeniden doldurun @refill
+      Her taş komşularıyla puan getirir. Zemindekiler puan götürür @score-each-completed-row-column --> @refill
+  Duvarda tam sıra yoksa fabrikaları doldur @refill
     [Yeni tur] --> @turn

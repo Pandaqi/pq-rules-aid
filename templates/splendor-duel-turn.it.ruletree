@@ -17,7 +17,7 @@ Fai un'azione @action
   [Compra una carta] Paga il costo e prendila --> @card
   [Riserva] Tieni una carta e prendi un oro --> @reserve
   Prendi gettoni @tokens
-    Il tabellone si riempie dal sacchetto @refill
+    Riempi il tabellone solo prima dell'azione @refill
       Termina il tuo turno --> @end
   Compra una carta @card
     Dà bonus e punti @bonus

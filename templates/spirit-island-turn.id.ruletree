@@ -18,13 +18,13 @@ Fase semangat: pilih opsi pertumbuhan @growth
       Ini membuka lebih banyak energi dan permainan kartu @it-unlocks-more-energy-and-card --> @powers
   Pilih dan bayar kartu daya @powers
     Kekuatan cepat teratasi sekarang @fast
-      Kekuatan lambat menunggu fase penyerbu @slow-powers-wait-for-the-invader --> @invaders
+      Kekuatan lambat berlaku setelah penjajah bertindak @slow-powers-wait-for-the-invader --> @invaders
   Fase penyerbu @invaders
     Hancurkan, bangun, lalu jelajahi @invade
       Pertahankan, hancurkan, atau dorong penjajah @defend
         Penyakit busuk menyebar jika lahan tidak dipertahankan @blight-spreads-if-the-land-is-no --> @fear
   Periksa ketakutan dan kondisi kemenangan @fear
-    Semua kota hancur, atau takut dek kosong? @win
+    Target tingkat teror tercapai, atau dek ketakutan habis? @win
       [Ya] Roh menang @the-spirits-win --> @stop
       [TIDAK] Fase semangat berikutnya dimulai @the-next-spirit-phase-starts --> @growth
   Permainan selesai @stop

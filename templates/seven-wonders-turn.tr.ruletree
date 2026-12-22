@@ -33,7 +33,7 @@ Elini geç @pass
 Dönüşün sonu @end
   Bu çağda oynanan altıncı kart mı? @age
     [Evet] Askeri çatışmayı çözün @resolve-military-conflict --> @ageend
-    [HAYIR] Bir sonraki oyuncu seçer @the-next-player-chooses --> @turn
+    [HAYIR] Herkes aynı anda yeniden seçer @the-next-player-chooses --> @turn
 Yaşı çöz @ageend
   Üçüncü yaş mı? @last
     [Evet] Askeri, madeni paralar, harikalar, sivil, bilim ve loncaları puanlayın @score-military-coins-wonders-civ --> @score

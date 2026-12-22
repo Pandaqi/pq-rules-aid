@@ -19,13 +19,13 @@ Spirit phase: choose a growth option @growth
       It unlocks more energy and card plays --> @powers
   Choose and pay for power cards @powers
     Fast powers resolve now @fast
-      Slow powers wait for the invader phase --> @invaders
+      Slow powers resolve after the invaders act --> @invaders
   Invader phase @invaders
     Ravage, build, then explore @invade
       Defend, destroy or push invaders @defend
         Blight spreads if the land is not defended --> @fear
   Check fear and the win condition @fear
-    All cities destroyed, or fear deck empty? @win
+    Terror level goal met, or fear deck empty? @win
       [Yes] The spirits win --> @stop
       [No] The next spirit phase starts --> @growth
   Game over @stop

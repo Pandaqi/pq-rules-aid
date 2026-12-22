@@ -30,7 +30,7 @@ Usa uno de tus dos dados @die
       [Sí] Úsalo --> @die
       [No] El siguiente jugador tira --> @next
   El siguiente jugador @next
-    ¿Todos los jugadores han usado sus dos dados? @round
+    ¿Se han jugado cinco rondas en esta fase? @round
       [Sí] Limpia las mercancías y rellena los depósitos --> @roundend
       [No] --> @die
   Fin de la ronda @roundend

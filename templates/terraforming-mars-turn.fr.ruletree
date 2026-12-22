@@ -27,8 +27,8 @@ Fais une ou deux actions @actions
       [Non] Le joueur suivant agit --> @actions
       [Oui] --> @production
   Phase de production @production
-    Collecte l'énergie, les plantes, l'acier, le titane et la chaleur @produce
-      Convertis la chaleur et les plantes si tu peux --> @over
+    L'énergie restante devient chaleur, puis on produit @produce
+      Puis achetez des cartes pour la génération suivante --> @over
   Vérifie la planète @over
     Les trois paramètres sont au maximum ? @win
       [Oui] Ajoute ta note de terraformation et compte --> @score

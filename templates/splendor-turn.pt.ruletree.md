@@ -21,7 +21,7 @@ source: https://www.spacecowboys.fr/splendor
 #### [não pode pagar] Escolha outra ação --> @turn
 ### [reserve] reserve: Reserve uma carta
 #### Pegue também uma ficha de ouro --> @check
-## check: Termine seu turno
+## check: Fim da vez. Um nobre satisfeito visita-o
 ### limit: Mais de dez fichas?
 #### [sim] Devolva as fichas extras --> @points
 #### [não] Mantenha suas fichas --> @points

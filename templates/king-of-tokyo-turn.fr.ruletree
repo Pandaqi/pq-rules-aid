@@ -23,7 +23,7 @@ Lance six dés @roll
     L'énergie achète des cartes @energy --> @tokyo
   À Tokyo ? @tokyo
     [Oui] Les griffes touchent tous les autres joueurs ; tu ne peux pas te soigner --> @end
-    [Non] Les griffes ne touchent que Tokyo ; entrer à Tokyo termine ton tour --> @end
+    [Non] Les griffes ne touchent que Tokyo. Vide, vous devez entrer --> @end
   Termine ton tour @end
     Vingt points ou dernier monstre debout ? @win
       [Oui] Tu gagnes --> @stop

@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
 ---
 
 Eline bak ve teklif ver @bid
-  En az bir numara teklif edin @number
+  Löve sayısı ya da nil söyle @number
     Partneriniz de teklif veriyor @partner
       Birleşik teklif ekibin hedefidir @the-combined-bid-is-the-team-tar --> @lead
   İlk numarayı yönet @lead
@@ -30,7 +30,7 @@ Eline bak ve teklif ver @bid
       [Evet] Teklif başına 10 puan artı çantalar @score-10-per-bid-plus-bags --> @nil
       [HAYIR] Teklif başına 10 kaybet @lose-10-per-bid --> @nil
   Sıfır teklifi kontrol edin @nil
-    Nil teklif veren hile yapmadı mı? @nils
+    Nil diyen varsa hiç löve almadı mı? @nils
       [Evet] 100 puan ekle @add-100-points --> @end
       [HAYIR] 100 puan çıkarın @subtract-100-points --> @end
   Yuvarla @end

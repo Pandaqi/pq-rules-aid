@@ -16,7 +16,7 @@ Le chef propose une équipe @leader
   Discute de l'équipe @discuss
     Vote pour approuver ou rejeter @vote
       [Approuvée] L'équipe part en mission --> @mission
-      [Rejetée] Le chef suivant propose --> @leader
+      [Rejetée] Le chef suivant propose. Cinq refus et le Mal gagne --> @leader
   La mission se déroule en secret @mission
     Combien de cartes Échec ? @fails
       [Aucune] Le camp du Bien remporte la mission --> @good

@@ -21,7 +21,7 @@ cover: "https://cf.geekdo-images.com/Fn3PSPZVxa3YurlorITQ1Q__itemrep@2x/img/_-D1
 #### [yes] Score the round --> @score
 #### [no] Pick from the new hand --> @turn
 ## score: Score the round
-note => Every card scores now. Nigiri, maki, tempura, sashimi and dumplings all count.
+note => Count every card except pudding. Pudding scores at the very end.
 ### sets: Count your sets
 #### Add up nigiri, maki, tempura, sashimi and dumplings --> @ending
 ### ending: Is this the third round?

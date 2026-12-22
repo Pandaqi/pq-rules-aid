@@ -21,7 +21,7 @@ source: https://www.spacecowboys.fr/splendor
 #### [non puoi pagare] Scegli un'altra azione --> @turn
 ### [riserva] reserve: Riserva una carta
 #### Prendi anche un gettone oro --> @check
-## check: Termina il tuo turno
+## check: Fine turno. Un nobile soddisfatto ti fa visita
 ### limit: Più di dieci gettoni?
 #### [sì] Restituisci i gettoni in eccesso --> @points
 #### [no] Tieni i tuoi gettoni --> @points

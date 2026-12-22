@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFY
 Vượt qua ba thẻ @pass
   Người chơi với hai câu lạc bộ dẫn đầu @lead
     Hãy làm theo nếu bạn có thể @follow
-      [Đúng] Chơi một câu lạc bộ @play-a-club --> @trick
+      [Đúng] Đánh một lá cùng chất @play-a-club --> @trick
       [KHÔNG] Chơi bất kỳ thẻ nào @play-any-card --> @trick
     Thủ thuật kết thúc @trick
       Thẻ cao nhất của bộ đồ dẫn đầu sẽ thắng @win

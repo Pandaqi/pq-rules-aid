@@ -26,7 +26,7 @@ cover: "https://cf.geekdo-images.com/AL5D-dXabY-Lk3PqIFk_0g__itemrep@2x/img/w3Ov
       [예] 각 탐험에 점수를 매기세요 @score-each-expedition --> @score
       [아니요] 다른 플레이어가 플레이합니다. @the-other-player-plays --> @play
   탐험 점수를 매기세요 @score
-    카드를 더하고, 20을 빼고, 8장의 카드에 20을 더하고, 베팅에 1을 더한 값을 곱하세요 @points
+    합에서 20을 빼고 (내기 수+1)을 곱한 뒤, 8장 이상이면 20 추가 @points
       총승수 최다 @highest-total-wins --> @winner
   게임 종료 @winner
     [새로운 라운드] --> @play

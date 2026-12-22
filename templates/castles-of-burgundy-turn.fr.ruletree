@@ -30,7 +30,7 @@ Utilise l'un de tes deux dés @die
       [Oui] Utilise-le --> @die
       [Non] Le joueur suivant lance les dés --> @next
   Le joueur suivant @next
-    Tous les joueurs ont utilisé leurs deux dés ? @round
+    Cinq manches jouées dans cette phase ? @round
       [Oui] Vide les marchandises et remplis les entrepôts --> @roundend
       [Non] --> @die
   Fin de la manche @roundend

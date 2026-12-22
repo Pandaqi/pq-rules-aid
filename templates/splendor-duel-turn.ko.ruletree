@@ -17,7 +17,7 @@ cover: "https://cf.geekdo-images.com/V1PyFDPNFY4bJFgreLPxmQ__itemrep@2x/img/mOcA
   [카드 구매] 비용을 지불하고 가져가세요 @pay-its-cost-and-take-it --> @card
   [예약하다] 카드를 들고 금을 가져 가라. @hold-a-card-and-take-a-gold --> @reserve
   토큰을 가져가세요 @tokens
-    보드는 가방에서 리필됩니다. @refill
+    판 보충은 행동 전에만 @refill
       차례를 종료하세요 @end-your-turn --> @end
   카드 구매 @card
     보너스와 포인트를 줍니다 @bonus

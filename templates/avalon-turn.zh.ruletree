@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/LPa6rsGcv8S0-OeNjCOAEQ__itemrep@2x/img/LWho
   讨论团队 @discuss
     投票批准或拒绝 @vote
       [得到正式认可的] 团队继续执行任务 @the-team-goes-on-the-mission --> @mission
-      [被拒绝] 下一届领导人提议 @the-next-leader-proposes --> @leader
+      [被拒绝] 下一位队长提名。连续五次否决则邪恶胜 @the-next-leader-proposes --> @leader
   任务秘密进行 @mission
     有多少张失败卡？ @fails {kind: decision}
       [没有任何] 好胜使命 @good-wins-the-mission --> @good

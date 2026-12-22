@@ -19,7 +19,7 @@ Prends une tuile d'habitat et un jeton animal @pair
         [Oui] Ajoute-le à la tuile --> @end
         [Non] Défausse le jeton ou dépense un jeton nature --> @end
   Termine ton tour @end
-    Le sac est-il vide ? @empty
+    Piles de tuiles habitat vides ? @empty
       [Oui] Compte habitats, animaux et bonus --> @score
       [Non] Le joueur suivant choisit --> @pair
   Le score le plus élevé gagne @score

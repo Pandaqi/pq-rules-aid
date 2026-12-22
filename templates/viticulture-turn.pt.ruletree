@@ -28,7 +28,7 @@ Coloque um trabalhador em um espaço vazio @worker
       [Sim] Colha, avance na trilha de despertar e comece o próximo ano --> @next
       [Não] O próximo jogador coloca um trabalhador --> @worker
   Novo ano @next
-    Vinte e cinco pontos ou mais? @over
+    Vinte pontos ou mais? @over
       [Sim] Quem tiver mais pontos vence --> @stop
       [Não] --> @worker
   Fim de jogo @stop

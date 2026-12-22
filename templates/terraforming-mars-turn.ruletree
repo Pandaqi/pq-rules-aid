@@ -28,8 +28,8 @@ Take one or two actions @actions
       [No] The next player acts --> @actions
       [Yes] --> @production
   Production phase @production
-    Collect energy, plants, steel, titanium and heat @produce
-      Convert heat and plants if you can --> @over
+    Leftover energy becomes heat, then collect resources @produce
+      Then buy new cards for the next generation --> @over
   Check the planet @over
     All three parameters at maximum? @win
       [Yes] Add your terraform rating and score --> @score

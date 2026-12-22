@@ -22,7 +22,7 @@ cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjp
 #### [cannot pay] Choose another action --> @turn
 ### [reserve] reserve: Reserve a card
 #### Take one gold token too --> @check
-## check: End your turn
+## check: End your turn. A matching noble visits you
 ### limit: More than ten tokens?
 #### [yes] Return the extra tokens --> @points
 #### [no] Keep your tokens --> @points

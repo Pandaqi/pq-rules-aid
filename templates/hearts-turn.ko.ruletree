@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFY
 세 장의 카드를 전달하세요 @pass
   두 개의 클럽을 가진 플레이어가 리드합니다. @lead
     가능하다면 따라가세요 @follow
-      [예] 클럽 플레이 @play-a-club --> @trick
+      [예] 그 무늬의 카드를 낸다 @play-a-club --> @trick
       [아니요] 아무 카드나 사용하세요 @play-any-card --> @trick
     트릭이 끝납니다 @trick
       LED 슈트의 가장 높은 카드가 승리합니다. @win

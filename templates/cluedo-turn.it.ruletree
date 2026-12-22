@@ -21,7 +21,7 @@ Tira e muoviti @roll
       Chiedi a ogni giocatore a turno @ask
         Il primo giocatore che può mostrare una carta ne mostra una @show
           Segna quella carta sul tuo foglio --> @end
-  Oppure fai un'accusa @accuse {note: "Puoi accusare invece di muoverti. Un'accusa falsa termina la tua partita."}
+  Oppure fai un'accusa @accuse {note: "Puoi accusare in qualsiasi momento del tuo turno. Se sbagli, non puoi più vincere."}
     Nomina il vero sospettato, l'arma e la stanza @truth
       Corretto? @correct
         [Sì] Vinci --> @stop

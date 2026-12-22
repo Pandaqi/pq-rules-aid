@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegc
 ---
 
 Wykonaj jedną akcję @action
-  [Brać] Weź jedną kartę z rynku lub talii @take-one-card-from-the-market-or --> @market
+  [Brać] Weź jeden towar albo wszystkie wielbłądy z targu @take-one-card-from-the-market-or --> @market
   [Sprzedać] Sprzedaj jedną lub więcej kart jednego dobra @sell-one-or-more-cards-of-one-go --> @sell
   [Giełda] Zamień karty z rynkiem @swap-cards-with-the-market --> @market
   Weź kartę @market

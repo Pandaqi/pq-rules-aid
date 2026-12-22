@@ -20,7 +20,7 @@ source: https://www.gamewright.com/sushi-go/
 #### [oui] Compte la manche --> @score
 #### [non] Choisis dans la nouvelle main --> @turn
 ## score: Compte la manche
-note => Chaque carte compte maintenant. Nigiri, maki, tempura, sashimi et raviolis comptent tous.
+note => Comptez tout sauf le pudding. Le pudding compte à la toute fin.
 ### sets: Compte tes ensembles
 #### Additionne nigiri, maki, tempura, sashimi et raviolis --> @ending
 ### ending: Est-ce la troisième manche ?

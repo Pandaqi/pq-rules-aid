@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI0
 # turn: Ambil giliranmu
 ## choose: Pilih satu tindakan
 ### [menggambar] draw: Gambarlah kartu kereta
-#### take-two-cards-or-one-face-up: Ambil dua kartu, atau satu menghadap ke atas --> @turn
+#### take-two-cards-or-one-face-up: Ambil dua kartu. Lokomotif terbuka dihitung dua --> @turn
 ### [mengeklaim] claim: Klaim rute
 #### [bisa membayar] play-the-matching-cards: Mainkan kartu yang cocok --> @scored
 #### [tidak bisa membayar] not-enough-cards: Kartu tidak cukup --> @turn

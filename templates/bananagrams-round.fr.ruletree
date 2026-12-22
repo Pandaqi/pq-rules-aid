@@ -21,14 +21,14 @@ Retourne toutes les lettres face cachée @split
         [Oui] Dis « Peel » --> @peel
         [Non] Échange une tuile contre trois --> @dump
   Pioche une tuile dans la réserve @peel
-    La réserve est-elle vide ? @empty
-      [Oui] Tout le monde vérifie les grilles --> @check
+    Moins de lettres restantes que de joueurs ? @empty
+      [Oui] Criez Bananas, puis vérifiez la grille --> @check
       [Non] Chacun ajoute la tuile à sa grille --> @build
   Échange une tuile contre trois @dump
     Remets la tuile face cachée --> @race
   Vérifie chaque grille @check
     Un mot invalide ? @invalid
-      [Oui] Ce joueur est éliminé --> @winner
-      [Non] La première grille valide gagne --> @winner
+      [Oui] Ce joueur sort et les autres continuent --> @winner
+      [Non] Cette grille gagne --> @winner
   La première grille valide gagne @winner
     [Nouvelle manche] --> @split

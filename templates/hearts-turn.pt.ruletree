@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/hearts/
 Passe três cartas @pass
   O jogador com o dois de paus começa @lead
     Siga o naipe se puder @follow
-      [Sim] Jogue um paus --> @trick
+      [Sim] Jogue uma carta desse naipe --> @trick
       [Não] Jogue qualquer carta --> @trick
     A vaza termina @trick
       A carta mais alta do naipe inicial vence @win

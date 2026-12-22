@@ -14,8 +14,8 @@ source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
 
 Roba un ingrediente de tu bolsa @draw
   Suma su valor a tu caldero @cauldron
-    ¿El valor total supera siete? @boom
-      [sí] Tu poción explota; deja de robar --> @buy
+    ¿Las fichas blancas suman más de siete? @boom
+      [sí] Explota: puntos o compra, no ambos --> @buy
       [no] Guarda el ingrediente y elige otra vez --> @choice
   ¿Robas otra vez? @choice
     [sí] --> @draw

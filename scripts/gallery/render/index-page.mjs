@@ -44,8 +44,8 @@ function filters() {
       <option value="heavy" data-i18n="filter.heavy">Heavy</option>
     </select>
   </label>
-  <button class="button button--quiet" id="filter-favorites" type="button" aria-pressed="false">${icon("star")}<span data-i18n="filter.favorites">Favorites</span><span class="badge" id="favorites-count" hidden>0</span></button>
-  <button class="button button--quiet" id="random-tree" type="button">${icon("shuffle")}<span data-i18n="filter.random">Random tree</span></button>
+  <button class="button" id="filter-favorites" type="button" aria-pressed="false">${icon("star")}<span data-i18n="filter.favorites">Favorites</span><span class="badge" id="favorites-count" hidden>0</span></button>
+  <button class="button" id="random-tree" type="button">${icon("shuffle")}<span data-i18n="filter.random">Random tree</span></button>
   <button class="button button--quiet" id="filter-clear" type="button">${icon("close")}<span data-i18n="filter.clear">Clear</span></button>
   <div class="tag-filter" id="tag-filter" role="group" aria-label="Filter by tag" data-i18n-aria-label="filter.tags" hidden></div>
 </form>`;

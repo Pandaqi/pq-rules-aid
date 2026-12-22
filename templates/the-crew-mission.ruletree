@@ -19,7 +19,7 @@ The commander leads the first trick @lead
     [No] Play any card --> @trick
   One communication per player @talk
     Put one card and one token on the table @signal
-      The card says which one of yours it is --> @trick
+      Mark it as your highest, lowest or only one --> @trick
   The trick ends @trick
     Highest trump, or highest led suit, wins @winner
       Cards left? @cards

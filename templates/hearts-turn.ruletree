@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFY
 Pass three cards @pass
   The player with the two of clubs leads @lead
     Follow suit if you can @follow
-      [Yes] Play a club --> @trick
+      [Yes] Play a card of that suit --> @trick
       [No] Play any card --> @trick
     The trick ends @trick
       Highest card of the led suit wins @win

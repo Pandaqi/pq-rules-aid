@@ -1,5 +1,5 @@
 ---
-title: "Wingspan"
+title: "Wingspan (Markdown)"
 slug: wingspan-turn-markdown
 format: headings
 start: turn

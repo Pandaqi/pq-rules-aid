@@ -20,7 +20,7 @@ Deal six cards each @deal
         [Jack] The dealer scores 2 --> @play
         [Other] --> @play
   Play the pegging round @play
-    Lay a card that keeps the count at 31 or less @card
+    Lay a card, staying at 31 or less. Go or last card scores 1 @card
       Score any points @count
         [15] Score 2
         [31] Score 2 and reset
@@ -32,7 +32,7 @@ Deal six cards each @deal
   Count the hands @hands
     Non-dealer hand, then dealer hand, then crib @score
       Fifteens, pairs, runs and the flush score @points
-        Anyone at 121? @win
+        Anyone at 121? It wins the moment it is pegged @win
           [Yes] --> @end
           [No] The next deal starts --> @deal
   Game over @end

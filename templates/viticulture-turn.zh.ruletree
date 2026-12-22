@@ -28,7 +28,7 @@ cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSY
       [是的] 收获，推进唤醒轨道，开启明年 @harvest-advance-the-wake-up-trac --> @next
       [不] 下一个玩家放置一个工人 @the-next-player-places-a-worke-2 --> @worker
   新年 @next
-    二十五分或更多？ @over {kind: decision}
+    达到20分或以上？ @over {kind: decision}
       [不] --> @worker
       [是的] 得分最高者获胜 @the-highest-score-wins --> @stop
   游戏结束 @stop

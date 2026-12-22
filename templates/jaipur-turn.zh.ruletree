@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegc
 ---
 
 采取一项行动 @action
-  [拿] 从市场或牌组中取出一张牌 @take-one-card-from-the-market-or --> @market
+  [拿] 从市场拿一张货物牌，或拿走全部骆驼 @take-one-card-from-the-market-or --> @market
   [卖] 出售一种商品的一张或多张卡 @sell-one-or-more-cards-of-one-go --> @sell
   [交换] 与市场交换卡 @swap-cards-with-the-market --> @market
   拿一张卡 @market

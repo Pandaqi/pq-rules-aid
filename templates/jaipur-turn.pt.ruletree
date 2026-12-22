@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/54043/jaipur
 ---
 
 Faça uma ação @action
-  [Pegar] Pegue uma carta do mercado ou do baralho --> @market
+  [Pegar] Tire uma mercadoria ou todos os camelos do mercado --> @market
   [Vender] Venda uma ou mais cartas de uma mercadoria --> @sell
   [Trocar] Troque cartas com o mercado --> @market
   Pegue uma carta @market

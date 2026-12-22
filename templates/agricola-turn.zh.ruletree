@@ -21,13 +21,13 @@ cover: "https://cf.geekdo-images.com/3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLl
   需要安置更多家庭成员吗？ @again {kind: decision}
     [是的] 下一个玩家放置一个工人 @the-next-player-places-a-worker --> @place
     [不] 收成 @harvest-2 --> @harvest
-  收成 @harvest
+  收获，仅在第4、7、9、11、13、14轮后 @harvest
     收割庄稼，然后养活家人 @feed
       为每位成人支付 2 份食物，为每位新生儿支付 1 份食物 @enough
         [足够的] 没有乞讨卡 @no-begging-card --> @breed
-        [不够] 拿乞讨卡，减3分 @take-a-begging-card-minus-3-poin --> @breed
+        [不够] 每缺1份食物拿1张乞讨卡，每张扣3分 @take-a-begging-card-minus-3-poin --> @breed
   饲养动物 @breed
-    每一对同一动物都会产下一个幼崽 @young
+    每种有两只以上的动物各生一只幼崽 @young
       揭示下一轮的行动卡 @reveal-the-next-round-s-action-c --> @round
   下一轮 @round
     打了十四轮？ @over {kind: decision}

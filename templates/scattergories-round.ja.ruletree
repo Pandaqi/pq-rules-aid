@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/eIL4hvMb7ZPgizc7BZOh-g__itemrep@2x/img/2Izm
       [個性的] 回答が採用された場合は 1 ポイント @one-point-if-the-answer-is-accep --> @score
   ラウンドを得点する @score
     一意の回答ごとに 1 ポイント @points
-      同じカテゴリーで 3 ラウンドをプレイする @play-three-rounds-with-the-same --> @end
+      3ラウンド、毎回新しい文字とお題表 @play-three-rounds-with-the-same --> @end
   ゲームオーバー @end
     最高の合計勝利数 @win
       [新しいゲーム] --> @letter

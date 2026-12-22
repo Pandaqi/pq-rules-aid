@@ -18,13 +18,13 @@ cover: "https://cf.geekdo-images.com/kjCm4ZvPjIZxS-mYgSPy1g__itemrep@2x/img/-avA
       더 많은 에너지와 카드 플레이를 잠금 해제합니다. @it-unlocks-more-energy-and-card --> @powers
   파워카드 선택 및 결제 @powers
     빠른 힘은 이제 해결됩니다 @fast
-      느린 힘은 침입자 단계를 기다립니다. @slow-powers-wait-for-the-invader --> @invaders
+      느린 능력은 침략자 행동 후에 처리 @slow-powers-wait-for-the-invader --> @invaders
   침입자 단계 @invaders
     파괴하고, 건설하고, 탐험하세요 @invade
       침입자를 방어, 파괴 또는 밀어내기 @defend
         땅을 지키지 않으면 역병이 ​​퍼진다 @blight-spreads-if-the-land-is-no --> @fear
   두려움과 승리 조건을 확인하세요 @fear
-    모든 도시가 파괴되었거나 갑판이 비어 있을까 봐 걱정되시나요? @win
+    공포 단계 목표 달성 또는 공포 덱 소진? @win
       [예] 영혼이 승리한다 @the-spirits-win --> @stop
       [아니요] 다음 정신 단계가 시작됩니다 @the-next-spirit-phase-starts --> @growth
   게임 종료 @stop

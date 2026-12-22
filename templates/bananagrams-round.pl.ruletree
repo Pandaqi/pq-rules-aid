@@ -21,14 +21,14 @@ Odwróć wszystkie litery stroną do dołu @split
         [Tak] Powiedz „Obierz” @say-peel --> @peel
         [NIE] Zamień jedną płytkę na trzy @swap-one-tile-for-three --> @dump
   Obierz płytkę z pęczka @peel
-    Czy grono się wyczerpało? @empty
-      [Tak] Wszyscy sprawdzają siatki @everyone-checks-the-grids --> @check
+    Zostało mniej płytek niż graczy? @empty
+      [Tak] Krzyknij Bananas i sprawdźcie krzyżówkę @everyone-checks-the-grids --> @check
       [NIE] Każdy dodaje płytkę do swojej siatki @everyone-adds-the-tile-to-their --> @build
   Zamień jedną płytkę na trzy @dump
     Zwróć płytkę zakrytą w dół @return-the-tile-face-down --> @race
   Sprawdź każdą siatkę @check
     Jakieś nieprawidłowe słowo? @invalid
-      [Tak] Ten gracz odpada @that-player-is-out --> @winner
-      [NIE] Pierwsza poprawna siatka wygrywa @the-first-valid-grid-wins --> @winner
+      [Tak] Ta osoba odpada, reszta gra dalej @that-player-is-out --> @winner
+      [NIE] Ta krzyżówka wygrywa @the-first-valid-grid-wins --> @winner
   Zwycięzcą jest pierwsza poprawna siatka @winner
     [Nowa runda] --> @split

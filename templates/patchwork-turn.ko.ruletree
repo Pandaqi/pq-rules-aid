@@ -17,14 +17,14 @@ cover: "https://cf.geekdo-images.com/xNSaIHCKr_cc7Q2rQSSJPQ__itemrep@2x/img/3pWr
   [통과하다] 앞에 있는 공간과 동일한 버튼을 가져옵니다. @take-buttons-equal-to-the-spaces --> @advance
   배치를 확인하세요 @fit
     다른 패치와 겹쳐서는 안 됩니다. @fitrule
-      버튼을 가리나요? 그 많은 버튼을 가져 가라. @covering-a-button-take-that-many --> @advance
+      천 조각의 단추는 수입 칸에서 지급된다 @covering-a-button-take-that-many --> @advance
   시간 트랙을 진행 @advance
     버튼 소득 공간을 전달하시겠습니까? @income
       [아니요] --> @end
       [예] 가려진 버튼과 동일한 버튼을 가져옵니다. @take-buttons-equal-to-your-cover --> @end
   차례를 종료하세요 @end
-    두 선수가 연속으로 통과했나요? @over
-      [예] 점수 버튼에서 빈 공간을 뺀 값 @score-buttons-minus-empty-spaces --> @score
-      [아니요] 다른 플레이어가 선택 @the-other-player-chooses --> @choose
+    두 사람 모두 시간 트랙 끝인가? @over
+      [예] 단추에서 빈칸당 2점 감점 @score-buttons-minus-empty-spaces --> @score
+      [아니요] 더 뒤에 있는 사람이 다음 차례 @the-other-player-chooses --> @choose
   최고 점수 승리 @score
     [새로운 게임] --> @choose

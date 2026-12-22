@@ -14,7 +14,7 @@ source: https://stonemaiergames.com/games/wingspan/
 
 ¿Qué quieres hacer este turno? @turn
   Juega un ave @played {note: "Paga su coste y colócala en un hábitat."}
-    Resuelve su poder marrón --> @end
+    Usa su poder blanco «al jugarla» --> @end
   Consigue comida @food {note: "Coge un dado del comedero."}
     Resuelve los poderes marrones de esa fila de hábitat --> @end
   Pon huevos @eggs {note: "Coge huevos de una fila de hábitat."}

@@ -18,13 +18,13 @@ cover: "https://cf.geekdo-images.com/kjCm4ZvPjIZxS-mYgSPy1g__itemrep@2x/img/-avA
       它释放更多能量和卡牌玩法 @it-unlocks-more-energy-and-card --> @powers
   选择电源卡并付费 @powers
     快速权力现在解决 @fast
-      缓慢的力量等待入侵者阶段 @slow-powers-wait-for-the-invader --> @invaders
+      慢速能力在入侵者行动后结算 @slow-powers-wait-for-the-invader --> @invaders
   入侵者阶段 @invaders
     破坏、建造，然后探索 @invade
       防御、摧毁或击退入侵者 @defend
         如果土地不被保卫，枯萎病就会蔓延 @blight-spreads-if-the-land-is-no --> @fear
   检查恐惧和获胜条件 @fear
-    所有城市都被摧毁，还是担心甲板空了？ @win {kind: decision}
+    达成恐怖等级目标，或恐惧牌堆耗尽？ @win {kind: decision}
       [是的] 精神获胜 @the-spirits-win --> @stop
       [不] 下一个精神阶段开始 @the-next-spirit-phase-starts --> @growth
   游戏结束 @stop

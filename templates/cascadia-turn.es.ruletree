@@ -19,7 +19,7 @@ Toma una loseta de hábitat y una ficha de fauna @pair
         [Sí] Añádela a la loseta --> @end
         [No] Descarta la ficha o gasta una ficha de naturaleza --> @end
   Termina tu turno @end
-    ¿La bolsa está vacía? @empty
+    ¿Se acabaron las losetas de hábitat? @empty
       [Sí] Puntúa hábitats, fauna y bonificaciones --> @score
       [No] El siguiente jugador elige --> @pair
   Gana la puntuación más alta @score

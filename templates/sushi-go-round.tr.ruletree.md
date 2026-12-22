@@ -21,7 +21,7 @@ cover: "https://cf.geekdo-images.com/Fn3PSPZVxa3YurlorITQ1Q__itemrep@2x/img/_-D1
 #### [Evet] score-the-round: Turu puanla --> @score
 #### [HAYIR] pick-from-the-new-hand: Yeni elden seçim yapın --> @turn
 ## score: Turu puanla
-note => Artık her kart puan kazanıyor. Nigiri, maki, tempura, sashimi ve köftelerin hepsi sayılır.
+note => Puding dışındaki her kartı say. Puding en sonda sayılır.
 ### sets: Setlerinizi sayın
 #### add-up-nigiri-maki-tempura-sashi: Nigiri, maki, tempura, sashimi ve köfteleri ekleyin --> @ending
 ### ending: Bu üçüncü tur mu?

@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFY
 カードを3枚渡す @pass
   2本のクラブを持っているプレーヤーがリードします @lead
     可能であればそれに倣ってください @follow
-      [はい] クラブでプレーする @play-a-club --> @trick
+      [はい] そのスートを出す @play-a-club --> @trick
       [いいえ] 任意のカードをプレイする @play-any-card --> @trick
     トリックは終わります @trick
       リードされたスートの最も高いカードが勝ちます @win

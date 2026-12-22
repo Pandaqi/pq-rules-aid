@@ -178,43 +178,6 @@
   }
 }
 
-@media (max-width: 639px) {
-  .pq-toolbar {
-    gap: 0.3rem;
-    padding: 0.35rem;
-  }
-
-  .pq-toolbar-group {
-    gap: 0.25rem;
-  }
-
-  .pq-toolbar .pq-control-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .pq-toolbar .pq-button--primary .pq-control-label {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-  }
-
-  .pq-toolbar button {
-    padding: 0.4rem;
-  }
-
-  .pq-toolbar button.pq-button--primary {
-    padding: 0.45rem 0.8rem;
-  }
-}
-
 @media (max-width: 519px) {
   .pq-stage.has-detail {
     grid-template-columns: minmax(0, 1fr);
@@ -248,14 +211,6 @@
 
   .pq-walk-nav {
     grid-column: auto;
-  }
-
-  .pq-toolbar-group--walk {
-    flex: 1 1 100%;
-  }
-
-  .pq-toolbar-group--walk button {
-    width: 100%;
   }
 }
 

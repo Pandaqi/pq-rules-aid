@@ -18,7 +18,7 @@ Il comandante apre la prima presa @lead
     [No] Gioca qualsiasi carta --> @trick
   Una comunicazione per giocatore @talk
     Metti una carta e un gettone sul tavolo @signal
-      La carta dice quale delle tue è --> @trick
+      Segnala se è la più alta, la più bassa o l'unica --> @trick
   La presa finisce @trick
     Vince la briscola più alta, o la più alta del seme giocato @winner
       Carte rimaste? @cards

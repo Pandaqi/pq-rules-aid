@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
 ---
 
 手札を見て入札してください @bid
-  少なくとも 1 つのトリックを入札します @number
+  取るトリック数かニルを宣言 @number
     あなたのパートナーも入札します @partner
       合計入札額がチームの目標です @the-combined-bid-is-the-team-tar --> @lead
   最初のトリックをリードする @lead
@@ -30,7 +30,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
       [はい] 入札ごとに 10 ポイントとバッグを獲得します @score-10-per-bid-plus-bags --> @nil
       [いいえ] 入札ごとに 10 が失われます @lose-10-per-bid --> @nil
   ゼロ入札をチェックする @nil
-    誰も策略を講じなかった入札者はいますか？ @nils {kind: decision}
+    ニル宣言者がいれば、0トリックだった？ @nils {kind: decision}
       [はい] 100ポイント追加 @add-100-points --> @end
       [いいえ] 100点を減算 @subtract-100-points --> @end
   ラウンドオーバー @end

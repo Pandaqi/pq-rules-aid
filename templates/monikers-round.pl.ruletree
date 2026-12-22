@@ -16,7 +16,7 @@ Twój zespół odgaduje nazwę @clue {note: Runda trwa 60 sekund.}
   Podaj wskazówki, nie podając nazwy @give
     Twój zespół zgaduje, prawda? @right
       [Tak] Zatrzymaj kartę i zgadnij inną @keep-the-card-and-guess-another --> @next
-      [NIE] Przechodzić; karta trafia do odrzucenia @pass-the-card-goes-to-the-discar --> @next
+      [NIE] Pasuj, karta wróci później do talii @pass-the-card-goes-to-the-discar --> @next
   Następna karta @next
     Pozostał czas? @repeat
       [Tak] --> @clue

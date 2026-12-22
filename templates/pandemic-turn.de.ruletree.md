@@ -22,16 +22,16 @@ source: https://www.zmangames.com/en/games/pandemic/
 ### [teilen] share: Wissen teilen
 #### Gib oder nimm eine passende Karte --> @actions
 ### [bauen] build: Forschungslabor bauen
-#### Bezahle die passende Karte --> @actions
+#### Die Karte deiner aktuellen Stadt ausgeben --> @actions
 ### [heilen] cure: Heilmittel entdecken
-#### Gib fünf Karten einer Farbe in einem Forschungslabor aus --> @actions
+#### Fünf Karten einer Farbe im Forschungszentrum ausgeben. Vier Heilmittel siegen --> @actions
 ## draw: Ziehe zwei Spielerkarten
 ### epidemic: Eine Epidemie gezogen?
 #### [ja] Löse die Epidemie aus --> @infect
 #### [nein] Weiter --> @infect
 ## infect: Städte infizieren
-note => Decke die unterste Karte des Infektionsstapels auf und lege Würfel dazu.
-### ending: Ausbruch oder keine Karten mehr?
+note => Vom Infektionsstapel oben so viele Karten aufdecken wie die Infektionsrate.
+### ending: Achter Ausbruch oder keine Karten oder Würfel mehr?
 #### [ja] Das Spiel endet --> @end
 #### [nein] Der nächste Spieler ist dran --> @turn
 ## end: Spiel vorbei

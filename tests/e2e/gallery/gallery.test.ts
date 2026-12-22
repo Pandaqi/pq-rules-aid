@@ -69,7 +69,7 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
   expect(briefCount).toBeGreaterThan(1);
   expect(await page.locator("h1").first().textContent()).toContain("Catan");
 
-  await page.click("#detail-tree");
+  await page.click("#detail-full");
   await page.waitForFunction(
     (count) => document.querySelectorAll(".pq-node").length > count,
     briefCount,
@@ -84,7 +84,8 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
     window.print = () => undefined;
   });
   await page.click("#print-tree");
-  expect(await page.locator("#pq-game").getAttribute("class")).toContain("pq-printing");
+  if (await page.locator("#print-dialog[open]").count()) await page.click("#print-dialog button[value=print]");
+  await page.waitForFunction(() => document.getElementById("pq-game")?.classList.contains("pq-printing"));
 
   await page.click("#play-tree");
   await page.waitForSelector("#pq-game .pq-walk:not([hidden])");
@@ -96,6 +97,7 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
     first,
   );
 
+  await page.click("#game-menu summary");
   await page.click("#edit-tree");
   await page.waitForFunction(() => document.body.classList.contains("is-editing"));
   await page.waitForSelector("#pq-game .pq-editor:not([hidden])");
@@ -106,6 +108,7 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
   await page.waitForFunction(() =>
     document.querySelector("#pq-game .pq-node-text")?.textContent?.includes("A gallery edit"),
   );
+  await page.click("#game-menu summary");
   await page.click("#edit-tree");
   await page.waitForFunction(() => !document.body.classList.contains("is-editing"));
 
@@ -337,7 +340,7 @@ test("a step link opens the step, updates the URL and offers a link copy", { tim
   expect(page.url()).toContain("step=build");
   expect(await page.locator(".pq-detail .pq-icon-button[aria-label*='Copy']").count()).toBe(1);
   // The short view hides this step, so opening it expands the full tree.
-  expect(await page.locator("#detail-tree").textContent()).toContain("Show the short tree");
+  expect(await page.locator("#detail-full").getAttribute("aria-pressed")).toBe("true");
 
   await page.locator(".pq-detail .pq-icon-button[aria-label*='Copy']").click();
   await page.waitForSelector(".pq-detail-copied:not([hidden])");

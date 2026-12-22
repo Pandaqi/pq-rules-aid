@@ -30,7 +30,7 @@ Usa uno dei tuoi due dadi @die
       [Sì] Usalo --> @die
       [No] Il giocatore successivo tira --> @next
   Il giocatore successivo @next
-    Tutti i giocatori hanno usato entrambi i dadi? @round
+    Giocati cinque round in questa fase? @round
       [Sì] Svuota le merci e riempi i depositi --> @roundend
       [No] --> @die
   Fine del round @roundend

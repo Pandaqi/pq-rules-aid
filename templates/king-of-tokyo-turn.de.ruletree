@@ -23,7 +23,7 @@ Würfle sechs Würfel @roll
     Energie kauft Karten @energy --> @tokyo
   In Tokio? @tokyo
     [Ja] Krallen treffen alle anderen Spieler; du kannst nicht heilen --> @end
-    [Nein] Krallen treffen nur Tokyo; das Betreten von Tokyo beendet deinen Zug --> @end
+    [Nein] Krallen treffen nur Tokio. Ist es leer, musst du hinein --> @end
   Beende deinen Zug @end
     Zwanzig Punkte oder letztes Monster? @win
       [Ja] Du gewinnst --> @stop

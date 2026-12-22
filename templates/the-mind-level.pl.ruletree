@@ -17,7 +17,7 @@ Zagraj w kartę lub poczekaj @play
     Najpierw należy zagrać najniższą kartę @order
       Czy zagrana karta jest najniższa w każdym rozdaniu? @lowest
         [Tak] Pozostaje na stole @it-stays-on-the-table --> @next
-        [NIE] Życie jest stracone @a-life-is-lost --> @life
+        [NIE] Tracicie życie i odrzucacie niższe karty @a-life-is-lost --> @life
   Następna karta @next
     Poziom się skończył? @level
       [Tak] Przejdź do następnego poziomu @advance-to-the-next-level --> @advance

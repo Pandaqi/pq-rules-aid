@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4D
 ---
 
 将你的商人移动一到两块 @move
-  解决您所执行的图块操作 @action
+  放下或收回一名助手，然后执行该地块 @action
     [市场] 购买或出售商品 @buy-or-sell-goods --> @goods
     [清真寺或喷泉] 获得奖金 @gain-a-bonus --> @bonus
     [邮局或温赖特] 使用特殊动作 @use-the-special-action --> @bonus
@@ -24,7 +24,7 @@ cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4D
     拿走它的硬币、卡片或运动 @effect
       结束你的回合 @end-your-turn --> @end
   结束你的回合 @end
-    五颗红宝石？ @rubies {kind: decision}
+    五颗红宝石？两人局需六颗 @rubies {kind: decision}
       [是的] 你赢了 @you-win --> @stop
       [不] 下一个商家动作 @the-next-merchant-moves --> @move
   游戏结束 @stop

@@ -1,5 +1,6 @@
 /** One game page: mount the tree, follow language, keep the step in the URL. */
 import { RulesAid } from "../../src/entries/index";
+import { mountPrint } from "./ui/print-choice";
 import { onLanguage, t, translateTag, type Lang } from "./i18n";
 import {
   byId,
@@ -50,7 +51,11 @@ export function mountGame(): void {
     return url;
   };
   const linkForNode = (id: string): string => stepUrl(id).toString();
-  const tree = new RulesAid(host, {
+  const printing = mountPrint(
+    () => tree,
+    () => say(t(currentLang(), "status.print")),
+  );
+  const tree: RulesAid = new RulesAid(host, {
     text: source,
     src: files.en ? `/trees/${encodeURIComponent(files.en)}` : undefined,
     filename: meta?.file,
@@ -90,7 +95,7 @@ export function mountGame(): void {
     if (clipped) {
       autoListed = true;
       tree.setView("list");
-      tree.setHeight("min(82vh, 600px)");
+      tree.setHeight("min(70vh, 480px)");
     }
   };
   tree.on("render", maybeAutoList);
@@ -100,8 +105,8 @@ export function mountGame(): void {
   const say = (message: string): void => {
     if (status) status.textContent = message;
   };
-  const detail = byId<HTMLButtonElement>("detail-tree");
-  const hint = byId<HTMLElement>("pq-tree-hint");
+  const briefButton = byId<HTMLButtonElement>("detail-brief");
+  const fullButton = byId<HTMLButtonElement>("detail-full");
   const sourceText = byId<HTMLPreElement>("pq-source-text");
   const edit = byId<HTMLButtonElement>("edit-tree");
   let stopEditing: (() => void) | undefined;
@@ -119,24 +124,41 @@ export function mountGame(): void {
     if (initialStep && !tree.getSelection()) syncStep(null);
   });
 
+  const walkingNow = (): boolean =>
+    host.dataset.mode === "walk" || !!host.querySelector('[data-mode="walk"]');
+  // Following a path needs a screen's worth of room, whatever the preview used.
+  const treeHeight = (): string => {
+    if (walkingNow() || stopEditing) return "min(88vh, 720px)";
+    if (autoListed) return "min(70vh, 480px)";
+    return tree.isBrief ? "460px" : "min(70vh, 720px)";
+  };
+
   const syncDetail = (): void => {
-    setLabel(detail, t(currentLang(), tree.isBrief ? "game.brief" : "game.full"));
-    if (hint) {
-      hint.hidden = false;
-      hint.textContent = t(currentLang(), tree.isBrief ? "game.shortHint" : "game.fullHint");
-    }
+    briefButton?.setAttribute("aria-pressed", String(tree.isBrief));
+    fullButton?.setAttribute("aria-pressed", String(!tree.isBrief));
     // A short tree looks lost in a full-height canvas. Give the expanded tree
     // the room it needs, and keep the preview compact. A phone list needs more
     // room than the tree preview.
-    tree.setHeight(
-      autoListed
-        ? "min(82vh, 600px)"
-        : tree.isBrief
-          ? "420px"
-          : "min(70vh, 720px)",
-    );
+    tree.setHeight(treeHeight());
   };
-  tree.on("settings", syncDetail);
+  // The display panel inside the tree can change the look too.
+  tree.on("settings", () => {
+    syncDetail();
+    rememberTreeTheme(tree.settings.theme === "playful" ? "playful" : "pandaqi");
+  });
+
+  // Play can start from the page button or from a step inside the tree. Either
+  // way the tree may be below the screen, so bring it into view.
+  let wasWalking = walkingNow();
+  new MutationObserver(() => {
+    const walking = walkingNow();
+    if (walking === wasWalking) return;
+    wasWalking = walking;
+    tree.setHeight(treeHeight());
+    if (!walking) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    host.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  }).observe(host, { attributes: true, subtree: true, attributeFilter: ["data-mode"] });
 
   const requestedSources = new Set<string>();
   const syncSource = (): void => {
@@ -193,13 +215,8 @@ export function mountGame(): void {
     }
     document.title = `${title} - Pandaqi Rules Aid`;
     setMetaDescription(info.description);
-    const format = t(next, `game.format.${info.format || "outline"}`);
-    const eyebrow = byId("pq-game-eyebrow");
-    if (eyebrow) eyebrow.textContent = t(next, "game.eyebrow", { format });
     const complexity = byId("pq-game-complexity");
     if (complexity && meta?.complexity) complexity.textContent = t(next, `filter.${meta.complexity}`);
-    const syntax = byId("pq-game-syntax");
-    if (syntax) syntax.textContent = format;
     const tags = byId("pq-game-tags");
     if (tags) {
       tags.replaceChildren(
@@ -221,17 +238,32 @@ export function mountGame(): void {
     }
     syncDetail();
     syncSource();
+    printing.refresh(next);
     setLabel(edit, t(next, stopEditing ? "game.done" : "game.edit"));
   };
 
   syncSource();
   applyLanguage(currentLang());
 
-  detail?.addEventListener("click", () => {
-    tree.setBrief(!tree.isBrief);
+  const showDetail = (brief: boolean): void => {
+    if (tree.isBrief === brief) return;
+    tree.setBrief(brief);
     syncDetail();
-    tree.fit({ minScale: tree.isBrief ? undefined : FULL_TREE_MIN_SCALE });
-    say(tree.isBrief ? t(currentLang(), "game.shortHint") : "");
+    tree.fit({ minScale: brief ? undefined : FULL_TREE_MIN_SCALE });
+  };
+  briefButton?.addEventListener("click", () => showDetail(true));
+  fullButton?.addEventListener("click", () => showDetail(false));
+
+  // The options menu closes after a choice, on Escape and on an outside tap.
+  const menu = byId<HTMLDetailsElement>("game-menu");
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    if (menu?.open && (!menu.contains(target) || target.closest(".action-item"))) menu.open = false;
+  });
+  menu?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary")?.focus();
   });
 
   byId<HTMLButtonElement>("play-tree")?.addEventListener("click", () => {
@@ -244,24 +276,9 @@ export function mountGame(): void {
     say(t(currentLang(), "status.walk"));
   });
 
-  byId<HTMLButtonElement>("print-tree")?.addEventListener("click", () => {
-    tree.print();
-    say(t(currentLang(), "status.print"));
-  });
-
   byId<HTMLButtonElement>("save-tree")?.addEventListener("click", () => {
     void tree.downloadPNG().then(() => say(t(currentLang(), "status.saved")));
   });
-
-  const themePicker = byId<HTMLSelectElement>("tree-theme");
-  if (themePicker) {
-    themePicker.value = currentTreeTheme();
-    themePicker.addEventListener("change", () => {
-      const value = themePicker.value === "playful" ? "playful" : "pandaqi";
-      tree.setTheme(value);
-      rememberTreeTheme(value);
-    });
-  }
 
   byId<HTMLButtonElement>("copy-source")?.addEventListener("click", async () => {
     try {
@@ -277,6 +294,7 @@ export function mountGame(): void {
     stopEditing = undefined;
     document.body.classList.remove("is-editing");
     setLabel(edit, t(currentLang(), "game.edit"));
+    syncDetail();
     say(t(currentLang(), "status.editing"));
   };
 
@@ -297,8 +315,13 @@ export function mountGame(): void {
       stopEditing = () => {
         editor.disable?.();
       };
+      // Editing happens on the whole tree, with room for the editor panel.
+      if (tree.isBrief) tree.setBrief(false);
       editor.enable?.();
       document.body.classList.add("is-editing");
+      syncDetail();
+      tree.fit({ minScale: FULL_TREE_MIN_SCALE });
+      host.scrollIntoView({ block: "start" });
       setLabel(edit, t(currentLang(), "game.done"));
       say(t(currentLang(), "status.editing"));
     } catch {

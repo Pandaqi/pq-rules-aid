@@ -14,7 +14,7 @@ source: https://stonemaiergames.com/games/wingspan/
 
 Was willst du in diesem Zug tun? @turn
   Spiele einen Vogel @played {note: "Bezahle seine Kosten und lege ihn in einen Lebensraum."}
-    Führe seine braune Kraft aus --> @end
+    Weiße Fähigkeit „beim Ausspielen“ nutzen --> @end
   Nimm Nahrung @food {note: "Nimm einen Würfel aus der Vogelfutterstation."}
     Führe die braunen Kräfte in dieser Lebensraumreihe aus --> @end
   Lege Eier @eggs {note: "Nimm Eier aus einer Lebensraumreihe."}

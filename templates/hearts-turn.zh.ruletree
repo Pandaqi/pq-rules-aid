@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFY
 传三张牌 @pass
   持有两支梅花的球员领先 @lead
     如果可以的话请效仿 @follow
-      [是的] 玩俱乐部 @play-a-club --> @trick
+      [是的] 出该花色的牌 @play-a-club --> @trick
       [不] 玩任意牌 @play-any-card --> @trick
     诡计结束 @trick
       主花色中最大的牌获胜 @win

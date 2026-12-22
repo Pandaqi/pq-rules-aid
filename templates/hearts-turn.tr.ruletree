@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFY
 Üç kartı geç @pass
   İki sopaya sahip olan oyuncu liderlik eder @lead
     Yapabiliyorsan davayı takip et @follow
-      [Evet] Kulüp oyna @play-a-club --> @trick
+      [Evet] O renkten bir kart oyna @play-a-club --> @trick
       [HAYIR] Herhangi bir kartı oyna @play-any-card --> @trick
     Hile biter @trick
       Led takımın en yüksek kartı kazanır @win

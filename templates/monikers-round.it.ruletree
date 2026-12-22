@@ -16,7 +16,7 @@ La tua squadra indovina il nome @clue {note: "Il round dura 60 secondi."}
   Dai indizi senza dire il nome @give
     La tua squadra indovina? @right
       [Sì] Tieni la carta e indovina un'altra --> @next
-      [No] Passa; la carta va negli scarti --> @next
+      [No] Passa, la carta torna poi nel mazzo --> @next
   Carta successiva @next
     Tempo rimasto? @repeat
       [Sì] --> @clue

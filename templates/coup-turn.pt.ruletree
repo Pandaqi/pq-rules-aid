@@ -16,7 +16,7 @@ Faça uma ação @turn
   Escolha uma ação @choose {note: "Você pode alegar qualquer ação de personagem, mesmo sem aquela carta."}
     [renda] Pegue uma moeda --> @end
     [ajuda externa] Pegue duas moedas --> @aid
-    [golpe] Pague sete moedas e remova uma carta --> @end
+    [golpe] Pague 7 moedas: alguém perde uma carta. Obrigatório com 10 --> @end
     [personagem] Alegue uma ação de personagem --> @claim
   Pegue ajuda externa @aid
     Alguém bloqueia com o Duque? @block
@@ -32,7 +32,7 @@ Faça uma ação @turn
   Resolva a ação @resolve
     Ela pode ser bloqueada? @canblock {note: "O Duque bloqueia ajuda externa, a Condessa bloqueia assassinato, o Capitão ou o Embaixador bloqueiam roubo."}
       [Sim] Alguém bloqueia? @blockit
-        [Sim] O bloqueador revela a carta @counter
+        [Sim] Se for contestado, quem bloqueia mostra a carta @counter
           O bloqueio era verdadeiro? @blocktrue
             [Sim] A ação falha --> @end
             [Não] O bloqueador perde uma carta e a ação é resolvida --> @end

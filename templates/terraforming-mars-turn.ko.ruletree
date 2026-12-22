@@ -27,8 +27,8 @@ cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5
       [예] --> @production
       [아니요] 다음 플레이어가 행동합니다. @the-next-player-acts --> @actions
   생산 단계 @production
-    에너지, 식물, 강철, 티타늄 및 열 수집 @produce
-      가능하다면 열과 식물을 전환하세요 @convert-heat-and-plants-if-you-c --> @over
+    남은 에너지는 열이 되고, 자원을 받는다 @produce
+      다음 세대를 위한 새 카드를 산다 @convert-heat-and-plants-if-you-c --> @over
   행성을 확인해보세요 @over
     세 가지 매개변수가 모두 최대인가요? @win
       [예] Terraform 평가 및 점수를 추가하세요. @add-your-terraform-rating-and-sc --> @score

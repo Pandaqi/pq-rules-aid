@@ -27,8 +27,8 @@ Ambil satu atau dua tindakan @actions
       [Ya] --> @production
       [TIDAK] Pemain berikutnya bertindak @the-next-player-acts --> @actions
   Fase produksi @production
-    Kumpulkan energi, tanaman, baja, titanium, dan panas @produce
-      Ubah panas dan tanaman jika Anda bisa @convert-heat-and-plants-if-you-c --> @over
+    Sisa energi jadi panas, lalu ambil sumber daya @produce
+      Lalu beli kartu baru untuk generasi berikutnya @convert-heat-and-plants-if-you-c --> @over
   Periksa planet ini @over
     Ketiga parameter maksimal? @win
       [Ya] Tambahkan peringkat dan skor terraform Anda @add-your-terraform-rating-and-sc --> @score

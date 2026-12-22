@@ -37,7 +37,7 @@ cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGh
       [はい] 知事を通過 @pass-the-governor --> @governor
       [いいえ] 次のプレイヤーが役割を選択します @the-next-player-chooses-a-role --> @role
   新知事 @governor
-    市庁舎は無人ですか、それとも勝利点は上ですか? @over
+    勝利点か入植者が尽きた、または街が満杯？ @over
       [いいえ] --> @role
       [はい] 建物とボーナスポイントを追加 @add-building-and-bonus-points --> @score
   最も高いスコアが勝ち @score

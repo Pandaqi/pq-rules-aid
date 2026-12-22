@@ -17,14 +17,14 @@ cover: "https://cf.geekdo-images.com/xNSaIHCKr_cc7Q2rQSSJPQ__itemrep@2x/img/3pWr
   [合格] 前にあるスペースに等しいボタンを選択します @take-buttons-equal-to-the-spaces --> @advance
   配置を確認してください @fit
     他のパッチと重なってはいけません @fitrule
-      ボタンを覆う？ボタンをたくさん持っていきましょう @covering-a-button-take-that-many --> @advance
+      布のボタンは収入マスで収入になる @covering-a-button-take-that-many --> @advance
   タイムトラックを進める @advance
     ボタン収入スペースを渡しますか？ @income {kind: decision}
       [いいえ] --> @end
       [はい] 覆われたボタンと同じボタンを取得します @take-buttons-equal-to-your-cover --> @end
   ターンを終了する @end
-    両選手が連続でパスした？ @over {kind: decision}
-      [はい] スコアボタンから空きスペースを差し引いたもの @score-buttons-minus-empty-spaces --> @score
-      [いいえ] 他のプレイヤーが選択します @the-other-player-chooses --> @choose
+    2人とも時間トラックの終点？ @over {kind: decision}
+      [はい] ボタン数から空きマス1つにつき2を引く @score-buttons-minus-empty-spaces --> @score
+      [いいえ] 後ろにいる人が次の手番 @the-other-player-chooses --> @choose
   最も高いスコアが勝ち @score
     [新しいゲーム] --> @choose

@@ -24,7 +24,7 @@ Choose an available card @choose
         [Yes] You win at once --> @stop
         [No] Pass the turn --> @end
   End your turn @end
-    Reveal the next card and let the other player choose @turn
+    Turn up uncovered cards, then the other player chooses @turn
       [Next player] --> @choose
   Game over @stop
     [New game] --> @choose

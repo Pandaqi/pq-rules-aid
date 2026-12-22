@@ -112,7 +112,7 @@
   --pq-tree-node-shadow: 0 2px 0 rgb(143 112 58 / 0.12), 0 8px 18px -12px rgb(74 58 30 / 0.32);
   --pq-tree-decision-bg: var(--pq-honey-soft, #fbf2de);
   --pq-tree-decision-border: var(--pq-honey-strong, #b9863a);
-  --pq-tree-end-bg: #e5f1e6;
+  --pq-tree-end-bg: var(--pq-fern-soft, #e5f1e6);
   --pq-tree-end-border: var(--pq-success, #5e9a6c);
   --pq-tree-media-bg: var(--pq-surface-3, #e7dac2);
   --pq-tree-edge: var(--pq-text-muted, #9b8b74);

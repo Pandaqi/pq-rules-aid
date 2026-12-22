@@ -20,7 +20,7 @@ Take a habitat tile and a wildlife token @pair
         [Yes] Add it to the tile --> @end
         [No] Discard the token, or spend a nature token --> @end
   End your turn @end
-    Bag empty? @empty
+    Habitat tile stacks empty? @empty
       [Yes] Score habitats, wildlife and bonuses --> @score
       [No] The next player chooses --> @pair
   Highest score wins @score

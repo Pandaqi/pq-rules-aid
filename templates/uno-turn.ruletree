@@ -21,7 +21,7 @@ What do you want to play? @turn
     [none] Draw instead --> @draw
 Play a wild card @wild
   Name a colour --> @action
-Play the card @action
+Play the card. Call UNO if one is left @action
   Does it have a power? @power
     [yes] Apply the effect --> @end
     [no] Next player --> @end

@@ -17,7 +17,7 @@ test("the package name and licence are locked", () => {
 test("the core export exists and has no parser", () => {
   expect(pkg.exports["./core"]).toBeDefined();
   expect(pkg.exports["./parser"]).toBeDefined();
-  expect(pkg.exports["./style.css"]).toBe("./dist/style.css");
+  expect(pkg.exports["./style.css"]).toEqual({ types: "./dist/style.css.d.ts", default: "./dist/style.css" });
 });
 
 test("an unknown locale resolves to English and placeholders fill", async () => {

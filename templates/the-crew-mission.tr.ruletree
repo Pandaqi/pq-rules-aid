@@ -18,7 +18,7 @@ Komutan ilk numarayı yönetiyor @lead
     [HAYIR] Herhangi bir kartı oyna @play-any-card --> @trick
   Oyuncu başına bir iletişim @talk
     Masaya bir kart ve bir jeton koyun @signal
-      Kartta hangisinin olduğu yazıyor @the-card-says-which-one-of-yours --> @trick
+      En yüksek, en düşük ya da tek olarak işaretle @the-card-says-which-one-of-yours --> @trick
   Hile biter @trick
     En yüksek koz veya en yüksek led rengi kazanır @winner
       Kartlar kaldı mı? @cards

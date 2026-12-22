@@ -16,7 +16,7 @@ Hızınıza göre ilerleyin @explore
   Yeni bir odayı keşfedin @room
     Oda döşemesini çizin ve yerleştirin @place
       Etkinlik mi, eşya mı yoksa alamet odası mı? @symbol
-        [Etkinlik veya öğe] Bu kartı çizin ve çözün @draw-and-resolve-that-card --> @haunt
+        [Etkinlik veya öğe] Kartı çek, uygula ve sırayı devret @draw-and-resolve-that-card --> @explore
         [alamet] Alâmeti çizin ve hayalet rulosu yapın @draw-the-omen-and-make-a-haunt-r --> @haunt
   Bir hayalet rulosu yap @haunt
     Alametin altındaki altı zar sayılıyor mu? @trigger

@@ -27,8 +27,8 @@ cover: "https://cf.geekdo-images.com/wg9oOLcsKvDesSUdZQ4rxw__itemrep@2x/img/4MA5
       [是的] --> @production
       [不] 下一个玩家行动 @the-next-player-acts --> @actions
   生产阶段 @production
-    收集能源、植物、钢铁、钛和热量 @produce
-      如果可以的话，转换热量和植物 @convert-heat-and-plants-if-you-c --> @over
+    剩余能源转为热量，然后获得资源 @produce
+      再购买下一世代的新牌 @convert-heat-and-plants-if-you-c --> @over
   检查星球 @over
     所有三个参数的最大值？ @win {kind: decision}
       [是的] 添加您的地形评级和分数 @add-your-terraform-rating-and-sc --> @score

@@ -17,14 +17,14 @@ Bir yama veya geçiş seçin @choose
   [Geçmek] İlerideki boşluklara eşit düğmeleri alın @take-buttons-equal-to-the-spaces --> @advance
   Yerleşimi kontrol edin @fit
     Başka bir yamanın üstüne binmemelidir @fitrule
-      Bir düğmeyi mi kapatıyorsunuz? Bu kadar düğmeyi al @covering-a-button-take-that-many --> @advance
+      Yamalardaki düğmeler gelir karelerinde ödeme yapar @covering-a-button-take-that-many --> @advance
   Zaman yolunu ilerlet @advance
     Bir düğme gelir alanı mı aktarıyorsunuz? @income
       [HAYIR] --> @end
       [Evet] Kapalı düğmelerinize eşit düğmeleri alın @take-buttons-equal-to-your-cover --> @end
   Sıranı sonlandır @end
-    Her iki oyuncu da arka arkaya mı geçti? @over
-      [Evet] Puan düğmeleri eksi boş alanlar @score-buttons-minus-empty-spaces --> @score
-      [HAYIR] Diğer oyuncu seçer @the-other-player-chooses --> @choose
+    İki oyuncu da yolun sonunda mı? @over
+      [Evet] Düğmeleri say, boş kare başına 2 düş @score-buttons-minus-empty-spaces --> @score
+      [HAYIR] Geride olan oyuncu sıradaki @the-other-player-chooses --> @choose
   En yüksek puanlı galibiyet @score
     [Yeni oyun] --> @choose

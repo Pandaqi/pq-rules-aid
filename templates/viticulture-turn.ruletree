@@ -29,7 +29,7 @@ Place one worker on an empty space @worker
       [Yes] Harvest, advance the wake-up track and start the next year --> @next
       [No] The next player places a worker --> @worker
   New year @next
-    Twenty-five points or more? @over
+    Twenty points or more? @over
       [Yes] The highest score wins --> @stop
       [No] --> @worker
   Game over @stop

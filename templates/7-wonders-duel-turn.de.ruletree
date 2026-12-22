@@ -23,7 +23,7 @@ Wähle eine verfügbare Karte @choose
         [Ja] Du gewinnst sofort --> @stop
         [Nein] Gib den Zug weiter --> @end
   Beende deinen Zug @end
-    Decke die nächste Karte auf und lass den anderen Spieler wählen @turn
+    Freigelegte Karten aufdecken, dann wählt der Gegner @turn
       [Nächster Spieler] --> @choose
   Spiel vorbei @stop
     [Neues Spiel] --> @choose

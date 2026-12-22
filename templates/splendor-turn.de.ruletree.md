@@ -21,7 +21,7 @@ source: https://www.spacecowboys.fr/splendor
 #### [kann nicht zahlen] Wähle eine andere Aktion --> @turn
 ### [reservieren] reserve: Eine Karte reservieren
 #### Nimm auch eine Goldmünze --> @check
-## check: Beende deinen Zug
+## check: Zugende. Ein passender Adliger besucht dich
 ### limit: Mehr als zehn Edelsteine?
 #### [ja] Gib die überzähligen Edelsteine zurück --> @points
 #### [nein] Behalte deine Edelsteine --> @points

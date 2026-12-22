@@ -14,7 +14,7 @@ source: https://stonemaiergames.com/games/wingspan/
 
 Wat wil je deze beurt doen? @turn
   Speel een vogel @played {note: "Betaal de kosten en plaats de vogel in een leefgebied."}
-    Voer zijn bruine kracht uit --> @end
+    Gebruik de witte kracht ‘bij het spelen’ --> @end
   Pak voedsel @food {note: "Neem een dobbelsteen uit de voederbak."}
     Voer de bruine krachten in die rij uit --> @end
   Leg eieren @eggs {note: "Neem eieren uit één leefgebied."}

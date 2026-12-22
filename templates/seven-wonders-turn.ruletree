@@ -34,7 +34,7 @@ Pass the hand @pass
 End of the turn @end
   Sixth card played in this age? @age
     [Yes] Resolve military conflict --> @ageend
-    [No] The next player chooses --> @turn
+    [No] Everyone chooses again, all at once --> @turn
 Resolve the age @ageend
   Third age? @last
     [Yes] Score military, coins, wonders, civilian, science and guilds --> @score

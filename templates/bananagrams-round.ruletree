@@ -22,14 +22,14 @@ Turn all letters face down @split
         [Yes] Say "Peel" --> @peel
         [No] Swap one tile for three --> @dump
   Peel a tile from the bunch @peel
-    Did the bunch run out? @empty
-      [Yes] Everyone checks the grids --> @check
+    Fewer tiles left than players? @empty
+      [Yes] Call Bananas, then check the grid --> @check
       [No] Everyone adds the tile to their grid --> @build
   Swap one tile for three @dump
     Return the tile face down --> @race
   Check every grid @check
     Any invalid word? @invalid
-      [Yes] That player is out --> @winner
-      [No] The first valid grid wins --> @winner
+      [Yes] That player is out and the rest play on --> @winner
+      [No] That grid wins --> @winner
   Winner is the first valid grid @winner
     [New round] --> @split

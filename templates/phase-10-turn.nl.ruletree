@@ -17,7 +17,7 @@ Trek één kaart @draw
   [Aflegstapel] Pak de bovenste kaart van de aflegstapel --> @phase
   Kun je je fase afmaken? @phase
     [Ja] Leg de kaarten open --> @hit
-    [Nee] Houd de kaarten in je hand --> @hit
+    [Nee] Houd de kaarten in je hand --> @discard
   Aanleggen of overslaan @hit
     [Aanleggen] Voeg een kaart toe aan een open fase --> @discard
     [Overslaan] Leg niets aan --> @discard

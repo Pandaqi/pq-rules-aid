@@ -17,14 +17,14 @@ Kies een lap of sla je beurt over @choose
   [Sla over] Pak knopen gelijk aan de lege vakjes voor je --> @advance
   Controleer de plaatsing @fit
     De lap mag niet over een andere lap vallen @fitrule
-      Bedek je een knoop? Pak dan zoveel knopen --> @advance
+      Knopen op lapjes leveren op bij inkomensvelden --> @advance
   Zet de tijdlijn vooruit @advance
     Kom je langs een inkomensvakje? @income
       [Ja] Pak knopen gelijk aan je bedekte knopen --> @end
       [Nee] --> @end
   Beëindig je beurt @end
-    Hebben beide spelers na elkaar gepast? @over
-      [Ja] Tel knopen min lege vakjes --> @score
-      [Nee] De andere speler kiest --> @choose
+    Beide spelers aan het einde van het spoor? @over
+      [Ja] Tel knopen, min 2 per leeg vakje --> @score
+      [Nee] Wie het verst achter ligt is aan zet --> @choose
   De hoogste score wint @score
     [Nieuw spel] --> @choose

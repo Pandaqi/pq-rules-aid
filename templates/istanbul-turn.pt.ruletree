@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/148949/istanbul
 ---
 
 Mova seu mercador uma ou duas peças @move
-  Resolva a ação da peça onde você parar @action
+  Deixe ou recolha um assistente e use a peça @action
     [Mercado] Compre ou venda mercadorias --> @goods
     [Mesquita ou fonte] Ganhe um bônus --> @bonus
     [Correio ou carroceiro] Use a ação especial --> @bonus
@@ -24,7 +24,7 @@ Mova seu mercador uma ou duas peças @move
     Receba moedas, cartas ou movimento @effect
       Encerre seu turno --> @end
   Encerre seu turno @end
-    Cinco rubis? @rubies
+    Cinco rubis? Seis com dois jogadores @rubies
       [Sim] Você vence --> @stop
       [Não] O próximo mercador se move --> @move
   Fim de jogo @stop

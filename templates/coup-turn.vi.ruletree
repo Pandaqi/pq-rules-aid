@@ -16,7 +16,7 @@ Hãy hành động @turn
   Chọn một hành động @choose {note: Bạn có thể yêu cầu bất kỳ hành động nào của nhân vật, ngay cả khi không có thẻ đó.}
     [thu nhập] Lấy một đồng xu @take-one-coin --> @end
     [viện trợ nước ngoài] Lấy hai đồng xu @take-two-coins --> @aid
-    [cuộc đảo chính] Trả bảy xu và rút thẻ @pay-seven-coins-and-remove-a-car --> @end
+    [cuộc đảo chính] Trả 7 xu: một người mất thẻ. Đủ 10 xu thì bắt buộc @pay-seven-coins-and-remove-a-car --> @end
     [tính cách] Yêu cầu một hành động nhân vật @claim-a-character-action --> @claim
   Nhận viện trợ nước ngoài @aid
     Có ai cản đường Công tước không? @block
@@ -32,7 +32,7 @@ Hãy hành động @turn
   Giải quyết hành động @resolve
     Nó có thể bị chặn? @canblock {note: Duke chặn viện trợ nước ngoài, Contessa chặn vụ ám sát, Đại úy hoặc Đại sứ chặn hành vi trộm cắp.}
       [Đúng] Có ai chặn không? @blockit
-        [Đúng] Người chặn tiết lộ thẻ @counter
+        [Đúng] Nếu bị nghi ngờ, người chặn phải lật thẻ @counter
           Khối có đúng không? @blocktrue
             [Đúng] Hành động thất bại @the-action-fails --> @end
             [KHÔNG] Người chặn mất thẻ, hành động được giải quyết @the-blocker-loses-a-card-the-act --> @end

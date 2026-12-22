@@ -14,8 +14,8 @@ cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pC
 
 Wyciągnij jeden składnik ze swojej torby @draw
   Dodaj jego wartość do swojego kotła @cauldron
-    Łączna wartość powyżej siedmiu? @boom
-      [Tak] Twój garnek eksploduje; przestań rysować @your-pot-explodes-stop-drawing --> @buy
+    Białe żetony razem ponad siedem? @boom
+      [Tak] Wybucha: punkty albo zakupy, nie oba @your-pot-explodes-stop-drawing --> @buy
       [NIE] Zachowaj składnik i wybierz ponownie @keep-the-ingredient-and-choose-a --> @choice
   Narysuj ponownie? @choice
     [Tak] --> @draw

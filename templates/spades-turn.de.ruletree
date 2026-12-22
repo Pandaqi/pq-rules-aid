@@ -13,7 +13,7 @@ source: https://buddy.pandaqi.com/template/spades/
 ---
 
 Sieh dir deine Hand an und biete @bid
-  Biete mindestens einen Stich @number
+  Stichzahl ansagen, oder Null @number
     Dein Partner bietet auch @partner
       Zusammen ergibt das das Teamziel --> @lead
   Führe den ersten Stich an @lead
@@ -30,7 +30,7 @@ Sieh dir deine Hand an und biete @bid
       [Ja] 10 Punkte pro Gebot, plus Beutel --> @nil
       [Nein] 10 Punkte pro Gebot abziehen --> @nil
   Prüfe das Nullgebot @nil
-    Hat der Nullbieter keinen Stich gemacht? @nils
+    Falls Null angesagt: ohne Stich geblieben? @nils
       [Ja] Addiere 100 Punkte --> @end
       [Nein] Ziehe 100 Punkte ab --> @end
   Runde vorbei @end

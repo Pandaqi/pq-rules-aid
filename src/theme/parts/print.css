@@ -32,6 +32,9 @@
     --pq-tree-panel-bg: #fff;
     --pq-tree-panel-border: #000;
     --pq-tree-panel-ink: #000;
+    --pq-tree-accent: #000;
+    --pq-tree-accent-soft: #fff;
+    --pq-tree-accent-strong: #000;
   }
 
   .pq-tree .pq-toolbar,
@@ -44,13 +47,20 @@
     filter: none;
   }
 
+  /* "You are here" markers are screen aids. Paper has no current step. */
+  .pq-tree .pq-node-start-ring,
+  .pq-tree .pq-start-dot {
+    display: none;
+  }
+
   .pq-tree .pq-node-bg-image,
   .pq-tree .pq-node-overlay {
     display: none;
   }
 
+  /* The sized width is the whole page. Any host padding must not push it off. */
   .pq-tree svg {
-    max-width: none;
+    max-width: 100% !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }

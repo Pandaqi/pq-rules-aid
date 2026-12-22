@@ -24,7 +24,7 @@ Roll six dice @roll
     Energy buys cards @energy --> @tokyo
   In Tokyo? @tokyo
     [Yes] Claws hit every other player; you cannot heal --> @end
-    [No] Claws hit Tokyo only; entering Tokyo ends your turn --> @end
+    [No] Claws hit Tokyo only. If Tokyo is empty you must enter --> @end
   End your turn @end
     Twenty points or last monster standing? @win
       [Yes] You win --> @stop

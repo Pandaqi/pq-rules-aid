@@ -22,7 +22,7 @@ cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjp
 #### [tidak bisa membayar] choose-another-action: Pilih tindakan lain --> @turn
 ### [menyimpan] reserve: Pesan kartu
 #### take-one-gold-token-too: Ambil satu token emas juga --> @check
-## check: Akhiri giliran Anda
+## check: Akhiri giliran. Bangsawan yang syaratnya terpenuhi datang
 ### limit: Lebih dari sepuluh token?
 #### [Ya] return-the-extra-tokens: Kembalikan token tambahan --> @points
 #### [TIDAK] keep-your-tokens: Simpan token Anda --> @points

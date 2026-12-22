@@ -14,7 +14,7 @@ source: https://stonemaiergames.com/games/wingspan/
 
 Cosa vuoi fare in questo turno? @turn
   Gioca un uccello @played {note: "Paga il costo e mettilo in un habitat."}
-    Risolvi il suo potere marrone --> @end
+    Usa il suo potere bianco «quando giocato» --> @end
   Ottieni cibo @food {note: "Prendi un dado dalla mangiatoia."}
     Risolvi i poteri marroni in quella riga di habitat --> @end
   Deponi uova @eggs {note: "Prendi uova da una riga di habitat."}

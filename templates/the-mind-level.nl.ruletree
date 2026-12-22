@@ -17,7 +17,7 @@ Speel een kaart of wacht @play
     De laagste kaart moet eerst gespeeld worden @order
       Is de gespeelde kaart de laagste in elke hand? @lowest
         [Ja] De kaart blijft op tafel --> @next
-        [Nee] Je verliest een leven --> @life
+        [Nee] Leven kwijt en alle lagere kaarten afleggen --> @life
   Volgende kaart @next
     Level voorbij? @level
       [Ja] Ga door naar het volgende level --> @advance

@@ -19,7 +19,7 @@ Reparte seis cartas a cada uno @deal
         [Jota] El repartidor suma 2 --> @play
         [Otra] --> @play
   Juega la ronda de pegging @play
-    Pon una carta que mantenga la cuenta en 31 o menos @card
+    Juega sin pasar de 31. El go o la última carta vale 1 @card
       Anota los puntos @count
         [15] 2 puntos
         [31] 2 puntos y reinicia
@@ -31,7 +31,7 @@ Reparte seis cartas a cada uno @deal
   Cuenta las manos @hands
     Mano del no repartidor, luego la del repartidor y luego la cuna @score
       Las combinaciones de 15, parejas, escaleras y el color puntúan @points
-        ¿Alguien llega a 121? @win
+        ¿Alguien en 121? Gana en cuanto lo marca @win
           [Sí] --> @end
           [No] Empieza el siguiente reparto --> @deal
   Fin de la partida @end

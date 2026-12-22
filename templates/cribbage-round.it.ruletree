@@ -19,7 +19,7 @@ Distribuisci sei carte a testa @deal
         [Fante] Il mazziere segna 2 --> @play
         [Altra] --> @play
   Gioca il round del pegging @play
-    Gioca una carta che mantiene il conteggio a 31 o meno @card
+    Gioca senza superare 31. Go o ultima carta valgono 1 @card
       Segna i punti @count
         [15] Segna 2
         [31] Segna 2 e azzera
@@ -31,7 +31,7 @@ Distribuisci sei carte a testa @deal
   Conta le mani @hands
     Mano del non mazziere, poi del mazziere, poi il crib @score
       I quindici, le coppie, le scale e il colore segnano @points
-        Qualcuno è a 121? @win
+        Qualcuno a 121? Vince appena lo segna @win
           [Sì] --> @end
           [No] Inizia la distribuzione successiva --> @deal
   Fine partita @end

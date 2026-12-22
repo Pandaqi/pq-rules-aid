@@ -28,7 +28,7 @@ cover: "https://cf.geekdo-images.com/WrnWFA1Sysm3-nQyBe1sUA__itemrep@2x/img/VsSY
       [はい] 収穫し、目覚めのトラックを進めて、来年を始めましょう @harvest-advance-the-wake-up-trac --> @next
       [いいえ] 次のプレイヤーは労働者を配置します @the-next-player-places-a-worke-2 --> @worker
   新年 @next
-    25点以上？ @over {kind: decision}
+    20点以上？ @over {kind: decision}
       [いいえ] --> @worker
       [はい] 最も高いスコアが勝ちです @the-highest-score-wins --> @stop
   ゲームオーバー @stop

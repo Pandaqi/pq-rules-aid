@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/_LTujSe_o16nvjDC-J0seA__itemrep@2x/img/Gegc
 ---
 
 한 가지 조치를 취하세요. @action
-  [가져가다] 마켓이나 덱에서 카드 한 장을 가져옵니다. @take-one-card-from-the-market-or --> @market
+  [가져가다] 시장에서 상품 1장 또는 낙타 전부를 가져온다 @take-one-card-from-the-market-or --> @market
   [팔다] 하나의 상품에 대해 하나 이상의 카드를 판매합니다. @sell-one-or-more-cards-of-one-go --> @sell
   [교환] 시장과 카드 교환 @swap-cards-with-the-market --> @market
   카드를 받아 @market

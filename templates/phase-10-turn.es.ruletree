@@ -17,7 +17,7 @@ Roba una carta @draw
   [Descarte] Coge la carta superior del montón de descartes --> @phase
   ¿Puedes completar tu fase? @phase
     [sí] Baja las cartas --> @hit
-    [no] Guarda las cartas en la mano --> @hit
+    [no] Guarda las cartas en la mano --> @discard
   Pide o pasa @hit
     [Pedir] Añade una carta a una fase bajada --> @discard
     [Pasar] No pidas --> @discard

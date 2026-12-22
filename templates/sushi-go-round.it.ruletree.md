@@ -20,7 +20,7 @@ source: https://www.gamewright.com/sushi-go/
 #### [sì] Punteggia il round --> @score
 #### [no] Scegli dalla nuova mano --> @turn
 ## score: Punteggia il round
-note => Ogni carta segna ora. Nigiri, maki, tempura, sashimi e gnocchi contano tutti.
+note => Conta tutto tranne il budino. Il budino vale alla fine.
 ### sets: Conta le tue combinazioni
 #### Somma nigiri, maki, tempura, sashimi e gnocchi --> @ending
 ### ending: È il terzo round?

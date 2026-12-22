@@ -21,13 +21,13 @@ Tempatkan anggota keluarga di ruang tindakan yang kosong @place
   Lebih banyak anggota keluarga yang harus ditempatkan? @again
     [Ya] Pemain berikutnya menempatkan pekerja @the-next-player-places-a-worker --> @place
     [TIDAK] Memanen @harvest-2 --> @harvest
-  Memanen @harvest
+  Panen, hanya setelah ronde 4, 7, 9, 11, 13, dan 14 @harvest
     Ambil hasil panen, lalu beri makan keluargamu @feed
       Bayar 2 makanan per orang dewasa dan 1 per bayi baru lahir @enough
         [Cukup] Tidak ada kartu pengemis @no-begging-card --> @breed
-        [Tidak cukup] Ambil kartu pengemis, dikurangi 3 poin @take-a-begging-card-minus-3-poin --> @breed
+        [Tidak cukup] Satu kartu mengemis per makanan yang kurang, masing-masing minus 3 poin @take-a-begging-card-minus-3-poin --> @breed
   Hewan berkembang biak @breed
-    Setiap pasang hewan yang sama menghasilkan satu anak @young
+    Tiap jenis hewan yang berjumlah dua atau lebih mendapat satu anak @young
       Ungkapkan kartu aksi putaran berikutnya @reveal-the-next-round-s-action-c --> @round
   Putaran selanjutnya @round
     Empat belas putaran dimainkan? @over

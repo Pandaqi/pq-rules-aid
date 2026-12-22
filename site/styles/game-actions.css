@@ -1,0 +1,183 @@
+/* ---- Page actions, detail switch and print choice ---------------------- */
+
+.action-menu {
+  position: relative;
+}
+
+.action-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.action-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.action-list {
+  position: absolute;
+  inset-block-start: calc(100% + 0.4rem);
+  inset-inline-end: 0;
+  z-index: 30;
+  display: grid;
+  gap: 0.125rem;
+  min-width: 14rem;
+  padding: 0.35rem;
+  background: var(--pq-surface);
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-md);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: var(--pq-r-sm);
+  background: transparent;
+  color: var(--pq-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action-item:hover {
+  background: var(--pq-surface-2);
+}
+
+.tree-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pq-space-2);
+  margin-block: var(--pq-space-3) var(--pq-space-2);
+}
+
+.tree-bar[hidden] {
+  display: none;
+}
+
+.tree-bar .tree-hint {
+  margin: 0;
+}
+
+.detail-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--pq-surface-2);
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-pill);
+}
+
+.detail-switch button {
+  min-height: 2.4rem;
+  padding: 0.3rem 0.95rem;
+  border: 0;
+  border-radius: var(--pq-r-pill);
+  background: transparent;
+  color: var(--pq-text-muted);
+  font-family: var(--pq-font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detail-switch button[aria-pressed="true"] {
+  background: var(--pq-surface);
+  color: var(--pq-text);
+  box-shadow: var(--pq-shadow-1);
+}
+
+.detail-count {
+  color: var(--pq-text-muted);
+  font-size: 0.82em;
+  font-weight: 500;
+}
+
+.print-dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: var(--pq-space-4);
+  background: var(--pq-surface);
+  color: var(--pq-text);
+  border: 1px solid var(--pq-border);
+  border-radius: var(--pq-r-md);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.3);
+}
+
+.print-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.print-dialog form {
+  display: grid;
+  gap: var(--pq-space-2);
+}
+
+.print-dialog h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.print-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: var(--pq-space-3);
+  border: 2px solid var(--pq-border);
+  border-radius: var(--pq-r-md);
+  cursor: pointer;
+}
+
+.print-choice:has(input:checked) {
+  border-color: var(--pq-primary);
+  background: var(--pq-primary-soft);
+}
+
+.print-choice input {
+  margin-block-start: 0.3rem;
+  accent-color: var(--pq-primary);
+}
+
+.print-choice > span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.print-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--pq-space-2);
+  margin-block-start: var(--pq-space-2);
+}
+
+/* The page header owns Play and Print, so the tree does not repeat them. */
+.page-game .pq-toolbar-group--walk,
+.page-game .pq-toolbar [data-action="print"] {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .action-menu summary {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .action-list {
+    min-width: 100%;
+  }
+
+  .detail-switch {
+    display: flex;
+    width: 100%;
+  }
+
+  .detail-switch button {
+    flex: 1;
+    padding-inline: 0.4rem;
+  }
+}

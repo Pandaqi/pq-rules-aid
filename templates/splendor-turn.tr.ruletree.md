@@ -22,7 +22,7 @@ cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjp
 #### [ödeyemiyorum] choose-another-action: Başka bir eylem seçin --> @turn
 ### [rezerv] reserve: Kart rezerve et
 #### take-one-gold-token-too: Bir de altın jeton al --> @check
-## check: Sıranı sonlandır
+## check: Sıra biter. Koşulu tutan soylu seni ziyaret eder
 ### limit: Ondan fazla jeton mu?
 #### [Evet] return-the-extra-tokens: Ekstra jetonları iade edin --> @points
 #### [HAYIR] keep-your-tokens: Jetonlarınızı saklayın --> @points

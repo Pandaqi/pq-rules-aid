@@ -23,7 +23,7 @@ Role o dado de letra @letter
       [Única] Um ponto se a resposta for aceita --> @score
   Pontue a rodada @score
     Um ponto por resposta única @points
-      Jogue três rodadas com as mesmas categorias --> @end
+      Três rondas, cada uma com letra e lista novas --> @end
   Fim de jogo @end
     O maior total vence @win
       [Novo jogo] --> @letter

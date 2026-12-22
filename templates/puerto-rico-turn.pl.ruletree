@@ -37,7 +37,7 @@ Aktualny gracz wybiera rolę @role
       [Tak] Przekaż gubernatora @pass-the-governor --> @governor
       [NIE] Następny gracz wybiera rolę @the-next-player-chooses-a-role --> @role
   Nowy gubernator @governor
-    Ratusz pusty czy punkty zwycięstwa przekroczone? @over
+    Skończyły się punkty lub koloniści albo miasto pełne? @over
       [NIE] --> @role
       [Tak] Dodaj budynki i punkty bonusowe @add-building-and-bonus-points --> @score
   Najwyższy wynik wygrywa @score

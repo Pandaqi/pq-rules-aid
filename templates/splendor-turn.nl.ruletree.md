@@ -21,7 +21,7 @@ source: https://www.spacecowboys.fr/splendor
 #### [kan niet betalen] Kies een andere actie --> @turn
 ### [reserveer] reserve: Reserveer een kaart
 #### Pak ook één goudfiche --> @check
-## check: Beëindig je beurt
+## check: Einde beurt. Een passende edele bezoekt je
 ### limit: Meer dan tien fiches?
 #### [ja] Leg de extra fiches terug --> @points
 #### [nee] Houd je fiches --> @points

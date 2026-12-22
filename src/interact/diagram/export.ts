@@ -3,6 +3,7 @@ import {
   exportPngBlob,
   exportSvgString,
   nameFor,
+  preparePrint,
   printTree,
 } from "../../render";
 import { t, titleText, token, windowOf, type DiagramCore } from "./core";
@@ -24,6 +25,24 @@ export function print(core: DiagramCore): void {
     cleanup();
     throw error;
   }
+}
+
+/**
+ * The browser's own print command skips `print()`. Fit the whole tree to the
+ * page here too, so Ctrl+P never prints a cropped canvas.
+ */
+export function watchBrowserPrint(core: DiagramCore): void {
+  const view = windowOf(core);
+  view.addEventListener(
+    "beforeprint",
+    () => {
+      if (!core.svg || core.element.classList.contains("pq-printing")) return;
+      const restore = temporaryFullView(core);
+      preparePrint(core.element, core.svg, core.state.direction, { messages: core.messages });
+      view.addEventListener("afterprint", restore, { once: true });
+    },
+    { signal: core.abort.signal },
+  );
 }
 
 export function downloadSVG(core: DiagramCore): void {

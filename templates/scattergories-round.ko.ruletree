@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/eIL4hvMb7ZPgizc7BZOh-g__itemrep@2x/img/2Izm
       [고유한] 답변이 승인되면 1점 @one-point-if-the-answer-is-accep --> @score
   라운드 득점 @score
     고유한 답변당 1포인트 @points
-      동일한 카테고리로 3라운드 플레이 @play-three-rounds-with-the-same --> @end
+      3라운드, 매번 새 글자와 새 목록 @play-three-rounds-with-the-same --> @end
   게임 종료 @end
     총승수 최다 @win
       [새로운 게임] --> @letter

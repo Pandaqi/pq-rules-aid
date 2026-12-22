@@ -33,7 +33,7 @@ Gib die Hand weiter @pass
 Ende des Zuges @end
   Sechste Karte in diesem Zeitalter gespielt? @age
     [Ja] Löse den militärischen Konflikt aus --> @ageend
-    [Nein] Der nächste Spieler wählt --> @turn
+    [Nein] Alle wählen erneut, gleichzeitig --> @turn
 Zeitalter abschließen @ageend
   Drittes Zeitalter? @last
     [Ja] Werte Militär, Münzen, Weltwunder, Zivil, Wissenschaft und Gilden --> @score

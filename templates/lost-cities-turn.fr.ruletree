@@ -26,7 +26,7 @@ Joue ou défausse une carte @play
       [Oui] Compte chaque expédition --> @score
       [Non] L'autre joueur joue --> @play
   Compte les expéditions @score
-    Additionne les cartes, soustrais 20, ajoute 20 pour huit cartes, multiplie par les mises plus un @points
+    Additionnez, retirez 20, multipliez par les paris plus un, puis ajoutez 20 pour huit cartes @points
       Le total le plus élevé gagne --> @winner
   Fin de partie @winner
     [Nouvelle manche] --> @play

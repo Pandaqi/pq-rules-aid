@@ -21,14 +21,14 @@ Gira tutte le lettere a faccia in giù @split
         [Sì] Di' "Peel" --> @peel
         [No] Scambia una tessera con tre --> @dump
   Prendi una tessera dal mucchio @peel
-    Il mucchio è finito? @empty
-      [Sì] Tutti controllano le griglie --> @check
+    Restano meno tessere dei giocatori? @empty
+      [Sì] Grida Bananas, poi controllate la griglia --> @check
       [No] Tutti aggiungono la tessera alla propria griglia --> @build
   Scambia una tessera con tre @dump
     Rimetti la tessera a faccia in giù --> @race
   Controlla ogni griglia @check
     C'è una parola non valida? @invalid
-      [Sì] Quel giocatore è fuori --> @winner
-      [No] Vince la prima griglia valida --> @winner
+      [Sì] Quel giocatore è fuori, gli altri continuano --> @winner
+      [No] Quella griglia vince --> @winner
   Vince la prima griglia valida @winner
     [Nuovo round] --> @split

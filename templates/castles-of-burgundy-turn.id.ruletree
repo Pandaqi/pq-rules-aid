@@ -30,7 +30,7 @@ Gunakan salah satu dari dua dadu Anda @die
       [Ya] Gunakan itu @use-it --> @die
       [TIDAK] Pemain berikutnya berguling @the-next-player-rolls --> @next
   Pemain berikutnya @next
-    Semua pemain menggunakan kedua dadu? @round
+    Lima ronde sudah dimainkan di fase ini? @round
       [TIDAK] --> @die
       [Ya] Bersihkan barang dan isi ulang depo @clear-the-goods-and-refill-the-d --> @roundend
   Akhir ronde @roundend

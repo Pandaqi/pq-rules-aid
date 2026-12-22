@@ -21,7 +21,7 @@ Lance et déplace @roll
       Interroge chaque joueur à tour de rôle @ask
         Le premier joueur qui peut montrer une carte en montre une @show
           Coche cette carte sur ta feuille --> @end
-  Ou fais une accusation @accuse {note: "Tu peux accuser au lieu de te déplacer. Une fausse accusation met fin à ta partie."}
+  Ou fais une accusation @accuse {note: "Vous pouvez accuser à tout moment de votre tour. En cas d'erreur, vous ne pouvez plus gagner."}
     Nomme le vrai suspect, la vraie arme et la vraie pièce @truth
       Correct ? @correct
         [Oui] Tu gagnes --> @stop

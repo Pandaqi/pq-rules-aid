@@ -14,7 +14,7 @@ cover: "https://cf.geekdo-images.com/yLZJCVLlIx4c7eJEWUNJ7w__itemrep@2x/img/veoh
 
 这个回合你想做什么？ @turn {kind: decision}
   玩一只鸟 @played {note: 支付其费用并将其放置在栖息地中。}
-    解析其棕色力量 @resolve-its-brown-power --> @end
+    使用白色“打出时”能力 @resolve-its-brown-power --> @end
   获得食物 @food {note: 从喂鸟器上拿一个模具。}
     解决该栖息地行中的棕色力量 @resolve-the-brown-powers-in-that --> @end
   产卵 @eggs {note: 从一排栖息地取出鸡蛋。}

@@ -33,7 +33,7 @@ Passe a mão @pass
 Fim do turno @end
   Sexta carta jogada nesta era? @age
     [Sim] Resolva o conflito militar --> @ageend
-    [Não] O próximo jogador escolhe --> @turn
+    [Não] Todos voltam a escolher ao mesmo tempo --> @turn
 Resolva a era @ageend
   Terceira era? @last
     [Sim] Pontue militar, moedas, maravilhas, civil, ciência e guildas --> @score

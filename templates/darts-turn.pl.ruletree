@@ -23,9 +23,9 @@ Rzuć trzema rzutkami @throw
       [Tak] Odejmij od swojego wyniku @subtract-from-your-score --> @bust
       [NIE] Dodaj do swojego wyniku @add-to-your-score --> @end
   Sprawdź wynik @bust
-    Spadłeś poniżej zera czy opuściłeś 1? @reset
+    Poniżej zera, zostaje 1 albo zero bez podwójnej? @reset
       [Tak] Wizyta nic nie daje @the-visit-scores-nothing --> @end
-      [NIE] Zero z dubletem? @win
+      [NIE] Dokładnie zero? @win
         [Tak] Wygrywasz nogę @you-win-the-leg --> @stop
         [NIE] Następny gracz rzuca @the-next-player-throws --> @throw
   Zakończ wizytę @end

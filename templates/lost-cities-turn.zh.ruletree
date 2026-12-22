@@ -26,7 +26,7 @@ cover: "https://cf.geekdo-images.com/AL5D-dXabY-Lk3PqIFk_0g__itemrep@2x/img/w3Ov
       [是的] 每次探险得分 @score-each-expedition --> @score
       [不] 另一位玩家玩 @the-other-player-plays --> @play
   为探险评分 @score
-    加牌，减 20，八张牌加 20，乘以赌注加一 @points
+    牌面相加减20，乘以投资牌数加一，满八张再加20 @points
       最高总胜场数 @highest-total-wins --> @winner
   游戏结束 @winner
     [新一轮] --> @play

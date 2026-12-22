@@ -28,7 +28,7 @@ Metti un lavoratore su uno spazio vuoto @worker
       [Sì] Raccogli, avanza sul tracciato del risveglio e inizia il prossimo anno --> @next
       [No] Il prossimo giocatore mette un lavoratore --> @worker
   Nuovo anno @next
-    Venticinque punti o più? @over
+    Venti punti o più? @over
       [Sì] Vince il punteggio più alto --> @stop
       [No] --> @worker
   Fine della partita @stop

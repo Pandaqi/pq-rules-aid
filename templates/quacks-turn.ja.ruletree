@@ -14,8 +14,8 @@ cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pC
 
 バッグから材料を1つ取り出す @draw
   大釜にその価値を加えましょう @cauldron
-    合計値が 7 を超えていますか? @boom
-      [はい] ポットが爆発します。絵を描くのをやめる @your-pot-explodes-stop-drawing --> @buy
+    白チップの合計が7を超えた？ @boom
+      [はい] 爆発：得点か買い物のどちらかだけ @your-pot-explodes-stop-drawing --> @buy
       [いいえ] 材料を保持して再度選択してください @keep-the-ingredient-and-choose-a --> @choice
   また描きますか？ @choice {kind: decision}
     [はい] --> @draw

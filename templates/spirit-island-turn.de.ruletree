@@ -18,13 +18,13 @@ Geisterphase: Wähle eine Wachstumsoption @growth
       Das bringt mehr Energie und Kartenaktionen --> @powers
   Wähle und bezahle Kraftkarten @powers
     Schnelle Kräfte wirken sofort @fast
-      Langsame Kräfte warten auf die Eindringlingsphase --> @invaders
+      Langsame Kräfte wirken nach den Invasoren --> @invaders
   Eindringlingsphase @invaders
     Verwüsten, bauen, dann erkunden @invade
       Verteidige dich, zerstöre oder stoße Eindringlinge zurück @defend
         Fäulnis breitet sich aus, wenn das Land nicht verteidigt wird --> @fear
   Prüfe Furcht und Siegbedingung @fear
-    Alle Städte zerstört oder Furchtstapel leer? @win
+    Ziel der Terrorstufe erreicht oder Furchtstapel leer? @win
       [Ja] Die Geister gewinnen --> @stop
       [Nein] Die nächste Geisterphase beginnt --> @growth
   Spiel vorbei @stop

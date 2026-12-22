@@ -22,7 +22,7 @@ Roll and move @roll
       Ask each player in turn @ask
         The first player who can show a card shows one @show
           Mark that card on your sheet --> @end
-  Or make an accusation @accuse {note: "You may accuse instead of moving. A false accusation ends your game."}
+  Or make an accusation @accuse {note: "You may accuse at any point on your turn. If you are wrong, you can no longer win."}
     Name the true suspect, weapon and room @truth
       Correct? @correct
         [Yes] You win --> @stop

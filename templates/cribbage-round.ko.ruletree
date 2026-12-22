@@ -19,7 +19,7 @@ cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eete
         [다른] --> @play
         [잭] 딜러 점수 2 @the-dealer-scores-2 --> @play
   페깅 라운드 플레이 @play
-    카운트를 31 이하로 유지하는 카드를 놓으십시오. @card
+    31 이하로 낸다. 고 또는 마지막 카드는 1점 @card
       어떤 점수라도 획득하세요 @count
         [15] 점수 2 @score-2
         [31] 2점을 받고 재설정하세요. @score-2-and-reset
@@ -31,7 +31,7 @@ cover: "https://cf.geekdo-images.com/EHTu2qG_Nr52NrNMzv_bXw__itemrep@2x/img/eete
   손을 세어보세요 @hands
     비딜러 손, 그다음 딜러 손, 그 다음 침대 @score
       15점, 페어, 런 그리고 플러시 점수 @points
-        121에 있는 사람 있나요? @win
+        121점인가? 도달하는 즉시 승리 @win
           [예] --> @end
           [아니요] 다음 거래가 시작됩니다 @the-next-deal-starts --> @deal
   게임 종료 @end

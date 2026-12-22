@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/zZn7Q-Q17_I9VtBx9EqQeQ__itemrep/img/1-s_PFY
 Berikan tiga kartu @pass
   Pemain dengan dua klub memimpin @lead
     Ikutilah jika Anda bisa @follow
-      [Ya] Mainkan klub @play-a-club --> @trick
+      [Ya] Mainkan kartu dari jenis itu @play-a-club --> @trick
       [TIDAK] Mainkan kartu apa pun @play-any-card --> @trick
     Triknya berakhir @trick
       Kartu tertinggi dari jenis yang dipimpin menang @win

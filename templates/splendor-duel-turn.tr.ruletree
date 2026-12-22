@@ -17,7 +17,7 @@ Tek bir eylem gerçekleştirin @action
   [Bir kart satın al] Bedelini öde ve al @pay-its-cost-and-take-it --> @card
   [Rezerv] Bir kart tutun ve bir altın alın @hold-a-card-and-take-a-gold --> @reserve
   Jeton al @tokens
-    Tahta çantadan yeniden doldurulur @refill
+    Tahtayı yalnızca eylemden önce doldur @refill
       Sıranı sonlandır @end-your-turn --> @end
   Bir kart satın al @card
     Bonus ve puan verir @bonus

@@ -14,8 +14,8 @@ cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pC
 
 Lấy một thành phần từ túi của bạn @draw
   Thêm giá trị của nó vào vạc của bạn @cauldron
-    Tổng giá trị trên bảy? @boom
-      [Đúng] Nồi của bạn phát nổ; ngừng vẽ @your-pot-explodes-stop-drawing --> @buy
+    Tổng chip trắng vượt quá bảy? @boom
+      [Đúng] Nồi nổ: chỉ chọn điểm hoặc mua @your-pot-explodes-stop-drawing --> @buy
       [KHÔNG] Giữ nguyên liệu và chọn lại @keep-the-ingredient-and-choose-a --> @choice
   Vẽ lại? @choice
     [Đúng] --> @draw

@@ -22,7 +22,7 @@ cover: "https://cf.geekdo-images.com/vNFe4JkhKAERzi4T0Ntwpw__itemrep@2x/img/qDjp
 #### [không thể trả tiền] choose-another-action: Chọn hành động khác --> @turn
 ### [dự trữ] reserve: Đặt trước một thẻ
 #### take-one-gold-token-too: Lấy luôn một token vàng --> @check
-## check: Kết thúc lượt của bạn
+## check: Hết lượt. Quý tộc phù hợp sẽ ghé thăm
 ### limit: Hơn mười mã thông báo?
 #### [Đúng] return-the-extra-tokens: Trả lại token bổ sung --> @points
 #### [KHÔNG] keep-your-tokens: Giữ token của bạn --> @points

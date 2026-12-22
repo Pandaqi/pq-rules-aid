@@ -21,14 +21,14 @@ Pon todas las letras boca abajo @split
         [Sí] Di «¡Peel!» --> @peel
         [No] Cambia una loseta por tres --> @dump
   Roba una loseta del montón @peel
-    ¿Se ha acabado el montón? @empty
-      [Sí] Todos revisan las cuadrículas --> @check
+    ¿Quedan menos fichas que jugadores? @empty
+      [Sí] Grita Bananas y revisad la cuadrícula --> @check
       [No] Todos añaden la loseta a su cuadrícula --> @build
   Cambia una loseta por tres @dump
     Devuelve la loseta boca abajo --> @race
   Revisa todas las cuadrículas @check
     ¿Hay alguna palabra no válida? @invalid
-      [Sí] Ese jugador queda eliminado --> @winner
-      [No] La primera cuadrícula válida gana --> @winner
+      [Sí] Queda fuera y los demás siguen --> @winner
+      [No] Esa cuadrícula gana --> @winner
   Gana la primera cuadrícula válida @winner
     [Nueva ronda] --> @split

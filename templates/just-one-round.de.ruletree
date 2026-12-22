@@ -23,7 +23,7 @@ Der Rater schließt die Augen @word
     Rate das Geheimwort einmal @answer
       Richtig? @correct
         [Ja] Ein Punkt --> @end
-        [Nein] Kein Punkt in dieser Runde --> @end
+        [Nein] Kein Punkt. Falsch geraten kostet auch die nächste Karte --> @end
   Beende die Runde @end
     Gib den Rater im Uhrzeigersinn weiter @rotate
       Dreizehn Runden gespielt? @over

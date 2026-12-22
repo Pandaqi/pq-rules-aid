@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnX
 Ajukan pertanyaan kepada satu pemain tentang tempat itu @question
   Mereka menjawab seolah-olah mereka mengetahuinya @answer
     Jangan sebutkan lokasinya @rule
-      Pemain berikutnya mengajukan pertanyaan @the-next-player-asks-a-question --> @question
+      Yang menjawab bertanya berikutnya @the-next-player-asks-a-question --> @question
   Siapa pun dapat mengadakan pemungutan suara kapan saja @vote
     Tabel menunjuk pada satu pemain @point
       Apakah pemain itu mata-matanya? @caught

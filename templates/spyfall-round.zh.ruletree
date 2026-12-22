@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnX
 向一名玩家询问有关该地点的问题 @question
   他们的回答就好像他们知道一样 @answer
     请勿命名地点 @rule
-      下一位玩家提问 @the-next-player-asks-a-question --> @question
+      回答者接着提问 @the-next-player-asks-a-question --> @question
   任何人都可以随时发起投票 @vote
     桌子指向一名玩家 @point
       那个玩家是间谍吗？ @caught {kind: decision}

@@ -19,7 +19,7 @@ Bir yaşam alanı karosu ve bir yaban hayatı jetonu alın @pair
         [Evet] Döşemeye ekle @add-it-to-the-tile --> @end
         [HAYIR] Jetonunuzu atın veya bir doğa jetonu harcayın @discard-the-token-or-spend-a-nat --> @end
   Sıranı sonlandır @end
-    Çanta boş mu? @empty
+    Habitat karo yığınları bitti mi? @empty
       [Evet] Habitatları, yaban hayatını ve bonusları puanlayın @score-habitats-wildlife-and-bonu --> @score
       [HAYIR] Bir sonraki oyuncu seçer @the-next-player-chooses --> @pair
   En yüksek puanlı galibiyet @score

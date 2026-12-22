@@ -16,7 +16,7 @@ Dein Team errät den Namen @clue {note: "Die Runde dauert 60 Sekunden."}
   Gib Hinweise, ohne den Namen zu sagen @give
     Rät dein Team richtig? @right
       [Ja] Behalte die Karte und rate eine weitere --> @next
-      [Nein] Passe; die Karte kommt auf die Ablage --> @next
+      [Nein] Passen, die Karte kommt später zurück --> @next
   Nächste Karte @next
     Zeit übrig? @repeat
       [Ja] --> @clue

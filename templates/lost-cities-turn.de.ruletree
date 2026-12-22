@@ -26,7 +26,7 @@ Spiele oder wirf eine Karte ab @play
       [Ja] Werte jede Expedition --> @score
       [Nein] Der andere Spieler spielt --> @play
   Werte die Expeditionen @score
-    Addiere die Karten, ziehe 20 ab, addiere 20 für acht Karten, multipliziere mit Wetten plus eins @points
+    Karten addieren, 20 abziehen, mal Wetten plus eins, dann 20 Bonus für acht Karten @points
       Die höchste Summe gewinnt --> @winner
   Spiel vorbei @winner
     [Neue Runde] --> @play

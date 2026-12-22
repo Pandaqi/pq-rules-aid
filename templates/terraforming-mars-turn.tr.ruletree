@@ -27,8 +27,8 @@ Bir veya iki eylem gerçekleştirin @actions
       [Evet] --> @production
       [HAYIR] Bir sonraki oyuncu harekete geçer @the-next-player-acts --> @actions
   Üretim aşaması @production
-    Enerjiyi, bitkileri, çeliği, titanyumu ve ısıyı toplayın @produce
-      İmkanınız varsa ısıyı ve bitkileri dönüştürün @convert-heat-and-plants-if-you-c --> @over
+    Kalan enerji ısıya döner, sonra kaynak al @produce
+      Sonra gelecek nesil için kart al @convert-heat-and-plants-if-you-c --> @over
   Gezegeni kontrol edin @over
     Her üç parametre de maksimumda mı? @win
       [Evet] Terraform derecelendirmenizi ve puanınızı ekleyin @add-your-terraform-rating-and-sc --> @score

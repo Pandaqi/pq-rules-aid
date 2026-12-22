@@ -21,7 +21,7 @@ Gulung dan gerakkan @roll
       Tanya setiap pemain secara bergantian @ask
         Pemain pertama yang dapat menunjukkan kartu menunjukkannya @show
           Tandai kartu itu di lembar Anda @mark-that-card-on-your-sheet --> @end
-  Atau membuat tuduhan @accuse {note: Anda mungkin akan menuduh alih-alih pindah. Tuduhan palsu mengakhiri permainan Anda.}
+  Atau membuat tuduhan @accuse {note: "Kamu boleh menuduh kapan saja di giliranmu. Jika salah, kamu tidak bisa menang lagi."}
     Sebutkan tersangka sebenarnya, senjata dan ruangan @truth
       Benar? @correct
         [Ya] kamu menang @you-win --> @stop

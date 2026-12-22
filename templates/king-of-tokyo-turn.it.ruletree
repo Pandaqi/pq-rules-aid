@@ -23,7 +23,7 @@ Tira sei dadi @roll
     L'energia compra carte @energy --> @tokyo
   Sei a Tokyo? @tokyo
     [Sì] Gli artigli colpiscono tutti gli altri; non puoi curarti --> @end
-    [No] Gli artigli colpiscono solo Tokyo; entrare a Tokyo termina il tuo turno --> @end
+    [No] Gli artigli colpiscono solo Tokyo. Se è vuota devi entrare --> @end
   Termina il tuo turno @end
     Venti punti o ultimo mostro in piedi? @win
       [Sì] Vinci --> @stop

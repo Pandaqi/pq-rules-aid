@@ -4,6 +4,7 @@ import type { LayoutOptions, TextStyle } from "../../layout/contract";
 import { render as renderSvg } from "../../render";
 import type { Mode, ViewKind } from "../types";
 import { escapeSelector } from "../dom";
+import { cssPixels } from "./core/css-length";
 import { applySettingsAttributes, settingsKey } from "./settings";
 import {
   closePanels,
@@ -59,17 +60,8 @@ export function layoutOptions(core: DiagramCore): {
 } {
   const computed = core.document.defaultView?.getComputedStyle(core.element);
   const text = (name: string): string => computed?.getPropertyValue(name).trim() ?? "";
-  const number = (name: string, fallback: number): number => {
-    const value = parseFloat(text(name));
-    return Number.isFinite(value) ? value : fallback;
-  };
-  const length = (raw: string, fontSize: number): number | undefined => {
-    const value = parseFloat(raw);
-    if (!Number.isFinite(value)) return undefined;
-    if (raw.trim().endsWith("rem")) return value * 16;
-    if (raw.trim().endsWith("em")) return value * fontSize;
-    return value;
-  };
+  const number = (name: string, fallback: number, em?: number): number =>
+    cssPixels(text(name), em) ?? fallback;
   const fontFamily =
     text("--pq-tree-font") || computed?.fontFamily || LAYOUT_DEFAULTS.fontFamily;
   const fontSize = number("--pq-tree-font-size", LAYOUT_DEFAULTS.fontSize);
@@ -77,7 +69,7 @@ export function layoutOptions(core: DiagramCore): {
   const lineToken = parseFloat(text("--pq-tree-line-height"));
   const lineHeight =
     Number.isFinite(lineToken) && lineToken > 0 ? lineToken : LAYOUT_DEFAULTS.lineHeight;
-  const radius = length(text("--pq-tree-radius"), fontSize) ?? 8;
+  const radius = cssPixels(text("--pq-tree-radius"), fontSize) ?? 8;
 
   const base: LayoutOptions = {
     measure: core.measure,
@@ -319,6 +311,8 @@ export function syncNarrow(core: DiagramCore): void {
 }
 
 export function applyResize(core: DiagramCore): void {
+  // The page is being sized for paper. A screen refit now would crop the print.
+  if (core.element.classList.contains("pq-printing")) return;
   if (core.destroyed) return;
   syncNarrow(core);
   const { signature } = layoutOptions(core);
@@ -345,7 +339,7 @@ export function observe(core: DiagramCore): void {
     core.observer = new Observer(() => applyResize(core));
     core.observer.observe(core.element);
     core.canvasObserver = new Observer(() => {
-      if (core.destroyed) return;
+      if (core.destroyed || core.element.classList.contains("pq-printing")) return;
       syncSvgSize(core);
       if (!core.state.userZoomed) fit(core, { minScale: FIT_MIN });
       else applyViewport(core);

@@ -20,7 +20,7 @@ Ne oynamak istiyorsun? @turn
     [hiçbiri] Onun yerine çiz @draw-instead --> @draw
 Joker kart oyna @wild
   Bir renk adlandırın @name-a-colour --> @action
-Kartı oyna @action
+Kartı oyna. Tek kart kaldıysa UNO de @action
   Bir gücü var mı? @power
     [Evet] Efekti uygula @apply-the-effect --> @end
     [HAYIR] Sonraki oyuncu @next-player --> @end

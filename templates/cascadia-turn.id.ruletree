@@ -19,7 +19,7 @@ Ambil ubin habitat dan token satwa liar @pair
         [Ya] Tambahkan ke ubin @add-it-to-the-tile --> @end
         [TIDAK] Buang tokennya, atau belanjakan token alamnya @discard-the-token-or-spend-a-nat --> @end
   Akhiri giliran Anda @end
-    Tas kosong? @empty
+    Tumpukan ubin habitat habis? @empty
       [Ya] Skor habitat, satwa liar, dan bonus @score-habitats-wildlife-and-bonu --> @score
       [TIDAK] Pemain berikutnya memilih @the-next-player-chooses --> @pair
   Skor tertinggi menang @score

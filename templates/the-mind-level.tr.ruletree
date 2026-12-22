@@ -17,7 +17,7 @@ Bir kart oynayın veya bekleyin @play
     En düşük kart ilk önce oynanmalıdır @order
       Oynanan kart her elde en düşük kart mı? @lowest
         [Evet] Masanın üzerinde kalıyor @it-stays-on-the-table --> @next
-        [HAYIR] Bir hayat kaybedildi @a-life-is-lost --> @life
+        [HAYIR] Bir can gider, daha küçük kartlar atılır @a-life-is-lost --> @life
   Sonraki kart @next
     Seviye bitti mi? @level
       [Evet] Bir sonraki seviyeye ilerleyin @advance-to-the-next-level --> @advance

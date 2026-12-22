@@ -14,7 +14,7 @@ cover: "https://cf.geekdo-images.com/PHH9Mreen2sBcxV6ZsE3ew__itemrep@2x/img/7M4D
 ---
 
 Move your merchant one or two tiles @move
-  Resolve the tile action you land on @action
+  Drop or collect an assistant, then use the tile @action
     [Market] Buy or sell goods --> @goods
     [Mosque or fountain] Gain a bonus --> @bonus
     [Post office or wainwright] Use the special action --> @bonus
@@ -25,7 +25,7 @@ Move your merchant one or two tiles @move
     Take its coins, cards or movement @effect
       End your turn --> @end
   End your turn @end
-    Five rubies? @rubies
+    Five rubies? Six with two players @rubies
       [Yes] You win --> @stop
       [No] The next merchant moves --> @move
   Game over @stop

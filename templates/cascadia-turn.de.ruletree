@@ -19,7 +19,7 @@ Nimm ein Lebensraumplättchen und ein Tierplättchen @pair
         [Ja] Lege es auf das Plättchen --> @end
         [Nein] Wirf das Plättchen ab oder gib einen Natur-Token aus --> @end
   Beende deinen Zug @end
-    Beutel leer? @empty
+    Plättchenstapel aufgebraucht? @empty
       [Ja] Werte Lebensräume, Tiere und Boni --> @score
       [Nein] Der nächste Spieler wählt --> @pair
   Die höchste Punktzahl gewinnt @score

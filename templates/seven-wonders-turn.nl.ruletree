@@ -33,7 +33,7 @@ Geef je hand door @pass
 Einde van de beurt @end
   Zesde kaart in dit tijdperk gespeeld? @age
     [Ja] Los het militaire conflict op --> @ageend
-    [Nee] De volgende speler kiest --> @turn
+    [Nee] Iedereen kiest weer, tegelijk --> @turn
 Los het tijdperk op @ageend
   Derde tijdperk? @last
     [Ja] Tel militair, munten, wonderen, burgerlijk, wetenschap en gilden --> @score

@@ -17,7 +17,7 @@ Pioche une carte @draw
   [Défausse] Prends la carte du dessus de la défausse --> @phase
   Peux-tu terminer ta phase ? @phase
     [Oui] Pose les cartes devant toi --> @hit
-    [Non] Garde les cartes en main --> @hit
+    [Non] Garde les cartes en main --> @discard
   Pose ou passe @hit
     [Poser] Ajoute une carte à une phase posée --> @discard
     [Passer] Ne pose rien --> @discard

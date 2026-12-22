@@ -16,7 +16,7 @@ O líder propõe uma equipe @leader
   Discuta a equipe @discuss
     Vote aprovar ou rejeitar @vote
       [Aprovada] A equipe vai à missão --> @mission
-      [Rejeitada] O próximo líder propõe --> @leader
+      [Rejeitada] Propõe o seguinte. Cinco recusas e o Mal vence --> @leader
   A missão acontece em segredo @mission
     Quantas cartas de falha? @fails
       [Nenhuma] O bem vence a missão --> @good

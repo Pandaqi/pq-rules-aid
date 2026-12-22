@@ -30,7 +30,7 @@ Nutze einen deiner beiden Würfel @die
       [Ja] Nutze ihn --> @die
       [Nein] Der nächste Spieler würfelt --> @next
   Der nächste Spieler @next
-    Haben alle Spieler beide Würfel genutzt? @round
+    Fünf Runden in dieser Phase gespielt? @round
       [Ja] Räume die Waren ab und fülle die Lager auf --> @roundend
       [Nein] --> @die
   Ende der Runde @roundend

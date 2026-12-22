@@ -17,7 +17,7 @@ Take an action @turn
   Choose one action @choose {note: "You may claim any character action, even without that card."}
     [income] Take one coin --> @end
     [foreign aid] Take two coins --> @aid
-    [coup] Pay seven coins and remove a card --> @end
+    [coup] Pay 7 coins: one player loses a card. You must do this at 10 coins --> @end
     [character] Claim a character action --> @claim
   Take foreign aid @aid
     Anyone block with the Duke? @block
@@ -33,7 +33,7 @@ Take an action @turn
   Resolve the action @resolve
     Can it be blocked? @canblock {note: "Duke blocks foreign aid, Contessa blocks assassination, Captain or Ambassador blocks steal."}
       [Yes] Anyone block? @blockit
-        [Yes] The blocker reveals the card @counter
+        [Yes] If challenged, the blocker shows the card @counter
           Was the block true? @blocktrue
             [Yes] The action fails --> @end
             [No] The blocker loses a card, the action resolves --> @end

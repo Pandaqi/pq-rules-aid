@@ -17,7 +17,7 @@ Wykonaj jedną akcję @action
   [Kup kartę] Zapłać jego koszt i weź go @pay-its-cost-and-take-it --> @card
   [Zarezerwować] Trzymaj kartę i weź złoto @hold-a-card-and-take-a-gold --> @reserve
   Weź żetony @tokens
-    Deska uzupełnia się z torby @refill
+    Planszę uzupełniaj tylko przed akcją @refill
       Zakończ swoją turę @end-your-turn --> @end
   Kup kartę @card
     Daje bonusy i punkty @bonus

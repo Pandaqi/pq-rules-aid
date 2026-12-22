@@ -15,7 +15,7 @@ source: https://www.daysofwonder.com/tickettoride/
 # turn: Du bist am Zug
 ## choose: Wähle eine Aktion
 ### [ziehen] draw: Zugkarten ziehen
-#### Nimm zwei Karten oder eine offene --> @turn
+#### Zwei Karten nehmen. Eine offene Lokomotive zählt als beide --> @turn
 ### [beanspruchen] claim: Eine Strecke beanspruchen
 #### [kann zahlen] Spiele die passenden Karten --> @scored
 #### [kann nicht zahlen] Nicht genug Karten --> @turn

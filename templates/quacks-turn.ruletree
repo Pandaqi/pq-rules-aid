@@ -15,8 +15,8 @@ cover: "https://cf.geekdo-images.com/B1bLRWzTASZ-xx9NoAE79A__itemrep@2x/img/c7pC
 
 Draw one ingredient from your bag @draw
   Add its value to your cauldron @cauldron
-    Total value above seven? @boom
-      [Yes] Your pot explodes; stop drawing --> @buy
+    White chips total above seven? @boom
+      [Yes] It explodes: take points or buy, not both --> @buy
       [No] Keep the ingredient and choose again --> @choice
   Draw again? @choice
     [Yes] --> @draw

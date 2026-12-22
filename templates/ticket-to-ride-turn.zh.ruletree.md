@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI0
 # turn: 轮到你了
 ## choose: 选择一项行动
 ### [画] draw: 绘制火车卡
-#### take-two-cards-or-one-face-up: 拿两张牌，或者一张面朝上的牌 --> @turn
+#### take-two-cards-or-one-face-up: 拿两张牌。明牌火车头算两张 --> @turn
 ### [宣称] claim: 声明路线
 #### [可以支付] play-the-matching-cards: 玩匹配的牌 --> @scored
 #### [无法付款] not-enough-cards: 卡牌不够 --> @turn

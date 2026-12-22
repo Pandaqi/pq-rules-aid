@@ -37,7 +37,7 @@ Người chơi hiện tại chọn một vai trò @role
       [Đúng] Vượt qua thống đốc @pass-the-governor --> @governor
       [KHÔNG] Người chơi tiếp theo chọn một vai trò @the-next-player-chooses-a-role --> @role
   Thống đốc mới @governor
-    Tòa thị chính trống rỗng hay điểm chiến thắng đứng đầu? @over
+    Hết điểm thắng hoặc dân, hay một thành đã kín? @over
       [KHÔNG] --> @role
       [Đúng] Thêm điểm xây dựng và điểm thưởng @add-building-and-bonus-points --> @score
   Điểm cao nhất sẽ thắng @score

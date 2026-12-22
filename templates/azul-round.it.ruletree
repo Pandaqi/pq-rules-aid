@@ -18,12 +18,12 @@ Prendi le tessere @turn
       Mettile su una linea del motivo @line
         La linea è piena? @full
           [Sì] Viene segnata alla fine del round --> @round
-          [No] Le tessere in eccesso vanno nel coperchio --> @round
+          [No] Aspetta un altro round. Le tessere in eccesso vanno sulla linea del pavimento --> @round
   Tutte le fabbriche e il centro sono vuoti? @round
     [Sì] Segna la parete --> @score
     [No] Il giocatore successivo prende --> @turn
   Segna la parete @score
     Sposta una tessera da ogni linea piena alla parete @wall
-      Segna ogni riga, colonna e colore completati --> @refill
-  Riempi le fabbriche @refill
+      Ogni tessera segna con quelle adiacenti. Quelle a terra tolgono punti --> @refill
+  Se nessuna riga del muro è completa, riempi le fabbriche @refill
     [Nuovo round] --> @turn

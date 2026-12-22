@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__itemrep@2x/img/nAI0
 # turn: Đến lượt bạn
 ## choose: Chọn một hành động
 ### [vẽ tranh] draw: Vẽ thẻ tàu hỏa
-#### take-two-cards-or-one-face-up: Lấy hai lá bài, hoặc một lá ngửa --> @turn
+#### take-two-cards-or-one-face-up: Lấy hai lá. Đầu máy lật ngửa tính là cả hai --> @turn
 ### [khẳng định] claim: Yêu cầu một tuyến đường
 #### [có thể trả tiền] play-the-matching-cards: Chơi các thẻ phù hợp --> @scored
 #### [không thể trả tiền] not-enough-cards: Không đủ thẻ --> @turn

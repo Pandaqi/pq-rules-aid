@@ -16,7 +16,7 @@ Poruszaj się do swojej prędkości @explore
   Poznaj nowy pokój @room
     Narysuj kafelek pomieszczenia i umieść go @place
       Wydarzenie, przedmiot czy pokój wróżb? @symbol
-        [Wydarzenie lub przedmiot] Dobierz i rozpatrz tę kartę @draw-and-resolve-that-card --> @haunt
+        [Wydarzenie lub przedmiot] Dobierz i rozpatrz kartę, potem koniec tury @draw-and-resolve-that-card --> @explore
         [Omen] Narysuj omen i wykonaj rzut nawiedzenia @draw-the-omen-and-make-a-haunt-r --> @haunt
   Zrób rolkę nawiedzenia @haunt
     Sześć kości poniżej liczby omenów? @trigger

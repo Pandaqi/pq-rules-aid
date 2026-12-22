@@ -20,7 +20,7 @@ Apa yang ingin kamu mainkan? @turn
     [tidak ada] Gambarlah sebagai gantinya @draw-instead --> @draw
 Mainkan kartu liar @wild
   Sebutkan warna @name-a-colour --> @action
-Mainkan kartunya @action
+Mainkan kartu. Serukan UNO jika sisa satu @action
   Apakah ia mempunyai kekuatan? @power
     [Ya] Terapkan efeknya @apply-the-effect --> @end
     [TIDAK] Pemain berikutnya @next-player --> @end

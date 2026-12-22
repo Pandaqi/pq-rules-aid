@@ -19,12 +19,12 @@ Pick tiles @turn
       Place them on one pattern line @line
         Is the line full? @full
           [Yes] It scores at the end of the round --> @round
-          [No] Extra tiles go to the lid --> @round
+          [No] It waits for a later round. Overflow goes to the floor line --> @round
   All factories and the centre empty? @round
     [Yes] Score the wall --> @score
     [No] The next player picks --> @turn
   Score the wall @score
     Move one tile from each full line to the wall @wall
-      Score each completed row, column and colour --> @refill
-  Refill the factories @refill
+      Each placed tile scores with its neighbours. Floor tiles cost points --> @refill
+  Unless a wall row is complete, refill the factories @refill
     [New round] --> @turn

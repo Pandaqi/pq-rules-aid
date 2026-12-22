@@ -17,7 +17,7 @@ Ziehe eine Karte @draw
   [Ablage] Nimm die oberste Karte des Ablagestapels --> @phase
   Kannst du deine Phase abschließen? @phase
     [Ja] Lege die Karten aus --> @hit
-    [Nein] Behalte die Karten auf der Hand --> @hit
+    [Nein] Behalte die Karten auf der Hand --> @discard
   Anlegen oder aussetzen @hit
     [Anlegen] Lege eine Karte an eine ausgelegte Phase --> @discard
     [Aussetzen] Lege nichts an --> @discard

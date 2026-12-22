@@ -23,7 +23,7 @@ O adivinhador fecha os olhos @word
     Adivinhe a palavra misteriosa uma vez @answer
       Acertou? @correct
         [Sim] Marque um ponto --> @end
-        [Não] Nenhum ponto nesta rodada --> @end
+        [Não] Sem ponto. Errar custa também a carta seguinte --> @end
   Encerre a rodada @end
     Passe o adivinhador no sentido horário @rotate
       Treze rodadas jogadas? @over

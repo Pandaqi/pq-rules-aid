@@ -16,7 +16,7 @@ Naikkan kecepatan Anda @explore
   Jelajahi ruangan baru @room
     Gambarlah ubin ruangan dan letakkan @place
       Acara, barang, atau ruang pertanda? @symbol
-        [Peristiwa atau barang] Gambar dan selesaikan kartu itu @draw-and-resolve-that-card --> @haunt
+        [Peristiwa atau barang] Ambil dan selesaikan kartunya, lalu akhiri giliran @draw-and-resolve-that-card --> @explore
         [Pertanda] Gambarkan pertanda dan buatlah gulungan hantu @draw-the-omen-and-make-a-haunt-r --> @haunt
   Buatlah gulungan hantu @haunt
     Enam dadu di bawah jumlah pertanda? @trigger

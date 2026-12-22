@@ -19,7 +19,7 @@ Distribue six cartes à chacun @deal
         [Valet] Le donneur marque 2 --> @play
         [Autre] --> @play
   Joue la manche de pose @play
-    Pose une carte qui garde le compte à 31 ou moins @card
+    Posez sans dépasser 31. Le go ou la dernière carte vaut 1 @card
       Marque les points éventuels @count
         [15] Marque 2
         [31] Marque 2 et remets à zéro
@@ -31,7 +31,7 @@ Distribue six cartes à chacun @deal
   Compte les mains @hands
     Main du non-donneur, puis du donneur, puis le berceau @score
       Les quinze, paires, suites et la couleur marquent @points
-        Quelqu'un a 121 ? @win
+        Quelqu'un à 121 ? Victoire dès qu'il est marqué @win
           [Oui] --> @end
           [Non] La donne suivante commence --> @deal
   Fin de partie @end

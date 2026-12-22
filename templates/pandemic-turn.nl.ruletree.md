@@ -22,16 +22,16 @@ source: https://www.zmangames.com/en/games/pandemic/
 ### [deel] share: Deel kennis
 #### Geef of neem een passende kaart --> @actions
 ### [bouw] build: Bouw een onderzoeksstation
-#### Geef de passende kaart uit --> @actions
+#### Lever de kaart in van de stad waar je staat --> @actions
 ### [genees] cure: Ontdek een geneesmiddel
-#### Geef vijf kaarten van één kleur uit bij een onderzoeksstation --> @actions
+#### Lever vijf kaarten van één kleur in bij een onderzoekscentrum. Vier medicijnen winnen --> @actions
 ## draw: Trek twee spelerskaarten
 ### epidemic: Trek je een epidemie?
 #### [ja] Los de epidemie op --> @infect
 #### [nee] Ga verder --> @infect
 ## infect: Besmet steden
-note => Draai de onderste kaart van de infectiestapel om en voeg blokjes toe.
-### ending: Uitbraak of geen kaarten meer?
+note => Draai van boven de infectiestapel zoveel kaarten als de infectiegraad.
+### ending: Achtste uitbraak, of kaarten of blokjes op?
 #### [ja] Het spel eindigt --> @end
 #### [nee] Volgende speler --> @turn
 ## end: Spel voorbij

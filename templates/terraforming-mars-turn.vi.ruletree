@@ -27,8 +27,8 @@ Thực hiện một hoặc hai hành động @actions
       [Đúng] --> @production
       [KHÔNG] Người chơi tiếp theo hành động @the-next-player-acts --> @actions
   Giai đoạn sản xuất @production
-    Thu thập năng lượng, nhà máy, thép, titan và nhiệt @produce
-      Chuyển đổi nhiệt và thực vật nếu bạn có thể @convert-heat-and-plants-if-you-c --> @over
+    Năng lượng dư thành nhiệt, rồi nhận tài nguyên @produce
+      Sau đó mua bài mới cho thế hệ sau @convert-heat-and-plants-if-you-c --> @over
   Kiểm tra hành tinh @over
     Tối đa cả ba tham số? @win
       [Đúng] Thêm xếp hạng và điểm số địa hình của bạn @add-your-terraform-rating-and-sc --> @score

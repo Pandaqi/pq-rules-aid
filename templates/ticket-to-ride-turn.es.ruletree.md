@@ -15,7 +15,7 @@ source: https://www.daysofwonder.com/tickettoride/
 # turn: Juega tu turno
 ## choose: Elige una acción
 ### [robar] draw: Roba cartas de tren
-#### Coge dos cartas, o una bocarriba --> @turn
+#### Toma dos cartas. Una locomotora visible vale por las dos --> @turn
 ### [reclamar] claim: Reclama una ruta
 #### [puedes pagar] Juega las cartas que coincidan --> @scored
 #### [no puedes pagar] No tienes suficientes cartas --> @turn

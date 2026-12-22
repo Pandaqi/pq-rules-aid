@@ -19,7 +19,7 @@ Prendi una tessera habitat e un segnalino fauna @pair
         [Sì] Aggiungilo alla tessera --> @end
         [No] Scarta il segnalino o spendi un segnalino natura --> @end
   Termina il tuo turno @end
-    Il sacchetto è vuoto? @empty
+    Pile di tessere habitat finite? @empty
       [Sì] Segna habitat, fauna e bonus --> @score
       [No] Il giocatore successivo sceglie --> @pair
   Vince il punteggio più alto @score

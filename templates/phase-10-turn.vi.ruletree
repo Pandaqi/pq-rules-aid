@@ -17,7 +17,7 @@ Rút một thẻ @draw
   [Loại bỏ] Lấy lá bài trên cùng của đống bỏ đi @take-the-top-card-of-the-discard --> @phase
   Bạn có thể hoàn thành giai đoạn của mình không? @phase
     [Đúng] Đặt thẻ xuống @lay-the-cards-down --> @hit
-    [KHÔNG] Giữ thẻ trong tay @keep-the-cards-in-hand --> @hit
+    [KHÔNG] Giữ thẻ trong tay @keep-the-cards-in-hand --> @discard
   Nhấn hoặc bỏ qua @hit
     [Đánh] Thêm thẻ vào giai đoạn đã đặt @add-a-card-to-a-laid-phase --> @discard
     [Nhảy] Đừng đánh @do-not-hit --> @discard

@@ -37,7 +37,7 @@ Mevcut oyuncu bir rol seçer @role
       [Evet] Valiyi geç @pass-the-governor --> @governor
       [HAYIR] Bir sonraki oyuncu bir rol seçer @the-next-player-chooses-a-role --> @role
   Yeni vali @governor
-    Belediye binası boş mu yoksa zafer puanları mı doldu? @over
+    Puan ya da göçmen bitti mi, şehir doldu mu? @over
       [HAYIR] --> @role
       [Evet] Bina ve bonus puanları ekleyin @add-building-and-bonus-points --> @score
   En yüksek puanlı galibiyet @score

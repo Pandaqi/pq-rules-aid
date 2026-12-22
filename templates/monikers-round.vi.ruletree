@@ -16,7 +16,7 @@ Nhóm của bạn đoán tên @clue {note: Vòng đấu kéo dài 60 giây.}
   Đưa ra manh mối mà không cần nói tên @give
     Nhóm của bạn đoán đúng không? @right
       [Đúng] Giữ lại lá bài và đoán lá bài khác @keep-the-card-and-guess-another --> @next
-      [KHÔNG] Vượt qua; thẻ sẽ bị loại bỏ @pass-the-card-goes-to-the-discar --> @next
+      [KHÔNG] Bỏ qua, thẻ sẽ quay lại chồng sau @pass-the-card-goes-to-the-discar --> @next
   Thẻ tiếp theo @next
     Thời gian còn lại? @repeat
       [Đúng] --> @clue

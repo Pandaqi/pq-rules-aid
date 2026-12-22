@@ -13,7 +13,7 @@ cover: "https://cf.geekdo-images.com/hP26HZHWGKFmbmmPktaXWQ__itemrep/img/1VKjmmi
 ---
 
 Nhìn vào bàn tay của bạn và đặt giá thầu @bid
-  Đặt giá thầu ít nhất một thủ thuật @number
+  Cược số ván ăn, hoặc nil @number
     Đối tác của bạn cũng đặt giá thầu @partner
       Giá thầu kết hợp là mục tiêu của nhóm @the-combined-bid-is-the-team-tar --> @lead
   Dẫn đầu thủ thuật đầu tiên @lead
@@ -30,7 +30,7 @@ Nhìn vào bàn tay của bạn và đặt giá thầu @bid
       [Đúng] Điểm 10 cho mỗi giá thầu, cộng với túi @score-10-per-bid-plus-bags --> @nil
       [KHÔNG] Mất 10 mỗi giá thầu @lose-10-per-bid --> @nil
   Kiểm tra giá thầu không @nil
-    Người trả giá không có thủ đoạn gì? @nils
+    Nếu có người cược nil, họ không ăn ván nào? @nils
       [Đúng] Thêm 100 điểm @add-100-points --> @end
       [KHÔNG] Trừ 100 điểm @subtract-100-points --> @end
   Làm tròn lại @end

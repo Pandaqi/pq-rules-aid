@@ -20,7 +20,7 @@ Was willst du spielen? @turn
     [keine] Ziehe stattdessen --> @draw
 Spiele eine Jokerkarte @wild
   Nenne eine Farbe --> @action
-Spiele die Karte @action
+Karte legen. Bei einer Restkarte UNO rufen @action
   Hat sie eine Wirkung? @power
     [ja] Wende den Effekt an --> @end
     [nein] Nächster Spieler --> @end

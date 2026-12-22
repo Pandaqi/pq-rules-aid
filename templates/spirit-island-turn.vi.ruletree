@@ -18,13 +18,13 @@ Giai đoạn tinh thần: chọn một tùy chọn tăng trưởng @growth
       Nó mở ra nhiều năng lượng hơn và chơi bài @it-unlocks-more-energy-and-card --> @powers
   Chọn và thanh toán thẻ điện @powers
     Quyền hạn nhanh chóng giải quyết ngay bây giờ @fast
-      Sức mạnh chậm chờ giai đoạn xâm lược @slow-powers-wait-for-the-invader --> @invaders
+      Quyền năng chậm thực hiện sau kẻ xâm lược @slow-powers-wait-for-the-invader --> @invaders
   Giai đoạn xâm lược @invaders
     Tàn phá, xây dựng và khám phá @invade
       Bảo vệ, tiêu diệt hoặc đẩy lùi kẻ xâm lược @defend
         Bệnh bạc lá lây lan nếu đất không được bảo vệ @blight-spreads-if-the-land-is-no --> @fear
   Kiểm tra nỗi sợ hãi và điều kiện thắng @fear
-    Tất cả các thành phố bị phá hủy, hay nỗi sợ hãi trống rỗng? @win
+    Đạt mục tiêu mức khiếp sợ, hoặc hết bài sợ hãi? @win
       [Đúng] Tinh thần chiến thắng @the-spirits-win --> @stop
       [KHÔNG] Giai đoạn tinh thần tiếp theo bắt đầu @the-next-spirit-phase-starts --> @growth
   Trò chơi kết thúc @stop

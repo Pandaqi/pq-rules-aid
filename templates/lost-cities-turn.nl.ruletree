@@ -26,7 +26,7 @@ Speel of leg één kaart af @play
       [Ja] Scoor elke expeditie --> @score
       [Nee] De andere speler speelt --> @play
   Scoor de expedities @score
-    Tel de kaarten op, trek 20 af, tel 20 op voor acht kaarten, vermenigvuldig met inzetten plus één @points
+    Tel op, trek 20 af, maal weddenschappen plus één, dan 20 erbij voor acht kaarten @points
       Het hoogste totaal wint --> @winner
   Einde spel @winner
     [Nieuwe ronde] --> @play

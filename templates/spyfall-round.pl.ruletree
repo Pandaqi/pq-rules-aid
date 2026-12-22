@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnX
 Zadaj jednemu z graczy pytanie na temat tego miejsca @question
   Odpowiadają, jakby o tym wiedzieli @answer
     Nie podawaj lokalizacji @rule
-      Następny gracz zadaje pytanie @the-next-player-asks-a-question --> @question
+      Odpowiadający pyta jako następny @the-next-player-asks-a-question --> @question
   Każdy może w każdej chwili zarządzić głosowanie @vote
     Tabela wskazuje na jednego gracza @point
       Czy ten gracz jest szpiegiem? @caught

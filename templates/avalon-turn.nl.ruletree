@@ -16,7 +16,7 @@ De leider stelt een team voor @leader
   Bespreek het team @discuss
     Stem goed of af @vote
       [Goedgekeurd] Het team gaat op missie --> @mission
-      [Afgekeurd] De volgende leider stelt voor --> @leader
+      [Afgekeurd] Volgende leider. Vijf afwijzingen en het Kwaad wint --> @leader
   De missie verloopt in het geheim @mission
     Hoeveel faalkaarten? @fails
       [Geen] Goed wint de missie --> @good

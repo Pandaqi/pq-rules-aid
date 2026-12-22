@@ -37,7 +37,7 @@ cover: "https://cf.geekdo-images.com/QFiIRd2kimaMqTyWsX0aUg__itemrep@2x/img/xsGh
       [是的] 通过州长 @pass-the-governor --> @governor
       [不] 下一个玩家选择一个角色 @the-next-player-chooses-a-role --> @role
   新州长 @governor
-    市政厅空无一人还是胜利点数已满？ @over {kind: decision}
+    胜利点或移民耗尽，或有城市建满？ @over {kind: decision}
       [不] --> @role
       [是的] 添加建筑和奖励积分 @add-building-and-bonus-points --> @score
   最高分获胜 @score

@@ -28,7 +28,7 @@ Coloca un trabajador en una casilla vacía @worker
       [sí] Cosecha, avanza el marcador de despertar y empieza el siguiente año --> @next
       [no] El siguiente jugador coloca un trabajador --> @worker
   Nuevo año @next
-    ¿Veinticinco puntos o más? @over
+    ¿Veinte puntos o más? @over
       [sí] Gana la puntuación más alta --> @stop
       [no] --> @worker
   Fin de la partida @stop

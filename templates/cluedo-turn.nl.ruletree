@@ -21,7 +21,7 @@ Gooi en verplaats @roll
       Vraag elke speler om de beurt @ask
         De eerste speler die een kaart kan tonen, toont er één @show
           Streep die kaart af op je blad --> @end
-  Of doe een beschuldiging @accuse {note: "Je mag beschuldigen in plaats van te verplaatsen. Een valse beschuldiging beëindigt je spel."}
+  Of doe een beschuldiging @accuse {note: "Je mag altijd tijdens je beurt beschuldigen. Zit je fout, dan kun je niet meer winnen."}
     Noem de echte verdachte, het wapen en de kamer @truth
       Klopt het? @correct
         [Ja] Je wint --> @stop

@@ -18,7 +18,7 @@ cover: "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__itemrep@2x/img/1ZTS
     [아니요] 아무 카드나 사용하세요 @play-any-card --> @trick
   플레이어당 하나의 통신 @talk
     카드 1장과 토큰 1장을 테이블 위에 올려놓습니다. @signal
-      카드에는 당신의 카드가 누구인지 나와 있습니다. @the-card-says-which-one-of-yours --> @trick
+      가장 높음, 낮음, 유일 중 하나를 표시 @the-card-says-which-one-of-yours --> @trick
   트릭이 끝납니다 @trick
     가장 높은 트럼프 또는 가장 높은 수트가 승리합니다. @winner
       카드가 남았나요? @cards

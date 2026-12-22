@@ -20,7 +20,7 @@ Que veux-tu jouer ? @turn
     [aucune] Pioche à la place --> @draw
 Joue un joker @wild
   Annonce une couleur --> @action
-Joue la carte @action
+Jouez la carte. Criez UNO s'il vous en reste une @action
   A-t-elle un effet ? @power
     [oui] Applique l'effet --> @end
     [non] Joueur suivant --> @end

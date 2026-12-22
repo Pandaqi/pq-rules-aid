@@ -131,6 +131,7 @@ test("keyboard navigation, rotation, zoom and roving tabindex", { timeout: 15000
 
   // Rotate after a manual zoom must fit the new layout.
   const directionBefore = await page.locator("pq-rules-aid").getAttribute("data-direction");
+  await page.locator('[data-action="more"]').click();
   await page.locator('[data-action="rotate"]').click();
   expect(await page.locator("pq-rules-aid").getAttribute("data-direction")).not.toBe(directionBefore);
   await page.waitForTimeout(80);
@@ -164,6 +165,7 @@ test("display settings change the layout and persist, then reset", { timeout: 20
   await page.goto(harness.url("/examples/basic.html"));
   await page.waitForSelector('.pq-node[data-node-id="turn"]');
 
+  await page.locator('[data-action="more"]').click();
   await page.locator('[data-action="settings"]').click();
   expect(await page.locator(".pq-settings").isVisible()).toBe(true);
   await page.locator('[data-setting="fontSize"]').evaluate((element) => {
@@ -210,6 +212,7 @@ test("display settings change the layout and persist, then reset", { timeout: 20
     ),
   ).toBe("20px");
 
+  await page.locator('[data-action="more"]').click();
   await page.locator('[data-action="settings"]').click();
   await page.locator(".pq-settings-actions button").click();
   expect(

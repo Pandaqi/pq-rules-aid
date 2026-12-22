@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/54043/jaipur
 ---
 
 Fais une action @action
-  [Prendre] Prends une carte du marché ou de la pioche --> @market
+  [Prendre] Prenez une marchandise ou tous les chameaux du marché --> @market
   [Vendre] Vends une ou plusieurs cartes d'une marchandise --> @sell
   [Échanger] Échange des cartes avec le marché --> @market
   Prends une carte @market

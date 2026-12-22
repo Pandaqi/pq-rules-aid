@@ -37,7 +37,7 @@ Le joueur actif choisit un rôle @role
       [Oui] Passe le gouverneur --> @governor
       [Non] Le joueur suivant choisit un rôle --> @role
   Nouveau gouverneur @governor
-    Hôtel de ville vide ou points de victoire épuisés ? @over
+    Plus de points ou de colons, ou une ville pleine ? @over
       [Oui] Ajoute les points des bâtiments et des bonus --> @score
       [Non] --> @role
   Le meilleur score gagne @score

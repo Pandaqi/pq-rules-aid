@@ -21,7 +21,7 @@ cover: "https://cf.geekdo-images.com/wNcbhLJGGjakYjjm1gV_kQ__itemrep@2x/img/3q2n
       各プレイヤーに順番に質問します @ask
         カードを提示できる最初のプレイヤーがカードを提示します。 @show
           シート上のそのカードにマークを付けます @mark-that-card-on-your-sheet --> @end
-  あるいは告発する @accuse {note: 動く代わりに告発することもできます。冤罪を起こせばゲームは終了です。}
+  あるいは告発する @accuse {note: "告発は自分の手番ならいつでもできる。外すともう勝てない。"}
     真の容疑者、凶器、部屋の名前を答えてください @truth
       正しい？ @correct {kind: decision}
         [はい] あなたが勝ちます @you-win --> @stop

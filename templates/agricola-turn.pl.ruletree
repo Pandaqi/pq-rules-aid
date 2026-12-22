@@ -21,13 +21,13 @@ Umieść członka rodziny na pustym polu akcji @place
   Więcej członków rodziny do umieszczenia? @again
     [Tak] Następny gracz umieszcza robotnika @the-next-player-places-a-worker --> @place
     [NIE] Zbiór @harvest-2 --> @harvest
-  Zbiór @harvest
+  Żniwa, tylko po rundach 4, 7, 9, 11, 13 i 14 @harvest
     Zbierz plony, a następnie nakarm swoją rodzinę @feed
       Zapłać 2 karmy na osobę dorosłą i 1 na noworodka @enough
         [Wystarczająco] Żadnej karty żebraczej @no-begging-card --> @breed
-        [Nie wystarczy] Weź kartę żebraczą, minus 3 punkty @take-a-begging-card-minus-3-poin --> @breed
+        [Nie wystarczy] Jedna karta żebractwa za każdą brakującą żywność, po minus 3 punkty @take-a-begging-card-minus-3-poin --> @breed
   Hoduj zwierzęta @breed
-    Każda para tego samego zwierzęcia daje jedno młode @young
+    Każdy gatunek z co najmniej dwoma zwierzętami dostaje jedno młode @young
       Odkryj karty akcji następnej rundy @reveal-the-next-round-s-action-c --> @round
   Następna runda @round
     Rozegrano czternaście rund? @over

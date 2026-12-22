@@ -16,7 +16,7 @@ Der Anführer schlägt ein Team vor @leader
   Besprecht das Team @discuss
     Stimmt ab: annehmen oder ablehnen @vote
       [Angenommen] Das Team geht auf die Mission --> @mission
-      [Abgelehnt] Der nächste Anführer schlägt vor --> @leader
+      [Abgelehnt] Nächster Anführer. Fünf Ablehnungen: das Böse siegt --> @leader
   Die Mission läuft geheim ab @mission
     Wie viele Fehlkarten? @fails
       [Keine] Das Gute gewinnt die Mission --> @good

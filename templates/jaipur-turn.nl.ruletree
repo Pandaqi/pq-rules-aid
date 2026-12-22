@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/54043/jaipur
 ---
 
 Doe één actie @action
-  [Pakken] Pak één kaart van de markt of het deck --> @market
+  [Pakken] Neem één goed of alle kamelen van de markt --> @market
   [Verkopen] Verkoop één of meer kaarten van één goed --> @sell
   [Ruilen] Ruil kaarten met de markt --> @market
   Pak een kaart @market

@@ -20,7 +20,7 @@ Bạn muốn chơi gì? @turn
     [không có] Thay vào đó hãy vẽ @draw-instead --> @draw
 Chơi bài hoang dã @wild
   Đặt tên cho một màu @name-a-colour --> @action
-Chơi bài @action
+Đánh bài. Hô UNO nếu còn một lá @action
   Nó có sức mạnh không? @power
     [Đúng] Áp dụng hiệu ứng @apply-the-effect --> @end
     [KHÔNG] Người chơi tiếp theo @next-player --> @end

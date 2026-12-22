@@ -23,16 +23,16 @@ cover: "https://cf.geekdo-images.com/S3ybV1LAp-8SnHIXLLjVqA__itemrep@2x/img/qnS9
 ### [share] share: Share knowledge
 #### Give or take a matching card --> @actions
 ### [build] build: Build a research station
-#### Spend the matching card --> @actions
+#### Spend the card of the city you are in --> @actions
 ### [cure] cure: Discover a cure
-#### Spend five cards of one colour at a research station --> @actions
+#### Spend five cards of one colour at a research station. Four cures wins --> @actions
 ## draw: Draw two player cards
 ### epidemic: Draw an epidemic?
 #### [yes] Resolve the epidemic --> @infect
 #### [no] Continue --> @infect
 ## infect: Infect cities
-note => Flip the bottom card of the infection deck and add cubes.
-### ending: Outbreak or no cards left?
+note => Flip cards from the top of the infection deck, as many as the infection rate.
+### ending: Eighth outbreak, or out of cards or cubes?
 #### [yes] The game ends --> @end
 #### [no] Next player --> @turn
 ## end: Game over

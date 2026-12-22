@@ -16,7 +16,7 @@ Il capo propone una squadra @leader
   Discuti la squadra @discuss
     Vota approva o rifiuta @vote
       [Approvata] La squadra va in missione --> @mission
-      [Rifiutata] Il capo successivo propone --> @leader
+      [Rifiutata] Propone il prossimo. Cinque rifiuti e vince il Male --> @leader
   La missione si svolge in segreto @mission
     Quante carte fallimento? @fails
       [Nessuna] I buoni vincono la missione --> @good

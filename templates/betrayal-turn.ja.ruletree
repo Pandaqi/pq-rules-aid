@@ -16,7 +16,7 @@ cover: "https://cf.geekdo-images.com/lqmt2Oti_qJS65XqHcB8AA__itemrep@2x/img/oDA3
   新しい部屋を探索する @room
     部屋のタイルを描いて配置する @place
       イベント、アイテム、または予兆の部屋? @symbol
-        [イベントとかアイテムとか] そのカードを引いて解決する @draw-and-resolve-that-card --> @haunt
+        [イベントとかアイテムとか] そのカードを引いて解決し、手番終了 @draw-and-resolve-that-card --> @explore
         [前兆] 前兆を引いて出没ロールを作る @draw-the-omen-and-make-a-haunt-r --> @haunt
   ホーントロールを作る @haunt
     予兆の下にサイコロが 6 つありますか? @trigger

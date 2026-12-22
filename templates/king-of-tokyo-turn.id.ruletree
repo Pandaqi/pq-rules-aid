@@ -23,7 +23,7 @@ Lemparkan enam dadu @roll
     Energi membeli kartu @energy --> @tokyo
   Di Tokyo? @tokyo
     [Ya] Cakarnya mengenai setiap pemain lain; kamu tidak bisa menyembuhkan @claws-hit-every-other-player-you --> @end
-    [TIDAK] Cakar hanya mengenai Tokyo; memasuki Tokyo mengakhiri giliran Anda @claws-hit-tokyo-only-entering-to --> @end
+    [TIDAK] Cakar hanya mengenai Tokyo. Jika kosong, kamu wajib masuk @claws-hit-tokyo-only-entering-to --> @end
   Akhiri giliran Anda @end
     Dua puluh poin atau monster terakhir yang bertahan? @win
       [Ya] kamu menang @you-win --> @stop

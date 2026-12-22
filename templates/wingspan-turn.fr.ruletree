@@ -14,7 +14,7 @@ source: https://stonemaiergames.com/games/wingspan/
 
 Que veux-tu faire ce tour ? @turn
   Joue un oiseau @played {note: "Paie son coût et place-le dans un habitat."}
-    Résous son pouvoir brun --> @end
+    Utilisez son pouvoir blanc « à la pose » --> @end
   Gagne de la nourriture @food {note: "Prends un dé dans la mangeoire."}
     Résous les pouvoirs bruns de cette rangée d'habitat --> @end
   Ponds des œufs @eggs {note: "Prends des œufs dans une rangée d'habitat."}

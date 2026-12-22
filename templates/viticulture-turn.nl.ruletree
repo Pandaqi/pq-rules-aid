@@ -28,7 +28,7 @@ Plaats één arbeider op een leeg vakje @worker
       [Ja] Oogst, zet de wekkerbaan vooruit en begin het volgende jaar --> @next
       [Nee] De volgende speler plaatst een arbeider --> @worker
   Nieuw jaar @next
-    Vijfentwintig punten of meer? @over
+    Twintig punten of meer? @over
       [Ja] De hoogste score wint --> @stop
       [Nee] --> @worker
   Spel voorbij @stop

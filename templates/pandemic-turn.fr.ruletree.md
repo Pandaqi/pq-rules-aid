@@ -22,16 +22,16 @@ source: https://www.zmangames.com/en/games/pandemic/
 ### [partager] share: Partager une connaissance
 #### Donne ou prends une carte identique --> @actions
 ### [construire] build: Construire une station de recherche
-#### Dépense la carte identique --> @actions
+#### Défaussez la carte de la ville où vous êtes --> @actions
 ### [remède] cure: Découvrir un remède
-#### Dépense cinq cartes d'une même couleur dans une station de recherche --> @actions
+#### Défaussez cinq cartes d'une couleur dans un centre. Quatre remèdes gagnent --> @actions
 ## draw: Pioche deux cartes joueur
 ### epidemic: Pioche une épidémie ?
 #### [oui] Résous l'épidémie --> @infect
 #### [non] Continue --> @infect
 ## infect: Infecte les villes
-note => Révèle la carte du dessous de la pioche infection et ajoute des cubes.
-### ending: Une éclosion, ou plus aucune carte ?
+note => Révélez du dessus de la pile d'infection autant de cartes que le taux d'infection.
+### ending: Huitième éclosion, ou plus de cartes ou de cubes ?
 #### [oui] La partie se termine --> @end
 #### [non] Joueur suivant --> @turn
 ## end: Fin de partie

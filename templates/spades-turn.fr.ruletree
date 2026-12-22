@@ -13,7 +13,7 @@ source: https://buddy.pandaqi.com/template/spades/
 ---
 
 Regarde ta main et annonce @bid
-  Annonce au moins un pli @number
+  Annoncez un nombre de plis, ou nil @number
     Ton partenaire annonce aussi @partner
       Le total des annonces est l'objectif de l'équipe --> @lead
   Entame le premier pli @lead
@@ -30,7 +30,7 @@ Regarde ta main et annonce @bid
       [Oui] Marque 10 par annonce, plus les sacs --> @nil
       [Non] Perds 10 par annonce --> @nil
   Vérifie l'annonce nulle @nil
-    Celui qui a annoncé zéro n'a pris aucun pli ? @nils
+    Si quelqu'un a annoncé nil, aucun pli ? @nils
       [Oui] Ajoute 100 points --> @end
       [Non] Soustrais 100 points --> @end
   Manche terminée @end

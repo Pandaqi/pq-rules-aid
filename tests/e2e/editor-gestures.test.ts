@@ -34,6 +34,9 @@ test("keyboard only: select, edit, add child and save", async () => {
     ),
   );
 
+  // A mouse click right after typing on the canvas must not be lost.
+  await page.locator(".pq-editor-files summary").click();
+  await page.getByRole("button", { name: "Download", exact: true }).waitFor();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download", exact: true }).focus().then(() => page.keyboard.press("Enter")),
@@ -53,6 +56,7 @@ test("the left rail shrinks the canvas, Display settings stays usable, Reset lay
   });
   expect(widths.stage - widths.canvas).toBeGreaterThan(250);
 
+  await page.locator('[data-action="more"]').click();
   await page.getByRole("button", { name: "Display settings", exact: true }).click();
   const settingsUsable = await page.evaluate(() => {
     const settings = document.querySelector(".pq-settings");

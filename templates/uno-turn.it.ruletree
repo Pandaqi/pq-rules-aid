@@ -20,7 +20,7 @@ Cosa vuoi giocare? @turn
     [nessuna] Pesca invece --> @draw
 Gioca una carta jolly @wild
   Dichiara un colore --> @action
-Gioca la carta @action
+Gioca la carta. Grida UNO se te ne resta una @action
   Ha un potere? @power
     [sì] Applica l'effetto --> @end
     [no] Prossimo giocatore --> @end

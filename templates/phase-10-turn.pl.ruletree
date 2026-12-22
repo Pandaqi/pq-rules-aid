@@ -17,7 +17,7 @@ Dobierz jedną kartę @draw
   [Wyrzucać] Weź wierzchnią kartę ze stosu kart odrzuconych @take-the-top-card-of-the-discard --> @phase
   Czy możesz ukończyć swoją fazę? @phase
     [Tak] Połóż karty @lay-the-cards-down --> @hit
-    [NIE] Trzymaj karty w ręku @keep-the-cards-in-hand --> @hit
+    [NIE] Trzymaj karty w ręku @keep-the-cards-in-hand --> @discard
   Uderz lub pomiń @hit
     [Uderzyć] Dodaj kartę do fazy układania @add-a-card-to-a-laid-phase --> @discard
     [Pominąć] Nie uderzaj @do-not-hit --> @discard

@@ -19,7 +19,7 @@ cover: "https://cf.geekdo-images.com/MjeJZfulbsM1DSV3DrGJYA__itemrep@2x/img/jluk
         [はい] タイルに追加します @add-it-to-the-tile --> @end
         [いいえ] トークンを破棄するか、自然トークンを消費します @discard-the-token-or-spend-a-nat --> @end
   ターンを終了する @end
-    バッグが空ですか？ @empty {kind: decision}
+    生息地タイルの山がなくなった？ @empty {kind: decision}
       [はい] 生息地、野生動物、ボーナスを獲得 @score-habitats-wildlife-and-bonu --> @score
       [いいえ] 次のプレイヤーが選択します @the-next-player-chooses --> @pair
   最も高いスコアが勝ち @score

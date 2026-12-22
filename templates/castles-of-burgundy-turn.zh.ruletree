@@ -30,7 +30,7 @@ cover: "https://cf.geekdo-images.com/sH2YTQ10dHj1ibfS-KKtGA__itemrep@2x/img/fn-0
       [是的] 使用它 @use-it --> @die
       [不] 下一个玩家滚动 @the-next-player-rolls --> @next
   下一个玩家 @next
-    所有玩家都使用了两个骰子吗？ @round {kind: decision}
+    本阶段已进行五轮？ @round {kind: decision}
       [不] --> @die
       [是的] 清货并补仓 @clear-the-goods-and-refill-the-d --> @roundend
   本轮结束 @roundend

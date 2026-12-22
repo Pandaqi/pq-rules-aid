@@ -18,13 +18,13 @@ Geestenfase: kies een groeioptie @growth
       Dat geeft meer energie en kaarten om te spelen --> @powers
   Kies en betaal voor krachtkaarten @powers
     Snelle krachten werken meteen @fast
-      Trage krachten wachten op de indringerfase --> @invaders
+      Trage krachten gaan na de indringers --> @invaders
   Indringerfase @invaders
     Verwoest, bouw en verken @invade
       Verdedig, vernietig of verdrijf indringers @defend
         Het land verloedert als je het niet verdedigt --> @fear
   Controleer vrees en de winvoorwaarde @fear
-    Alle steden vernietigd of vreesstapel leeg? @win
+    Doel van het terreurniveau gehaald, of angststapel leeg? @win
       [Ja] De geesten winnen --> @stop
       [Nee] De volgende geestenfase begint --> @growth
   Spel voorbij @stop

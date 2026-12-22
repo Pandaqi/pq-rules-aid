@@ -23,7 +23,7 @@ Gooi zes dobbelstenen @roll
     Energie koopt kaarten @energy --> @tokyo
   In Tokio? @tokyo
     [Ja] Klauwen raken elke andere speler; je kunt niet genezen --> @end
-    [Nee] Klauwen raken alleen Tokio; Tokio binnengaan beëindigt je beurt --> @end
+    [Nee] Klauwen raken alleen Tokio. Is het leeg, dan moet je erin --> @end
   Beëindig je beurt @end
     Twintig punten of laatste monster over? @win
       [Ja] Je wint --> @stop

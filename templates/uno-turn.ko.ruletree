@@ -20,7 +20,7 @@ cover: "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__itemrep/img/m4GOPbj
     [없음] 대신 그리기 @draw-instead --> @draw
 와일드카드 플레이 @wild
   색상 이름 지정 @name-a-colour --> @action
-카드를 플레이하세요 @action
+카드를 낸다. 한 장 남으면 UNO 외치기 @action
   힘이 있나요? @power
     [예] 효과 적용 @apply-the-effect --> @end
     [아니요] 다음 플레이어 @next-player --> @end

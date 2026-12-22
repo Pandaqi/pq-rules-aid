@@ -27,8 +27,8 @@ Wykonaj jedną lub dwie akcje @actions
       [Tak] --> @production
       [NIE] Następny gracz wykonuje swoją czynność @the-next-player-acts --> @actions
   Faza produkcji @production
-    Zbieraj energię, rośliny, stal, tytan i ciepło @produce
-      Zamień ciepło i rośliny, jeśli możesz @convert-heat-and-plants-if-you-c --> @over
+    Reszta energii staje się ciepłem, potem produkcja @produce
+      Potem kup karty na następne pokolenie @convert-heat-and-plants-if-you-c --> @over
   Sprawdź planetę @over
     Wszystkie trzy parametry maksymalnie? @win
       [Tak] Dodaj swoją ocenę terraformy i wynik @add-your-terraform-rating-and-sc --> @score

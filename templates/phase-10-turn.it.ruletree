@@ -17,7 +17,7 @@ Pesca una carta @draw
   [Scarti] Prendi la carta in cima agli scarti --> @phase
   Puoi completare la tua fase? @phase
     [Sì] Cala le carte --> @hit
-    [No] Tieni le carte in mano --> @hit
+    [No] Tieni le carte in mano --> @discard
   Aggiungi o salta @hit
     [Aggiungi] Aggiungi una carta a una fase calata --> @discard
     [Salta] Non aggiungere --> @discard

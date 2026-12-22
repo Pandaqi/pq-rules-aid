@@ -15,7 +15,7 @@ source: https://buddy.pandaqi.com/template/hearts/
 Geef drie kaarten door @pass
   De speler met klaveren twee begint @lead
     Volg de kleur als je kunt @follow
-      [Ja] Speel een klaveren --> @trick
+      [Ja] Speel een kaart van die kleur --> @trick
       [Nee] Speel een willekeurige kaart --> @trick
     De slag eindigt @trick
       De hoogste kaart van de gevraagde kleur wint @win

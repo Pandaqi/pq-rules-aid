@@ -21,13 +21,13 @@ cover: "https://cf.geekdo-images.com/3L6ZtOll9W5O6-3-EwSMyw__itemrep/img/8VVXhLl
   さらに家族を配置するには? @again
     [はい] 次のプレイヤーは労働者を配置します @the-next-player-places-a-worker --> @place
     [いいえ] 収穫 @harvest-2 --> @harvest
-  収穫 @harvest
+  収穫は第4、7、9、11、13、14ラウンドの後だけ @harvest
     作物を収穫して家族を養う @feed
       大人1名につき2食分、新生児1名につき1食分をお支払いください。 @enough
         [十分] 物乞いカードはありません @no-begging-card --> @breed
-        [足りない] 物乞いカードを受け取り、マイナス 3 ポイント @take-a-begging-card-minus-3-poin --> @breed
+        [足りない] 不足した食料1つにつき物乞いカード1枚、各マイナス3点 @take-a-begging-card-minus-3-poin --> @breed
   動物を飼育する @breed
-    同じ動物のつがいごとに 1 頭の子供が生まれます @young
+    2匹以上いる動物は種類ごとに子が1匹増える @young
       次のラウンドのアクションカードを公開します @reveal-the-next-round-s-action-c --> @round
   次のラウンド @round
     14ラウンドプレーした？ @over {kind: decision}

@@ -16,7 +16,7 @@ Tu equipo adivina el nombre @clue {note: "La ronda dura 60 segundos."}
   Da pistas sin decir el nombre @give
     ¿Tu equipo acierta? @right
       [Sí] Conserva la carta y adivina otra --> @next
-      [No] Pasa; la carta va al descarte --> @next
+      [No] Pasa y la carta vuelve luego al mazo --> @next
   Siguiente carta @next
     ¿Queda tiempo? @repeat
       [Sí] --> @clue

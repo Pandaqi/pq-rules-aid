@@ -17,7 +17,7 @@ Ambil satu tindakan @action
   [Beli kartu] Bayar biayanya dan ambillah @pay-its-cost-and-take-it --> @card
   [Menyimpan] Pegang kartu dan ambil emas @hold-a-card-and-take-a-gold --> @reserve
   Ambil token @tokens
-    Papan diisi ulang dari tas @refill
+    Isi ulang papan hanya sebelum aksimu @refill
       Akhiri giliran Anda @end-your-turn --> @end
   Beli kartu @card
     Ini memberikan bonus dan poin @bonus

@@ -13,7 +13,7 @@ source: https://boardgamegeek.com/boardgame/148949/istanbul
 ---
 
 Muovi il tuo mercante di una o due tessere @move
-  Risolvi l'azione della tessera su cui arrivi @action
+  Lascia o riprendi un assistente, poi usa la tessera @action
     [Mercato] Compra o vendi merci --> @goods
     [Moschea o fontana] Ottieni un bonus --> @bonus
     [Posta o carradore] Usa l'azione speciale --> @bonus
@@ -24,7 +24,7 @@ Muovi il tuo mercante di una o due tessere @move
     Prendi le sue monete, carte o movimento @effect
       Termina il tuo turno --> @end
   Termina il tuo turno @end
-    Cinque rubini? @rubies
+    Cinque rubini? Sei in due @rubies
       [Sì] Vinci --> @stop
       [No] Muove il mercante successivo --> @move
   Fine partita @stop

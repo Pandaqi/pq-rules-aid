@@ -33,7 +33,7 @@ Xây dựng một sân khấu kỳ diệu @wonder
 Cuối lượt @end
   Thẻ thứ sáu chơi ở độ tuổi này? @age
     [Đúng] Giải quyết xung đột quân sự @resolve-military-conflict --> @ageend
-    [KHÔNG] Người chơi tiếp theo chọn @the-next-player-chooses --> @turn
+    [KHÔNG] Mọi người cùng chọn lại một lúc @the-next-player-chooses --> @turn
 Giải quyết tuổi @ageend
   Tuổi thứ ba? @last
     [Đúng] Điểm quân sự, tiền xu, kỳ quan, dân sự, khoa học và bang hội @score-military-coins-wonders-civ --> @score

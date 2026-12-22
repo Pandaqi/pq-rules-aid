@@ -23,7 +23,7 @@ cover: "https://cf.geekdo-images.com/74haNunMBn85beBi-yIKwA__itemrep@2x/img/_Ynn
     猜一次神秘词 @answer
       正确的？ @correct {kind: decision}
         [是的] 得一分 @score-one-point --> @end
-        [不] 本轮没有意义 @no-point-this-round --> @end
+        [不] 不得分。猜错还要弃掉下一张牌 @no-point-this-round --> @end
   结束回合 @end
     顺时针通过猜测者 @rotate
       打了十三轮？ @over {kind: decision}

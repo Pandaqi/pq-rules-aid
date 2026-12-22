@@ -23,7 +23,7 @@ Zgadujący zamyka oczy @word
     Odgadnij raz tajemnicze słowo @answer
       Prawidłowy? @correct
         [Tak] Zdobądź jeden punkt @score-one-point --> @end
-        [NIE] Nie ma sensu w tej rundzie @no-point-this-round --> @end
+        [NIE] Brak punktu. Błąd zabiera też następną kartę @no-point-this-round --> @end
   Zakończ rundę @end
     Przekaż zgadywacz zgodnie z ruchem wskazówek zegara @rotate
       Rozegrano trzynaście rund? @over

@@ -16,7 +16,7 @@ Muoviti fino alla tua velocità @explore
   Esplora una nuova stanza @room
     Pesca la tessera stanza e collocala @place
       Stanza evento, oggetto o presagio? @symbol
-        [Evento o oggetto] Pesca e risolvi quella carta --> @haunt
+        [Evento o oggetto] Pesca e risolvi la carta, poi passa il turno --> @explore
         [Presagio] Pesca il presagio e tira per la caccia --> @haunt
   Tira per la caccia @haunt
     Sei dadi sotto il numero dei presagi? @trigger

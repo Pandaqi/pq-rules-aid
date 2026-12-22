@@ -21,13 +21,13 @@ Setze ein Familienmitglied auf ein freies Aktionsfeld @place
   Noch Familienmitglieder zu setzen? @again
     [Ja] Der nächste Spieler setzt einen Arbeiter --> @place
     [Nein] Ernte --> @harvest
-  Ernte @harvest
+  Ernte, nur nach Runde 4, 7, 9, 11, 13 und 14 @harvest
     Nimm Feldfrüchte, dann ernähre deine Familie @feed
       Zahle 2 Nahrung pro Erwachsenem und 1 pro Neugeborenem @enough
         [Genug] Keine Bettelkarte --> @breed
-        [Nicht genug] Nimm eine Bettelkarte, minus 3 Punkte --> @breed
+        [Nicht genug] Pro fehlender Nahrung eine Bettelkarte, je minus 3 Punkte --> @breed
   Züchte Tiere @breed
-    Jedes Paar derselben Tierart gibt ein Jungtier @young
+    Jede Tierart mit mindestens zwei Tieren bekommt ein Junges @young
       Decke die Aktionskarten der nächsten Runde auf --> @round
   Nächste Runde @round
     Vierzehn Runden gespielt? @over

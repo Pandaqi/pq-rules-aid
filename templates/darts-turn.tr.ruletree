@@ -23,9 +23,9 @@ source: "https://buddy.pandaqi.com/template/darts/"
       [Evet] Puanınızdan çıkarın @subtract-from-your-score --> @bust
       [HAYIR] Puanınıza ekleyin @add-to-your-score --> @end
   Skoru kontrol edin @bust
-    Sıfırın altına mı gittiniz yoksa 1'den mi ayrıldınız? @reset
+    Sıfırın altı, 1 kaldı ya da duble olmadan sıfır mı? @reset
       [Evet] Ziyaretten hiçbir sonuç çıkmadı @the-visit-scores-nothing --> @end
-      [HAYIR] Çiftli sıfır mı? @win
+      [HAYIR] Tam sıfır mı? @win
         [Evet] Bacağını kazandın @you-win-the-leg --> @stop
         [HAYIR] Bir sonraki oyuncu atar @the-next-player-throws --> @throw
   Ziyareti sonlandır @end

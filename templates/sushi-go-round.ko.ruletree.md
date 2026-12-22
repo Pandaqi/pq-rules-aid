@@ -21,7 +21,7 @@ cover: "https://cf.geekdo-images.com/Fn3PSPZVxa3YurlorITQ1Q__itemrep@2x/img/_-D1
 #### [예] score-the-round: 라운드 득점 --> @score
 #### [아니요] pick-from-the-new-hand: 새로운 손에서 선택 --> @turn
 ## score: 라운드 득점
-note => 이제 모든 카드가 점수를 얻습니다. 니기리, 마키, 튀김, 사시미, 만두가 모두 포함됩니다.
+note => 푸딩 외 모든 카드를 계산. 푸딩은 마지막에.
 ### sets: 세트 수 계산
 #### add-up-nigiri-maki-tempura-sashi: 니기리, 마키, 튀김, 사시미, 만두를 추가하세요 --> @ending
 ### ending: 이번이 세 번째 라운드인가요?

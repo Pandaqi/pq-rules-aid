@@ -15,7 +15,7 @@ cover: "https://cf.geekdo-images.com/Ehx72XRdSeQHISVXcZVnHg__itemrep@2x/img/HlnX
 Bir oyuncuya yer hakkında bir soru sorun @question
   Sanki biliyormuş gibi cevap veriyorlar @answer
     Konumun adını vermeyin @rule
-      Sıradaki oyuncu bir soru sorar @the-next-player-asks-a-question --> @question
+      Cevaplayan sıradaki soruyu sorar @the-next-player-asks-a-question --> @question
   Herkes istediği zaman oy kullanabilir @vote
     Tablo bir oyuncuyu işaret ediyor @point
       Bu oyuncu casus mu? @caught

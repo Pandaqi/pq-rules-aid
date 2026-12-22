@@ -21,14 +21,14 @@ Balikkan semua huruf @split
         [Ya] Ucapkan "Kupas" @say-peel --> @peel
         [TIDAK] Tukar satu ubin dengan tiga ubin @swap-one-tile-for-three --> @dump
   Kupas ubin dari tumpukannya @peel
-    Apakah kelompoknya sudah habis? @empty
-      [Ya] Semua orang memeriksa jaringannya @everyone-checks-the-grids --> @check
+    Huruf tersisa lebih sedikit dari pemain? @empty
+      [Ya] Serukan Bananas, lalu periksa susunannya @everyone-checks-the-grids --> @check
       [TIDAK] Semua orang menambahkan ubin ke grid mereka @everyone-adds-the-tile-to-their --> @build
   Tukar satu ubin dengan tiga ubin @dump
     Kembalikan ubin menghadap ke bawah @return-the-tile-face-down --> @race
   Periksa setiap grid @check
     Ada kata yang tidak valid? @invalid
-      [Ya] Pemain itu keluar @that-player-is-out --> @winner
-      [TIDAK] Grid valid pertama yang menang @the-first-valid-grid-wins --> @winner
+      [Ya] Pemain itu keluar, yang lain lanjut @that-player-is-out --> @winner
+      [TIDAK] Susunan itu menang @the-first-valid-grid-wins --> @winner
   Pemenangnya adalah grid valid pertama @winner
     [Babak baru] --> @split

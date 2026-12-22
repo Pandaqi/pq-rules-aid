@@ -23,7 +23,7 @@ Chọn thẻ có sẵn @choose
         [Đúng] Bạn thắng ngay lập tức @you-win-at-once-2 --> @stop
         [KHÔNG] Vượt qua lượt @pass-the-turn --> @end
   Kết thúc lượt của bạn @end
-    Tiết lộ lá bài tiếp theo và để người chơi khác chọn @turn
+    Lật các lá vừa lộ ra, rồi đối thủ chọn @turn
       [Người chơi tiếp theo] --> @choose
   Trò chơi kết thúc @stop
     [Trò chơi mới] --> @choose

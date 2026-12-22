@@ -26,7 +26,7 @@ Juega o descarta una carta @play
       [Sí] Puntúa cada expedición --> @score
       [No] El otro jugador juega --> @play
   Puntúa las expediciones @score
-    Suma las cartas, resta 20, suma 20 por ocho cartas y multiplica por las apuestas más uno @points
+    Suma, resta 20, multiplica por apuestas más uno y añade 20 por ocho cartas @points
       Gana el total más alto --> @winner
   Fin de la partida @winner
     [Nueva ronda] --> @play

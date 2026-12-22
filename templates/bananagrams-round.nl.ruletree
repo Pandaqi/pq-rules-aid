@@ -21,14 +21,14 @@ Draai alle letters om @split
         [Ja] Zeg "Peel" --> @peel
         [Nee] Ruil één tegel voor drie --> @dump
   Pel een tegel van de stapel @peel
-    Is de stapel leeg? @empty
-      [Ja] Iedereen controleert de netten --> @check
+    Minder letters over dan spelers? @empty
+      [Ja] Roep Bananas en controleer het rooster --> @check
       [Nee] Iedereen voegt de tegel toe aan het net --> @build
   Ruil één tegel voor drie @dump
     Leg de tegel omgekeerd terug --> @race
   Controleer elk net @check
     Een ongeldig woord? @invalid
-      [Ja] Die speler ligt eruit --> @winner
-      [Nee] Het eerste geldige net wint --> @winner
+      [Ja] Die speler ligt eruit, de rest speelt door --> @winner
+      [Nee] Dat rooster wint --> @winner
   De winnaar is het eerste geldige net @winner
     [Nieuwe ronde] --> @split

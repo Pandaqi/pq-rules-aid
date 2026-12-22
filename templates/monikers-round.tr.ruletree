@@ -16,7 +16,7 @@ Ekibiniz adı tahmin ediyor @clue {note: Tur 60 saniye sürer.}
   Adını söylemeden ipucu ver @give
     Ekibiniz tahmin ediyor değil mi? @right
       [Evet] Kartı sakla ve bir tane daha tahmin et @keep-the-card-and-guess-another --> @next
-      [HAYIR] Geçmek; kart çöpe gidiyor @pass-the-card-goes-to-the-discar --> @next
+      [HAYIR] Pas geç, kart sonra desteye döner @pass-the-card-goes-to-the-discar --> @next
   Sonraki kart @next
     Kalan zaman? @repeat
       [Evet] --> @clue

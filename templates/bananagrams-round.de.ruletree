@@ -21,14 +21,14 @@ Drehe alle Buchstaben um @split
         [Ja] Sage „Peel“ --> @peel
         [Nein] Tausche einen Stein gegen drei --> @dump
   Ziehe einen Stein aus dem Vorrat @peel
-    Ist der Vorrat leer? @empty
-      [Ja] Alle prüfen ihre Gitter --> @check
+    Weniger Steine übrig als Spieler? @empty
+      [Ja] Bananas rufen, dann das Gitter prüfen --> @check
       [Nein] Alle legen den Stein in ihr Gitter --> @build
   Tausche einen Stein gegen drei @dump
     Lege den Stein verdeckt zurück --> @race
   Prüfe jedes Gitter @check
     Ein ungültiges Wort? @invalid
-      [Ja] Dieser Spieler scheidet aus --> @winner
-      [Nein] Das erste gültige Gitter gewinnt --> @winner
+      [Ja] Diese Person scheidet aus, die anderen spielen weiter --> @winner
+      [Nein] Dieses Gitter gewinnt --> @winner
   Das erste gültige Gitter gewinnt @winner
     [Neue Runde] --> @split

@@ -30,7 +30,7 @@ Gebruik een van je twee dobbelstenen @die
       [Ja] Gebruik hem --> @die
       [Nee] De volgende speler gooit --> @next
   De volgende speler @next
-    Hebben alle spelers beide dobbelstenen gebruikt? @round
+    Vijf rondes gespeeld in deze fase? @round
       [Ja] Wis de goederen en vul de depots --> @roundend
       [Nee] --> @die
   Einde van de ronde @roundend

@@ -17,7 +17,7 @@ cover: "https://cf.geekdo-images.com/q_JGK291hrhnhiRB0667oA__itemrep@2x/img/MDdw
     가장 낮은 카드를 먼저 사용해야 합니다. @order
       모든 핸드에서 사용된 카드가 가장 낮습니까? @lowest
         [예] 테이블 위에 계속 있어요 @it-stays-on-the-table --> @next
-        [아니요] 생명을 잃었습니다 @a-life-is-lost --> @life
+        [아니요] 목숨을 잃고 더 낮은 카드를 모두 버린다 @a-life-is-lost --> @life
   다음 카드 @next
     레벨이 끝났나요? @level
       [예] 다음 레벨로 나아가세요 @advance-to-the-next-level --> @advance

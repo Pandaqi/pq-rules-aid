@@ -18,13 +18,13 @@ Faza ducha: wybierz opcję wzrostu @growth
       Odblokowuje więcej energii i gier karcianych @it-unlocks-more-energy-and-card --> @powers
   Wybierz i zapłać za karty mocy @powers
     Szybkie moce rozstrzygają się teraz @fast
-      Powolne moce czekają na fazę najeźdźcy @slow-powers-wait-for-the-invader --> @invaders
+      Wolne moce działają po najeźdźcach @slow-powers-wait-for-the-invader --> @invaders
   Faza najeźdźcy @invaders
     Niszcz, buduj, a następnie eksploruj @invade
       Broń, niszcz lub wypychaj najeźdźców @defend
         Zaraza rozprzestrzenia się, jeśli ziemia nie jest broniona @blight-spreads-if-the-land-is-no --> @fear
   Sprawdź strach i warunek wygranej @fear
-    Wszystkie miasta zniszczone, czy talia strachu pusta? @win
+    Cel poziomu grozy spełniony albo talia strachu pusta? @win
       [Tak] Duchy wygrywają @the-spirits-win --> @stop
       [NIE] Rozpoczyna się następna faza duchowa @the-next-spirit-phase-starts --> @growth
   Koniec gry @stop

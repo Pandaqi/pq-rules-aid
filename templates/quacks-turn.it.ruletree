@@ -14,8 +14,8 @@ source: https://boardgamegeek.com/boardgame/244521/quacks-of-quedlinburg
 
 Pesca un ingrediente dal tuo sacco @draw
   Aggiungi il suo valore al tuo calderone @cauldron
-    Il valore totale supera sette? @boom
-      [Sì] Il tuo intruglio esplode; smetti di pescare --> @buy
+    I gettoni bianchi superano sette? @boom
+      [Sì] Esplode: punti o acquisti, non entrambi --> @buy
       [No] Tieni l'ingrediente e scegli di nuovo --> @choice
   Peschi ancora? @choice
     [Sì] --> @draw

@@ -24,9 +24,9 @@ Gooi drie pijlen @throw
       [Ja] Trek af van je score --> @bust
       [Nee] Tel bij je score op --> @end
   Controleer de score @bust
-    Onder nul of 1 over? @reset
+    Onder nul, rest 1, of nul zonder dubbel? @reset
       [Ja] De beurt scoort niets --> @end
-      [Nee] Nul met een dubbel? @win
+      [Nee] Precies nul? @win
         [Ja] Je wint de leg --> @stop
         [Nee] De volgende speler gooit --> @throw
   Beëindig de beurt @end
