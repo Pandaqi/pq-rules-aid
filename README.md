@@ -1,8 +1,12 @@
 # pq-rules-aid
 
-Turn a game's rules or turn into a clear decision tree.
-Write plain text. Get a diagram you can read, print, walk, edit and hear read aloud.
-Made by [Pandaqi](https://pandaqi.com). Free and open source under MIT.
+**Display a game's rules, turn, or round as a clear decision tree!** 
+
+The best way to teach or learn a game. Print the tree for your game, or show it on your phone, and you can immediately start playing. New players, uncertain players, distracted players, all of them can simply _follow the decision tree_ to take a sensible turn.
+
+- **Write plain text.** One of two syntaxes, whichever you prefer.
+- **Get a simple, clean diagram** you can read, print, walk, edit and hear read aloud.
+- Or visit the [Gallery](https://rulesaid.pandaqi.com) that already contains trees that help you **quickly teach or play 100 popular board games**.
 
 ![The Rules Aid gallery with game covers](docs/public/gallery-home.png)
 
@@ -40,7 +44,6 @@ const tree = new RulesAid(document.querySelector("#tree")!, {
 ```
 
 The tree fills its container and follows its size.
-That is the whole setup.
 
 ## Explore and learn
 
@@ -67,6 +70,12 @@ That is the whole setup.
 | [Roadmap](ROADMAP.md) | Planned work and release status. |
 | [npm package](https://www.npmjs.com/package/@pandaqi/pq-rules-aid) | Package page and versions. |
 
+## Two Builds
+
+To build the framework itself, use `bun run build`. This is what other frameworks of mine (such as `pq-rulebook`) actually add as a dependency.
+
+To build the Gallery (a "static website" with all the trees to host, use, and interact with), use `bun run build:gallery`. This is what I actually host on `rulesaid.pandaqi.com` for others to browse and use!
+
 ## Feedback
 
 - Use the **Feedback** button in the gallery. It works without a GitHub account.
@@ -74,4 +83,6 @@ That is the whole setup.
 
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md).
+Made by [Pandaqi](https://pandaqi.com). 
+
+Free and open source under MIT. See [LICENSE.md](LICENSE.md).
