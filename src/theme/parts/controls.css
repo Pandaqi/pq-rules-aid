@@ -34,10 +34,6 @@
   min-height: 0;
 }
 
-.pq-stage.has-detail {
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
-}
-
 .pq-canvas {
   position: relative;
   min-width: 0;
@@ -60,13 +56,14 @@
   max-width: none;
 }
 
+/* Only a deliberate move glides. A redraw must land at once, or every edit
+   jumps and the inline text box is placed over the wrong spot. */
 .pq-viewport {
   transform-origin: 0 0;
-  transition: transform var(--pq-tree-duration) var(--pq-tree-ease);
 }
 
 .pq-viewport.is-smooth {
-  transition-duration: 400ms;
+  transition: transform 400ms var(--pq-tree-ease);
 }
 
 .pq-canvas.is-panning .pq-viewport {

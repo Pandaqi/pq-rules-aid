@@ -3,7 +3,7 @@ import { getStart, nodeById } from "../../model/doc";
 import type { Messages } from "../../i18n/types";
 import { translate } from "../../i18n/translate";
 import { h } from "../dom";
-import { kindLabel, plainText } from "../text";
+import { kindLabel, plainText, numbered } from "../text";
 
 /**
  * The accessible outline. It is also the List view: a nested list of every
@@ -33,7 +33,7 @@ export function createOutline(
     button.addEventListener("click", () => onSelect(node.id));
 
     const kind = h(document, "span", "pq-outline-kind", kindLabel(messages, node.kind));
-    const title = h(document, "span", "pq-outline-title", plainText(node.text) || node.id);
+    const title = h(document, "span", "pq-outline-title", numbered(node));
     button.append(kind, title);
     if (node.id === start) {
       button.append(h(document, "span", "pq-outline-badge", translate(messages, "list.start")));
@@ -96,7 +96,7 @@ export function createOutline(
     button.dataset.nodeId = node.id;
     button.addEventListener("click", () => onSelect(node.id));
     button.append(
-      h(document, "span", "pq-outline-title", plainText(node.text) || node.id),
+      h(document, "span", "pq-outline-title", numbered(node)),
       h(document, "span", "pq-outline-edge", label ? `→ ${label}` : "→"),
     );
     item.append(button);

@@ -100,9 +100,10 @@ function syntaxBlock() {
   return `<section class="syntax" id="syntax" aria-labelledby="syntax-title">
   <div class="section-head">
     <h2 id="syntax-title" data-i18n="syntax.title">Make your own tree</h2>
+    <a class="button button--primary" href="/new/">${icon("edit")}<span data-i18n="new.title">Make a new tree</span></a>
     <a class="text-link" href="https://pandaqi.github.io/pq-rules-aid/guide/getting-started" rel="noopener">${icon("book")}<span data-i18n="syntax.docs">Read the quickstart</span></a>
   </div>
-  <p class="lede" data-i18n="syntax.lede">Write an outline, or write Markdown headings. Add a jump with <code>--&gt;</code>. The tree does the rest.</p>
+  <p class="lede" data-i18n="syntax.lede">Write an outline, or write Markdown headings. Add a jump with <code>--&gt;</code>.</p>
   <div class="syntax-grid">
     <figure class="syntax-card">
       <figcaption data-i18n="syntax.outline">Outline</figcaption>
@@ -142,7 +143,7 @@ export function renderIndex({ entries, heroSource = "", heroEntry }) {
       <p class="lede" data-i18n="hero.lede">Clear, printable decision trees for the games on your shelf. Pick a game, read one turn, play tonight.</p>
       <div class="hero-actions">
         <a class="button button--primary" href="#gallery">${icon("grid")}<span data-i18n="hero.browse">Browse the trees</span></a>
-        <a class="button" href="https://pandaqi.github.io/pq-rules-aid/guide/getting-started" rel="noopener">${icon("code")}<span data-i18n="hero.make">Make your own</span></a>
+        <a class="button" href="/new/">${icon("edit")}<span data-i18n="hero.make">Make your own</span></a>
       </div>
       <p class="hero-free">${icon("check")}<span data-i18n="hero.free">Free to print. No account. Fourteen languages.</span></p>
       <a class="hero-link" id="hero-open" href="${hero ? gameUrl(hero.slug) : "#gallery"}">${icon("play")}<span data-i18n="hero.open">Open this tree</span></a>

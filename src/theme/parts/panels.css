@@ -130,15 +130,24 @@
   display: none;
 }
 
-.pq-detail.is-preview {
+/* The card floats over the tree, on the side away from the step it is about. */
+.pq-stage .pq-detail {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: 0;
+  top: var(--pq-detail-top, 0);
+  right: 0;
   z-index: 3;
   width: min(280px, 85%);
-  max-height: 100%;
-  pointer-events: none;
+  max-height: min(100%, 80vh);
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+}
+
+.pq-stage .pq-detail[data-side="left"] {
+  right: auto;
+  left: 0;
+}
+
+.pq-detail.is-preview {
+  pointer-events: none;
 }
 
 .pq-detail.is-preview .pq-icon-button {

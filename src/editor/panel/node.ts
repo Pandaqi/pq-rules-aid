@@ -8,6 +8,7 @@ import {
   derivedKind,
   rulebookIds,
   selectControl,
+  panelGroup,
   textControl,
   type PanelContext,
 } from "./fields";
@@ -31,6 +32,8 @@ export function appendNode(
   const document = ctx.document;
   const body = h(document, "div", "pq-editor-body");
   host.append(body);
+  const look = panelGroup(document, "look", ctx.t("editor.look"));
+  const links = panelGroup(document, "links", ctx.t("editor.links"));
 
   const kind = derivedKind(node.text);
   const kindValue =
@@ -51,7 +54,7 @@ export function appendNode(
       else ctx.actions.patchNode(id, { kind: value });
     },
   );
-  body.append(kindField);
+  look.append(kindField);
   if (kindValue === "other") {
     const custom = textControl(
       document,
@@ -62,7 +65,7 @@ export function appendNode(
         if (value.trim()) ctx.actions.patchNode(id, { kind: value });
       },
     );
-    body.append(custom);
+    look.append(custom);
   }
 
   body.append(
@@ -83,6 +86,23 @@ export function appendNode(
       2,
     ),
   );
+
+  const main = h(document, "div", "pq-editor-actions");
+  // data-field lets the panel give a button its focus back after a rebuild.
+  const action = (key: string, label: string, onClick: () => void, extra = ""): void => {
+    const button = h(document, "button", `pq-button${extra}`, label);
+    button.type = "button";
+    button.dataset.field = key;
+    button.addEventListener("click", onClick);
+    main.append(button);
+  };
+  action("addChild", ctx.t("editor.addChild"), () => ctx.actions.addChild(id), " pq-button--primary");
+  const connecting = state.connectFrom === id;
+  action("connect", ctx.t(connecting ? "editor.cancelConnect" : "editor.connect"), () =>
+    ctx.actions.connect(connecting ? null : id),
+  );
+  body.append(main);
+
   body.append(
     textControl(
       document,
@@ -96,6 +116,23 @@ export function appendNode(
       3,
     ),
   );
+  const order = textControl(
+    document,
+    "step",
+    ctx.t("editor.step"),
+    node.step ? String(node.step) : "",
+    (value) => {
+      const number = Number.parseInt(value, 10);
+      ctx.actions.patchNode(id, { step: Number.isFinite(number) ? number : null });
+    },
+    "number",
+  );
+  const orderInput = order.querySelector("input");
+  if (orderInput) {
+    orderInput.min = "1";
+    orderInput.max = "99";
+  }
+  body.append(order, look, links);
 
   const shape = selectControl(
     document,
@@ -108,7 +145,7 @@ export function appendNode(
     node.shape ?? "",
     (value) => ctx.actions.patchNode(id, { shape: value }),
   );
-  body.append(shape);
+  look.append(shape);
 
   const rule = textControl(document, "rule", ctx.t("editor.rule"), node.rule ?? "", (value) => {
     ctx.actions.patchNode(id, { rule: value });
@@ -128,14 +165,19 @@ export function appendNode(
     if (input) input.setAttribute("list", listId);
   }
   rule.append(h(document, "p", "pq-editor-hint", ctx.t("editor.ruleHint")));
-  body.append(rule);
+  look.append(rule);
 
   const classes = h(document, "div", "pq-field");
   classes.append(h(document, "span", "pq-field-label", ctx.t("editor.class")));
   const chips = h(document, "div", "pq-editor-chips");
   for (const token of ["warn", "tip", "muted"]) {
     const active = (node.classes ?? []).includes(token);
-    const chip = h(document, "button", active ? "pq-chip is-active" : "pq-chip", token);
+    const chip = h(
+      document,
+      "button",
+      active ? "pq-chip is-active" : "pq-chip",
+      ctx.t(`editor.class.${token}`),
+    );
     chip.type = "button";
     chip.setAttribute("aria-pressed", String(active));
     chip.addEventListener("click", () => {
@@ -147,19 +189,19 @@ export function appendNode(
     chips.append(chip);
   }
   classes.append(chips);
-  body.append(classes);
+  look.append(classes);
 
-  body.append(
+  look.append(
     textControl(document, "group", ctx.t("editor.group"), node.group ?? "", (value) => {
       ctx.actions.patchNode(id, { group: value });
     }),
   );
 
-  appendMedia(ctx, body, node);
-  appendStart(ctx, body, state, node);
-  appendOutgoing(ctx, body, state, node);
-  appendIncoming(ctx, body, state, node);
-  appendAddLink(ctx, body, state, node);
+  appendMedia(ctx, look, node);
+  appendStart(ctx, links, state, node);
+  appendOutgoing(ctx, links, state, node);
+  appendIncoming(ctx, links, state, node);
+  appendAddLink(ctx, links, state, node);
 
   const footer = h(document, "div", "pq-editor-footer");
   const deleteButton = h(

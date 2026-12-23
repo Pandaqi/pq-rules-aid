@@ -12,21 +12,34 @@ tags: deduzione, festa
 source: https://en.wikipedia.org/wiki/Mafia_(party_game)
 ---
 
-Scende la notte @night
-  Segui il copione della notte @script
-    I lupi mannari si svegliano e scelgono una vittima @wolves
-    La veggente ispeziona un giocatore @seer
-      Tutti si svegliano --> @day
-  Discussione del giorno @day
-    Parlate per il tempo concordato @talk
-      Poi votate un giocatore @vote
-        Chi ha più voti è eliminato; in parità decide il narratore --> @check
-  Controlla il villaggio @check
-    Tutti i lupi mannari eliminati? @good
-      [Sì] Il villaggio vince --> @stop
-    I lupi mannari pari ai paesani? @evil
-      [Sì] I lupi mannari vincono --> @stop
-    Nessun vincitore? @next
-      [Sì] Scende di nuovo la notte --> @night
-  Fine della partita @stop
+Cala la notte @night
+  1. Solo la prima notte: Cupido sceglie due innamorati @cupid {note: "Se un innamorato muore, muore anche l'altro. Senza Cupido, salta il passo."}
+  2. La veggente controlla un giocatore @seer {note: "Il narratore indica in silenzio se quel giocatore è un lupo mannaro."}
+  3. I lupi mannari scelgono una vittima @wolves {note: "Si accordano senza rumore, poi chiudono gli occhi."}
+  4. La strega può usare una pozione @witch {note: "Una pozione salva, una uccide. Ognuna vale una volta a partita."}
+  5. Tutti si svegliano. Il narratore dice chi è morto @day {note: "Una morte di notte conta anche per il cacciatore e gli innamorati."}
+    Solo il primo giorno: eleggere un sindaco @mayor {note: "Il voto del sindaco risolve i pareggi. Se muore, nomina il successore."}
+      Discutere, poi votare un giocatore @vote
+        I voti sono in parità? @tie
+          [Sì] Il sindaco decide chi esce @decide
+            --> @out
+          [No] Esce il giocatore con più voti @most
+            --> @out
+  Controllare i ruoli di chi è morto @out
+    È morto il cacciatore? @hunter
+      [Sì] Il cacciatore spara a un giocatore @shoot
+        --> @lover
+      [No] --> @lover
+    È morto un innamorato? @lover
+      [Sì] Muore anche l'altro innamorato @lovers
+        --> @check
+      [No] --> @check
+  Controllare il villaggio @check
+    Sono usciti tutti i lupi mannari? @good
+      [Sì] Vince il villaggio --> @stop
+    Tanti lupi quanti abitanti? @evil
+      [Sì] Vincono i lupi mannari --> @stop
+    Ancora nessun vincitore? @next
+      [Sì] Cala di nuovo la notte --> @night
+  Partita finita @stop
     [Nuova partita] --> @night

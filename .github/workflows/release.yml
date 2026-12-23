@@ -58,10 +58,11 @@ jobs:
           if npm view "$NAME@$VERSION" >/dev/null 2>&1; then
             npm version "${{ inputs.bump }}" -m "Release %s"
             VERSION=$(node -p "require('./package.json').version")
-          else
-            git tag "v$VERSION"
+          elif ! git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            git tag -a "v$VERSION" -m "Release v$VERSION"
           fi
-          git push --follow-tags
+          # --follow-tags skips lightweight tags, so name the tag too.
+          git push origin HEAD "refs/tags/v$VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Publish to npm
@@ -72,6 +73,7 @@ jobs:
       - name: GitHub release
         run: >
           gh release create "v${{ steps.version.outputs.version }}"
+          --verify-tag
           --title "v${{ steps.version.outputs.version }}"
           --generate-notes
           dist/pq-rules-aid.global.js

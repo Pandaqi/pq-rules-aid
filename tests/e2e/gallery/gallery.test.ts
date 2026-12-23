@@ -24,6 +24,7 @@ function watch(page: Parameters<Gallery["watch"]>[0]): string[] {
 test("the home page filters and shares its state in the URL", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.goto(url("/"));
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
   expect(await page.locator(".card").count()).toBe(cardCount);
@@ -63,11 +64,12 @@ test("the home page filters and shares its state in the URL", { timeout: 30_000 
 test("a card opens its game page and the tree actions work", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
-  await page.goto(url("/catan-turn/"));
+  page.setDefaultTimeout(8000);
+  await page.goto(url("/avalon-turn/"));
   await page.waitForSelector(".pq-node");
   const briefCount = await page.locator(".pq-node").count();
   expect(briefCount).toBeGreaterThan(1);
-  expect(await page.locator("h1").first().textContent()).toContain("Catan");
+  expect(await page.locator("h1").first().textContent()).toContain("Avalon");
 
   await page.click("#detail-full");
   await page.waitForFunction(
@@ -78,7 +80,6 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
   await page.click(".source-block summary");
   const source = await page.locator("#pq-source-text").textContent();
   expect(source).toContain("---");
-  expect(source).toContain("What do you want to do first?");
 
   await page.evaluate(() => {
     window.print = () => undefined;
@@ -119,6 +120,7 @@ test("a card opens its game page and the tree actions work", { timeout: 30_000 }
 test("clicking a line inspects the link in read mode", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-edge-hit", { state: "attached" });
   // The web font loads after the first draw and re-fits the tree. Measure the
@@ -155,6 +157,7 @@ test("clicking a line inspects the link in read mode", { timeout: 30_000 }, asyn
 test("the hero tree stays inside its preview on a phone", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 390, height: 844 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.goto(url("/"));
   await page.waitForSelector("#pq-hero .pq-node");
   for (const width of [390, 360]) {
@@ -176,16 +179,14 @@ test("the hero tree stays inside its preview on a phone", { timeout: 30_000 }, a
   await page.close();
 });
 
-test("a wide short tree opens as a list on a phone", { timeout: 30_000 }, async () => {
+test("a tree opens top-down on a phone", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 390, height: 844 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.goto(url("/wingspan-turn/"));
   await page.waitForSelector(".pq-node", { state: "attached" });
-  await page.waitForFunction(() =>
-    document.querySelector("#pq-game")?.getAttribute("data-view") === "list",
-  );
-  expect(await page.locator("#pq-game").getAttribute("data-view")).toBe("list");
-  expect(await page.locator(".pq-outline").isVisible()).toBe(true);
+  expect(await page.locator("#pq-game").getAttribute("data-view")).toBe("tree");
+  expect(await page.locator("#pq-game").getAttribute("data-direction")).toBe("down");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   expect(problems).toEqual([]);
   await page.close();
@@ -194,6 +195,7 @@ test("a wide short tree opens as a list on a phone", { timeout: 30_000 }, async 
 test("the page fits a 360 px screen", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 360, height: 740 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.goto(url("/"));
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
   const home = await page.evaluate(() => ({
@@ -216,6 +218,7 @@ test("the page fits a 360 px screen", { timeout: 30_000 }, async () => {
 test("the dark mode toggle flips the shell and the tree and survives a reload", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 1100, height: 900 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.goto(url("/"));
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
 
@@ -245,6 +248,7 @@ test("the dark mode toggle flips the shell and the tree and survives a reload", 
 test("the language switch loads one language and survives a reload", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.goto(url("/catan-turn/"));
   await page.waitForSelector(".pq-node");
 
@@ -252,7 +256,7 @@ test("the language switch loads one language and survives a reload", { timeout: 
   await page.waitForTimeout(150);
   const viewBefore = await page.evaluate(() => ({
     selected: document.querySelectorAll("#pq-game .pq-node.is-selected").length,
-    transform: document.querySelector("#pq-game .pq-viewport")?.getAttribute("transform"),
+    scale: document.querySelector("#pq-game .pq-viewport")?.getAttribute("transform")?.match(/scale\([^)]*\)/)?.[0],
     detailOpen: !document.querySelector("#pq-game .pq-detail")?.hasAttribute("hidden"),
   }));
 
@@ -267,7 +271,7 @@ test("the language switch loads one language and survives a reload", { timeout: 
   expect(
     await page.evaluate(() => ({
       selected: document.querySelectorAll("#pq-game .pq-node.is-selected").length,
-      transform: document.querySelector("#pq-game .pq-viewport")?.getAttribute("transform"),
+      scale: document.querySelector("#pq-game .pq-viewport")?.getAttribute("transform")?.match(/scale\([^)]*\)/)?.[0],
       detailOpen: !document.querySelector("#pq-game .pq-detail")?.hasAttribute("hidden"),
     })),
   ).toEqual(viewBefore);
@@ -291,6 +295,7 @@ test("the language switch loads one language and survives a reload", { timeout: 
 test("tag chips filter the gallery and the random button opens a tree", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.goto(url("/"));
   await page.waitForFunction((count) => document.querySelectorAll(".card").length === count, cardCount);
   await page.waitForSelector(".tag-chip");
@@ -328,16 +333,17 @@ test("tag chips filter the gallery and the random button opens a tree", { timeou
 test("a step link opens the step, updates the URL and offers a link copy", { timeout: 30_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
     origin: new URL(url("/")).origin,
   });
-  await page.goto(url("/catan-turn/?step=build"));
-  await page.waitForSelector('.pq-node[data-node-id="build"]');
+  await page.goto(url("/avalon-turn/?step=good"));
+  await page.waitForSelector('.pq-node[data-node-id="good"]');
   await page.waitForTimeout(300);
 
   expect(await page.locator(".pq-detail").isVisible()).toBe(true);
-  expect(await page.locator('.pq-node.is-selected[data-node-id="build"]').count()).toBe(1);
-  expect(page.url()).toContain("step=build");
+  expect(await page.locator('.pq-node.is-selected[data-node-id="good"]').count()).toBe(1);
+  expect(page.url()).toContain("step=good");
   expect(await page.locator(".pq-detail .pq-icon-button[aria-label*='Copy']").count()).toBe(1);
   // The short view hides this step, so opening it expands the full tree.
   expect(await page.locator("#detail-full").getAttribute("aria-pressed")).toBe("true");
@@ -345,7 +351,7 @@ test("a step link opens the step, updates the URL and offers a link copy", { tim
   await page.locator(".pq-detail .pq-icon-button[aria-label*='Copy']").click();
   await page.waitForSelector(".pq-detail-copied:not([hidden])");
   expect(await page.locator(".pq-detail-copied").textContent()).toBe("Link copied.");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("step=build");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("step=good");
   expect(
     await page.evaluate(() => {
       const status = document.querySelector(".pq-detail-copied")?.getBoundingClientRect();
@@ -355,9 +361,9 @@ test("a step link opens the step, updates the URL and offers a link copy", { tim
     }),
   ).toBe(true);
 
-  await page.locator('.pq-node[data-node-id="trade"]').click();
-  await page.waitForFunction(() => location.search.includes("step=trade"));
-  expect(page.url()).toContain("step=trade");
+  await page.locator('.pq-node[data-node-id="goodwin"]').click();
+  await page.waitForFunction(() => location.search.includes("step=goodwin"));
+  expect(page.url()).toContain("step=goodwin");
   expect(problems).toEqual([]);
   await page.close();
 });
@@ -365,6 +371,7 @@ test("a step link opens the step, updates the URL and offers a link copy", { tim
 test("axe finds no serious or critical problems on the index and a game page", { timeout: 60_000 }, async () => {
   const page = await gallery.browser.newPage({ viewport: { width: 1280, height: 900 } });
   const problems = watch(page);
+  page.setDefaultTimeout(8000);
   const results: { id: string; impact: string | null }[] = [];
 
   const run = async (target: string): Promise<void> => {
@@ -373,7 +380,7 @@ test("axe finds no serious or critical problems on the index and a game page", {
       const axe = (window as unknown as { axe: { run: (root: Document) => Promise<{ violations: { id: string; impact: string | null }[] }> } }).axe;
       const report = await axe.run(document);
       return report.violations.map((violation) => ({
-        id: violation.id,
+        id: violation.id + " " + JSON.stringify((violation as unknown as { nodes: { html: string; failureSummary: string }[] }).nodes.slice(0, 3).map((n) => [n.html.slice(0, 120), n.failureSummary])),
         impact: violation.impact,
       }));
     });

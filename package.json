@@ -2,7 +2,7 @@
   "name": "@pandaqi/pq-rules-aid",
   "version": "1.0.0",
   "type": "module",
-  "description": "Turn game rules and connected processes into beautiful, interactive diagrams.",
+  "description": "Turn game rules and connected processes into interactive diagrams.",
   "license": "MIT",
   "author": "Pandaqi",
   "homepage": "https://rulesaid.pandaqi.com",

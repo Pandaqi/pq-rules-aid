@@ -225,13 +225,13 @@ test("display settings change the layout and persist, then reset", { timeout: 20
   await page.close();
 });
 
-test("the detail is a panel above 520px and a sheet below it", { timeout: 15000 }, async () => {
+test("the detail floats above 520px and is a sheet below it", { timeout: 15000 }, async () => {
   const wide = await harness.newPage({ viewport: { width: 600, height: 800 } });
   await wide.goto(harness.url("/examples/basic.html"));
   await wide.waitForSelector('.pq-node[data-node-id="turn"]');
   await wide.locator('.pq-node[data-node-id="turn"]').click();
   expect(await wide.locator(".pq-detail").evaluate((element) => getComputedStyle(element).position)).toBe(
-    "static",
+    "absolute",
   );
   await wide.close();
 

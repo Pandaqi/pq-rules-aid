@@ -222,7 +222,7 @@ A short rulebook tree:
 {{< ruletree src="turn.ruletree" brief="true" loopbacks="auto" >}}
 ```
 
-The short view keeps the first level.
+The short view keeps the first steps.
 The reader opens the full tree in Display settings.
 
 The tree is 560px tall by default.

@@ -52,6 +52,22 @@ Start
 
 A dedent must return to an earlier indent level. If it does not, the parser reports `E_INDENT`. It attaches the line to the nearest parent above it. The rest of the file still opens.
 
+## Steps in a fixed order
+
+Number sibling lines when one must happen before the other.
+
+```text
+Night falls
+  1. The seer checks a player
+  2. The werewolves pick a victim
+  3. Everyone wakes up
+```
+
+- The numbered steps become one chain, and each shows its number.
+- The run must start at `1.` and reach at least `2.`.
+- Lines under a numbered step lead on to the next number.
+- `{step: 2}` sets the number on one step without changing the links.
+
 ## Labels
 
 A label describes the choice that leads to a step. Put it at the start of the line, in square brackets.
@@ -270,8 +286,9 @@ brief: true
 ---
 ```
 
-- `brief: true` follows the entry chain to the first real choice and shows its options, up to 18 nodes.
-- A cut branch shows a tag with the number of hidden steps.
+- `brief: true` opens the short view. It holds about seven steps and follows the start chain to the first choice.
+- A large tree also gets a medium view between short and full.
+- A cut step shows `+N`, the number of hidden steps behind it. Click it to open that branch.
 - `brief: auto` uses the short view only for a large tree.
 - `brief: false` starts with the full tree.
 - The full tree stays one setting away.

@@ -13,6 +13,14 @@ export const SHAPE_OPTIONS = ["", ...SHAPES] as const;
 export const KIND_OPTIONS = ["auto", "action", "decision", "other"] as const;
 export const MEDIA_OPTIONS = ["", ...MEDIA_POSITIONS] as const;
 
+/** A folding part of the panel. The panel remembers which ones are open. */
+export function panelGroup(document: Document, key: string, title: string): HTMLDetailsElement {
+  const group = h(document, "details", "pq-editor-group");
+  group.dataset.section = key;
+  group.append(h(document, "summary", "", title));
+  return group;
+}
+
 export function derivedKind(text: string): string {
   return text.trim().endsWith("?") ? "decision" : "action";
 }
@@ -52,8 +60,15 @@ export function textControl(
   }
   if (kind === "textarea") (control as HTMLTextAreaElement).rows = rows;
   control.value = value;
-  control.addEventListener("change", () => commit(control.value));
-  control.addEventListener("blur", () => commit(control.value));
+  // A change is followed by a blur. Save one value once, so Undo is one press.
+  let saved = value;
+  const save = (): void => {
+    if (control.value === saved) return;
+    saved = control.value;
+    commit(control.value);
+  };
+  control.addEventListener("change", save);
+  control.addEventListener("blur", save);
   control.addEventListener("keydown", (event: Event) => {
     const keyboard = event as KeyboardEvent;
     if (kind === "number" || kind === "input") {

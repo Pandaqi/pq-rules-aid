@@ -32,6 +32,8 @@ export interface ChromeHandlers {
   onStartHere(id: NodeId): void;
   onTrace(id: NodeId): void;
   onChoose(edgeId: string): void;
+  onExpand(id: NodeId): void;
+  onShowFull(): void;
   onBack(): void;
   onRestart(): void;
   onExit(): void;
@@ -96,12 +98,14 @@ export function buildChrome(
     onRule: (rule, node) => handlers.onRule(rule, node),
     onStartHere: (id) => handlers.onStartHere(id),
     onTrace: (id) => handlers.onTrace(id),
+    onExpand: (id) => handlers.onExpand(id),
   });
   const walkBar = new WalkBar(document, core.messages, {
     onChoose: (edgeId) => handlers.onChoose(edgeId),
     onBack: () => handlers.onBack(),
     onRestart: () => handlers.onRestart(),
     onExit: () => handlers.onExit(),
+    onShowFull: () => handlers.onShowFull(),
   });
   const settingsPanel = new SettingsPanel(
     document,
@@ -137,11 +141,22 @@ export function buildChrome(
     search.element,
     help.element,
   );
+  const briefBar = h(document, "div", "pq-brief-bar");
+  briefBar.hidden = true;
+  briefBar.addEventListener(
+    "click",
+    (event) => {
+      if ((event.target as Element).closest("[data-brief-full]")) handlers.onShowFull();
+    },
+    { signal: core.abort.signal },
+  );
+
   core.element.append(
     toolbar.element,
     diagnosticsBox,
     status,
     stage,
+    briefBar,
     live,
     walkBar.element,
   );
@@ -157,6 +172,7 @@ export function buildChrome(
     settingsPanel,
     detail,
     walkBar,
+    briefBar,
     search,
     help,
     voice,
@@ -326,4 +342,18 @@ export function announce(core: DiagramCore, text: string): void {
   windowOf(core).requestAnimationFrame(() => {
     core.live.textContent = text;
   });
+}
+
+/** The line under a short view: it says so, and offers the rest. */
+export function syncBriefBar(core: DiagramCore): void {
+  const bar = core.briefBar;
+  const cut = core.doc.nodes.length < core.fullDoc.nodes.length;
+  bar.hidden = !cut || core.state.mode !== "read";
+  if (bar.hidden) return;
+  const button = h(core.document, "button", "pq-button pq-button--primary", t(core, "brief.showFull"));
+  button.type = "button";
+  button.dataset.briefFull = "";
+  const hidden = core.fullDoc.nodes.length - core.doc.nodes.length;
+  const count = h(core.document, "span", "pq-brief-count", `+${hidden}`);
+  bar.replaceChildren(count, h(core.document, "span", "pq-brief-text", t(core, "brief.hint")), button);
 }

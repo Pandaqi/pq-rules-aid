@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Working rules for **pq-rules-aid** (also named pq-gametrees): a rule-tree library, gallery and documentation site.
+Working rules for **pq-rules-aid**: a rule-tree library, gallery and documentation site.
 
 ## Sibling project
 

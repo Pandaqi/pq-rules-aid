@@ -7,7 +7,7 @@
   z-index: 7;
   width: min(320px, 92%);
   max-height: 100%;
-  overflow: auto;
+  overflow: hidden auto;
   padding: 0.8rem;
   background: var(--pq-tree-panel-bg);
   color: var(--pq-tree-panel-ink);
@@ -61,6 +61,8 @@
 
 .pq-field input[type="range"] {
   width: 100%;
+  min-width: 0;
+  margin: 0;
   accent-color: var(--pq-tree-accent);
 }
 
@@ -73,6 +75,12 @@
   border-radius: var(--pq-tree-radius-sm);
   background: var(--pq-tree-button-bg);
   color: inherit;
+}
+
+.pq-settings select,
+.pq-settings input {
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .pq-settings-actions {
@@ -172,6 +180,39 @@
 .pq-walk-choice:hover,
 .pq-walk-choice:focus-visible {
   background: var(--pq-tree-accent-soft);
+}
+
+.pq-walk-more {
+  border-style: dashed;
+  font-weight: 700;
+}
+
+.pq-brief-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-block-start: 2px dashed var(--pq-tree-accent);
+  background: var(--pq-tree-accent-soft);
+  color: var(--pq-tree-panel-ink);
+  font-size: 0.9em;
+}
+
+.pq-brief-bar[hidden] {
+  display: none;
+}
+
+.pq-brief-count {
+  padding: 0.1rem 0.55rem;
+  border-radius: 99px;
+  background: var(--pq-tree-accent);
+  color: var(--pq-tree-on-accent);
+  font-weight: 700;
+}
+
+.pq-brief-text {
+  flex: 1 1 12rem;
 }
 
 .pq-walk-end {

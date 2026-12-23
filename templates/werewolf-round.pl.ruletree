@@ -13,20 +13,33 @@ cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-m
 ---
 
 Zapada noc @night
-  Postępuj zgodnie ze scenariuszem nocnym @script
-    Wilkołaki budzą się i wybierają ofiarę @wolves
-    Widzący sprawdza jednego gracza @seer
-      Wszyscy się budzą @everyone-wakes --> @day
-  Dyskusja dzienna @day
-    Rozmawiaj przez ustalony czas @talk
-      Następnie zagłosuj na jednego gracza @vote
-        Najwięcej głosów odpada, a o remisie decyduje gospodarz @the-most-votes-is-out-with-ties --> @check
+  1. Tylko pierwszej nocy: Kupidyn wybiera dwoje zakochanych @cupid {note: "Gdy ginie jedno z zakochanych, ginie też drugie. Bez Kupidyna pomiń ten krok."}
+  2. Jasnowidz sprawdza jednego gracza @seer {note: "Narrator pokazuje bez słów, czy ten gracz jest wilkołakiem."}
+  3. Wilkołaki wybierają ofiarę @wolves {note: "Ustalają to bez hałasu i zamykają oczy."}
+  4. Wiedźma może użyć mikstury @witch {note: "Jedna mikstura ratuje, druga zabija. Każda działa raz na grę."}
+  5. Wszyscy się budzą. Narrator mówi, kto zginął @day {note: "Śmierć w nocy dotyczy też łowcy i zakochanych."}
+    Tylko pierwszego dnia: wybór burmistrza @mayor {note: "Głos burmistrza rozstrzyga remisy. Ginący burmistrz wskazuje następcę."}
+      Narada, potem głos na jednego gracza @vote
+        Czy jest remis? @tie
+          [Tak] Burmistrz decyduje, kto odpada @decide
+            --> @out
+          [Nie] Odpada gracz z największą liczbą głosów @most
+            --> @out
+  Sprawdź role tych, którzy zginęli @out
+    Czy zginął łowca? @hunter
+      [Tak] Łowca strzela do jednego gracza @shoot
+        --> @lover
+      [Nie] --> @lover
+    Czy zginęło jedno z zakochanych? @lover
+      [Tak] Drugie z zakochanych też ginie @lovers
+        --> @check
+      [Nie] --> @check
   Sprawdź wioskę @check
-    Każdy wilkołak wyszedł? @good
-      [Tak] Wieś wygrywa @the-village-wins --> @stop
-    Wilkołaki są równe wieśniakom? @evil
-      [Tak] Wilkołaki wygrywają @the-werewolves-win --> @stop
-    Nie ma jeszcze zwycięzcy? @next
-      [Tak] Znów zapada noc @night-falls-again --> @night
+    Czy odpadły wszystkie wilkołaki? @good
+      [Tak] Wygrywa wioska --> @stop
+    Tyle wilkołaków co wieśniaków? @evil
+      [Tak] Wygrywają wilkołaki --> @stop
+    Nadal brak zwycięzcy? @next
+      [Tak] Znów zapada noc --> @night
   Koniec gry @stop
     [Nowa gra] --> @night

@@ -226,6 +226,55 @@ function drawText(
   group.append(text);
 }
 
+/**
+ * A cut step looks like a small stack with a tag: there is more behind it.
+ * A plus sign and a number read the same in every language. A click on the tag
+ * opens those steps.
+ */
+function drawMore(
+  document: Document,
+  group: SVGGElement,
+  box: NodeBox,
+  metrics: Metrics,
+  hidden: number,
+): void {
+  const stack = svgElement(document, "path");
+  stack.setAttribute("class", "pq-node-stack");
+  stack.setAttribute("d", shapePathData(box.w - 12, box.h, box.shape, metrics.radius));
+  stack.setAttribute("transform", "translate(6 6)");
+  group.insertBefore(stack, group.querySelector(".pq-node-shape"));
+
+  const fontSize = metrics.style.fontSize * 0.86;
+  const text = `+${hidden}`;
+  const width = estimateTextWidth(text, fontSize) + 32;
+  const height = fontSize + 12;
+  const x = box.w - width + 8;
+  const y = box.h - height / 2 + 4;
+  const badge = svgElement(document, "g");
+  badge.setAttribute("class", "pq-node-more");
+  badge.setAttribute("aria-hidden", "true");
+  const pill = svgElement(document, "rect");
+  pill.setAttribute("class", "pq-node-more-bg");
+  pill.setAttribute("x", String(x));
+  pill.setAttribute("y", String(y));
+  pill.setAttribute("width", String(width));
+  pill.setAttribute("height", String(height));
+  pill.setAttribute("rx", String(height / 2));
+  const label = svgElement(document, "text");
+  label.setAttribute("class", "pq-node-more-text");
+  label.setAttribute("x", String(x + (width - 14) / 2));
+  label.setAttribute("y", String(y + height / 2));
+  label.setAttribute("text-anchor", "middle");
+  label.setAttribute("dominant-baseline", "central");
+  label.textContent = text;
+  const arrow = svgElement(document, "path");
+  arrow.setAttribute("class", "pq-node-more-arrow");
+  arrow.setAttribute("d", `M ${x + width - 18} ${y + height / 2 - 2} l 4 4 l 4 -4`);
+  badge.append(pill, label, arrow);
+  group.append(badge);
+  group.classList.add("has-more");
+}
+
 export function drawNode(
   document: Document,
   doc: GraphDoc,
@@ -278,37 +327,30 @@ export function drawNode(
   drawMedia(document, group, box, metrics);
   drawText(document, group, box, metrics);
 
-  if (node.briefMore && node.briefMore > 0) {
-    const fontSize = metrics.style.fontSize * 0.72;
-    // A plus sign and a number read the same in every language, and the badge
-    // never needs a redraw when a lazy table arrives.
-    const moreText = `+${node.briefMore}`;
-    const badgeWidth = Math.min(box.w - 8, estimateTextWidth(moreText, fontSize) + 14);
-    const badgeHeight = fontSize + 8;
-    const badge = svgElement(document, "g");
-    badge.setAttribute("class", "pq-node-more");
-    badge.setAttribute("aria-hidden", "true");
-    const pill = svgElement(document, "rect");
-    pill.setAttribute("class", "pq-node-more-bg");
-    pill.setAttribute("x", String(box.w - badgeWidth - 4));
-    // The badge straddles the bottom edge, so it never covers a label.
-    pill.setAttribute("y", String(box.h - badgeHeight / 2));
-    pill.setAttribute("width", String(badgeWidth));
-    pill.setAttribute("height", String(badgeHeight));
-    pill.setAttribute("rx", String(badgeHeight / 2));
-    const label = svgElement(document, "text");
-    label.setAttribute("class", "pq-node-more-text");
-    label.setAttribute("x", String(box.w - badgeWidth / 2 - 4));
-    label.setAttribute("y", String(box.h + 2));
-    label.setAttribute("text-anchor", "middle");
-    label.setAttribute("dominant-baseline", "central");
-    label.textContent = moreText;
-    badge.append(pill, label);
-    group.append(badge);
-    group.classList.add("has-more");
+  if (node.step) {
+    const size = metrics.style.fontSize * 0.8;
+    const tag = svgElement(document, "g");
+    tag.setAttribute("class", "pq-node-step");
+    tag.setAttribute("aria-hidden", "true");
+    const circle = svgElement(document, "circle");
+    circle.setAttribute("cx", "2");
+    circle.setAttribute("cy", "2");
+    circle.setAttribute("r", String(size * 0.95));
+    const number = svgElement(document, "text");
+    number.setAttribute("x", "2");
+    number.setAttribute("y", "2");
+    number.setAttribute("text-anchor", "middle");
+    number.setAttribute("dominant-baseline", "central");
+    number.setAttribute("font-size", String(size));
+    number.textContent = String(node.step);
+    tag.append(circle, number);
+    group.append(tag);
   }
 
-  const outgoing = doc.edges.some((edge) => edge.from === node.id);
+  const hidden = node.briefMore ?? 0;
+  if (hidden > 0) drawMore(document, group, box, metrics, hidden);
+
+  const outgoing = hidden > 0 || doc.edges.some((edge) => edge.from === node.id);
   if (!outgoing) group.classList.add("is-end");
 
   if (options.showStart !== false && node.id === start) {

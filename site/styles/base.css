@@ -142,16 +142,8 @@ pre {
 }
 
 .wordmark-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  background: var(--pq-primary);
-  border-radius: var(--pq-r-sm);
-  color: var(--pq-on-primary);
-  font-family: var(--pq-font-display);
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .site-nav {
@@ -356,3 +348,14 @@ main.narrow {
   letter-spacing: 0.02em;
 }
 
+
+/* ---- Scrollbars -------------------------------------------------------- */
+
+html {
+  scrollbar-color: var(--pq-border-strong) var(--pq-page);
+}
+
+body * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pq-border-strong) transparent;
+}

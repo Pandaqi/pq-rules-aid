@@ -15,7 +15,6 @@ import {
   titleText,
   updateHostLabel,
   windowOf,
-  ZOOM_MIN,
   type DiagramCore,
   type NodeElement,
 } from "./core";
@@ -23,6 +22,7 @@ import {
   clearEmpty,
   renderDiagnostics,
   showEmpty,
+  syncBriefBar,
   syncOutline,
   updateSvgA11y,
 } from "./chrome";
@@ -194,7 +194,7 @@ export function draw(core: DiagramCore, fitAfter: boolean): void {
   renderDiagnostics(core);
   renderState(core);
   if (fitAfter) {
-    fit(core, { minScale: core.state.mode === "edit" ? ZOOM_MIN : FIT_MIN });
+    fit(core, { minScale: FIT_MIN });
   } else if (core.state.selected) {
     centerOn(core, core.state.selected);
   } else {
@@ -212,6 +212,7 @@ export function draw(core: DiagramCore, fitAfter: boolean): void {
 
 export function renderState(core: DiagramCore): void {
   core.element.dataset.mode = core.state.mode;
+  syncBriefBar(core);
   core.element.dataset.view = core.state.view;
   core.element.dataset.motion = core.state.motion;
   core.toolbar?.setView(core.state.view);
@@ -322,7 +323,7 @@ export function applyResize(core: DiagramCore): void {
   }
   syncSvgSize(core);
   if (!core.state.userZoomed) {
-    fit(core, { minScale: core.state.mode === "edit" ? ZOOM_MIN : FIT_MIN });
+    fit(core, { minScale: FIT_MIN });
   } else {
     applyViewport(core);
   }

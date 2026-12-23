@@ -36,6 +36,7 @@ const NODE_KEYS = new Set([
   "w",
   "h",
   "group",
+  "step",
 ]);
 
 const EDGE_KEYS = new Set([
@@ -87,6 +88,7 @@ export interface ParsedNodeAttrs {
   note?: string;
   rule?: string;
   group?: string;
+  step?: number;
   classes?: string[];
   kind?: string;
   shape?: Shape;
@@ -229,6 +231,9 @@ export function parseNodeAttrs(pairs: AttrPair[], sink: AttrSink): ParsedNodeAtt
         break;
       case "rule":
         node.rule = value;
+        break;
+      case "step":
+        if (/^[1-9]\d?$/.test(value)) node.step = Number(value);
         break;
       case "group":
         node.group = value;

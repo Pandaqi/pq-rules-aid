@@ -93,12 +93,14 @@ Text measurement is the top-level `measure` option. The display panel writes the
 
 | Method | Effect |
 | --- | --- |
-| `setDoc(doc, diagnostics?)` | Replace the document and redraw |
+| `setDoc(doc, diagnostics?, keepView?)` | Replace the document and redraw. `keepView` keeps zoom, pan and selection |
 | `setTheme(name)`, `setDirection(dir)`, `setEdgeStyle(style)` | Change one display setting |
 | `setMode("read" or "walk" or "edit")` | Switch mode. The editor calls this |
 | `setView("tree" or "list")` | Show the canvas or the outline |
 | `setLocale(locale, messages?)`, `setMessages(patch)` | Change chrome text. A lazy table loads with it |
 | `setBrief(brief)` | Show or hide the short view |
+| `setDetail("brief", "medium" or "full")`, `detail` | Choose how much of a large tree is shown |
+| `expandStep(id)` | Open the hidden steps behind one step |
 | `setLayoutOptions(patch)` | Change layout metrics |
 | `setSettings(patch)`, `resetSettings()` | Change display settings. They persist |
 | `setVoice(enabled)` | Turn spoken walk callouts on or off |

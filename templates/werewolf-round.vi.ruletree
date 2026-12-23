@@ -13,20 +13,33 @@ cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-m
 ---
 
 Màn đêm buông xuống @night
-  Theo kịch bản đêm @script
-    Người sói thức dậy và chọn nạn nhân @wolves
-    Nhà tiên tri kiểm tra một người chơi @seer
-      Mọi người thức dậy @everyone-wakes --> @day
-  thảo luận trong ngày @day
-    Nói chuyện trong thời gian đã thỏa thuận @talk
-      Sau đó bỏ phiếu cho một người chơi @vote
-        Số phiếu bầu nhiều nhất đã được rút ra, tỷ số hòa do chủ nhà quyết định @the-most-votes-is-out-with-ties --> @check
-  Kiểm tra làng @check
-    Mỗi người sói ra ngoài? @good
-      [Đúng] Làng chiến thắng @the-village-wins --> @stop
-    Người sói ngang hàng với dân làng? @evil
-      [Đúng] Người sói chiến thắng @the-werewolves-win --> @stop
-    Chưa có người chiến thắng? @next
-      [Đúng] Màn đêm lại buông xuống @night-falls-again --> @night
-  Trò chơi kết thúc @stop
-    [Trò chơi mới] --> @night
+  1. Chỉ đêm đầu: thần Cupid chọn hai người yêu nhau @cupid {note: "Một người yêu chết thì người kia cũng chết. Bỏ qua bước này nếu không có Cupid."}
+  2. Tiên tri soi một người chơi @seer {note: "Quản trò ra hiệu thầm cho biết người đó có phải ma sói không."}
+  3. Ma sói chọn một nạn nhân @wolves {note: "Họ thống nhất trong im lặng rồi nhắm mắt."}
+  4. Phù thủy có thể dùng thuốc @witch {note: "Một bình cứu, một bình giết. Mỗi bình dùng một lần mỗi ván."}
+  5. Mọi người thức dậy. Quản trò báo ai đã chết @day {note: "Người chết trong đêm cũng tính cho thợ săn và cặp đôi."}
+    Chỉ ngày đầu: bầu trưởng làng @mayor {note: "Phiếu của trưởng làng phá thế hòa. Trưởng làng chết sẽ chỉ định người kế."}
+      Thảo luận rồi bỏ phiếu một người @vote
+        Số phiếu có hòa không? @tie
+          [Có] Trưởng làng quyết định ai bị loại @decide
+            --> @out
+          [Không] Người nhiều phiếu nhất bị loại @most
+            --> @out
+  Xem vai của người đã chết @out
+    Thợ săn có chết không? @hunter
+      [Có] Thợ săn bắn một người chơi @shoot
+        --> @lover
+      [Không] --> @lover
+    Có người yêu nào chết không? @lover
+      [Có] Người yêu còn lại cũng chết @lovers
+        --> @check
+      [Không] --> @check
+  Kiểm tra ngôi làng @check
+    Ma sói đã bị loại hết? @good
+      [Có] Dân làng thắng --> @stop
+    Ma sói đã bằng số dân làng? @evil
+      [Có] Ma sói thắng --> @stop
+    Chưa có người thắng? @next
+      [Có] Màn đêm lại buông --> @night
+  Kết thúc ván @stop
+    [Ván mới] --> @night

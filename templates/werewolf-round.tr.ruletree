@@ -12,21 +12,34 @@ source: "https://en.wikipedia.org/wiki/Mafia_(party_game)"
 cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-mBDtpo1QJglYROHFVIwrkbaE=/fit-in/492x600/filters:strip_icc()/pic2453810.jpg"
 ---
 
-Gece çöküyor @night
-  Gece senaryosunu takip edin @script
-    Kurt adamlar uyanır ve bir kurban seçer @wolves
-    Kahin bir oyuncuyu inceliyor @seer
-      Herkes uyanır @everyone-wakes --> @day
-  Gün tartışması @day
-    Kararlaştırılan süre boyunca konuşun @talk
-      Daha sonra bir oyuncuya oy verin @vote
-        Ev sahibi tarafından belirlenen eşitliklerle en çok oy çıktı @the-most-votes-is-out-with-ties --> @check
+Gece olur @night
+  1. Sadece ilk gece: Aşk Meleği iki sevgili seçer @cupid {note: "Sevgililerden biri ölürse diğeri de ölür. Aşk Meleği yoksa bu adımı atlayın."}
+  2. Kâhin bir oyuncuya bakar @seer {note: "Anlatıcı, o oyuncunun kurt adam olup olmadığını sessizce gösterir."}
+  3. Kurt adamlar bir kurban seçer @wolves {note: "Ses çıkarmadan anlaşır, sonra gözlerini kapatırlar."}
+  4. Cadı bir iksir kullanabilir @witch {note: "Bir iksir kurtarır, biri öldürür. Her biri oyunda bir kez kullanılır."}
+  5. Herkes uyanır. Anlatıcı kimin öldüğünü söyler @day {note: "Gece ölümü, avcı ve sevgililer için de geçerlidir."}
+    Sadece ilk gün: bir muhtar seçin @mayor {note: "Eşitliği muhtarın oyu bozar. Ölen muhtar yenisini belirler."}
+      Konuşun, sonra bir oyuncuya oy verin @vote
+        Oylar eşit mi? @tie
+          [Evet] Kimin çıkacağına muhtar karar verir @decide
+            --> @out
+          [Hayır] En çok oy alan oyuncu çıkar @most
+            --> @out
+  Ölenlerin rollerine bakın @out
+    Avcı öldü mü? @hunter
+      [Evet] Avcı bir oyuncuyu vurur @shoot
+        --> @lover
+      [Hayır] --> @lover
+    Sevgililerden biri öldü mü? @lover
+      [Evet] Diğer sevgili de ölür @lovers
+        --> @check
+      [Hayır] --> @check
   Köyü kontrol edin @check
-    Bütün kurt adamlar dışarıda mı? @good
-      [Evet] Köy kazanır @the-village-wins --> @stop
-    Kurt adamlar köylülerle eşit mi? @evil
-      [Evet] Kurt adamlar kazandı @the-werewolves-win --> @stop
+    Tüm kurt adamlar çıktı mı? @good
+      [Evet] Köy kazanır --> @stop
+    Kurtlar köylülerle eşit sayıda mı? @evil
+      [Evet] Kurt adamlar kazanır --> @stop
     Henüz kazanan yok mu? @next
-      [Evet] Gece yine çöküyor @night-falls-again --> @night
+      [Evet] Yeniden gece olur --> @night
   Oyun bitti @stop
     [Yeni oyun] --> @night

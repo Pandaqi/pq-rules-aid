@@ -181,6 +181,7 @@ export function createState(
     preset,
     doc,
     fullDoc: doc,
+    expanded: new Set(),
     diagnostics: [],
     metricSignature: "",
     measureCache,

@@ -13,18 +13,31 @@ source: https://en.wikipedia.org/wiki/Mafia_(party_game)
 ---
 
 De nacht valt @night
-  Volg het nachtscript @script
-    Weerwolven worden wakker en kiezen een slachtoffer @wolves
-    De ziener onderzoekt één speler @seer
-      Iedereen wordt wakker --> @day
-  Discussie overdag @day
-    Praat de afgesproken tijd @talk
-      Stem daarna op één speler @vote
-        De meeste stemmen ligt eruit; bij gelijk beslist de spelleider --> @check
+  1. Alleen de eerste nacht: Cupido kiest twee geliefden @cupid {note: "Sterft de ene geliefde, dan sterft de andere ook. Sla deze stap over zonder Cupido."}
+  2. De ziener controleert één speler @seer {note: "De spelleider laat zonder woorden zien of die speler een weerwolf is."}
+  3. De weerwolven kiezen een slachtoffer @wolves {note: "Ze overleggen zonder geluid en sluiten daarna hun ogen."}
+  4. De heks mag een drankje gebruiken @witch {note: "Eén drankje redt, één doodt. Elk werkt één keer per spel."}
+  5. Iedereen wordt wakker. De spelleider noemt wie er dood is @day {note: "Een dode in de nacht telt ook voor de jager en de geliefden."}
+    Alleen de eerste dag: kies een burgemeester @mayor {note: "De stem van de burgemeester beslist bij gelijkspel. Een stervende burgemeester wijst de volgende aan."}
+      Overleg en stem dan op één speler @vote
+        Is het gelijkspel? @tie
+          [Ja] De burgemeester beslist wie eruit gaat @decide
+            --> @out
+          [Nee] De speler met de meeste stemmen ligt eruit @most
+            --> @out
+  Kijk naar de rollen van wie er dood is @out
+    Is de jager dood? @hunter
+      [Ja] De jager schiet één speler neer @shoot
+        --> @lover
+      [Nee] --> @lover
+    Is een geliefde dood? @lover
+      [Ja] De andere geliefde sterft ook @lovers
+        --> @check
+      [Nee] --> @check
   Controleer het dorp @check
     Zijn alle weerwolven weg? @good
       [Ja] Het dorp wint --> @stop
-    Zijn er evenveel weerwolven als dorpelingen? @evil
+    Evenveel weerwolven als dorpelingen? @evil
       [Ja] De weerwolven winnen --> @stop
     Nog geen winnaar? @next
       [Ja] De nacht valt opnieuw --> @night

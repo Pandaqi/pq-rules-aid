@@ -123,7 +123,7 @@ ${head}</head>
 <body class="${escapeHTML(bodyClass)}">
 <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-head">
-  <a class="wordmark" href="/"><span class="wordmark-mark" aria-hidden="true">PQ</span> <span>Rules&nbsp;Aid</span></a>
+  <a class="wordmark" href="/"><img class="wordmark-mark" src="/favicon.svg" alt="" width="36" height="36"> <span>Rules&nbsp;Aid</span></a>
   <nav class="site-nav" aria-label="Site">
     <a href="/" aria-current="${path === "/" ? "page" : "false"}">${icon("grid")}<span data-i18n="nav.gallery">Gallery</span></a>
     <a href="/#syntax">${icon("code")}<span data-i18n="nav.syntax">Syntax</span></a>

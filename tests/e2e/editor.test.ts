@@ -54,6 +54,7 @@ test("connect, edge styles and ports survive the text", async () => {
   });
   expect(selected).toBeTruthy();
 
+  await page.locator('[data-section="links"] summary').click();
   const style = page.locator('[data-field="edgeStyle"]').first();
   await style.selectOption("orthogonal");
   const dash = page.locator('[data-field="edgeDash"]').first();
@@ -80,7 +81,7 @@ test("delete, format switch and share", async () => {
   await remove.click();
   await page.waitForFunction(() => !document.querySelector('.pq-node[data-node-id="trade"]'));
 
-  await page.locator(".pq-editor-files:not([open]) summary").click();
+  await page.locator('[data-section="files"]:not([open]) summary').click();
   const format = page.locator('[data-field="format"]');
   await format.selectOption("headings");
   const headings = await page.evaluate(() => {
@@ -96,7 +97,7 @@ test("delete, format switch and share", async () => {
     return demo.editor.getDoc().format === "outline";
   });
 
-  await page.locator(".pq-editor-files:not([open]) summary").click({ timeout: 1000 }).catch(() => {});
+  await page.locator('[data-section="files"]:not([open]) summary').click({ timeout: 1000 }).catch(() => {});
   await page.getByRole("button", { name: "Share link", exact: true }).click();
   await page.waitForFunction(() => location.hash.startsWith("#pq-tree="));
   expect(page.url()).toContain("#pq-tree=");
@@ -107,7 +108,7 @@ test("delete, format switch and share", async () => {
 
 test("download gives the canonical text", async () => {
   const { page, problems } = await harness.openPage();
-  await page.locator(".pq-editor-files:not([open]) summary").click({ timeout: 1000 }).catch(() => {});
+  await page.locator('[data-section="files"]:not([open]) summary').click({ timeout: 1000 }).catch(() => {});
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download", exact: true }).click(),
@@ -133,7 +134,7 @@ test("an invalid file shows a diagnostic and still downloads", async () => {
   await page.locator(".pq-editor-diagnostic.is-error").first().waitFor({ state: "visible" });
   expect(await page.locator(".pq-editor-diagnostic.is-error").count()).toBeGreaterThan(0);
 
-  await page.locator(".pq-editor-files:not([open]) summary").click({ timeout: 1000 }).catch(() => {});
+  await page.locator('[data-section="files"]:not([open]) summary').click({ timeout: 1000 }).catch(() => {});
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download", exact: true }).click(),

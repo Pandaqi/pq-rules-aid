@@ -9,11 +9,15 @@ export function currentTheme(): "light" | "dark" {
   return stored === "dark" ? "dark" : "light";
 }
 
-export function currentTreeTheme(): "pandaqi" | "playful" {
+const TREE_THEMES = ["playful", "pandaqi", "neutral"];
+
+/** The gallery opens in the colourful theme. A chosen theme is remembered. */
+export function currentTreeTheme(): string {
   try {
-    return localStorage.getItem(TREE_THEME_KEY) === "playful" ? "playful" : "pandaqi";
+    const stored = localStorage.getItem(TREE_THEME_KEY) ?? "";
+    return TREE_THEMES.includes(stored) ? stored : "playful";
   } catch {
-    return "pandaqi";
+    return "playful";
   }
 }
 
@@ -37,7 +41,7 @@ export function initTheme(): void {
   });
 }
 
-export function rememberTreeTheme(value: "pandaqi" | "playful"): void {
+export function rememberTreeTheme(value: string): void {
   try {
     localStorage.setItem(TREE_THEME_KEY, value);
   } catch {

@@ -95,11 +95,11 @@ A tree gives the table one clear path:
 - Read mode with hover, a detail card and an outline list.
 - Walk mode with one choice at a time and keyboard support.
 - Optional voice callouts through the Web Speech API. Read the current step, its note and the choices aloud.
-- A short view that keeps the first choices and tags the rest.
+- A short, medium and full view for large trees. A cut step shows how many steps follow it.
 - Short loopback stubs instead of long arrows across the tree.
 - One-page print, SVG export and PNG export.
 - Edit mode with drag, resize, inline text, undo, drafts and share links.
-- Friendly `pandaqi`, `playful` and `neutral` themes, custom themes in CSS, and dark mode.
+- Built-in `pandaqi`, `playful` and `neutral` themes, custom themes in CSS, and dark mode.
 - Fourteen interface languages.
 - A tree file for every language for all 102 gallery trees.
 - Real game covers in the gallery and on game pages, with a tree banner fallback.

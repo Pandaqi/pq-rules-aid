@@ -133,17 +133,6 @@
 }
 
 @media (max-width: 720px) {
-  .pq-editor {
-    position: fixed;
-    inset-inline: 0;
-    inset-block-start: auto;
-    inset-block-end: 0;
-    z-index: 1002;
-    width: auto;
-    max-height: 72vh;
-    border-radius: var(--pq-tree-radius) var(--pq-tree-radius) 0 0;
-  }
-
   .pq-editor-status {
     position: static;
     margin: 0.5rem;
@@ -157,7 +146,8 @@
   .pq-editor-inline,
   .pq-editor-resize-preview,
   .pq-resize-handle,
-  .pq-edge-hit {
+  .pq-edge-hit,
+  .pq-link-handle {
     display: none !important;
   }
 }

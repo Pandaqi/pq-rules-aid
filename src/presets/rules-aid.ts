@@ -13,7 +13,7 @@ export const rulesAidPreset: Preset = {
   name: "Ruletree",
   defaults: {
     theme: "pandaqi",
-    direction: "right",
+    direction: "down",
     edgeStyle: "curve",
     arrow: "end",
     loopbacks: "auto",
@@ -164,12 +164,13 @@ export class RulesAid extends Diagram {
   setEditing(editing: boolean): void {
     if (this.editing === editing) return;
     this.editing = editing;
-    if (!editing) super.setDoc(markSequence(this.doc), []);
+    // The full document: a short view must never replace it.
+    if (!editing) super.setDoc(markSequence(this.getDoc()), []);
   }
 
   /** A ruletree hides start shortcuts that repeat a later step. */
-  override setDoc(doc: GraphDoc, diagnostics: Diagnostic[] = []): void {
-    super.setDoc(this.editing ? doc : markSequence(doc), diagnostics);
+  override setDoc(doc: GraphDoc, diagnostics: Diagnostic[] = [], keepView = false): void {
+    super.setDoc(this.editing ? doc : markSequence(doc), diagnostics, keepView);
   }
 
   /** Parse text and make it the current document. Diagnostics are kept, not thrown. */

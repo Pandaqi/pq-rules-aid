@@ -78,7 +78,9 @@ export interface GraphNode {
   pos?: { x: number; y: number };
   size?: { w: number; h: number };
   attrs?: Record<string, string>;
-  /** View-only: how many child branches the short view hides here. */
+  /** Position in a numbered list of steps that happen in order. */
+  step?: number;
+  /** View-only: how many steps the short view hides behind this one. */
   briefMore?: number;
   line?: number;
 }

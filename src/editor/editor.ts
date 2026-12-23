@@ -11,8 +11,7 @@ import { EditorPanel, type EditorPanelState } from "./panel";
 import { EditorDecorations } from "./decorations";
 import { EditorGestures } from "./gestures";
 import { bindEditorEvents } from "./events";
-import type { DocumentChange } from "./store";
-import { EditorStore } from "./store";
+import { EditorStore, type DocumentChange } from "./store";
 import { createPanelActions, createPanelState, type PanelBindingHost } from "./panel-actions";
 import { readFileText } from "./files";
 import { formatOf, readDraft, storageOf, timeLabel, type Draft } from "./draft";
@@ -53,10 +52,12 @@ export class Editor implements EditorHandle {
     this.tree = tree;
     this.options = options;
     this.document = tree.element.ownerDocument;
-    const text = options.text ?? stringify(tree.doc, { format: tree.doc.format });
+    // The full tree, not the short view that may be on screen.
+    const doc = tree.getDoc();
+    const text = options.text ?? stringify(doc, { format: doc.format });
     this.store = new EditorStore(
       text,
-      tree.doc,
+      doc,
       tree.diagnostics,
       formatOf(text, options.format, options.filename),
       options.filename,
@@ -108,7 +109,6 @@ export class Editor implements EditorHandle {
       addFirstStep: () => this.addFirstStep(),
     };
     this.panel = new EditorPanel(this.document, tree.messages, createPanelActions(this.panelBinding));
-    this.panel.element.addEventListener("keydown", (event) => event.stopPropagation());
     this.panelHost().append(this.panel.element);
     tree.element.append(this.status, this.fileInput);
     this.editButton = tree.addToolbarButton({
@@ -224,6 +224,7 @@ export class Editor implements EditorHandle {
   }
 
   select(id: NodeId | null): void {
+    this.message = null;
     this.store.selected = id && nodeById(this.store.doc, id) ? id : null;
     this.store.selectedEdge = null;
     this.tree.select(this.store.selected);
@@ -244,7 +245,7 @@ export class Editor implements EditorHandle {
     options: { save?: boolean; status?: boolean; select?: boolean } = {},
   ): void {
     if (change.note === "format-fallback") this.message = this.t("editor.formatFallback");
-    this.tree.setDoc(change.doc, change.diagnostics);
+    this.tree.setDoc(change.doc, change.diagnostics, true);
     if (options.select !== false && this.store.selected) this.tree.select(this.store.selected);
     this.decorations.decorate();
     this.updatePanel();
@@ -258,11 +259,13 @@ export class Editor implements EditorHandle {
   }
 
   private undo(): void {
+    this.message = null;
     const change = this.store.undo();
     if (change) this.apply(change);
   }
 
   private redo(): void {
+    this.message = null;
     const change = this.store.redo();
     if (change) this.apply(change);
   }
@@ -354,7 +357,7 @@ export class Editor implements EditorHandle {
   private fitLater(): void {
     this.document.defaultView?.requestAnimationFrame(() => {
       if (this.destroyed) return;
-      this.tree.fit();
+      this.tree.fit({ minScale: 0.75 });
     });
   }
 
@@ -362,7 +365,7 @@ export class Editor implements EditorHandle {
     const change = this.store.resetLayout();
     if (!change) return;
     this.apply(change);
-    this.tree.fit();
+    this.tree.fit({ minScale: 0.75 });
   }
 
   // ---- connect -----------------------------------------------------------
@@ -377,7 +380,6 @@ export class Editor implements EditorHandle {
   }
 
   // ---- files -------------------------------------------------------------
-
   private async readFile(file: File): Promise<void> {
     const text = await readFileText(file);
     if (text === undefined) this.setMessage(this.t("editor.readFailed"));
@@ -494,6 +496,5 @@ export function enableEditing(tree: Diagram, options: EditorOptions = {}): Edito
   return new Editor(tree, options);
 }
 
-/** Exposed for tests and for hosts that build their own panel. */
 export { EditorPanel } from "./panel";
 export { History } from "./history";

@@ -16,10 +16,6 @@ import {
 import { currentTreeTheme, rememberTreeTheme } from "./theme";
 import { rememberVisit } from "./storage";
 
-// A full tree may be wider than the canvas. Keep the text readable and let
-// the reader pan, instead of shrinking it until the labels are too small.
-const FULL_TREE_MIN_SCALE = 0.85;
-
 interface EditorHandle {
   enable?: () => void;
   disable?: () => void;
@@ -61,7 +57,7 @@ export function mountGame(): void {
     filename: meta?.file,
     locale: currentLang(),
     theme: currentTreeTheme(),
-    direction: "right",
+    direction: "down",
     height: "70vh",
     brief: true,
     persist: false,
@@ -69,44 +65,16 @@ export function mountGame(): void {
     linkForNode,
   });
 
-  // A wide tree is unreadable on a phone. Put the layers on top of each other
-  // there; the rotate button still overrides the choice for this visit.
-  const narrow = window.matchMedia("(max-width: 720px)");
-  const syncDirection = (): void => tree.setDirection(narrow.matches ? "down" : "right");
-  narrow.addEventListener("change", syncDirection);
-  syncDirection();
-
-  // Some short trees still have four wide choices. A list shows every choice
-  // on a phone; Tree view is one click away for readers who want the diagram.
-  let autoListChecked = false;
-  let autoListed = false;
-  const maybeAutoList = (): void => {
-    if (autoListChecked || !narrow.matches || !tree.isBrief) return;
-    const canvas = host.querySelector<HTMLElement>(".pq-canvas");
-    if (!canvas) return;
-    const nodes = [...host.querySelectorAll<SVGGElement>(".pq-node")];
-    if (!nodes.length) return;
-    const box = canvas.getBoundingClientRect();
-    const clipped = nodes.some((node) => {
-      const rect = node.getBoundingClientRect();
-      return rect.left < box.left - 1 || rect.right > box.right + 1;
-    });
-    autoListChecked = true;
-    if (clipped) {
-      autoListed = true;
-      tree.setView("list");
-      tree.setHeight("min(70vh, 480px)");
-    }
-  };
-  tree.on("render", maybeAutoList);
-  window.requestAnimationFrame(() => window.requestAnimationFrame(maybeAutoList));
+  tree.on("render", () => resize());
+  window.addEventListener("resize", () => resize());
 
   const status = byId("pq-game-status");
   const say = (message: string): void => {
     if (status) status.textContent = message;
   };
-  const briefButton = byId<HTMLButtonElement>("detail-brief");
-  const fullButton = byId<HTMLButtonElement>("detail-full");
+  const detailButtons = (["brief", "medium", "full"] as const).map(
+    (level) => [level, byId<HTMLButtonElement>(`detail-${level}`)] as const,
+  );
   const sourceText = byId<HTMLPreElement>("pq-source-text");
   const edit = byId<HTMLButtonElement>("edit-tree");
   let stopEditing: (() => void) | undefined;
@@ -126,25 +94,40 @@ export function mountGame(): void {
 
   const walkingNow = (): boolean =>
     host.dataset.mode === "walk" || !!host.querySelector('[data-mode="walk"]');
-  // Following a path needs a screen's worth of room, whatever the preview used.
-  const treeHeight = (): string => {
-    if (walkingNow() || stopEditing) return "min(88vh, 720px)";
-    if (autoListed) return "min(70vh, 480px)";
-    return tree.isBrief ? "460px" : "min(70vh, 720px)";
+  const narrow = window.matchMedia("(max-width: 720px)");
+  // A tree reads top to bottom, so the box grows with it and the page scrolls.
+  // Walking and editing keep a screen-sized box instead.
+  const sizeToTree = (): void => {
+    const canvas = host.querySelector<HTMLElement>(".pq-canvas");
+    const bounds = tree.layoutResult?.bounds;
+    if (walkingNow() || stopEditing) {
+      tree.setHeight("min(88vh, 720px)");
+      return;
+    }
+    if (tree.view === "list") {
+      tree.setHeight("min(80vh, 640px)");
+      return;
+    }
+    if (!canvas?.clientWidth || !bounds) return;
+    const floor = narrow.matches ? 0.75 : 0.85;
+    const zoom = Math.min(1, Math.max(floor, (canvas.clientWidth - 24) / bounds.w));
+    const around = host.offsetHeight - canvas.clientHeight;
+    const needed = Math.min(2400, Math.max(300, bounds.h * zoom + 32));
+    tree.setHeight(`${Math.round(needed + around)}px`);
+    tree.fit({ minScale: zoom });
   };
+  const resize = (): void => void window.requestAnimationFrame(sizeToTree);
 
   const syncDetail = (): void => {
-    briefButton?.setAttribute("aria-pressed", String(tree.isBrief));
-    fullButton?.setAttribute("aria-pressed", String(!tree.isBrief));
-    // A short tree looks lost in a full-height canvas. Give the expanded tree
-    // the room it needs, and keep the preview compact. A phone list needs more
-    // room than the tree preview.
-    tree.setHeight(treeHeight());
+    for (const [level, button] of detailButtons) {
+      button?.setAttribute("aria-pressed", String(tree.detail === level));
+    }
+    resize();
   };
   // The display panel inside the tree can change the look too.
   tree.on("settings", () => {
     syncDetail();
-    rememberTreeTheme(tree.settings.theme === "playful" ? "playful" : "pandaqi");
+    rememberTreeTheme(tree.settings.theme);
   });
 
   // Play can start from the page button or from a step inside the tree. Either
@@ -154,11 +137,12 @@ export function mountGame(): void {
     const walking = walkingNow();
     if (walking === wasWalking) return;
     wasWalking = walking;
-    tree.setHeight(treeHeight());
+    sizeToTree();
     if (!walking) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     host.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
   }).observe(host, { attributes: true, subtree: true, attributeFilter: ["data-mode"] });
+  new MutationObserver(resize).observe(host, { attributes: true, attributeFilter: ["data-view"] });
 
   const requestedSources = new Set<string>();
   const syncSource = (): void => {
@@ -245,14 +229,13 @@ export function mountGame(): void {
   syncSource();
   applyLanguage(currentLang());
 
-  const showDetail = (brief: boolean): void => {
-    if (tree.isBrief === brief) return;
-    tree.setBrief(brief);
-    syncDetail();
-    tree.fit({ minScale: brief ? undefined : FULL_TREE_MIN_SCALE });
-  };
-  briefButton?.addEventListener("click", () => showDetail(true));
-  fullButton?.addEventListener("click", () => showDetail(false));
+  for (const [level, button] of detailButtons) {
+    button?.addEventListener("click", () => {
+      if (tree.detail === level) return;
+      tree.setDetail(level);
+      syncDetail();
+    });
+  }
 
   // The options menu closes after a choice, on Escape and on an outside tap.
   const menu = byId<HTMLDetailsElement>("game-menu");
@@ -267,10 +250,9 @@ export function mountGame(): void {
   });
 
   byId<HTMLButtonElement>("play-tree")?.addEventListener("click", () => {
-    if (tree.isBrief) {
-      tree.setBrief(false);
+    if (tree.detail !== "full") {
+      tree.setDetail("full");
       syncDetail();
-      tree.fit({ minScale: FULL_TREE_MIN_SCALE });
     }
     tree.play();
     say(t(currentLang(), "status.walk"));
@@ -290,13 +272,19 @@ export function mountGame(): void {
   });
 
   const endEditing = (): void => {
-    stopEditing?.();
+    const stop = stopEditing;
     stopEditing = undefined;
+    stop?.();
     document.body.classList.remove("is-editing");
     setLabel(edit, t(currentLang(), "game.edit"));
     syncDetail();
     say(t(currentLang(), "status.editing"));
   };
+
+  // The editor panel has its own Done button.
+  new MutationObserver(() => {
+    if (stopEditing && !host.hasAttribute("data-editing")) endEditing();
+  }).observe(host, { attributes: true, attributeFilter: ["data-editing"] });
 
   edit?.addEventListener("click", async () => {
     if (stopEditing) {
@@ -311,16 +299,20 @@ export function mountGame(): void {
         say(t(currentLang(), "status.noEditor"));
         return;
       }
-      const editor = module.enableEditing(tree, { text: activeText(), storage: true });
-      stopEditing = () => {
-        editor.disable?.();
-      };
       // Editing happens on the whole tree, with room for the editor panel.
-      if (tree.isBrief) tree.setBrief(false);
+      if (tree.detail !== "full") tree.setDetail("full");
+      const slug = meta?.slug ?? location.pathname;
+      const editor = module.enableEditing(tree, {
+        docKey: `${slug}:${currentLang()}`,
+        storage: true,
+      });
+      stopEditing = () => {
+        editor.destroy?.();
+      };
       editor.enable?.();
       document.body.classList.add("is-editing");
       syncDetail();
-      tree.fit({ minScale: FULL_TREE_MIN_SCALE });
+      sizeToTree();
       host.scrollIntoView({ block: "start" });
       setLabel(edit, t(currentLang(), "game.done"));
       say(t(currentLang(), "status.editing"));
@@ -332,6 +324,8 @@ export function mountGame(): void {
   });
 
   onLanguage((next) => {
+    // The editor holds the text of one language.
+    if (stopEditing) endEditing();
     tree.setLocale(next);
     applyLanguage(next);
   });

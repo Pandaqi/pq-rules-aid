@@ -30,7 +30,7 @@ const NUMBER_FIELDS: {
 const DIRECTIONS: Direction[] = ["down", "right", "up", "left"];
 const EDGES: EdgeStyle[] = ["curve", "orthogonal", "straight"];
 const MOTIONS: ViewSettings["motion"][] = ["auto", "full", "reduced", "none"];
-const DETAILS: DetailLevel[] = ["brief", "full"];
+const DETAILS: DetailLevel[] = ["brief", "medium", "full"];
 const LOOPBACKS: LoopbackStyle[] = ["auto", "full"];
 
 /** The display panel: one control per serializable ViewSettings field. */

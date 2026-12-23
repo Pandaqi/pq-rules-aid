@@ -28,6 +28,8 @@ export interface NodePatch {
   rule?: string | null;
   group?: string | null;
   media?: Media | null;
+  /** The order number on the step, or null to remove it. */
+  step?: number | null;
 }
 
 export interface EdgePatch {
@@ -185,6 +187,13 @@ export function updateNode(doc: GraphDoc, id: NodeId, patch: NodePatch): GraphDo
   if (patch.group !== undefined) {
     node.group = clean(patch.group);
     if (!node.group) delete node.group;
+  }
+  if (patch.step !== undefined) {
+    if (patch.step && patch.step > 0) node.step = Math.floor(patch.step);
+    else {
+      delete node.step;
+      delete node.attrs?.step;
+    }
   }
   if (patch.media !== undefined) {
     if (patch.media) node.media = { ...patch.media };

@@ -44,6 +44,8 @@ export function markSequence(doc: GraphDoc): GraphDoc {
   for (const [parent, edges] of byParent) {
     if (edges.length < 2) continue;
     for (const edge of edges) {
+      // A labelled edge is an answer the reader can give, never a shortcut.
+      if (edge.label) continue;
       for (const other of edges) {
         if (other === edge) continue;
         // Both directions mean a cycle between choices, so neither is later.

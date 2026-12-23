@@ -13,18 +13,31 @@ source: https://en.wikipedia.org/wiki/Mafia_(party_game)
 ---
 
 A noite cai @night
-  Siga o roteiro da noite @script
-    Os lobisomens acordam e escolhem uma vítima @wolves
-    A vidente inspeciona um jogador @seer
-      Todos acordam --> @day
-  Discussão do dia @day
-    Conversem pelo tempo combinado @talk
-      Depois votem em um jogador @vote
-        Quem tiver mais votos sai; empates são decididos pelo narrador --> @check
-  Confira a vila @check
-    Todos os lobisomens foram eliminados? @good
-      [Sim] A vila vence --> @stop
-    Os lobisomens igualam os aldeões? @evil
+  1. Só na primeira noite: o Cupido escolhe dois apaixonados @cupid {note: "Se um apaixonado morre, o outro também morre. Sem Cupido, pule este passo."}
+  2. A vidente examina um jogador @seer {note: "O narrador mostra em silêncio se esse jogador é um lobisomem."}
+  3. Os lobisomens escolhem uma vítima @wolves {note: "Eles combinam sem fazer barulho e fecham os olhos."}
+  4. A bruxa pode usar uma poção @witch {note: "Uma poção salva, outra mata. Cada uma vale uma vez por partida."}
+  5. Todos acordam. O narrador diz quem morreu @day {note: "Uma morte à noite também vale para o caçador e os apaixonados."}
+    Só no primeiro dia: eleger um prefeito @mayor {note: "O voto do prefeito desempata. Se ele morrer, indica o próximo."}
+      Conversar e votar em um jogador @vote
+        A votação empatou? @tie
+          [Sim] O prefeito decide quem sai @decide
+            --> @out
+          [Não] O jogador com mais votos sai @most
+            --> @out
+  Ver os papéis de quem morreu @out
+    O caçador morreu? @hunter
+      [Sim] O caçador atira em um jogador @shoot
+        --> @lover
+      [Não] --> @lover
+    Um apaixonado morreu? @lover
+      [Sim] O outro apaixonado também morre @lovers
+        --> @check
+      [Não] --> @check
+  Conferir a aldeia @check
+    Todos os lobisomens saíram? @good
+      [Sim] A aldeia vence --> @stop
+    Há tantos lobos quanto aldeões? @evil
       [Sim] Os lobisomens vencem --> @stop
     Ainda sem vencedor? @next
       [Sim] A noite cai de novo --> @night

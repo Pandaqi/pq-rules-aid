@@ -20,6 +20,7 @@ export { relatedFor, renderGamePage } from "./render/game-page.mjs";
 export {
   render404,
   renderManifest,
+  renderNew,
   renderRobots,
   renderSitemap,
 } from "./render/other-pages.mjs";

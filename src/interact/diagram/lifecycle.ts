@@ -1,6 +1,5 @@
 import type { Diagnostic, GraphDoc } from "../../model/types";
 import { emptyDoc } from "../../model/types";
-import { briefDoc } from "../../model/brief";
 import { clearError } from "./chrome";
 import { emit, windowOf, type DiagramCore } from "./core";
 import { applyDoc } from "./present";
@@ -11,11 +10,19 @@ import {
   settingsKey,
 } from "./settings";
 import { play } from "./walk";
+import { applyLevel } from "./settings/levels";
 import { openStep } from "./selection";
+import { holdView } from "./viewport";
 
 /** Replace the whole document, then rebuild the view around its start node. */
-export function setDoc(core: DiagramCore, doc: GraphDoc, diagnostics: Diagnostic[] = []): void {
+export function setDoc(
+  core: DiagramCore,
+  doc: GraphDoc,
+  diagnostics: Diagnostic[] = [],
+  keepView = false,
+): void {
   if (core.destroyed) return;
+  const restoreView = keepView ? holdView(core) : undefined;
   const mode = core.modeRequest;
   clearError(core);
   core.fullDoc = doc;
@@ -36,9 +43,11 @@ export function setDoc(core: DiagramCore, doc: GraphDoc, diagnostics: Diagnostic
   core.settingsKey = settingsKey(core);
   maybeLoadPersisted(core);
   applyDocMeta(core);
-  core.doc = core.settings.detail === "brief" ? briefDoc(core.fullDoc) : core.fullDoc;
+  core.expanded.clear();
+  applyLevel(core);
   applySettingsAttributes(core);
   applyDoc(core, false, mode);
+  restoreView?.();
   if (!core.initialStepDone && core.initialStep && core.fullDoc.nodes.length) {
     core.initialStepDone = true;
     openStep(core, core.initialStep);

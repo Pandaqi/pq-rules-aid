@@ -14,18 +14,31 @@ cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-m
 ---
 
 Night falls @night
-  Follow the night script @script
-    Werewolves wake and choose a victim @wolves
-    The seer inspects one player @seer
-      Everyone wakes --> @day
-  Day discussion @day
-    Talk for the agreed time @talk
-      Then vote for one player @vote
-        The most votes is out, with ties decided by the host --> @check
+  1. First night only: Cupid picks two lovers @cupid {note: "If one lover dies, the other dies too. Skip this step without Cupid."}
+  2. The seer checks one player @seer {note: "The host shows silently whether that player is a werewolf."}
+  3. The werewolves pick a victim @wolves {note: "They agree without a sound, then close their eyes."}
+  4. The witch may use a potion @witch {note: "One potion saves, one kills. Each works once per game."}
+  5. Everyone wakes up. The host names who died @day {note: "A death at night also counts for the hunter and the lovers."}
+    First day only: elect a mayor @mayor {note: "The mayor's vote breaks ties. A mayor who dies names the next one."}
+      Talk, then vote for one player @vote
+        Is the vote tied? @tie
+          [Yes] The mayor decides who is out @decide
+            --> @out
+          [No] The player with the most votes is out @most
+            --> @out
+  Check the roles of whoever died @out
+    Did the hunter die? @hunter
+      [Yes] The hunter shoots one player @shoot
+        --> @lover
+      [No] --> @lover
+    Did a lover die? @lover
+      [Yes] The other lover dies too @lovers
+        --> @check
+      [No] --> @check
   Check the village @check
     Every werewolf out? @good
       [Yes] The village wins --> @stop
-    Werewolves equal the villagers? @evil
+    As many werewolves as villagers? @evil
       [Yes] The werewolves win --> @stop
     No winner yet? @next
       [Yes] Night falls again --> @night

@@ -10,6 +10,7 @@ import {
   type DiagramCore,
 } from "./core";
 import { activateNode, closeDetail, focusNode, select, setHover } from "./selection";
+import { expandStep } from "./settings/levels";
 import { applyViewport, centerOn, fit as fitViewport, zoomBy } from "./viewport";
 import { showNotice } from "./chrome";
 import {
@@ -164,13 +165,17 @@ function onCanvasClick(core: DiagramCore, event: MouseEvent): void {
   if (target?.closest(".pq-detail, .pq-settings, .pq-walk, .pq-toolbar")) return;
   const node = target?.closest<SVGGElement>(".pq-node");
   if (node?.dataset.nodeId) {
+    if (core.state.mode === "read" && target?.closest(".pq-node-more")) {
+      expandStep(core, node.dataset.nodeId);
+      return;
+    }
     activateNode(core, node.dataset.nodeId);
     return;
   }
   const label = target?.closest<SVGGElement>(".pq-edge-label");
   if (label?.dataset.edgeLabelTo) {
     select(core, label.dataset.edgeLabelTo);
-    centerOn(core, label.dataset.edgeLabelTo);
+    if (core.state.mode !== "edit") centerOn(core, label.dataset.edgeLabelTo);
     return;
   }
   const edge = target?.closest<SVGGElement>(".pq-edge");

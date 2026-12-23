@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Pandaqi Rules Aid">
   <rect width="1200" height="630" fill="#faf5ea"/>
   <rect x="72" y="72" width="1056" height="486" rx="24" fill="#fffdf7" stroke="#d9d0be" stroke-width="2"/>
-  <rect x="112" y="112" width="64" height="64" rx="12" fill="#7954a3"/>
-  <text x="144" y="156" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#fffdf7">PQ</text>
+  <g transform="translate(112 112)">
+  <rect width="64" height="64" rx="16" fill="#8a63c9"/>
+  <circle cx="17" cy="19" r="10" fill="#2b2140"/>
+  <circle cx="47" cy="19" r="10" fill="#2b2140"/>
+  <ellipse cx="32" cy="37" rx="24" ry="21" fill="#fffdf7"/>
+  <ellipse cx="22.5" cy="34" rx="6.5" ry="8" transform="rotate(35 22.5 34)" fill="#2b2140"/>
+  <ellipse cx="41.5" cy="34" rx="6.5" ry="8" transform="rotate(-35 41.5 34)" fill="#2b2140"/>
+  <circle cx="23.5" cy="33" r="2.6" fill="#fffdf7"/>
+  <circle cx="40.5" cy="33" r="2.6" fill="#fffdf7"/>
+  <ellipse cx="32" cy="43" rx="4" ry="2.8" fill="#2b2140"/>
+  <path d="M26.5 48q5.500 5 11 0" fill="none" stroke="#2b2140" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="15.500" cy="44" r="3.4" fill="#ff8fab"/>
+  <circle cx="48.500" cy="44" r="3.4" fill="#ff8fab"/>
+  <path d="M32 17V9" stroke="#2f9e44" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M32 10c-6 1-8-3-8-6 5-1 8 2 8 6zM32 10c6 1 8-3 8-6-5-1-8 2-8 6z" fill="#8ce99a"/>
+  </g>
   <text x="196" y="158" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="3" fill="#5f585e">PANDAQI RULES AID</text>
-  <text x="112" y="272" font-family="Georgia, serif" font-size="66" fill="#2f2a33">One turn, one tree.</text>
-  <text x="112" y="336" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#5f585e">Beautiful, printable decision trees for board games.</text>
+  <text x="112" y="272" font-family="Georgia, serif" font-size="66" fill="#2f2a33">Board game decision trees</text>
+  <text x="112" y="336" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#5f585e">Free to read and print.</text>
   <g fill="none" stroke="#7954a3" stroke-width="2">
     <path d="M112 430 H 300"/><path d="M300 430 V 470 H 470"/><path d="M300 430 V 390 H 470"/>
   </g>

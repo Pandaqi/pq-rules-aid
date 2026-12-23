@@ -13,20 +13,33 @@ source: https://en.wikipedia.org/wiki/Mafia_(party_game)
 ---
 
 Cae la noche @night
-  Sigue el guion de la noche @script
-    Los hombres lobo se despiertan y eligen a una víctima @wolves
-    La vidente inspecciona a un jugador @seer
-      Todos se despiertan --> @day
-  Debate del día @day
-    Hablad durante el tiempo acordado @talk
-      Luego votad a un jugador @vote
-        El más votado queda fuera; los empates los decide el narrador --> @check
-  Comprueba el pueblo @check
-    ¿Todos los hombres lobo fuera? @good
-      [sí] Gana el pueblo --> @stop
-    ¿Los hombres lobo igualan a los aldeanos? @evil
-      [sí] Ganan los hombres lobo --> @stop
+  1. Solo la primera noche: Cupido elige dos enamorados @cupid {note: "Si muere un enamorado, el otro también. Sin Cupido, salta este paso."}
+  2. La vidente revisa a un jugador @seer {note: "El narrador indica en silencio si ese jugador es un hombre lobo."}
+  3. Los hombres lobo eligen una víctima @wolves {note: "Se ponen de acuerdo sin hacer ruido y cierran los ojos."}
+  4. La bruja puede usar una poción @witch {note: "Una poción salva y otra mata. Cada una sirve una vez por partida."}
+  5. Todos despiertan. El narrador dice quién ha muerto @day {note: "Una muerte de noche también cuenta para el cazador y los enamorados."}
+    Solo el primer día: elegir un alcalde @mayor {note: "El voto del alcalde rompe los empates. Si muere, nombra al siguiente."}
+      Hablar y votar por un jugador @vote
+        ¿Hay empate en los votos? @tie
+          [Sí] El alcalde decide quién queda fuera @decide
+            --> @out
+          [No] El jugador con más votos queda fuera @most
+            --> @out
+  Mirar los roles de quien ha muerto @out
+    ¿Ha muerto el cazador? @hunter
+      [Sí] El cazador dispara a un jugador @shoot
+        --> @lover
+      [No] --> @lover
+    ¿Ha muerto un enamorado? @lover
+      [Sí] El otro enamorado también muere @lovers
+        --> @check
+      [No] --> @check
+  Revisar la aldea @check
+    ¿No queda ningún hombre lobo? @good
+      [Sí] Gana la aldea --> @stop
+    ¿Hay tantos lobos como aldeanos? @evil
+      [Sí] Ganan los hombres lobo --> @stop
     ¿Aún no hay ganador? @next
-      [sí] Cae la noche otra vez --> @night
+      [Sí] Vuelve a caer la noche --> @night
   Fin de la partida @stop
     [Nueva partida] --> @night

@@ -36,7 +36,7 @@ async function mountPreview(host: HTMLElement, game: GalleryGame): Promise<void>
     const tree = new RulesAid(host, {
       text,
       theme: currentTreeTheme(),
-      direction: "right",
+      direction: "down",
       locale: variant ? currentLang() : "en",
       brief: true,
       toolbar: false,
@@ -105,7 +105,7 @@ export function initHero(): void {
       locale: currentLang(),
       theme: currentTreeTheme(),
       brief: true,
-      direction: "right",
+      direction: "down",
       toolbar: false,
       settings: false,
       persist: false,
@@ -113,6 +113,19 @@ export function initHero(): void {
       silentErrors: true,
     });
     host.inert = true;
+    // Show the whole example, however narrow the card is. The library keeps a
+    // readability floor, which would cut off the sides here.
+    const tree = heroTree;
+    // Late, because a font or a translation can redraw the tree after it loads.
+    let timer = 0;
+    const whole = (): void => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => tree.fit({ minScale: 0.3 }), 250);
+    };
+    tree.on("render", whole);
+    void document.fonts?.ready.then(whole);
+    window.addEventListener("resize", whole);
+    whole();
   } catch {
     // The hero is decoration; the gallery grid is the product.
   }

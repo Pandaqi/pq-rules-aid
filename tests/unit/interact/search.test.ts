@@ -14,6 +14,11 @@ const TEXT = [
   "      [yes] Move the robber @robber",
   "        Steal a card @steal",
   "      [no] Produce resources @produce",
+  "          Wait a moment",
+  "            Count your cards",
+  "              Pass the dice",
+  "                Draw a bonus",
+  "                  Find the treasure @treasure",
 ].join("\n");
 
 function mount(): { window: Window; host: HTMLElement; tree: RulesAid } {
@@ -84,7 +89,7 @@ describe("keyboard help", () => {
     );
     const input = host.querySelector<HTMLInputElement>(".pq-search-input");
     if (!input) throw new Error("no search input");
-    input.value = "steal";
+    input.value = "treasure";
     input.dispatchEvent(new window.Event("input", { bubbles: true }) as unknown as Event);
     expect(host.querySelectorAll(".pq-search-result").length).toBe(1);
 
@@ -97,7 +102,7 @@ describe("keyboard help", () => {
     host.dispatchEvent(
       new window.KeyboardEvent("keydown", { key: "/", bubbles: true }) as unknown as Event,
     );
-    input.value = "steal";
+    input.value = "treasure";
     input.dispatchEvent(new window.Event("input", { bubbles: true }) as unknown as Event);
     expect(host.querySelectorAll(".pq-search-result").length).toBe(0);
     expect(host.querySelector(".pq-search-status")?.textContent).toBe("No step matches.");

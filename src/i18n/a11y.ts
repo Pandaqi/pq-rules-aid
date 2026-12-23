@@ -23,7 +23,8 @@ export function nodeAriaLabel(
   node: GraphNode,
   outcomes: number,
 ): string {
-  const text = plainText(node.text) || node.id;
+  const number = node.step ? `${node.step}. ` : "";
+  const text = `${number}${plainText(node.text) || node.id}`;
   const extra = node.media?.alt ? ` ${node.media.alt}` : "";
   const hidden = node.briefMore ?? 0;
   const more = hidden > 0 ? ` +${hidden}` : "";

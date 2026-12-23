@@ -78,7 +78,7 @@ export function walkSpeech(core: DiagramCore, node: GraphNode): string {
   if (node.note?.trim()) parts.push(plainText(node.note));
   const edges = visibleOutgoing(core.doc, node.id).filter((edge) => !!nodeById(core.doc, edge.to));
   if (!edges.length) {
-    parts.push(t(core, "walk.end"));
+    parts.push(t(core, node.briefMore ? "brief.hint" : "walk.end"));
     return parts.join(" ");
   }
   const separator = t(core, "voice.separator") || ", ";
@@ -119,7 +119,7 @@ export function walkStep(core: DiagramCore, edgeId: string): void {
     t(core, "walk.announce", { text: plainText(target.text) || target.id }),
   );
   emit(core, "walkstep", { node: target, edge, path: [...core.state.path] });
-  if (!visibleOutgoing(core.doc, target.id).length) {
+  if (!target.briefMore && !visibleOutgoing(core.doc, target.id).length) {
     announce(
       core,
       t(core, "walk.finished", { text: plainText(target.text) || target.id }),

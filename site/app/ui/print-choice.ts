@@ -2,7 +2,7 @@
  * Printing a game page. The page opens on the short tree, but paper on the table
  * should hold every step, so "Full tree" is preselected and the reader chooses.
  */
-import { briefDoc } from "../../../src/model/brief";
+import { viewDoc, viewLevels, type ViewLevel } from "../../../src/model/brief";
 import type { RulesAid } from "../../../src/entries/index";
 import type { Direction } from "../../../src/model/types";
 import { t, type Lang } from "../i18n";
@@ -19,26 +19,25 @@ export function mountPrint(
   const dialog = byId<HTMLDialogElement>("print-dialog");
   const version = byId("print-version");
   const bar = byId("tree-bar");
-  let restoreTo: { brief: boolean; direction: Direction } | undefined;
+  let restoreTo: { detail: ViewLevel; direction: Direction } | undefined;
 
-  const counts = (): { full: number; brief: number } => ({
-    full: getTree().fullDoc.nodes.length,
-    brief: briefDoc(getTree().fullDoc).nodes.length,
-  });
+  const size = (level: ViewLevel): number => viewDoc(getTree().fullDoc, level).nodes.length;
+  const levels = (): ViewLevel[] => viewLevels(getTree().fullDoc);
 
   window.addEventListener("beforeprint", () => beforePrint());
 
   const refresh = (lang: Lang): void => {
-    const { full, brief } = counts();
-    const label = (count: number): string => t(lang, "game.steps", { count: String(count) });
+    const offered = levels();
     for (const node of document.querySelectorAll<HTMLElement>(".detail-count")) {
-      const isFull = node.dataset.count
-        ? node.dataset.count === "full"
-        : !!node.closest("#detail-full");
-      node.textContent = label(isFull ? full : brief);
+      const level = (node.dataset.count ??
+        node.closest("button")?.id.replace("detail-", "")) as ViewLevel;
+      node.textContent = t(lang, "game.steps", { count: String(size(level)) });
     }
-    // Nothing to choose when both versions are the same getTree().
-    if (bar) bar.hidden = full === brief;
+    for (const node of document.querySelectorAll<HTMLElement>("[data-level]")) {
+      node.hidden = !offered.includes(node.dataset.level as ViewLevel);
+    }
+    // Nothing to choose when there is only the full tree.
+    if (bar) bar.hidden = offered.length === 1;
   };
 
   // Paper is fixed, so pick the orientation that leaves the biggest letters.
@@ -55,33 +54,32 @@ export function mountPrint(
   };
 
   // Show the chosen version on screen for as long as the print dialog is up.
-  const prepare = (brief: boolean): void => {
-    restoreTo ??= { brief: getTree().isBrief, direction: getTree().direction };
-    getTree().setBrief(brief);
+  const prepare = (level: ViewLevel): void => {
+    restoreTo ??= { detail: getTree().detail, direction: getTree().direction };
+    getTree().setDetail(level);
     getTree().setDirection(largestType());
-    const same = counts().full === counts().brief;
     if (version) {
-      version.textContent = same
-        ? ""
-        : t(currentLang(), brief ? "print.isBrief" : "print.isFull");
+      version.textContent =
+        levels().length === 1
+          ? ""
+          : t(currentLang(), level === "full" ? "print.isFull" : "print.isBrief");
     }
   };
   const restore = (): void => {
     if (restoreTo === undefined) return;
-    getTree().setBrief(restoreTo.brief);
+    getTree().setDetail(restoreTo.detail);
     getTree().setDirection(restoreTo.direction);
     restoreTo = undefined;
   };
 
-  const print = (brief: boolean): void => {
-    prepare(brief);
+  const print = (level: ViewLevel): void => {
+    prepare(level);
     getTree().print();
     announce();
   };
 
   byId<HTMLButtonElement>("print-tree")?.addEventListener("click", () => {
-    const { full, brief } = counts();
-    if (!dialog?.showModal || full === brief) return print(false);
+    if (!dialog?.showModal || levels().length === 1) return print("full");
     refresh(currentLang());
     dialog.returnValue = "";
     dialog.showModal();
@@ -89,12 +87,12 @@ export function mountPrint(
   dialog?.addEventListener("close", () => {
     if (dialog.returnValue !== "print") return;
     const choice = dialog.querySelector<HTMLInputElement>("input[name='detail']:checked");
-    print(choice?.value === "brief");
+    print((choice?.value ?? "full") as ViewLevel);
   });
 
   // Ctrl+P skips the dialog, so it gets the same default.
   const beforePrint = (): void => {
-    if (restoreTo === undefined) prepare(false);
+    if (restoreTo === undefined) prepare("full");
   };
   window.addEventListener("afterprint", restore);
 

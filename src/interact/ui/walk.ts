@@ -4,13 +4,14 @@ import type { Messages } from "../../i18n/types";
 import { translate } from "../../i18n/translate";
 import { iconPaths, isIconUrl, safeImageUrl } from "../../render/icons";
 import { controlButton, h } from "../dom";
-import { choiceLabel, kindLabel, plainText } from "../text";
+import { choiceLabel, kindLabel, plainText, numbered } from "../text";
 
 interface WalkActions {
   onChoose: (edgeId: string) => void;
   onBack: () => void;
   onRestart: () => void;
   onExit: () => void;
+  onShowFull: () => void;
 }
 
 /** The bottom walk bar: current text, choices, and history controls. */
@@ -45,7 +46,7 @@ export class WalkBar {
     const current = h(this.document, "div", "pq-walk-current");
     current.append(
       h(this.document, "span", "pq-walk-kicker", this.t("walk.current")),
-      h(this.document, "h2", "pq-walk-title", plainText(node.text) || node.id),
+      h(this.document, "h2", "pq-walk-title", numbered(node)),
       h(this.document, "span", "pq-kind-badge", kindLabel(this.messages, node.kind)),
     );
     this.appendMedia(current, node);
@@ -56,7 +57,7 @@ export class WalkBar {
 
     const edges = visibleOutgoing(doc, node.id).filter((edge) => nodeById(doc, edge.to));
     const choices = h(this.document, "div", "pq-walk-choices");
-    if (!edges.length) {
+    if (!edges.length && !node.briefMore) {
       choices.append(h(this.document, "p", "pq-walk-end", this.t("walk.end")));
     } else {
       for (const edge of edges) {
@@ -74,6 +75,13 @@ export class WalkBar {
         button.addEventListener("click", () => this.actions.onChoose(edge.id));
         choices.append(button);
       }
+    }
+    // The short view cuts the tree here: offer the rest without leaving the walk.
+    if (node.briefMore) {
+      const more = h(this.document, "button", "pq-walk-choice pq-walk-more", this.t("brief.showFull"));
+      more.type = "button";
+      more.addEventListener("click", () => this.actions.onShowFull());
+      choices.append(more);
     }
     this.element.append(choices);
 

@@ -79,6 +79,8 @@ export interface DiagramState {
 
   doc: GraphDoc;
   fullDoc: GraphDoc;
+  /** Steps of a short view the reader opened by hand. */
+  expanded: Set<NodeId>;
   diagnostics: Diagnostic[];
   layoutResult?: LayoutResult;
   svg?: SVGSVGElement;
@@ -152,6 +154,7 @@ export interface DiagramChrome {
   settingsPanel: SettingsPanel;
   detail: DetailCard;
   walkBar: WalkBar;
+  briefBar: HTMLElement;
   search: import("../../ui/search").SearchPanel;
   help: import("../../ui/help").ShortcutSheet;
   voice: VoiceSpeaker;

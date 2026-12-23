@@ -42,6 +42,7 @@ const NODE_KEY_ORDER = [
   "note",
   "rule",
   "group",
+  "step",
   "class",
   "kind",
   "shape",
@@ -141,6 +142,7 @@ function nodeAttributePairs(node: GraphNode, incoming: GraphEdge | undefined): A
   if (node.note !== undefined && node.note !== "") values.note = node.note;
   if (node.rule !== undefined && node.rule !== "") values.rule = node.rule;
   if (node.group !== undefined && node.group !== "") values.group = node.group;
+  if (node.step) values.step = String(node.step);
   if (node.classes && node.classes.length) values.class = node.classes.join(" ");
   if (node.kind !== "action" && !(node.kind === "decision" && node.text.endsWith("?"))) {
     values.kind = node.kind;

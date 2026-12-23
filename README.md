@@ -72,9 +72,9 @@ The tree fills its container and follows its size.
 
 ## Two Builds
 
-To build the framework itself, use `bun run build`. This is what other frameworks of mine (such as `pq-rulebook`) actually add as a dependency.
+To build the framework itself, use `bun run build`. It builds its output to `dist`. This is what other frameworks of mine (such as `pq-rulebook`) actually add as a dependency.
 
-To build the Gallery (a "static website" with all the trees to host, use, and interact with), use `bun run build:gallery`. This is what I actually host on `rulesaid.pandaqi.com` for others to browse and use!
+To build the Gallery (a "static website" with all the trees to host, use, and interact with), use `bun run build:gallery`. It builds its output to `dist-gallery`. This is what I actually host on `rulesaid.pandaqi.com` for others to browse and use!
 
 ## Feedback
 

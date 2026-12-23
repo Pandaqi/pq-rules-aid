@@ -51,7 +51,7 @@ export type Mode = "read" | "walk" | "edit";
 export type ViewKind = "tree" | "list";
 export type MotionPreference = "auto" | "full" | "reduced" | "none";
 export type ResolvedMotion = "full" | "reduced" | "none";
-export type DetailLevel = "brief" | "full";
+export type DetailLevel = "brief" | "medium" | "full";
 export type LoopbackStyle = "auto" | "full";
 
 /** The serializable subset that the display panel edits. */

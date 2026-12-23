@@ -27,3 +27,9 @@ export function choiceLabel(
   if (count === 1) return translate(messages, "walk.continue");
   return plainText(target?.text ?? target?.id ?? "");
 }
+
+/** The step text as shown in panels, with its number when it has one. */
+export function numbered(node: GraphNode): string {
+  const text = plainText(node.text) || node.id;
+  return node.step ? `${node.step}. ${text}` : text;
+}

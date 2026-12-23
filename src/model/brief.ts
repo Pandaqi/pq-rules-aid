@@ -1,11 +1,21 @@
 import type { GraphDoc, GraphNode, NodeId } from "./types";
-import { getStart, maxDepth } from "./doc";
+import { getStart } from "./doc";
+
+/** How much of a tree is on screen. `brief` is the short view. */
+export type ViewLevel = "brief" | "medium" | "full";
+
+/** A short view shows at least this many steps, when the tree has them. */
+const BRIEF_STEPS = 7;
+/** A smaller gap than this is not worth a short view of its own. */
+const MIN_HIDDEN = 4;
+/** A bigger gap than this gets a middle view between short and full. */
+const MEDIUM_GAP = 9;
 
 export interface BriefOptions {
-  /** Child levels to keep below the start. Default 1. */
-  depth?: number;
-  /** Keep at most this many nodes, including the start. Default 18. */
-  maxNodes?: number;
+  /** Keep opening steps until the view has at least this many. Default 7. */
+  target?: number;
+  /** Steps the reader opened by hand. Their next steps are always shown. */
+  expanded?: ReadonlySet<NodeId>;
 }
 
 function cloneNode(node: GraphNode): GraphNode {
@@ -19,65 +29,73 @@ function cloneNode(node: GraphNode): GraphNode {
   };
 }
 
+/** The steps a reader can go to from each step. Sequence shortcuts do not count. */
+function successors(doc: GraphDoc): Map<NodeId, NodeId[]> {
+  const known = new Set(doc.nodes.map((node) => node.id));
+  const next = new Map<NodeId, NodeId[]>();
+  for (const edge of doc.edges) {
+    if (edge.sequence || edge.from === edge.to || !known.has(edge.to)) continue;
+    const list = next.get(edge.from) ?? [];
+    if (!list.includes(edge.to)) list.push(edge.to);
+    next.set(edge.from, list);
+  }
+  return next;
+}
+
 /**
- * A short, incomplete view of the same tree. It keeps the start and the first
- * child levels, and marks every cut branch with the number of hidden children.
- * The full document is not changed.
+ * A short, incomplete view of the same tree. It follows the start to the first
+ * real choice, then opens more steps in flow order until there is enough to
+ * play with. Every cut step is marked with the number of steps behind it. The
+ * full document is not changed.
  */
 export function briefDoc(doc: GraphDoc, options: BriefOptions = {}): GraphDoc {
-  const depthLimit = Math.max(0, options.depth ?? 1);
-  const maxNodes = Math.max(1, options.maxNodes ?? 18);
   const start = getStart(doc);
   if (!start) return doc;
-
-  const byId = new Map<NodeId, GraphNode>(doc.nodes.map((node) => [node.id, node]));
-  const children = new Map<NodeId, NodeId[]>();
-  for (const edge of doc.edges) {
-    if (edge.role !== "child" || edge.sequence) continue;
-    const list = children.get(edge.from) ?? [];
-    if (!list.includes(edge.to)) list.push(edge.to);
-    children.set(edge.from, list);
-  }
-
+  const next = successors(doc);
   const keep = new Set<NodeId>([start.id]);
-  const queue: { id: NodeId; depth: number }[] = [{ id: start.id, depth: 0 }];
-  for (let index = 0; index < queue.length; index++) {
-    const current = queue[index];
-    if (current.depth >= depthLimit || keep.size >= maxNodes) continue;
-    for (const child of children.get(current.id) ?? []) {
-      if (keep.has(child) || keep.size >= maxNodes) continue;
-      keep.add(child);
-      queue.push({ id: child, depth: current.depth + 1 });
-    }
-  }
+  const open = (id: NodeId): void => {
+    for (const child of next.get(id) ?? []) keep.add(child);
+  };
 
-  // A root with one child is not a choice yet. Follow only that entry chain
-  // until the tree reaches its first branch, then show the options of that
-  // branch. Do not expand single-child steps below a branch that already has
-  // several options (Wingspan has four actions with one resolver each).
-  const chain = new Set<NodeId>([start.id]);
+  // A start with one next step is not a choice yet. Follow that entry chain to
+  // the first branch, then show the options of that branch.
   let current = start.id;
-  while (keep.size < maxNodes) {
-    const kids = children.get(current) ?? [];
-    if (kids.length !== 1) break;
-    const child = kids[0];
-    if (chain.has(child)) break;
-    keep.add(child);
-    chain.add(child);
-    current = child;
+  for (;;) {
+    const kids = next.get(current) ?? [];
+    if (kids.length !== 1 || keep.has(kids[0])) break;
+    current = kids[0];
+    keep.add(current);
   }
-  if (chain.size > 1) {
-    for (const child of children.get(current) ?? []) {
-      if (keep.size >= maxNodes) break;
-      keep.add(child);
+  open(current);
+
+  const target = options.target ?? BRIEF_STEPS;
+  // A Set iterates in insertion order, including items added on the way.
+  for (const id of keep) {
+    if (keep.size >= target) break;
+    open(id);
+  }
+  if (options.expanded) {
+    for (const id of keep) {
+      if (options.expanded.has(id)) open(id);
     }
   }
+  if (keep.size === doc.nodes.length) return doc;
+
+  const behind = (id: NodeId): number => {
+    const hidden = new Set<NodeId>((next.get(id) ?? []).filter((child) => !keep.has(child)));
+    for (const node of hidden) {
+      for (const child of next.get(node) ?? []) {
+        if (!keep.has(child)) hidden.add(child);
+      }
+    }
+    return hidden.size;
+  };
 
   const nodes: GraphNode[] = [];
   for (const node of doc.nodes) {
     if (!keep.has(node.id)) continue;
     const copy = cloneNode(node);
-    const hidden = (children.get(node.id) ?? []).filter((child) => !keep.has(child)).length;
+    const hidden = behind(node.id);
     if (hidden) copy.briefMore = hidden;
     nodes.push(copy);
   }
@@ -86,7 +104,31 @@ export function briefDoc(doc: GraphDoc, options: BriefOptions = {}): GraphDoc {
   return { ...doc, meta: { ...doc.meta }, nodes, edges };
 }
 
+/** The views this tree offers. A small tree only has the full one. */
+export function viewLevels(doc: GraphDoc): ViewLevel[] {
+  const full = doc.nodes.length;
+  const short = briefDoc(doc).nodes.length;
+  if (full - short < MIN_HIDDEN) return ["full"];
+  if (full - short < MEDIUM_GAP) return ["brief", "full"];
+  const middle = viewDoc(doc, "medium").nodes.length;
+  return middle > short && full - middle >= 3 ? ["brief", "medium", "full"] : ["brief", "full"];
+}
+
+/** The document for one view level, plus the steps the reader opened. */
+export function viewDoc(
+  doc: GraphDoc,
+  level: ViewLevel,
+  expanded?: ReadonlySet<NodeId>,
+): GraphDoc {
+  if (level === "full") return doc;
+  const short = briefDoc(doc).nodes.length;
+  if (doc.nodes.length - short < MIN_HIDDEN) return doc;
+  const target =
+    level === "medium" ? short + Math.ceil((doc.nodes.length - short) / 2) : BRIEF_STEPS;
+  return briefDoc(doc, { target, expanded });
+}
+
 /** `auto` keeps a big tree short and a small tree whole. */
 export function isLargeTree(doc: GraphDoc): boolean {
-  return doc.nodes.length > 12 || maxDepth(doc) > 4;
+  return doc.nodes.length > 12;
 }

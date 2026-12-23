@@ -70,3 +70,9 @@
   }
 }
 
+
+@media print {
+  .pq-brief-bar {
+    display: none;
+  }
+}

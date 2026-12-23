@@ -13,20 +13,33 @@ cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-m
 ---
 
 Malam tiba @night
-  Ikuti naskah malam @script
-    Manusia serigala bangun dan memilih korban @wolves
-    Pelihat memeriksa satu pemain @seer
-      Semua orang bangun @everyone-wakes --> @day
-  Diskusi hari @day
-    Bicaralah untuk waktu yang disepakati @talk
-      Kemudian pilih satu pemain @vote
-        Suara terbanyak keluar, dan hasil imbang ditentukan oleh tuan rumah @the-most-votes-is-out-with-ties --> @check
+  1. Malam pertama saja: Cupid memilih dua kekasih @cupid {note: "Jika satu kekasih mati, yang lain ikut mati. Lewati langkah ini tanpa Cupid."}
+  2. Peramal memeriksa satu pemain @seer {note: "Moderator memberi tanda diam apakah pemain itu manusia serigala."}
+  3. Para manusia serigala memilih korban @wolves {note: "Mereka sepakat tanpa suara, lalu menutup mata."}
+  4. Penyihir boleh memakai ramuan @witch {note: "Satu ramuan menyelamatkan, satu membunuh. Masing-masing sekali per permainan."}
+  5. Semua bangun. Moderator menyebut siapa yang mati @day {note: "Kematian di malam hari juga berlaku untuk pemburu dan para kekasih."}
+    Hari pertama saja: pilih kepala desa @mayor {note: "Suara kepala desa memutus hasil seri. Jika mati, ia menunjuk penggantinya."}
+      Berdiskusi, lalu pilih satu pemain @vote
+        Apakah suaranya seri? @tie
+          [Ya] Kepala desa memutuskan siapa yang keluar @decide
+            --> @out
+          [Tidak] Pemain dengan suara terbanyak keluar @most
+            --> @out
+  Periksa peran yang mati @out
+    Apakah pemburu mati? @hunter
+      [Ya] Pemburu menembak satu pemain @shoot
+        --> @lover
+      [Tidak] --> @lover
+    Apakah salah satu kekasih mati? @lover
+      [Ya] Kekasih yang lain ikut mati @lovers
+        --> @check
+      [Tidak] --> @check
   Periksa desa @check
-    Setiap manusia serigala keluar? @good
-      [Ya] Desa menang @the-village-wins --> @stop
-    Manusia serigala setara dengan penduduk desa? @evil
-      [Ya] Manusia serigala menang @the-werewolves-win --> @stop
+    Semua manusia serigala sudah keluar? @good
+      [Ya] Desa menang --> @stop
+    Serigala sama banyak dengan warga? @evil
+      [Ya] Manusia serigala menang --> @stop
     Belum ada pemenang? @next
-      [Ya] Malam tiba lagi @night-falls-again --> @night
+      [Ya] Malam tiba lagi --> @night
   Permainan selesai @stop
     [Permainan baru] --> @night

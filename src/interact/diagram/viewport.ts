@@ -41,11 +41,13 @@ export function fit(
     const margin = 24;
     const scaledW = bounds.w * zoom;
     const scaledH = bounds.h * zoom;
+    // A wide tree is centred on that step, without scrolling past an edge.
+    const centred = width / 2 - (focus.x + focus.w / 2 - bounds.x) * zoom;
     core.state.pan = {
       x:
         scaledW <= width
           ? (width - scaledW) / 2
-          : margin - (focus.x - bounds.x) * zoom,
+          : clamp(centred, width - scaledW - margin, margin),
       y:
         scaledH <= height
           ? margin
@@ -134,4 +136,50 @@ export function syncSvgSize(core: DiagramCore): void {
   const height = canvasHeight(core);
   core.svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   core.svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+}
+
+/** Pan just far enough to bring a step on screen. The zoom stays. */
+export function reveal(core: DiagramCore, id: NodeId): void {
+  const box = core.layoutResult?.boxes.get(id);
+  if (!box || !core.layoutResult) return;
+  const bounds = core.layoutResult.bounds;
+  const { zoom, pan } = core.state;
+  const nudge = (start: number, size: number, room: number): number => {
+    if (start < 16) return 16 - start;
+    const over = start + size - (room - 16);
+    return over > 0 ? -Math.min(over, start - 16) : 0;
+  };
+  const dx = nudge(pan.x + (box.x - bounds.x) * zoom, box.w * zoom, canvasWidth(core));
+  const dy = nudge(pan.y + (box.y - bounds.y) * zoom, box.h * zoom, canvasHeight(core));
+  if (!dx && !dy) return;
+  core.state.pan = { x: pan.x + dx, y: pan.y + dy };
+  core.state.userZoomed = true;
+  applyViewport(core);
+}
+
+/**
+ * Remember where the current step is on screen. The returned function puts it
+ * back there after the document is redrawn, at the same zoom.
+ */
+export function holdView(core: DiagramCore): () => void {
+  const layout = core.layoutResult;
+  if (!layout) return () => undefined;
+  const { zoom, pan } = core.state;
+  const origin = { x: pan.x - layout.bounds.x * zoom, y: pan.y - layout.bounds.y * zoom };
+  const anchors = [core.state.selected, getStart(core.doc)?.id].flatMap((id) => {
+    const box = id ? layout.boxes.get(id) : undefined;
+    return id && box ? [{ id, x: origin.x + box.x * zoom, y: origin.y + box.y * zoom }] : [];
+  });
+  return () => {
+    const next = core.layoutResult;
+    if (!next) return;
+    const anchor = anchors.find((candidate) => next.boxes.has(candidate.id));
+    const box = anchor ? next.boxes.get(anchor.id) : undefined;
+    const x = anchor && box ? anchor.x - box.x * zoom : origin.x;
+    const y = anchor && box ? anchor.y - box.y * zoom : origin.y;
+    core.state.zoom = zoom;
+    core.state.pan = { x: x + next.bounds.x * zoom, y: y + next.bounds.y * zoom };
+    core.state.userZoomed = true;
+    applyViewport(core);
+  };
 }

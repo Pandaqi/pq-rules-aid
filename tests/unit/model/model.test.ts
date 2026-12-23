@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { GraphDoc } from "../../../src/model/types";
-import { briefDoc, isLargeTree } from "../../../src/model/brief";
+import { briefDoc, isLargeTree, viewDoc, viewLevels } from "../../../src/model/brief";
 import {
   childrenOf,
   findOverlaps,
@@ -50,7 +50,7 @@ describe("brief view", () => {
         { id: "c-e", from: "c", to: "e", role: "child" },
       ],
     };
-    const brief = briefDoc(doc, { depth: 1 });
+    const brief = briefDoc(doc, { target: 1 });
     // The short view follows the entry chain to the first real choice and
     // shows both options, instead of hiding the question's answers.
     expect(brief.nodes.map((node) => node.id)).toEqual(["a", "b", "c", "d"]);
@@ -71,7 +71,7 @@ describe("brief view", () => {
         { id: "c-e", from: "c", to: "e", role: "child" },
       ],
     };
-    const brief = briefDoc(doc, { depth: 1 });
+    const brief = briefDoc(doc, { target: 1 });
     expect(brief.nodes.map((node) => node.id)).toEqual(["a", "b", "c", "d", "e"]);
   });
 
@@ -215,5 +215,30 @@ describe("model helpers", () => {
     const marked = markSequence(chain);
     expect(marked.edges.find((edge) => edge.id === "b-d")?.sequence).toBe(true);
     expect(visibleChildrenOf(marked, "b").map((node) => node.id)).toEqual(["c"]);
+  });
+});
+
+describe("view levels", () => {
+  const chain = (count: number): GraphDoc => ({
+    meta: { start: "n0" },
+    nodes: Array.from({ length: count }, (_, i) => ({ id: `n${i}`, text: `N${i}`, kind: "action" })),
+    edges: Array.from({ length: count - 1 }, (_, i) => ({ id: `e${i}`, from: `n${i}`, to: `n${i + 1}`, role: "child" as const })),
+  });
+
+  test("a small tree has no short view, a long one has a middle view", () => {
+    // A single chain is followed to its end, so there is nothing to hide.
+    expect(viewLevels(chain(20))).toEqual(["full"]);
+    const fork = chain(20);
+    fork.edges.push({ id: "x", from: "n1", to: "n19", role: "child" });
+    expect(viewLevels(fork)).toEqual(["brief", "medium", "full"]);
+  });
+
+  test("opening a cut step shows what comes after it", () => {
+    const fork = chain(20);
+    fork.edges.push({ id: "x", from: "n1", to: "n19", role: "child" });
+    const short = viewDoc(fork, "brief");
+    const cut = short.nodes.find((node) => node.briefMore)!;
+    const more = viewDoc(fork, "brief", new Set([cut.id]));
+    expect(more.nodes.length).toBe(short.nodes.length + 1);
   });
 });

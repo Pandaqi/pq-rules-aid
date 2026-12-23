@@ -13,18 +13,31 @@ source: https://en.wikipedia.org/wiki/Mafia_(party_game)
 ---
 
 Die Nacht bricht an @night
-  Folge dem Nachtplan @script
-    Werwölfe erwachen und wählen ein Opfer @wolves
-    Die Seherin prüft einen Spieler @seer
-      Alle erwachen --> @day
-  Tagesdiskussion @day
-    Sprecht für die vereinbarte Zeit @talk
-      Dann stimmt über einen Spieler ab @vote
-        Wer die meisten Stimmen hat, scheidet aus; bei Gleichstand entscheidet die Spielleitung --> @check
-  Prüfe das Dorf @check
-    Sind alle Werwölfe draußen? @good
+  1. Nur in der ersten Nacht: Amor wählt zwei Verliebte @cupid {note: "Stirbt eine verliebte Person, stirbt auch die andere. Ohne Amor entfällt dieser Schritt."}
+  2. Die Seherin prüft eine Person @seer {note: "Die Spielleitung zeigt wortlos, ob diese Person ein Werwolf ist."}
+  3. Die Werwölfe wählen ein Opfer @wolves {note: "Sie einigen sich lautlos und schließen dann die Augen."}
+  4. Die Hexe darf einen Trank nutzen @witch {note: "Ein Trank rettet, einer tötet. Jeder wirkt einmal pro Spiel."}
+  5. Alle erwachen. Die Spielleitung nennt die Toten @day {note: "Ein Tod in der Nacht zählt auch für Jäger und Verliebte."}
+    Nur am ersten Tag: einen Bürgermeister wählen @mayor {note: "Die Stimme des Bürgermeisters entscheidet bei Gleichstand. Stirbt er, bestimmt er den Nachfolger."}
+      Beraten, dann für eine Person stimmen @vote
+        Steht es unentschieden? @tie
+          [Ja] Der Bürgermeister entscheidet, wer ausscheidet @decide
+            --> @out
+          [Nein] Die Person mit den meisten Stimmen scheidet aus @most
+            --> @out
+  Die Rollen der Toten prüfen @out
+    Ist der Jäger gestorben? @hunter
+      [Ja] Der Jäger erschießt eine Person @shoot
+        --> @lover
+      [Nein] --> @lover
+    Ist eine verliebte Person gestorben? @lover
+      [Ja] Die andere verliebte Person stirbt auch @lovers
+        --> @check
+      [Nein] --> @check
+  Das Dorf prüfen @check
+    Sind alle Werwölfe raus? @good
       [Ja] Das Dorf gewinnt --> @stop
-    Sind die Werwölfe so viele wie die Dorfbewohner? @evil
+    So viele Werwölfe wie Dorfbewohner? @evil
       [Ja] Die Werwölfe gewinnen --> @stop
     Noch kein Sieger? @next
       [Ja] Die Nacht bricht wieder an --> @night

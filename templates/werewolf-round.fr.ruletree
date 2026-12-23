@@ -13,20 +13,33 @@ source: https://en.wikipedia.org/wiki/Mafia_(party_game)
 ---
 
 La nuit tombe @night
-  Suis le script de la nuit @script
-    Les loups-garous se réveillent et choisissent une victime @wolves
-    La voyante inspecte un joueur @seer
-      Tout le monde se réveille --> @day
-  Discussion du jour @day
-    Parlez pendant le temps convenu @talk
-      Puis votez pour un joueur @vote
-        Le plus de votes est éliminé, les égalités étant tranchées par l'hôte --> @check
-  Vérifie le village @check
+  1. Première nuit seulement : Cupidon désigne deux amoureux @cupid {note: "Si un amoureux meurt, l'autre meurt aussi. Sans Cupidon, passez cette étape."}
+  2. La voyante examine un joueur @seer {note: "Le meneur montre sans parler si ce joueur est un loup-garou."}
+  3. Les loups-garous choisissent une victime @wolves {note: "Ils se mettent d'accord sans bruit, puis ferment les yeux."}
+  4. La sorcière peut utiliser une potion @witch {note: "Une potion sauve, une autre tue. Chacune sert une fois par partie."}
+  5. Tout le monde se réveille. Le meneur annonce les morts @day {note: "Un mort de la nuit compte aussi pour le chasseur et les amoureux."}
+    Premier jour seulement : élire un maire @mayor {note: "La voix du maire départage les égalités. Un maire qui meurt désigne son successeur."}
+      Discuter, puis voter contre un joueur @vote
+        Y a-t-il égalité ? @tie
+          [Oui] Le maire décide qui est éliminé @decide
+            --> @out
+          [Non] Le joueur qui a le plus de voix est éliminé @most
+            --> @out
+  Vérifier le rôle des morts @out
+    Le chasseur est-il mort ? @hunter
+      [Oui] Le chasseur tire sur un joueur @shoot
+        --> @lover
+      [Non] --> @lover
+    Un amoureux est-il mort ? @lover
+      [Oui] L'autre amoureux meurt aussi @lovers
+        --> @check
+      [Non] --> @check
+  Vérifier le village @check
     Tous les loups-garous sont éliminés ? @good
       [Oui] Le village gagne --> @stop
-    Les loups-garous égalent les villageois ? @evil
+    Autant de loups que de villageois ? @evil
       [Oui] Les loups-garous gagnent --> @stop
-    Pas encore de vainqueur ? @next
-      [Oui] La nuit tombe de nouveau --> @night
-  Fin de partie @stop
+    Pas encore de gagnant ? @next
+      [Oui] La nuit retombe --> @night
+  Partie terminée @stop
     [Nouvelle partie] --> @night

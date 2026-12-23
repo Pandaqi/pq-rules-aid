@@ -7,10 +7,11 @@ The editor lets a reader change the tree on the page. It is a separate entry. Pa
 Click **Edit** in the tree toolbar.
 The tree switches to edit mode and the panel opens.
 On a wide screen the panel is a left rail.
-On a narrow screen it is a bottom sheet.
+On a narrow screen it sits under the tree.
 Click **Done** to close it.
 
 The gallery uses the same editor. Its Edit button loads the editor only when someone clicks it.
+The gallery also has a [new tree page](https://rulesaid.pandaqi.com/new/) to start from scratch.
 
 ## Common actions
 
@@ -39,18 +40,13 @@ The panel follows the selection.
 
 ### For a node
 
-- **Kind**: automatic, action, decision, or a custom kind.
-- **Text** and **Note**.
-- **Shape**: automatic, rounded, chamfer, pill, ellipse, diamond, or none.
-- **Rulebook section**: the heading ID from a pq-rulebook page.
-- **Class**: `warn`, `tip`, and `muted` are built in. Other classes need your own CSS.
-- **Group**: a visual box label. It does not change the ranking.
-- **Image and icon**: URL, alt text, icon token, position, width, and height.
-- **Set as start**: makes this step the first step.
-- **Outgoing**: one row per edge, with target, label, icon, style, dash, arrow, and ports.
-- **Incoming**: read-only links. Click one to select its source.
-- **Add link**: connect this node to any other node.
+- **Text**, then **Add child** and **Connect**.
+- **Note** and **Order number**.
+- **Appearance** (folded): kind, shape, class, group, rulebook section, image and icon.
+- **Connections** (folded): set as start, outgoing, incoming and add link.
 - **Delete node** and **Reset position**.
+
+The order number is the badge on the step. It does not change the links.
 
 ### For an edge
 
@@ -61,19 +57,18 @@ Click a line to select it. The panel then shows:
 - The `from` and `to` ports.
 - **Delete edge**.
 
-### Above the fields
+### Around the fields
 
-- **Undo** and **Redo**.
-- **Add child** and **Connect** for the selected node.
-- **Reset layout** when any node has a pin or a fixed size.
-- A format selector: **Outline** or **Headings**.
-- **Download**, **Copy text**, **Share link**, **Load file**, **Print**, **SVG**, and **PNG**.
-- A syntax help block at the bottom.
+- **Undo** and **Redo** stay at the top of the panel.
+- **File and export** (folded): **Download**, **Copy text**, **Share link**, **Load file**, **Print**, **SVG**, **PNG**, **Reset layout** and the format selector.
+- **Help** (folded): the two syntax forms.
+
+An edit keeps your zoom and place in the tree.
 
 ## Panel layout
 
 - Above 720 px wide, the panel is a left rail. The canvas shrinks, so no node hides under it.
-- At 720 px or narrower, the panel becomes a bottom sheet.
+- At 720 px or narrower, the panel sits under the tree.
 - The display settings keep their own panel on the right.
 - The editor adds a hidden live region for status messages.
 

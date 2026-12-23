@@ -82,6 +82,8 @@ import {
   walkRestart,
   walkStep,
 } from "./diagram/walk";
+import { expandStep as expandDiagramStep } from "./diagram/settings/levels";
+import type { ViewLevel } from "../model/brief";
 import {
   addToolbarButton as addButton,
   bindRule as bindNodeRule,
@@ -99,26 +101,8 @@ import {
 } from "./diagram/actions";
 import { downloadPNG as exportPNG, downloadSVG as exportSVG, print as printTreeView, watchBrowserPrint } from "./diagram/export";
 
-export type {
-  DiagramChange,
-  DiagramEventMap,
-  DiagramEventName,
-  DiagramOptions,
-  DiagramPresetLike,
-  InteractionState,
-  Mode,
-  MotionPreference,
-  PresetDefaults,
-  ResolvedMotion,
-  ViewKind,
-  ViewOptions,
-  ViewSettings,
-} from "./types";
-export type {
-  ToolbarButtonSpec,
-  ToolbarButtonHandle,
-  ViewSnapshot,
-} from "./diagram/core";
+export type * from "./types";
+export type { ToolbarButtonSpec, ToolbarButtonHandle, ViewSnapshot } from "./diagram/core";
 
 /**
  * Owns one host element, its document, its interaction state and its chrome.
@@ -150,6 +134,8 @@ export class Diagram {
         centerOn(c, id, true);
       },
       onChoose: (edgeId) => walkStep(c, edgeId),
+      onExpand: (id) => expandDiagramStep(c, id),
+      onShowFull: () => updateSettings(c, { detail: "full" }),
       onBack: () => walkBack(c),
       onRestart: () => walkRestart(c),
       onExit: () => stopWalk(c),
@@ -243,6 +229,20 @@ export class Diagram {
     return this.c.settings.detail === "brief";
   }
 
+  /** The current view: short, medium or full. */
+  get detail(): ViewLevel {
+    return this.c.settings.detail;
+  }
+
+  setDetail(detail: ViewLevel): void {
+    this.setSettings({ detail });
+  }
+
+  /** Open the steps behind one step of a short view. */
+  expandStep(id: NodeId): void {
+    expandDiagramStep(this.c, id);
+  }
+
   get diagnostics(): Diagnostic[] {
     return [...this.c.diagnostics];
   }
@@ -296,8 +296,8 @@ export class Diagram {
     return readSettings(this.c);
   }
 
-  setDoc(doc: GraphDoc, diagnostics: Diagnostic[] = []): void {
-    applyDocument(this.c, doc, diagnostics);
+  setDoc(doc: GraphDoc, diagnostics: Diagnostic[] = [], keepView = false): void {
+    applyDocument(this.c, doc, diagnostics, keepView);
   }
 
   getDoc(): GraphDoc {

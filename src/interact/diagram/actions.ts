@@ -13,7 +13,7 @@ import {
   type ToolbarButtonSpec,
 } from "./core";
 import { setSettings } from "./settings/update";
-import { afterResize, renderState, setView } from "./present";
+import { afterResize, draw, renderState, setView } from "./present";
 import { fit, zoomBy } from "./viewport";
 import { openDetail } from "./selection";
 import { play, speakWalk, stop } from "./walk";
@@ -27,6 +27,9 @@ export function setMode(core: DiagramCore, mode: "read" | "walk" | "edit"): void
     core.settingsPanel.setValues(core.settings);
     closePanels(core);
     core.search.setDoc(core.doc);
+    core.modeRequest = "edit";
+    core.state.mode = "edit";
+    draw(core, true);
   }
   if (mode === "walk") {
     core.modeRequest = "walk";

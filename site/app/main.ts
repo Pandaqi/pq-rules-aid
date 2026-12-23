@@ -11,6 +11,7 @@ import { heroTree, initHero } from "./preview";
 import { initIndex } from "./index-page";
 import { initRecent } from "./recent";
 import { mountGame } from "./game-page";
+import { mountNew } from "./ui/new-page";
 import { initCoverFallbacks } from "./ui/covers";
 import { initFeedback } from "./ui/feedback";
 
@@ -52,7 +53,8 @@ async function boot(): Promise<void> {
     initIndex();
     initRecent();
   }
-  if (document.body.classList.contains("page-game")) mountGame();
+  if (document.body.classList.contains("page-new")) void mountNew();
+  else if (document.body.classList.contains("page-game")) mountGame();
 }
 
 if (document.readyState === "loading") {

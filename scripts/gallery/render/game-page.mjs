@@ -151,7 +151,8 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
   <p class="status" id="pq-game-status" role="status" aria-live="polite"></p>
   <div class="tree-bar" id="tree-bar" hidden>
     <div class="detail-switch" role="group" aria-label="Detail" data-i18n-aria-label="game.detail">
-      <button type="button" id="detail-brief" aria-pressed="true"><span data-i18n="game.short">Short</span> <span class="detail-count"></span></button>
+      <button type="button" id="detail-brief" data-level="brief" aria-pressed="true"><span data-i18n="game.short">Short</span> <span class="detail-count"></span></button>
+      <button type="button" id="detail-medium" data-level="medium" aria-pressed="false" hidden><span data-i18n="game.medium">Medium</span> <span class="detail-count"></span></button>
       <button type="button" id="detail-full" aria-pressed="false"><span data-i18n="game.whole">Full tree</span> <span class="detail-count"></span></button>
     </div>
     <p class="tree-hint" data-i18n="game.readHint">Tap a step for details.</p>
@@ -179,7 +180,11 @@ export function renderGamePage({ entry, source, prev, next, related = [] }) {
         <input type="radio" name="detail" value="full" checked>
         <span><strong><span data-i18n="game.whole">Full tree</span> <span class="detail-count" data-count="full"></span></strong><span data-i18n="print.fullNote">Every step. Best to keep next to the board.</span></span>
       </label>
-      <label class="print-choice">
+      <label class="print-choice" data-level="medium" hidden>
+        <input type="radio" name="detail" value="medium">
+        <span><strong><span data-i18n="game.medium">Medium</span> <span class="detail-count" data-count="medium"></span></strong></span>
+      </label>
+      <label class="print-choice" data-level="brief">
         <input type="radio" name="detail" value="brief">
         <span><strong><span data-i18n="game.short">Short</span> <span class="detail-count" data-count="brief"></span></strong><span data-i18n="print.briefNote">Only the main steps. Good for a first game.</span></span>
       </label>

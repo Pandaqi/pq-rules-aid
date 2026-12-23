@@ -1,4 +1,4 @@
-import { briefDoc } from "../../../model/brief";
+import { applyLevel, changeLevel } from "./levels";
 import { normalizeLocale } from "../../../i18n/direction";
 import type { LayoutOptions } from "../../../layout/contract";
 import type { ViewSettings } from "../../types";
@@ -10,6 +10,8 @@ import {
   type NumberSetting,
 } from "../core";
 import { draw } from "../present";
+import { renderWalk } from "../walk";
+import { centerOn } from "../viewport";
 import {
   applyDocMeta,
   applySettingsAttributes,
@@ -29,19 +31,7 @@ export function setSettings(core: DiagramCore, patch: Partial<ViewSettings>): vo
   const directionChanged = next.direction !== core.settings.direction;
   const detailChanged = next.detail !== core.settings.detail;
   core.settings = next;
-  if (detailChanged) {
-    core.doc = next.detail === "brief" ? briefDoc(core.fullDoc) : core.fullDoc;
-    core.state.selected = null;
-    core.state.path = [];
-    core.state.walk = null;
-    core.state.mode = "read";
-    core.modeRequest = "read";
-    core.detail.close();
-    core.walkBar.hide();
-    core.toolbar?.setPlaying(false);
-    closePanels(core);
-    core.search.setDoc(core.doc);
-  }
+  if (detailChanged) changeLevel(core);
   for (const key of Object.keys(patch) as (keyof ViewSettings)[]) {
     if (key in NUMBER_TOKENS) {
       const numeric = key as NumberSetting;
@@ -56,6 +46,11 @@ export function setSettings(core: DiagramCore, patch: Partial<ViewSettings>): vo
   core.settingsPanel.setValues(core.settings);
   // Rotating always fits; other setting changes keep a manual zoom.
   draw(core, directionChanged || !core.state.userZoomed);
+  // A walk that survived a level change may have new choices.
+  if (detailChanged && core.state.walk) {
+    renderWalk(core);
+    centerOn(core, core.state.walk.current);
+  }
   persist(core);
   emit(core, "settings", { settings: getSettings(core) });
 }
@@ -70,7 +65,8 @@ export function resetSettings(core: DiagramCore): void {
   core.explicitSettings.clear();
   core.doc = core.fullDoc;
   applyDocMeta(core);
-  core.doc = core.settings.detail === "brief" ? briefDoc(core.fullDoc) : core.fullDoc;
+  core.expanded.clear();
+  applyLevel(core);
   applySettingsAttributes(core);
   core.hooks.reloadMessages();
   if (normalizeLocale(previousLocale) !== normalizeLocale(core.settings.locale)) {

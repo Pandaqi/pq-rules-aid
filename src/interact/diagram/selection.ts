@@ -12,7 +12,7 @@ import {
   type NodeElement,
   type ViewSnapshot,
 } from "./core";
-import { applyViewport, centerOn } from "./viewport";
+import { applyViewport, centerOn, reveal } from "./viewport";
 import { setSettings } from "./settings/update";
 import { renderState, syncView } from "./present";
 import { walkStep } from "./walk";
@@ -41,7 +41,9 @@ export function select(core: DiagramCore, id: NodeId | null): void {
   renderState(core);
   if (core.state.view === "tree") {
     const target = nodeElement(core, id);
-    if (target) target.focus({ preventScroll: true });
+    if (core.state.mode === "edit") reveal(core, id);
+    // In the editor, moving focus here would steal it from the panel's fields.
+    if (target && core.state.mode !== "edit") target.focus({ preventScroll: true });
   } else {
     const row = core.outline?.querySelector<HTMLElement>(
       `[data-node-id="${escapeSelector(id)}"]`,
@@ -61,7 +63,7 @@ export function getSelection(core: DiagramCore): NodeId | null {
  */
 export function openStep(core: DiagramCore, id: NodeId): void {
   if (!nodeById(core.fullDoc, id)) return;
-  if (!nodeById(core.doc, id) && core.settings.detail === "brief") {
+  if (!nodeById(core.doc, id) && core.settings.detail !== "full") {
     setSettings(core, { detail: "full" });
   }
   select(core, id);
@@ -114,6 +116,24 @@ export function openDetail(core: DiagramCore, node: GraphNode, pinned: boolean):
     pinned ? core.state.path : [],
   );
   core.stage.classList.toggle("has-detail", pinned);
+  placeDetail(core, node.id);
+}
+
+/**
+ * Keep the card out of the way: on the far side from its step, and inside the
+ * part of the tree that is on screen.
+ */
+function placeDetail(core: DiagramCore, id: NodeId): void {
+  const step = nodeElement(core, id);
+  const card = core.detail.element;
+  if (!step) return;
+  const stage = core.stage.getBoundingClientRect();
+  const box = step.getBoundingClientRect();
+  const onRight = box.left + box.width / 2 > stage.left + stage.width / 2;
+  card.dataset.side = onRight ? "left" : "right";
+  const lowest = Math.max(0, stage.height - card.offsetHeight);
+  const visibleTop = Math.max(0, 8 - stage.top);
+  card.style.setProperty("--pq-detail-top", `${Math.round(Math.min(visibleTop, lowest))}px`);
 }
 
 export function closeDetail(core: DiagramCore, returnFocus: boolean): void {

@@ -8,7 +8,7 @@ import { formatDiagnostic, translate } from "../i18n/translate";
 import { controlButton, h, uniqueId } from "../interact/dom";
 import { appendNode } from "./panel/node";
 import { appendEdge } from "./panel/sections";
-import type { PanelContext } from "./panel/fields";
+import { panelGroup, type PanelContext } from "./panel/fields";
 import type { EditorPanelActions, EditorPanelState } from "./panel/types";
 
 export type { EditorPanelActions, EditorPanelState } from "./panel/types";
@@ -19,7 +19,8 @@ export class EditorPanel {
   private readonly document: Document;
   private messages: Messages;
   private state?: EditorPanelState;
-  private filesOpen = false;
+  /** Folding parts the reader opened. A rebuild keeps them open. */
+  private readonly opened = new Set<string>();
   private pressed = false;
   private pending?: EditorPanelState;
   private readonly actions: EditorPanelActions;
@@ -34,6 +35,18 @@ export class EditorPanel {
     this.element.setAttribute("role", "region");
     this.element.setAttribute("aria-labelledby", this.titleId);
     this.element.addEventListener("pointerdown", () => this.holdRender());
+    // Tab saves the field it leaves. Rebuild after the focus has moved.
+    this.element.addEventListener("keydown", (event) => {
+      // Keys stay in the panel, apart from undo and redo on a button.
+      const history = (event.ctrlKey || event.metaKey) && /^[zy]$/i.test(event.key);
+      if (!history) event.stopPropagation();
+      if (event.key !== "Tab") return;
+      this.pressed = true;
+      this.document.defaultView?.setTimeout(() => {
+        this.pressed = false;
+        if (this.pending) this.render(this.pending);
+      }, 0);
+    });
   }
 
   // Pressing a control blurs the text box on the canvas, which saves and asks
@@ -76,6 +89,12 @@ export class EditorPanel {
     if (this.pending) return;
     const focused = this.element.querySelector<HTMLElement>(":focus");
     const focusKey = focused?.dataset.field;
+    const fieldsNamed = (key: string): HTMLElement[] => [
+      ...this.element.querySelectorAll<HTMLElement>(
+        `[data-field="${key.replace(/["\\]/g, "\\$&")}"]`,
+      ),
+    ];
+    const focusIndex = focused && focusKey ? fieldsNamed(focusKey).indexOf(focused) : 0;
     const selection = this.element.scrollTop;
     this.element.replaceChildren();
     this.element.setAttribute("aria-labelledby", this.titleId);
@@ -86,7 +105,20 @@ export class EditorPanel {
     title.id = this.titleId;
     const close = controlButton(this.document, this.t("editor.done"), "close", "pq-icon-button");
     close.addEventListener("click", () => this.actions.close());
-    header.append(title, close);
+    const history = (label: string, run: () => void, enabled: boolean): HTMLElement => {
+      const button = h(this.document, "button", "pq-button pq-button--small", label);
+      button.type = "button";
+      button.disabled = !enabled;
+      button.dataset.field = label;
+      button.addEventListener("click", run);
+      return button;
+    };
+    header.append(
+      title,
+      history(this.t("editor.undo"), () => this.actions.undo(), state.canUndo),
+      history(this.t("editor.redo"), () => this.actions.redo(), state.canRedo),
+      close,
+    );
     this.element.append(header);
 
     if (state.src) {
@@ -116,7 +148,6 @@ export class EditorPanel {
       this.element.append(h(this.document, "p", "pq-editor-message", state.message));
     }
 
-    this.element.append(this.actions_row(state));
     if (state.connectFrom) {
       this.element.append(
         h(this.document, "p", "pq-editor-hint", this.t("editor.connectHint")),
@@ -132,6 +163,7 @@ export class EditorPanel {
     else if (state.selected) appendNode(context, this.element, state, state.selected);
     else this.appendEmpty(state);
 
+    this.appendFiles(state);
     this.appendDiagnostics(state);
     this.appendHelp();
 
@@ -140,11 +172,16 @@ export class EditorPanel {
         h(this.document, "p", "pq-editor-saved", this.t("editor.saved", { time: state.savedAt })),
       );
     }
-    if (focusKey) {
-      this.element
-        .querySelector<HTMLElement>(`[data-field="${focusKey.replace(/["\\]/g, "\\$&")}"]`)
-        ?.focus();
+    for (const group of this.element.querySelectorAll<HTMLDetailsElement>("[data-section]")) {
+      const key = group.dataset.section ?? "";
+      group.open = this.opened.has(key);
+      // Remember on click: "toggle" fires too late to survive a rebuild.
+      group.querySelector("summary")?.addEventListener("click", () => {
+        if (group.open) this.opened.delete(key);
+        else this.opened.add(key);
+      });
     }
+    if (focusKey) fieldsNamed(focusKey)[focusIndex]?.focus();
     this.element.scrollTop = selection;
   }
 
@@ -152,33 +189,8 @@ export class EditorPanel {
     return translate(this.messages, key, params);
   }
 
-  private actions_row(state: EditorPanelState): HTMLElement {
-    const row = h(this.document, "div", "pq-editor-actions");
-    const add = (label: string, onClick: () => void, disabled = false, primary = false): void => {
-      const button = h(
-        this.document,
-        "button",
-        primary ? "pq-button pq-button--primary" : "pq-button",
-        label,
-      );
-      button.type = "button";
-      button.disabled = disabled;
-      button.addEventListener("click", onClick);
-      row.append(button);
-    };
-    add(this.t("editor.undo"), () => this.actions.undo(), !state.canUndo);
-    add(this.t("editor.redo"), () => this.actions.redo(), !state.canRedo);
-    const id = state.selected;
-    if (id) {
-      add(this.t("editor.addChild"), () => this.actions.addChild(id), false, true);
-      add(
-        state.connectFrom === id ? this.t("editor.cancelConnect") : this.t("editor.connect"),
-        () => this.actions.connect(state.connectFrom === id ? null : id),
-      );
-    }
-    if (state.canResetLayout) {
-      add(this.t("editor.resetLayout"), () => this.actions.resetLayout());
-    }
+  /** Saving and exporting are occasional, so they stay folded until asked for. */
+  private appendFiles(state: EditorPanelState): void {
     const format = h(this.document, "select", "pq-editor-format");
     format.dataset.field = "format";
     format.setAttribute("aria-label", this.t("editor.format"));
@@ -191,7 +203,7 @@ export class EditorPanel {
     format.addEventListener("change", () => {
       this.actions.setFormat(format.value === "headings" ? "headings" : "outline");
     });
-    const tools = h(this.document, "div", "pq-editor-actions pq-editor-actions--tools");
+    const tools = h(this.document, "div", "pq-editor-actions");
     const tool = (label: string, onClick: () => void): void => {
       const button = h(this.document, "button", "pq-button pq-button--small", label);
       button.type = "button";
@@ -205,20 +217,14 @@ export class EditorPanel {
     tool(this.t("editor.print"), () => this.actions.print());
     tool(this.t("editor.svg"), () => this.actions.svg());
     tool(this.t("editor.png"), () => this.actions.png());
-    // Saving and exporting are occasional, so they stay folded until asked for.
-    const files = h(this.document, "details", "pq-editor-files");
-    files.open = this.filesOpen;
+    if (state.canResetLayout) {
+      tool(this.t("editor.resetLayout"), () => this.actions.resetLayout());
+    }
     const formatRow = h(this.document, "label", "pq-editor-field", this.t("editor.format"));
     formatRow.append(format);
-    // Remember the choice on click: "toggle" fires too late to survive a rebuild.
-    const summary = h(this.document, "summary", "", this.t("editor.files"));
-    summary.addEventListener("click", () => {
-      this.filesOpen = !files.open;
-    });
-    files.append(summary, tools, formatRow);
-    const wrapper = h(this.document, "div", "pq-editor-action-block");
-    wrapper.append(row, files);
-    return wrapper;
+    const files = panelGroup(this.document, "files", this.t("editor.files"));
+    files.append(tools, formatRow);
+    this.element.append(files);
   }
 
   private appendEmpty(state: EditorPanelState): void {
@@ -273,8 +279,8 @@ export class EditorPanel {
   }
 
   private appendHelp(): void {
-    const details = h(this.document, "details", "pq-editor-help");
-    details.append(h(this.document, "summary", "", this.t("editor.help")));
+    const details = panelGroup(this.document, "help", this.t("editor.help"));
+    details.classList.add("pq-editor-help");
     const pre = h(this.document, "pre", "pq-editor-example");
     pre.textContent = [
       "---",

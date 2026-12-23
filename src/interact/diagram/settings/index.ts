@@ -36,7 +36,7 @@ export function sanitize(core: DiagramCore, settings: ViewSettings): ViewSetting
     edgeStyle,
     motion,
     locale: localeFor(core, settings.locale || core.messages.locale),
-    detail: settings.detail === "brief" ? "brief" : "full",
+    detail: settings.detail === "brief" || settings.detail === "medium" ? settings.detail : "full",
     loopbacks: settings.loopbacks === "full" ? "full" : "auto",
     voice: settings.voice === true,
   };

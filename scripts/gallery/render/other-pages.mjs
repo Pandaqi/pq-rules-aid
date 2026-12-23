@@ -2,6 +2,25 @@
 import { BASE_URL, slugify } from "../manifest.mjs";
 import { escapeHTML, gameUrl, icon, page } from "./page.mjs";
 
+/** The page where a reader builds a tree from scratch. */
+export function renderNew() {
+  const content = `<main id="main" class="new-tree">
+  <header class="new-head">
+    <h1 data-i18n="new.title">Make a new tree</h1>
+    <p class="lede" data-i18n="new.lede">Add steps with the editor. Your tree is saved in this browser.</p>
+    <p><button class="button" type="button" id="new-reset" data-i18n="new.reset">Start over</button></p>
+  </header>
+  <div id="pq-new"></div>
+</main>`;
+  return page({
+    title: "Make a new tree - Pandaqi Rules Aid",
+    description: "Build your own decision tree for a board game.",
+    path: "/new/",
+    content,
+    bodyClass: "page-game page-new",
+  });
+}
+
 export function render404(entries) {
   const links = entries
     .slice(0, 6)

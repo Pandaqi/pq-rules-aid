@@ -31,6 +31,7 @@ import {
 import type { AttrPair } from "./attrs";
 import { pushDiagnostic } from "./diagnostics";
 import { slug, uniqueId } from "./ids";
+import { chainSteps, openEnds } from "./steps";
 
 export interface ParseOptions {
   /** Overrides the front matter and the file extension. */
@@ -59,6 +60,7 @@ interface RawNode {
   attrPairs: AttrPair[];
   links: RawLink[];
   parent: RawNode | null;
+  step?: number;
   line: number;
   column: number;
 }
@@ -245,6 +247,8 @@ function buildNodes(raws: RawNode[]): { nodes: GraphNode[]; byId: Map<string, Gr
     if (raw.attrs.shape) node.shape = raw.attrs.shape;
     if (raw.attrs.media) node.media = raw.attrs.media;
     if (raw.attrs.pos) node.pos = raw.attrs.pos;
+    const step = raw.step ?? raw.attrs.step;
+    if (step) node.step = step;
     if (raw.attrs.size) node.size = raw.attrs.size;
 
     const extra: Record<string, string> = { ...raw.attrs.extra };
@@ -373,8 +377,14 @@ function validateDoc(doc: GraphDoc, diagnostics: Diagnostic[]): void {
 
 /** Fill the document in place, so a later failure still returns the parsed nodes. */
 function fillDoc(doc: GraphDoc, raws: RawNode[], diagnostics: Diagnostic[]): void {
+  const chains = chainSteps(raws);
   finalizeAttrs(raws, diagnostics);
   assignIds(raws, diagnostics);
+  for (const chain of chains) {
+    for (const end of openEnds(raws, chain)) {
+      end.links.push({ targets: [chain.next.id], edge: emptyEdgeAttrs(), line: end.line, column: end.column });
+    }
+  }
   const { nodes, byId } = buildNodes(raws);
   doc.nodes = nodes;
   doc.edges = addEdges(raws, byId, diagnostics);

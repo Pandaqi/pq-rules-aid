@@ -138,16 +138,51 @@
   stroke-width: 2.5;
 }
 
-.pq-node-more-bg {
-  fill: var(--pq-tree-accent-soft);
+.pq-node-stack {
+  fill: var(--pq-tree-node-bg);
   stroke: var(--pq-tree-accent);
-  stroke-width: 1;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.pq-node-more {
+  cursor: zoom-in;
+}
+
+.pq-node-more-bg {
+  fill: var(--pq-tree-accent);
+  stroke: var(--pq-tree-panel-bg);
+  stroke-width: 2;
+}
+
+.pq-node-more:hover .pq-node-more-bg {
+  fill: var(--pq-tree-accent-strong);
 }
 
 .pq-node-more-text {
-  fill: var(--pq-tree-accent-strong);
+  fill: var(--pq-tree-on-accent);
   font-family: var(--pq-tree-font-heading);
-  font-size: calc(var(--pq-tree-font-size) * 0.72);
+  font-size: calc(var(--pq-tree-font-size) * 0.86);
+  font-weight: 700;
+}
+
+.pq-node-more-arrow {
+  fill: none;
+  stroke: var(--pq-tree-on-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pq-node-step circle {
+  fill: var(--pq-tree-accent);
+  stroke: var(--pq-tree-panel-bg);
+  stroke-width: 2;
+}
+
+.pq-node-step text {
+  fill: var(--pq-tree-on-accent);
+  font-family: var(--pq-tree-font-heading);
   font-weight: 700;
 }
 
@@ -218,3 +253,9 @@
   stroke-width: 2;
 }
 
+
+/* Slim scrollbars in the theme colours, inside the tree only. */
+.pq-tree * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pq-tree-node-border-strong) transparent;
+}

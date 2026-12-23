@@ -35,7 +35,7 @@ test("keyboard only: select, edit, add child and save", async () => {
   );
 
   // A mouse click right after typing on the canvas must not be lost.
-  await page.locator(".pq-editor-files summary").click();
+  await page.locator('[data-section="files"] summary').click();
   await page.getByRole("button", { name: "Download", exact: true }).waitFor();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -80,6 +80,7 @@ test("the left rail shrinks the canvas, Display settings stays usable, Reset lay
     return doc.nodes.some((node) => node.pos);
   });
 
+  await page.locator('[data-section="files"] summary').click();
   await page.getByRole("button", { name: "Reset layout", exact: true }).click();
   await page.waitForFunction(() => {
     const doc = (window as unknown as { demo: { editor: { getDoc(): { nodes: { pos?: unknown; size?: unknown }[] } } } })

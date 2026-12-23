@@ -23,14 +23,14 @@ const tree = new RulesAid(host, {
 ```
 
 - The host needs a width and a height.
-- A `RulesAid` starts in the `right` direction. A plain `Diagram` starts `down`.
+- A `RulesAid` and a plain `Diagram` both start in the `down` direction.
 - Values in `layout` win over the CSS tokens and the display panel.
 
 ## Settings that matter
 
 | Setting | Option | CSS token | Default |
 | --- | --- | --- | --- |
-| Direction | `direction` | No token | `right` in a ruletree, `down` in a diagram |
+| Direction | `direction` | No token | `down` |
 | Edge style | `edgeStyle` | No token | `curve` |
 | Font size | `layout.fontSize` | `--pq-tree-font-size` | `15px` |
 | Maximum node width | `layout.maxNodeWidth` | `--pq-tree-max-node-width` | `240px` |
@@ -103,7 +103,7 @@ Try these in order:
 
 1. Lower `maxNodeWidth` to `180`–`220`.
 2. Lower `rankGap` and `siblingGap`.
-3. Turn the tree with `direction: "down"` or `"left"`.
+3. Turn the tree with `direction: "right"` or `"down"`.
 4. Start in the short view with `brief: true`.
 5. Hide the chrome with `toolbar: false` and `settings: false` for an embed.
 6. Split a very large tree into two trees that link to each other.

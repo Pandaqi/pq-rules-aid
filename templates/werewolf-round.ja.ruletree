@@ -12,21 +12,34 @@ source: "https://en.wikipedia.org/wiki/Mafia_(party_game)"
 cover: "https://cf.geekdo-images.com/dbKLvMw--0rTKU5ShvZ79A__itemrep@2x/img/Al-mBDtpo1QJglYROHFVIwrkbaE=/fit-in/492x600/filters:strip_icc()/pic2453810.jpg"
 ---
 
-夜が明ける @night
-  夜のスクリプトに従ってください @script
-    狼男が目覚めて犠牲者を選ぶ @wolves
-    予見者は 1 人のプレイヤーを検査します @seer
-      全員が目を覚ます @everyone-wakes --> @day
-  一日のディスカッション @day
-    約束した時間まで話す @talk
-      その後、1 人の選手に投票します @vote
-        最も多くの票が投票され、同点は主催者によって決定されます @the-most-votes-is-out-with-ties --> @check
-  村を調べてみる @check
-    人狼は全員出てますか？ @good {kind: decision}
-      [はい] 村が勝つ @the-village-wins --> @stop
-    狼男は村人に等しい？ @evil {kind: decision}
-      [はい] 人狼が勝ちます @the-werewolves-win --> @stop
-    まだ勝者はいないのですか？ @next {kind: decision}
-      [はい] また夜が落ちる @night-falls-again --> @night
-  ゲームオーバー @stop
+夜になる @night
+  1. 最初の夜だけ：キューピッドが恋人を2人選ぶ @cupid {note: "恋人の一方が死ぬと、もう一方も死ぬ。キューピッドがいなければ飛ばす。"}
+  2. 占い師が1人を調べる @seer {note: "進行役が、その人が人狼かどうかを無言で伝える。"}
+  3. 人狼が犠牲者を選ぶ @wolves {note: "音を立てずに相談して、目を閉じる。"}
+  4. 魔女は薬を使える @witch {note: "救う薬と毒の薬がある。それぞれゲーム中1回だけ。"}
+  5. 全員が起きる。進行役が死者を伝える @day {note: "夜の死亡でも、狩人と恋人の効果は起きる。"}
+    最初の昼だけ：村長を選ぶ @mayor {note: "同票なら村長が決める。村長が死ぬときは次の村長を指名する。"}
+      話し合い、1人に投票する @vote
+        同票か？ @tie
+          [はい] 村長が脱落者を決める @decide
+            --> @out
+          [いいえ] 最多票の人が脱落する @most
+            --> @out
+  死んだ人の役職を確認する @out
+    狩人は死んだか？ @hunter
+      [はい] 狩人が1人を撃つ @shoot
+        --> @lover
+      [いいえ] --> @lover
+    恋人の一方は死んだか？ @lover
+      [はい] もう一方の恋人も死ぬ @lovers
+        --> @check
+      [いいえ] --> @check
+  村の状況を確認する @check
+    人狼は全員いなくなったか？ @good
+      [はい] 村人の勝ち --> @stop
+    人狼の数が村人と同じか？ @evil
+      [はい] 人狼の勝ち --> @stop
+    まだ勝者はいないか？ @next
+      [はい] また夜になる --> @night
+  ゲーム終了 @stop
     [新しいゲーム] --> @night

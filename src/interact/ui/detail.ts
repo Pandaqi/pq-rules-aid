@@ -4,7 +4,7 @@ import type { Messages } from "../../i18n/types";
 import { translate } from "../../i18n/translate";
 import { iconPaths, isIconUrl, safeImageUrl } from "../../render/icons";
 import { controlButton, h, svgIcon, uniqueId } from "../dom";
-import { kindLabel, nodeAriaLabel, plainText } from "../text";
+import { kindLabel, nodeAriaLabel, plainText, numbered } from "../text";
 
 export interface DetailActions {
   onClose: () => void;
@@ -14,6 +14,7 @@ export interface DetailActions {
   onRule: (rule: string, node: GraphNode) => void;
   onStartHere: (id: NodeId) => void;
   onTrace: (id: NodeId) => void;
+  onExpand: (id: NodeId) => void;
 }
 
 /**
@@ -65,7 +66,7 @@ export class DetailCard {
     this.element.replaceChildren();
 
     const header = h(this.document, "div", "pq-detail-head");
-    const title = h(this.document, "h2", "pq-detail-title", plainText(node.text) || node.id);
+    const title = h(this.document, "h2", "pq-detail-title", numbered(node));
     title.id = this.headingId;
     const close = controlButton(this.document, this.t("panel.close"), "close", "pq-icon-button");
     close.addEventListener("click", () => this.actions.onClose());
@@ -144,14 +145,20 @@ export class DetailCard {
           }),
         );
         const list = h(this.document, "ol", "pq-detail-path-list");
-        labels.forEach((item, index) => {
+        // A long path would cover the tree: keep the start and the last steps.
+        const shown = labels.length > 4 ? [labels[0], null, ...labels.slice(-3)] : labels;
+        shown.forEach((item, index) => {
+          if (!item) {
+            list.append(h(this.document, "li", "", "…"));
+            return;
+          }
           const entry = h(
             this.document,
             "span",
             "pq-detail-path-item",
             plainText(item.text) || item.id,
           );
-          if (index === labels.length - 1) entry.setAttribute("aria-current", "step");
+          if (index === shown.length - 1) entry.setAttribute("aria-current", "step");
           const listItem = h(this.document, "li");
           listItem.append(entry);
           list.append(listItem);
@@ -193,6 +200,16 @@ export class DetailCard {
     }
 
     const actions = h(this.document, "div", "pq-detail-actions");
+    if (node.briefMore) {
+      const more = controlButton(
+        this.document,
+        this.t("brief.expand"),
+        "plus",
+        "pq-button pq-button--primary",
+      );
+      more.addEventListener("click", () => this.actions.onExpand(node.id));
+      actions.append(more);
+    }
     if (rule) {
       const ruleButton = controlButton(
         this.document,

@@ -415,9 +415,10 @@ export class EditorGestures {
     // A new step can sit below the visible tree; keep its text box reachable.
     const lowest = host.height - Math.max(32, rect.height) - 8;
     field.style.insetBlockStart = `${Math.max(0, Math.min(rect.top - host.top, lowest))}px`;
-    field.style.width = `${Math.max(80, rect.width)}px`;
-    field.style.height = `${Math.max(32, rect.height)}px`;
-    field.style.fontSize = `${fontSize * zoom}px`;
+    // Room to type, even when the tree is zoomed out.
+    field.style.width = `${Math.max(180, rect.width)}px`;
+    field.style.height = `${Math.max(64, rect.height)}px`;
+    field.style.fontSize = `${Math.max(14, fontSize * zoom)}px`;
     field.style.lineHeight = String(computed?.lineHeight ?? 1.35);
     field.setAttribute("aria-label", this.deps.t("editor.text"));
     this.deps.tree.element.append(field);

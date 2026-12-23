@@ -100,6 +100,13 @@ export function exportSvgString(svg: SVGSVGElement, options: SvgExportOptions = 
     }
   }
 
+  // Editing handles are not part of the tree.
+  for (const extra of clone.querySelectorAll(
+    ".pq-link-handle, .pq-resize-handle, .pq-edge-hit, .pq-editor-link-line",
+  )) {
+    extra.remove();
+  }
+
   const box = readViewBox(svg);
   clone.setAttribute("width", String(box.w));
   clone.setAttribute("height", String(box.h));

@@ -15,6 +15,7 @@ import {
   renderGamePage,
   renderIndex,
   renderManifest,
+  renderNew,
   renderRobots,
   renderSitemap,
 } from "./gallery/render.mjs";
@@ -153,6 +154,7 @@ entries.forEach((entry, index) => {
   );
 });
 
+write("new/index.html", renderNew());
 write("404.html", render404(entries));
 write("sitemap.xml", renderSitemap(entries));
 write("robots.txt", renderRobots());
@@ -174,7 +176,7 @@ const chunks = bundle.outputs
   .map((output) => relative(out, output.path).split(sep).join("/"));
 
 console.log(`Gallery built in ${out}`);
-console.log(`  pages: ${entries.length + 2} (${entries.length} games, home, 404)`);
+console.log(`  pages: ${entries.length + 3} (${entries.length} games, home, new tree, 404)`);
 console.log(`  formats: ${formats.headings ?? 0} headings, ${formats.outline ?? 0} outline`);
 console.log(`  tree languages: ${languages ? [...languages].join(", ") : "all available"}`);
 console.log(`  app.js: ${(appSize / 1024).toFixed(1)} KB (${(gzipped / 1024).toFixed(1)} KB gzipped)`);

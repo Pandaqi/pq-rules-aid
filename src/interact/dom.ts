@@ -48,6 +48,7 @@ export const TOOLBAR_ICONS: Record<string, string[]> = {
   fullscreen: ["M4 9 V4 H9", "M15 4 H20 V9", "M20 15 V20 H15", "M9 20 H4 V15"],
   settings: ["M4 7 H20", "M4 12 H20", "M4 17 H20", "M9 5 V9", "M16 10 V14", "M11 15 V19"],
   play: ["M8 5 L19 12 L8 19 Z"],
+  plus: ["M12 5 V19", "M5 12 H19"],
   more: ["M5 12 H5.01", "M12 12 H12.01", "M19 12 H19.01"],
   stop: ["M7 7 H17 V17 H7 Z"],
   print: ["M7 8 V4 H17 V8", "M6 8 H18 V17 H6 Z", "M8 13 H16 V20 H8 Z"],
