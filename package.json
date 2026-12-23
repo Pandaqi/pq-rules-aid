@@ -1,6 +1,6 @@
 {
   "name": "@pandaqi/pq-rules-aid",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Turn game rules and connected processes into interactive diagrams.",
   "license": "MIT",
@@ -61,8 +61,17 @@
     "./package.json": "./package.json",
     "./*": "./dist/*"
   },
-  "files": ["dist", "templates", "README.md", "LICENSE.md"],
-  "sideEffects": ["./dist/style.css", "./dist/entries/auto.js", "./dist/entries/global.js"],
+  "files": [
+    "dist",
+    "templates",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "sideEffects": [
+    "./dist/style.css",
+    "./dist/entries/auto.js",
+    "./dist/entries/global.js"
+  ],
   "scripts": {
     "dev": "bun run scripts/serve.mjs",
     "locales": "bun run scripts/build-locales.mjs",
