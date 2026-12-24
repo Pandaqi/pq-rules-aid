@@ -65,7 +65,7 @@ The tree fills its container and follows its size.
 | [pq-game-buddy](https://pandaqi.github.io/pq-rules-aid/guide/game-buddy) | Turn guide overlay, template format and the `--without-rules-aid` check. |
 | [pq-rulebook](https://pandaqi.github.io/pq-rules-aid/guide/pandaqi) | Connect trees to Pandaqi rulebook sections. |
 | [Rulebook library](https://pandaqi.github.io/pq-rules-aid/guide/rulebook) | Use the pq-rulebook adapter on any page. |
-| [Templates](templates/) | The 102 game trees and their language files. |
+| [Templates](templates/) | The 102 game trees and their language files. The `templates/` folder stays in this repository for the gallery and is not part of the npm package. |
 | [Contributing](CONTRIBUTING.md) | Code layout, size rules and checks. |
 | [Roadmap](ROADMAP.md) | Planned work and release status. |
 | [npm package](https://www.npmjs.com/package/@pandaqi/pq-rules-aid) | Package page and versions. |
@@ -73,6 +73,8 @@ The tree fills its container and follows its size.
 ## Two Builds
 
 To build the framework itself, use `bun run build`. It builds its output to `dist`. This is what other frameworks of mine (such as `pq-rulebook`) actually add as a dependency.
+
+`@pandaqi/pq-rules-aid/rulebook-en-nl` is the rulebook entry with only the English and Dutch interface tables. Use it on a site that serves only those two languages, so the other language chunks are never built or shipped.
 
 To build the Gallery (a "static website" with all the trees to host, use, and interact with), use `bun run build:gallery`. It builds its output to `dist-gallery`. This is what I actually host on `rulesaid.pandaqi.com` for others to browse and use!
 

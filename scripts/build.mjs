@@ -48,6 +48,23 @@ await bundle(
   { splitting: true },
 );
 
+// The two-language rulebook build: the same entry with only English and Dutch
+// message tables. A bundler that inlines dynamic imports then ships no other
+// language at all.
+const enNlLocales = {
+  name: "en-nl-locales",
+  setup(build) {
+    build.onResolve({ filter: /(^|\/)registry$/ }, () => ({
+      path: join(root, "src/i18n/registry.en-nl.ts"),
+    }));
+  },
+};
+
+await bundle(["src/entries/rulebook-en-nl.ts"], {
+  splitting: true,
+  plugins: [enNlLocales],
+});
+
 // The script-tag bundle: one global object, no module loader needed. It ships
 // no language; one small script per language registers its table.
 const codeOnlyLocales = {
@@ -100,8 +117,10 @@ const required = [
   "dist/entries/index.js",
   "dist/entries/core.js",
   "dist/parser/index.js",
+  "dist/entries/rulebook-en-nl.js",
   "dist/entries/index.d.ts",
   "dist/entries/core.d.ts",
+  "dist/entries/rulebook-en-nl.d.ts",
   "dist/style.css",
   "dist/pq-rules-aid.global.js",
   ...locales.map((code) => `dist/pq-rules-aid.${code}.global.js`),
@@ -115,7 +134,7 @@ if (missing.length) {
 
 console.log(`Built @pandaqi/pq-rules-aid v${pkg.version}`);
 console.log(required.map((file) => `  ${file}`).join("\n"));
-for (const file of ["dist/entries/core.js", "dist/entries/index.js", "dist/pq-rules-aid.global.js"]) {
+for (const file of ["dist/entries/core.js", "dist/entries/index.js", "dist/entries/rulebook-en-nl.js", "dist/pq-rules-aid.global.js"]) {
   const gzipped = gzipSync(readFileSync(join(root, file))).byteLength / 1024;
   console.log(`  ${file}: ${gzipped.toFixed(1)} KB gzipped`);
 }
