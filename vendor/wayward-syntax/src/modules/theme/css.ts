@@ -22,8 +22,8 @@ function faces(font: Font, url: (path: string) => string): string[] {
   return font.files.flatMap(({ file, style }) => {
     const source = link(file, url);
     if (!first || !source) return [];
-    const weight = style === "bold" ? "bold" : "normal";
-    const slant = style === "italic" ? "italic" : "normal";
+    const weight = style.includes("bold") ? "bold" : "normal";
+    const slant = style.includes("italic") ? "italic" : "normal";
     return [`@font-face{font-family:${quote(first)};src:${source};font-weight:${weight};font-style:${slant};font-display:swap}`];
   });
 }

@@ -82,7 +82,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check:size": "bun run scripts/check-size.mjs",
     "check:without-rules-aid": "bun run scripts/check-without-rules-aid.mjs",
-    "vendor": "bun scripts/vendor-syntax.mjs",
+    "vendor": "bun ../../ecosystem/wayward-syntax/scripts/vendor.mjs .",
     "gen:theme": "bun run scripts/generate-theme.mjs",
     "check:theme": "bun run scripts/generate-theme.mjs --check",
     "test": "bun run check:size && bun run scripts/build-locales.mjs --check && bun test tests/unit",
