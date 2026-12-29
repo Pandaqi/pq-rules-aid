@@ -15,7 +15,7 @@ describe("public element classes", () => {
     const tree = new RulesAid(host, { title: "Turn tree" });
 
     expect(host.classList.contains("pq-tree")).toBe(true);
-    expect(host.getAttribute("data-theme")).toBe("pandaqi");
+    expect(host.getAttribute("data-theme")).toBe("neutral");
     expect(host.getAttribute("lang")).toBe("en");
     expect(host.getAttribute("dir")).toBe("ltr");
     expect(host.getAttribute("aria-label")).toBe("Turn tree");
@@ -53,7 +53,7 @@ describe("public element classes", () => {
 
     // A second document without hints returns the hints to their defaults.
     tree.load("---\n---\n\nStart @start\n  Next\n");
-    expect(host.getAttribute("data-theme")).toBe("pandaqi");
+    expect(host.getAttribute("data-theme")).toBe("neutral");
     expect(tree.direction).toBe("down");
     expect(tree.edgeStyle).toBe("curve");
   });

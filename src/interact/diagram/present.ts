@@ -369,15 +369,19 @@ export function observeMotion(core: DiagramCore): void {
   }
 }
 
+export function redraw(core: DiagramCore): void {
+  if (core.destroyed) return;
+  core.measureCache.clear();
+  draw(core, !core.state.userZoomed);
+}
+
 export function rewriteOnFontLoad(core: DiagramCore): void {
   const document = core.document as Document & { fonts?: { ready?: Promise<unknown> } };
   const ready = document.fonts?.ready;
   if (!ready || typeof ready.then !== "function") return;
   ready
     .then(() => {
-      if (core.destroyed) return;
-      core.measureCache.clear();
-      draw(core, !core.state.userZoomed);
+      redraw(core);
     })
     .catch(() => undefined);
 }

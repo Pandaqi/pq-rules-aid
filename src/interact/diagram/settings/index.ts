@@ -1,7 +1,9 @@
 import { isDirection, isEdgeStyle } from "../../../model/types";
+import { wear } from "../../../theme/wear";
 import { getStart } from "../../../model/doc";
 import { isLargeTree } from "../../../model/brief";
 import type { ViewSettings } from "../../types";
+import type { PlayTheme } from "../../../theme/wear";
 import {
   applyHostLanguage,
   clamp,
@@ -67,6 +69,15 @@ export function applySettingsAttributes(core: DiagramCore): void {
   core.voice?.setEnabled(core.settings.voice);
   core.element.setAttribute("data-voice", String(core.settings.voice));
   applyHostLanguage(core);
+  wearTheme(core);
+}
+
+function wearTheme(core: DiagramCore): void {
+  const { theme, src } = core.options as { theme?: unknown; src?: string };
+  const name = resolveTheme(core.settings.theme);
+  const chosen = theme !== undefined || !!core.doc.meta.theme || core.explicitSettings.has("theme");
+  const given = typeof theme === "object" && name === "neutral" ? (theme as PlayTheme) : undefined;
+  wear(core.element, { name, chosen, given, src }, () => core.hooks.redraw());
 }
 
 /** Adopt the front matter display hints until the host or the reader changes one. */

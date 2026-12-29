@@ -1,6 +1,7 @@
 import { emptyDoc, isDirection, isEdgeStyle } from "../../../model/types";
 import { getMessages, mergeMessages } from "../../../i18n/translate";
 import { LAYOUT_DEFAULTS } from "../../../layout";
+import { defaultTheme, themeName } from "../../../theme/wear";
 import type { ViewSettings } from "../../types";
 import type { InteractionState, MotionPreference, ResolvedMotion } from "../../types";
 import { cssPixels } from "./css-length";
@@ -72,7 +73,8 @@ export function emit<K extends DiagramEventName>(
 export function initialSettings(core: SettingsSeed): ViewSettings {
   const meta = core.doc.meta;
   const defaults = core.preset?.defaults;
-  const theme = core.options.theme ?? meta.theme ?? defaults?.theme ?? "pandaqi";
+  const theme =
+    themeName(core.options.theme) ?? meta.theme ?? defaults?.theme ?? defaultTheme(core.element);
   const directionValue =
     core.options.direction ?? meta.direction ?? defaults?.direction ?? "down";
   const fromMeta = meta.edgeStyle;
@@ -218,6 +220,7 @@ export function createState(
       selectNode: () => undefined,
       reloadMessages: () => undefined,
       onLocaleChange: () => undefined,
+      redraw: () => undefined,
     },
   };
 }

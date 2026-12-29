@@ -97,7 +97,7 @@
 }
 
 .pq-edge-label-text {
-  fill: var(--pq-tree-ink);
+  fill: var(--pq-tree-label-ink, var(--pq-tree-ink));
   font-family: var(--pq-tree-font);
   font-size: calc(var(--pq-tree-font-size) * 0.85);
   font-weight: 600;
@@ -232,11 +232,20 @@
 }
 
 .pq-node-text {
-  fill: var(--pq-tree-ink);
+  fill: var(--pq-tree-node-ink, var(--pq-tree-ink));
   font-family: var(--pq-tree-font);
   font-size: var(--pq-tree-font-size);
   font-weight: var(--pq-tree-font-weight);
   line-height: var(--pq-tree-line-height);
+}
+
+.pq-node--decision .pq-node-text {
+  fill: var(--pq-tree-decision-ink, var(--pq-tree-ink));
+}
+
+.pq-node--end .pq-node-text,
+.pq-node.is-end .pq-node-text {
+  fill: var(--pq-tree-end-ink, var(--pq-tree-ink));
 }
 
 .pq-node-start-ring {

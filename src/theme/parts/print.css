@@ -10,6 +10,10 @@
     --pq-tree-surface: #fff;
     --pq-tree-surface-2: #fff;
     --pq-tree-ink: #000;
+    --pq-tree-node-ink: #000;
+    --pq-tree-decision-ink: #000;
+    --pq-tree-end-ink: #000;
+    --pq-tree-label-ink: #000;
     --pq-tree-muted: #000;
     --pq-tree-node-bg: #fff;
     --pq-tree-node-border: #000;

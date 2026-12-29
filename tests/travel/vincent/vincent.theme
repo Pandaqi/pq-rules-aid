@@ -1,0 +1,53 @@
+# Vincent
+
+## colors
+paper => #f4ead4
+surface => #fbf5e6
+ink => #26221c
+muted => #6d6456
+line => #8f836c
+accent => #274e8a
+accent-ink => #fffaf0
+second => #a67d29
+good => #5f7040
+
+## dark
+paper => #171410
+surface => #201c16
+ink => #f4ead4
+muted => #b8ab93
+line => #6b6356
+accent => #e8b44a
+accent-ink => #201c16
+second => #edb23a
+good => #a9bd7e
+
+## fonts
+heading => Cormorant Garamond :: fonts/CormorantGaramond.woff2 | fonts/CormorantGaramond.woff2 :: bold
+body => Karla :: fonts/Karla.woff2 | fonts/Karla.woff2 :: bold | fonts/Karla-Italic.woff2 :: italic
+
+## look
+title => underline
+panel => mount
+button => outline
+choice => stripe
+field => outline
+picture => mount
+tip => paper
+label => paper
+bar => flat
+line => double
+
+## shape
+corner => 4px
+line => 1.5px
+shadow => soft
+
+## art
+background => bg-stars.svg | bg-wheat.svg
+background-strength => 0.16
+
+## mood: night
+paper => #0d1b34
+surface => #0d1b34
+ink => #f7ecc9

@@ -1,0 +1,93 @@
+/* Generated from neutral.theme by build.ts. Do not edit. */
+:where(:root, :host) {
+  --neutral-paper: light-dark(#f7f4ef, #1c1a18);
+  --neutral-ink: light-dark(#24211f, #f5f1ea);
+  --neutral-surface: light-dark(#fffefa, #24211e);
+  --neutral-raised: light-dark(#ede8e0, #322e29);
+  --neutral-muted: light-dark(#5f5952, #b7b0a6);
+  --neutral-line: light-dark(#8a8278, #7d756b);
+  --neutral-accent: light-dark(#a8431f, #f2a982);
+  --neutral-accent-ink: light-dark(#fffaf5, #241a15);
+  --neutral-second: light-dark(#0f766e, #7fd1c7);
+  --neutral-good: light-dark(#35704a, #8ec6a1);
+  --neutral-warn: light-dark(#a04c00, #f5bd85);
+  --neutral-bad: light-dark(#a63a34, #eaa096);
+  --neutral-focus: light-dark(#a8431f, #f2a982);
+  --neutral-mark-1: light-dark(#0f766e, #7fd1c7);
+  --neutral-mark-2: light-dark(#a8431f, #f2a982);
+  --neutral-mark-3: light-dark(#2b62a8, #9cc3e8);
+  --neutral-mark-4: light-dark(#a8325a, #eea0b8);
+  --neutral-mark-5: light-dark(#3b7530, #a7d08c);
+  --neutral-mark-6: light-dark(#6a4bb0, #bfadee);
+  --neutral-mark-7: light-dark(#b04f00, #f5b469);
+  --neutral-mark-8: light-dark(#8a3a86, #d9a5d6);
+  --neutral-line-soft: color-mix(in srgb, var(--neutral-line) 40%, var(--neutral-surface));
+  --neutral-font-heading: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --neutral-font-label: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --neutral-font-code: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  --neutral-font-hand: cursive;
+  --neutral-font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --neutral-corner: 0.65rem;
+  --neutral-line-width: 1px;
+  --neutral-heading-weight: 700;
+  --neutral-shadow-small: 0 1px 3px light-dark(rgb(74 58 30 / 0.14), rgb(0 0 0 / 0.4));
+  --neutral-shadow: 0 8px 24px -14px light-dark(rgb(74 58 30 / 0.5), rgb(0 0 0 / 0.7));
+  --neutral-button-corner: 999rem;
+  --neutral-button-line-width: 2px;
+  --neutral-button-drop: 0 2px 0;
+}
+:where([data-pq-display="high-contrast"], [data-pq-contrast="high"]) {
+  color-scheme: light;
+  --neutral-paper: #ffffff;
+  --neutral-ink: #24211f;
+  --neutral-surface: #fffefa;
+  --neutral-raised: #ede8e0;
+  --neutral-muted: #5a554e;
+  --neutral-line: #5a554e;
+  --neutral-accent: #973c1c;
+  --neutral-accent-ink: #fffefe;
+  --neutral-second: #0c5e58;
+  --neutral-good: #2d5f3f;
+  --neutral-warn: #884100;
+  --neutral-bad: #95342f;
+  --neutral-focus: #973c1c;
+  --neutral-mark-1: #0c5e58;
+  --neutral-mark-2: #973c1c;
+  --neutral-mark-3: #275897;
+  --neutral-mark-4: #972d51;
+  --neutral-mark-5: #326329;
+  --neutral-mark-6: #5f449e;
+  --neutral-mark-7: #8d3f00;
+  --neutral-mark-8: #83377f;
+  --neutral-line-soft: #5a554e;
+  --neutral-line-width: 2px;
+  --neutral-shadow-small: none;
+  --neutral-shadow: none;
+}
+@media print {
+:where(:root, :host, [data-pq-display], [data-pq-contrast]) {
+  --neutral-paper: #ffffff;
+  --neutral-ink: #24211f;
+  --neutral-surface: #f4f4f4;
+  --neutral-raised: #e9e9e9;
+  --neutral-muted: #5f5952;
+  --neutral-line: #8a8278;
+  --neutral-accent: #a8431f;
+  --neutral-accent-ink: #fffaf5;
+  --neutral-second: #0f766e;
+  --neutral-good: #35704a;
+  --neutral-warn: #a04c00;
+  --neutral-bad: #a63a34;
+  --neutral-focus: #a8431f;
+  --neutral-mark-1: #0f766e;
+  --neutral-mark-2: #a8431f;
+  --neutral-mark-3: #2b62a8;
+  --neutral-mark-4: #a8325a;
+  --neutral-mark-5: #3b7530;
+  --neutral-mark-6: #6a4bb0;
+  --neutral-mark-7: #b04f00;
+  --neutral-mark-8: #8a3a86;
+  --neutral-shadow-small: none;
+  --neutral-shadow: none;
+}
+}

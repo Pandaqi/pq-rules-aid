@@ -1,0 +1,77 @@
+# Ravenwood Parchment
+
+## colors
+paper => #efe2c8
+surface => #f8efdc
+raised => #fff8e8
+ink => #241a17
+muted => #55453a
+line => #8a7452
+accent => #7a1f1f
+accent-ink => #fbf3e2
+second => #8a6420
+good => #2f5d3a
+warn => #8a5a12
+bad => #8c2a2a
+focus => #7a1f1f
+
+## dark
+paper => #efe2c8
+surface => #f8efdc
+raised => #fff8e8
+ink => #241a17
+muted => #55453a
+line => #8a7452
+accent => #7a1f1f
+accent-ink => #fbf3e2
+second => #8a6420
+good => #2f5d3a
+warn => #8a5a12
+bad => #8c2a2a
+focus => #7a1f1f
+
+## look
+title => underline
+panel => paper
+button => outline
+choice => paper
+field => outline
+picture => mount
+tip => paper
+label => outline
+bar => flat
+line => double
+
+### title
+color => #8a7452
+
+## fonts
+heading => Playfair Display :: fonts/PlayfairDisplay-700.woff2
+body => EB Garamond :: fonts/EBGaramond-400.woff2
+label => Special Elite :: fonts/SpecialElite-400.woff2
+code => Special Elite :: fonts/SpecialElite-400.woff2
+
+## shape
+corner => 2px
+line => 1px
+shadow => soft
+align => left
+
+## art
+background => art/wallpaper.jpg
+pattern => art/paper-grain.jpg
+emblem => art/seal.svg
+
+## sound
+music => sound/ravenwood-loop.wav
+music-volume => 0.18
+
+## feel
+motion => calm
+reveal => fade
+
+## escape
+css => style.css
+
+### lock
+look => brass

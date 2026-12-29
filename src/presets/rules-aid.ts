@@ -12,7 +12,6 @@ export const rulesAidPreset: Preset = {
   id: "rules-aid",
   name: "Ruletree",
   defaults: {
-    theme: "pandaqi",
     direction: "down",
     edgeStyle: "curve",
     arrow: "end",

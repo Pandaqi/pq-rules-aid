@@ -94,6 +94,8 @@ for (const code of localeCodes) {
 }
 
 writeCss(join(root, "src/theme/style.css"), join(root, "dist/style.css"));
+mkdirSync(join(root, "dist/theme/engine"), { recursive: true });
+cpSync(join(root, "src/theme/engine/dress-generated.d.ts"), join(root, "dist/theme/engine/dress-generated.d.ts"));
 // Lets a strict TypeScript project `import "@pandaqi/pq-rules-aid/style.css"`.
 writeFileSync(join(root, "dist/style.css.d.ts"), "export {};\n");
 if (existsSync(join(root, "hugo"))) {

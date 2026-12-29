@@ -1,0 +1,29 @@
+{
+  "name": "@thewaywardmelody/wayward-syntax",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "description": "One plain-text grammar for every tool.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/entries/core.ts",
+    "./editor": "./src/entries/editor.ts",
+    "./engine": "./src/entries/engine.ts",
+    "./schemas": "./src/entries/schemas.ts",
+    "./theme": "./src/entries/theme.ts",
+    "./theme/web": "./src/entries/theme-web.ts",
+    "./theme/load": "./src/entries/theme-load.ts",
+    "./theme/neutral": "./src/modules/theme/neutral/neutral.theme",
+    "./theme/neutral.css": "./src/modules/theme/neutral/neutral.css",
+    "./theme/neutral-font.css": "./src/modules/theme/neutral/neutral-font.css",
+    "./quiz": "./src/modules/schemas/play/quiz.ts"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "bun test",
+    "check": "bun check -p tsconfig.json && bun check -p src/modules/editor/tsconfig.json"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
+  }
+}

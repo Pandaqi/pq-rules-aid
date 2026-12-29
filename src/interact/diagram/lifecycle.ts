@@ -9,6 +9,7 @@ import {
   maybeLoadPersisted,
   settingsKey,
 } from "./settings";
+import { undress } from "../../theme/wear";
 import { play } from "./walk";
 import { applyLevel } from "./settings/levels";
 import { openStep } from "./selection";
@@ -92,6 +93,7 @@ export function destroyDiagram(core: DiagramCore): void {
   core.viewport = undefined;
   core.element.replaceChildren();
   core.element.classList.remove("pq-tree", "pq-tree--host", "pq-fullscreen", "pq-printing");
+  undress(core.element);
   core.element.removeAttribute("data-theme");
   core.element.removeAttribute("data-direction");
   core.element.removeAttribute("data-start");

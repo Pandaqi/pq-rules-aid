@@ -1,12 +1,29 @@
 # Themes
 
-A theme is a set of CSS custom properties on the tree host. There is no theme object and no JavaScript palette.
+A theme is a set of CSS custom properties on the tree host. A `.theme` file fills the same properties.
 
 ```ts
 new RulesAid(host, { src: "/trees/turn.ruletree", theme: "pandaqi" })
 ```
 
-`pandaqi` is the default for `RulesAid`.
+## Default
+
+A tree without a theme wears the neutral theme. It keeps the `pandaqi` look on a page with `--pq-primary` or `--pq-page` tokens, and inside a rulebook. A tree inside a themed page takes that theme.
+
+## Shared `.theme` files
+
+One `.theme` file dresses a quiz, a room, a rulebook and a tree.
+
+```ts
+new RulesAid(host, { src: "/trees/turn.ruletree", theme: "forest" })
+```
+
+- A name such as `forest` loads `themes/forest/forest.theme` next to the tree file.
+- A path that ends in `.theme` loads that file.
+- A tree file can ask for it with `theme: forest` in its front matter.
+- A name that your CSS already styles stays a CSS theme.
+- `themeReady()` resolves when the theme is on.
+- Dark mode, high contrast and print follow from the theme.
 
 ## Built-in themes
 
@@ -14,7 +31,7 @@ new RulesAid(host, { src: "/trees/turn.ruletree", theme: "pandaqi" })
 | --- | --- | --- |
 | `pandaqi` | Warm cream, plum and amber. Uses the Pandaqi site tokens when they exist | Follows the site tokens |
 | `playful` | Bright yellow, pink and purple, with bolder type and rounder corners | Follows the OS and `data-display-mode` |
-| `neutral` | Calm paper and soft blue, with plain system-like colours | Follows the OS |
+| `neutral` | The neutral theme that all our tools share | Follows the OS, `data-display-mode` and the rulebook classes |
 
 Switch at runtime:
 
@@ -93,7 +110,7 @@ The blueprint example uses these values:
 
 `playful` and `neutral` already have dark values.
 
-- `neutral` follows the operating system setting.
+- `neutral` and `.theme` files follow the operating system, `data-display-mode` and the rulebook dark and contrast classes.
 - `playful` follows the OS and the `data-display-mode="dark"` attribute on `<html>`.
 - `pandaqi` follows the `--pq-page`, `--pq-surface` and `--pq-text` tokens of the page.
 
@@ -190,13 +207,13 @@ The package does not download fonts.
 
 - `pandaqi` asks for Raleway body text and Dosis headings.
 - `playful` asks for Nunito body text and Dosis headings.
-- `neutral` asks for Nunito for both.
+- `neutral` brings its own copy of Figtree. A `.theme` file brings its own fonts.
 
 The stacks end in system fonts. A page without these fonts still works. Load a custom font before the first measure when you can. The tree measures again when `document.fonts.ready` resolves. A late font then does not leave old widths in place.
 
 ## Print
 
-The package print styles set a black-on-white palette. They remove shadows and hide background images. Built-in themes print light.
+The package print styles set a black-on-white palette. A `.theme` file prints with its own fonts and dark colours on white paper. They remove shadows and hide background images. Built-in themes print light.
 
 A custom theme block that loads after the package CSS can override the print palette. If you print a dark theme, add one print rule per token:
 

@@ -12,6 +12,7 @@ import type { Messages } from "../i18n/types";
 import { onMessagesRegistered } from "../i18n/translate";
 import { normalizeLocale } from "../i18n/direction";
 import { VERSION } from "../lib/version";
+import { themeName, type TreeTheme } from "../theme/wear";
 import type {
   DiagramEventMap,
   DiagramEventName,
@@ -56,6 +57,7 @@ import {
 import {
   applyDoc,
   draw,
+  redraw,
   observe,
   observeMotion,
   rewriteOnFontLoad,
@@ -156,6 +158,7 @@ export class Diagram {
       selectNode: (id) => selectNode(c, id),
       reloadMessages: () => reloadMessages(c),
       onLocaleChange: (locale) => this.onLocaleChange(locale),
+      redraw: () => redraw(c),
     };
 
     // A language script can load after the diagram. Refresh once its table
@@ -167,9 +170,9 @@ export class Diagram {
     });
     attachPointer(c);
     attachKeyboard(c);
-    this.applySettingsAttributes();
+    applySettingsAttributes(c);
     maybeLoadPersisted(c);
-    this.applySettingsAttributes();
+    applySettingsAttributes(c);
     c.settingsPanel.setValues(c.settings);
     // A stored language choice replaces the first guess before the first draw.
     if (normalizeLocale(c.settings.locale) !== normalizeLocale(c.messages.locale)) {
@@ -193,10 +196,6 @@ export class Diagram {
       element.setAttribute("data-i18n-pending", "");
       void loadLocaleMessages(c, c.requestedLocale);
     }
-  }
-
-  private applySettingsAttributes(): void {
-    applySettingsAttributes(this.c);
   }
 
   get messages(): Messages {
@@ -309,8 +308,9 @@ export class Diagram {
     this.setSettings({ detail: brief ? "brief" : "full" });
   }
 
-  setTheme(theme: string): void {
-    this.setSettings({ theme });
+  setTheme(theme: TreeTheme): void {
+    this.c.options = { ...this.c.options, theme };
+    this.setSettings({ theme: themeName(theme) });
   }
 
   setDirection(direction: Direction): void {

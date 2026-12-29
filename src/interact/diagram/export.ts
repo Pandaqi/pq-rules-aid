@@ -79,7 +79,8 @@ export async function downloadPNG(core: DiagramCore): Promise<void> {
 
 function surfaceColor(core: DiagramCore): string {
   const value = token(core, "--pq-tree-surface").trim();
-  return value || "#ffffff";
+  if (!value.includes("light-dark(")) return value || "#ffffff";
+  return windowOf(core).getComputedStyle(core.element).backgroundColor || "#ffffff";
 }
 
 function temporaryFullView(core: DiagramCore): () => void {

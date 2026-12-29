@@ -1,0 +1,71 @@
+# Neutral
+
+## colors
+paper => #f7f4ef
+surface => #fffefa
+raised => #ede8e0
+ink => #24211f
+muted => #5f5952
+line => #8a8278
+accent => #a8431f
+accent-ink => #fffaf5
+second => #0f766e
+good => #35704a
+warn => #a04c00
+bad => #a63a34
+focus => #a8431f
+mark-1 => #0f766e
+mark-2 => #a8431f
+mark-3 => #2b62a8
+mark-4 => #a8325a
+mark-5 => #3b7530
+mark-6 => #6a4bb0
+mark-7 => #b04f00
+mark-8 => #8a3a86
+
+## dark
+paper => #1c1a18
+surface => #24211e
+raised => #322e29
+ink => #f5f1ea
+muted => #b7b0a6
+line => #7d756b
+accent => #f2a982
+accent-ink => #241a15
+second => #7fd1c7
+good => #8ec6a1
+warn => #f5bd85
+bad => #eaa096
+focus => #f2a982
+mark-1 => #7fd1c7
+mark-2 => #f2a982
+mark-3 => #9cc3e8
+mark-4 => #eea0b8
+mark-5 => #a7d08c
+mark-6 => #bfadee
+mark-7 => #f5b469
+mark-8 => #d9a5d6
+
+## fonts
+heading => Figtree, Segoe UI, system-ui, sans-serif :: figtree-latin.woff2 | figtree-latin-ext.woff2
+body => Figtree, Segoe UI, system-ui, sans-serif :: figtree-latin.woff2 | figtree-latin-ext.woff2
+label => Figtree, Segoe UI, system-ui, sans-serif :: figtree-latin.woff2 | figtree-latin-ext.woff2
+code => ui-monospace, Cascadia Mono, Consolas, monospace
+hand => cursive
+
+## shape
+corner => 0.65rem
+line => 1px
+shadow => soft
+
+## look
+title => plain
+panel => flat
+button => flat
+choice => outline
+field => outline
+picture => flat
+tip => stripe
+label => flat
+bar => flat
+line => solid

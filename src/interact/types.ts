@@ -10,6 +10,7 @@ import type {
 } from "../model/types";
 import type { LayoutOptions, Measure, NodeBox } from "../layout/contract";
 import type { Messages } from "../i18n/types";
+import type { TreeTheme } from "../theme/wear";
 
 /**
  * Presentation defaults a preset may set. It cannot carry a document, a
@@ -76,7 +77,7 @@ export interface ViewSettings {
 
 export interface ViewOptions {
   doc?: GraphDoc;
-  theme?: string;
+  theme?: TreeTheme;
   direction?: Direction;
   mode?: Mode;
   view?: ViewKind;

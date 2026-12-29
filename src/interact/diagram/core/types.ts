@@ -65,6 +65,7 @@ export interface DiagramHooks {
   selectNode(id: NodeId): void;
   reloadMessages(): void;
   onLocaleChange(locale: string): void;
+  redraw(): void;
 }
 
 /**
