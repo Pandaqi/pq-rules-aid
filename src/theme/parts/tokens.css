@@ -269,7 +269,9 @@
 }
 
 @media screen {
-.display-mode-dark .rulebook-aid-body .pq-tree[data-theme="pandaqi"] {
+.display-mode-dark .rulebook-aid-body .pq-tree[data-theme="pandaqi"],
+.display-mode-dark .pq-tree[data-rulebook-inline][data-theme="pandaqi"],
+.display-mode-dark [data-rulebook-inline] .pq-tree[data-theme="pandaqi"] {
   --pq-tree-surface: var(--rb-bg, #2b2a28);
   --pq-tree-surface-2: #34322f;
   --pq-tree-ink: #fcf6e0;
@@ -308,7 +310,9 @@
   --pq-tree-panel-ink: #fcf6e0;
 }
 
-.display-mode-contrast .rulebook-aid-body .pq-tree[data-theme="pandaqi"] {
+.display-mode-contrast .rulebook-aid-body .pq-tree[data-theme="pandaqi"],
+.display-mode-contrast .pq-tree[data-rulebook-inline][data-theme="pandaqi"],
+.display-mode-contrast [data-rulebook-inline] .pq-tree[data-theme="pandaqi"] {
   --pq-tree-surface: #000000;
   --pq-tree-surface-2: #000000;
   --pq-tree-ink: #ffffff;

@@ -172,3 +172,13 @@ describe("the engine", () => {
     expect(engine.STAMP).toBe(stamp());
   });
 });
+
+describe("a tree in the rulebook text", () => {
+  test("follows dark and high contrast like a tree in the panel", () => {
+    const css = cssFile("src/theme/style.css");
+    for (const mode of ["dark", "contrast"]) {
+      expect(css).toContain(`.display-mode-${mode} .pq-tree[data-rulebook-inline][data-theme="pandaqi"]`);
+      expect(css).toContain(`.display-mode-${mode} [data-rulebook-inline] .pq-tree[data-theme="pandaqi"]`);
+    }
+  });
+});
