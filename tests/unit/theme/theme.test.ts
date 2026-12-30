@@ -167,7 +167,7 @@ describe("the engine", () => {
   test("the vendored syntax and the built engine are up to date", async () => {
     const scripts = "../../../scripts/";
     const root = `${import.meta.dir}/../../../`;
-    const vendor = `${root}../../ecosystem/wayward-syntax/scripts/vendor.mjs`;
+    const vendor = `${root}../../../ecosystem/wayward-syntax/scripts/vendor.mjs`;
     const { stamp } = await import(`${scripts}generate-theme.mjs`);
     if (await Bun.file(vendor).exists()) expect(await (await import(vendor)).isInStep(root)).toBe(true);
     expect(engine.STAMP).toBe(stamp());
