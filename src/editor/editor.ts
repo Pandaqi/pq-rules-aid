@@ -71,7 +71,7 @@ export class Editor implements EditorHandle {
     this.status.setAttribute("aria-live", "polite");
     this.fileInput = this.document.createElement("input");
     this.fileInput.type = "file";
-    this.fileInput.accept = ".ruletree,.rulesaid,.md,text/plain";
+    this.fileInput.accept = ".ruletree,.rulesaid,.md,.markdown,.txt,.text,text/plain,text/markdown";
     this.fileInput.hidden = true;
     this.fileInput.addEventListener("change", () => {
       const file = this.fileInput.files?.[0];
