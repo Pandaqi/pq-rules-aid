@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # npm trusted publishing: no token needed once set up on npmjs.com
 
 concurrency: release
 
@@ -29,15 +30,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
-
-      - name: Check the npm token
-        run: |
-          if [ -z "${{ secrets.NPM_TOKEN }}" ]; then
-            echo "::error::NPM_TOKEN is missing. Add a granular npm token with read/write access to @pandaqi/pq-rules-aid."
-            exit 1
-          fi
 
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
