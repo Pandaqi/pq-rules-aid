@@ -16,7 +16,8 @@
     "./theme/neutral": "./src/modules/theme/neutral/neutral.theme",
     "./theme/neutral.css": "./src/modules/theme/neutral/neutral.css",
     "./theme/neutral-font.css": "./src/modules/theme/neutral/neutral-font.css",
-    "./quiz": "./src/modules/schemas/play/quiz.ts"
+    "./quiz": "./src/modules/schemas/play/quiz.ts",
+    "./escape": "./src/modules/schemas/play/escape.ts"
   },
   "files": ["src"],
   "scripts": {

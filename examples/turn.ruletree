@@ -1,0 +1,12 @@
+---
+title: Your turn
+start: draw
+---
+
+Draw one card @draw
+  Is it an event? @event {kind: decision}
+    [yes] Read it aloud and do what it says @read
+      --> @play
+    [no] Keep it in your hand @keep
+      Play one card from your hand @play
+        Your turn is over @done {kind: end}

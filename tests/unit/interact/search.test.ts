@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
 import { loadMessages } from "../../../src/i18n/translate";
-import { RulesAid } from "../../../src/presets/rules-aid";
+import { RulesAid } from "../../../src/ui/tree";
 
 beforeAll(async () => {
   await loadMessages("en");

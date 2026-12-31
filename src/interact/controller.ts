@@ -11,7 +11,7 @@ import type { LayoutOptions, LayoutResult } from "../layout/contract";
 import type { Messages } from "../i18n/types";
 import { onMessagesRegistered } from "../i18n/translate";
 import { normalizeLocale } from "../i18n/direction";
-import { VERSION } from "../lib/version";
+import { VERSION } from "../core/version";
 import { themeName, type TreeTheme } from "../theme/wear";
 import type {
   DiagramEventMap,

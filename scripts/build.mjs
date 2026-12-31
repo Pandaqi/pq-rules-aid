@@ -112,6 +112,13 @@ if (tsc.exitCode !== 0) {
   process.exit(tsc.exitCode ?? 1);
 }
 
+const cli = await Bun.build({ entrypoints: ["src/cli/main.ts"], outdir: "dist/cli", target: "node", minify: true });
+if (!cli.success) {
+  for (const log of cli.logs) console.error(log);
+  process.exit(1);
+}
+cpSync(join(root, "src/core/schema.json"), join(root, "dist/schema.json"));
+
 const locales = readdirSync(join(root, "src/i18n/messages"))
   .filter((file) => file.endsWith(".ts"))
   .map((file) => file.slice(0, -3));

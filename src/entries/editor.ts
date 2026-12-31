@@ -28,4 +28,4 @@ export {
   hashHasShare,
   hashText,
   readShare,
-} from "../lib/share";
+} from "../core/share";

@@ -1,5 +1,5 @@
 import { mountAll } from "./auto";
-import type { RulesAid } from "../presets/rules-aid";
+import type { RulesAid } from "../ui/tree";
 import type { NodeId } from "../model/types";
 import {
   RULEBOOK_SECTION,

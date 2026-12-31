@@ -96,7 +96,8 @@ function link(element: HTMLElement, href: string): () => void {
   const node = element.ownerDocument.createElement("link");
   node.rel = "stylesheet";
   node.href = href;
-  element.ownerDocument.head.appendChild(node);
+  // Inside the tree's own box: a tool on someone's page leaves that page alone.
+  element.appendChild(node);
   return () => node.remove();
 }
 
@@ -109,11 +110,14 @@ async function put(element: HTMLElement, host: Host, name: string, given: PlayTh
     return false;
   }
   let sheets: readonly string[] = [];
+  const before = new Set(element.ownerDocument.head.children);
   const off = engine.wearOn(element, ".pq-tree", (selector) => {
     const dressed = engine.dress(found?.source ?? null, found?.url ?? ((path) => path), selector);
     sheets = dressed.sheets;
     return dressed;
   });
+  // The engine puts its style in <head>; it moves into the tree's own box.
+  for (const node of Array.from(element.ownerDocument.head.children)) if (!before.has(node)) element.appendChild(node);
   const undo = [off, mark(element), ...sheets.map((href) => link(element, href))];
   host.off = () => undo.forEach((remove) => remove());
   return true;

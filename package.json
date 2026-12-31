@@ -1,6 +1,6 @@
 {
   "name": "@pandaqi/pq-rules-aid",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "Turn game rules and connected processes into interactive diagrams.",
   "license": "MIT",
@@ -55,7 +55,7 @@
     },
     "./global": {
       "types": "./dist/entries/global.d.ts",
-      "default": "./dist/entries/global.js"
+      "default": "./dist/pq-rules-aid.global.js"
     },
     "./style.css": {
       "types": "./dist/style.css.d.ts",
@@ -63,16 +63,20 @@
     },
     "./hugo/*": "./dist/hugo/*",
     "./package.json": "./package.json",
-    "./*": "./dist/*"
+    "./*": "./dist/*",
+    "./schema": "./dist/schema.json"
   },
   "files": [
     "dist",
     "README.md",
-    "LICENSE.md"
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs/agent-guide.md"
   ],
   "sideEffects": [
     "./dist/style.css",
     "./dist/entries/auto.js",
+    "./dist/entries/index.js",
     "./dist/entries/global.js"
   ],
   "scripts": {
@@ -102,6 +106,21 @@
     "happy-dom": "^21.0.4",
     "playwright": "^1.66.0",
     "typescript": "^7.0.2",
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "@thewaywardmelody/wayward-syntax": "file:vendor/wayward-syntax"
+  },
+  "framework": {
+    "source": [
+      ".ruletree",
+      ".rulesaid"
+    ],
+    "ends": false,
+    "print": false,
+    "bundle": false,
+    "example": "examples/turn.ruletree",
+    "broken": "examples/broken.ruletree"
+  },
+  "bin": {
+    "pq-rules-aid": "./dist/cli/main.js"
   }
 }

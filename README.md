@@ -10,6 +10,17 @@ The best way to teach or learn a game. Print the tree for your game, or show it 
 
 ![The Rules Aid gallery with game covers](docs/public/gallery-home.png)
 
+## Files and commands
+
+A tree is a `.ruletree` file. `.rulesaid` is a second name for the same thing.
+
+```
+pq-rules-aid new turn
+pq-rules-aid check turn.ruletree
+pq-rules-aid preview turn.ruletree
+pq-rules-aid export turn.ruletree
+```
+
 ## Quickstart
 
 Install the package:

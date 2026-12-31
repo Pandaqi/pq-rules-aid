@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
-import { RulesAid, baseSource, localeOfSource, localizedSource } from "../../../src/presets/rules-aid";
+import { RulesAid, baseSource, localeOfSource, localizedSource } from "../../../src/ui/tree";
 
 describe("tree file localization", () => {
   test("a base file gets a language variant", () => {

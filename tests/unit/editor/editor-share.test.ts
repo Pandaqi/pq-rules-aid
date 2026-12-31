@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
-import { RulesAid } from "../../../src/presets/rules-aid";
+import { RulesAid } from "../../../src/ui/tree";
 import { enableEditing } from "../../../src/entries/editor";
 import { en } from "../../../src/i18n/messages/en";
 import { registerMessages } from "../../../src/i18n/translate";
@@ -11,7 +11,7 @@ import {
   hashHasShare,
   hashText,
   readShare,
-} from "../../../src/lib/share";
+} from "../../../src/core/share";
 
 // These tests read English labels synchronously. Load the table up front, as a
 // host that knows its language would.

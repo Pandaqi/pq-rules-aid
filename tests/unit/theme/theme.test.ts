@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Window } from "happy-dom";
-import { RulesAid } from "../../../src/presets/rules-aid";
+import { RulesAid } from "../../../src/ui/tree";
 import { themeReady } from "../../../src/theme/wear";
 import { cssFile } from "../helpers";
 

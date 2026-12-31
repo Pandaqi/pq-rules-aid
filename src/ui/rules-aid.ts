@@ -1,4 +1,5 @@
-import { RulesAid, type RulesAidOptions } from "../presets/rules-aid";
+import { RulesAid, type RulesAidOptions } from "./tree";
+import { applySite, passedSettings, SITE_SETTINGS, type SiteSettings } from "./site";
 import type { Direction, EdgeStyle, Format } from "../model/types";
 import type { ViewKind } from "../interact/types";
 
@@ -20,6 +21,10 @@ export const RULES_AID_ATTRIBUTES = [
   "rulebook",
   "brief",
   "loopbacks",
+  "lang",
+  "display",
+  "sound",
+  "fit",
 ];
 
 // Keeps the module importable in Node and Bun; the class is only used after
@@ -52,8 +57,24 @@ export class RulesAidElement extends ElementBase {
   private loadToken = 0;
   private inlineSource?: string;
 
+  private site: SiteSettings = passedSettings({});
+  private heard?: AbortController;
+  private drawing = false;
+
   get tree(): RulesAid | undefined {
     return this.instance;
+  }
+
+  get settings(): SiteSettings {
+    return { ...this.site };
+  }
+
+  /** A change from the site shows at once, on the same tree. */
+  update(next: Partial<SiteSettings> & { theme?: string; mode?: string }): void {
+    for (const [name, value] of Object.entries(next)) {
+      if (value === undefined || value === null) this.removeAttribute(name);
+      else this.setAttribute(name, value);
+    }
   }
 
   connectedCallback(): void {
@@ -71,13 +92,22 @@ export class RulesAidElement extends ElementBase {
 
   disconnectedCallback(): void {
     this.loadToken += 1;
+    this.heard?.abort();
     this.instance?.destroy();
     this.instance = undefined;
     this.removeAttribute("data-pq-mounted");
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void {
-    if (!this.instance || oldValue === newValue) return;
+    if (oldValue === newValue) return;
+    // The tree writes its own language on the element; that is not the site speaking.
+    if (name === "lang" && (this.drawing || this.instance?.messages.locale === newValue?.slice(0, 2))) return;
+    if ((SITE_SETTINGS as readonly string[]).includes(name)) {
+      this.site = passedSettings({ ...this.site, [name]: newValue });
+      if (this.instance) applySite(this, this.instance, this.site);
+      return;
+    }
+    if (!this.instance) return;
     if (name === "src" || name === "format") {
       this.reload();
       return;
@@ -87,14 +117,7 @@ export class RulesAidElement extends ElementBase {
     else if (name === "locale" && newValue) this.instance.setLocale(newValue);
     else if (name === "mode") this.instance.setMode(newValue === "walk" ? "walk" : "read");
     else if (name === "view") this.instance.setView((newValue === "list" ? "list" : "tree") as ViewKind);
-    else if (name === "motion" && newValue) {
-      this.instance.setSettings({
-        motion:
-          newValue === "full" || newValue === "reduced" || newValue === "none"
-            ? newValue
-            : "auto",
-      });
-    } else if (name === "height") this.instance.setHeight(newValue ?? undefined);
+    else if (name === "height") this.instance.setHeight(newValue ?? undefined);
     else if (name === "toolbar") this.instance.setToolbarVisible(readBoolean(this, "toolbar"));
     else if (name === "settings") this.instance.setSettingsVisible(readBoolean(this, "settings"));
     else if (name === "voice") this.instance.setVoice(readBoolean(this, "voice", false));
@@ -131,7 +154,7 @@ export class RulesAidElement extends ElementBase {
         this.getAttribute("motion") === "none"
           ? (this.getAttribute("motion") as "full" | "reduced" | "none")
           : "auto",
-      locale: this.getAttribute("locale") ?? undefined,
+      locale: this.site.lang ?? this.getAttribute("locale") ?? undefined,
       toolbar: readBoolean(this, "toolbar"),
       settings: readBoolean(this, "settings"),
       voice: this.hasAttribute("voice") ? readBoolean(this, "voice", false) : undefined,
@@ -148,7 +171,17 @@ export class RulesAidElement extends ElementBase {
       rulebook: this.hasAttribute("rulebook"),
       silentErrors: this.hasAttribute("data-silent-errors"),
     };
+    this.heard?.abort();
+    this.heard = new AbortController();
+    for (const [from, to] of [["pq:doc", "ready"], ["pq:error", "error"]] as const) {
+      this.addEventListener(from, (event) => {
+        this.dispatchEvent(new CustomEvent(to, { detail: (event as CustomEvent).detail }));
+      }, { once: true, signal: this.heard.signal });
+    }
+    this.drawing = true;
     this.instance = new RulesAid(this, options);
+    applySite(this, this.instance, this.site);
+    this.drawing = false;
     this.dataset.pqMounted = "";
     this.setAttribute("data-mounted", "");
   }

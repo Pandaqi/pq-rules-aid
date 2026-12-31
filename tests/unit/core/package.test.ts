@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import pkg from "../../../package.json";
-import { VERSION } from "../../../src/lib/version";
+import { VERSION } from "../../../src/core/version";
 import { getMessages, loadMessages, resolveLocale } from "../../../src/i18n/translate";
 import { formatMessage } from "../../../src/i18n/format";
 

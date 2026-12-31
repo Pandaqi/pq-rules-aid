@@ -1,7 +1,7 @@
-import { RulesAid, type RulesAidOptions } from "../presets/rules-aid";
+import { RulesAid, type RulesAidOptions } from "../ui/tree";
 import type { Direction, Format } from "../model/types";
-import { defineRulesAidElement, RulesAidElement } from "../element/rules-aid";
-export { RulesAidElement, defineRulesAidElement } from "../element/rules-aid";
+import { defineRulesAidElement, RulesAidElement } from "../ui/rules-aid";
+export { RulesAidElement, defineRulesAidElement } from "../ui/rules-aid";
 
 export interface MountOptions {
   /** Called when one host fails, instead of throwing out of the whole scan. */

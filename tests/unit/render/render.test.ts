@@ -254,7 +254,7 @@ describe("groups and themes", () => {
     expect(css).toContain('.pq-tree[data-theme="pandaqi"]');
     expect(css).toContain("--pq-tree-accent: var(--pq-primary");
     expect(css).toContain('.pq-tree[data-theme="neutral"]');
-    expect(css).toContain("--pq-tree-accent: Highlight");
+    expect(css).toContain("--pq-tree-accent: var(--accent, Highlight)");
   });
 
   test("no hard-coded hex outside the theme and print blocks", () => {

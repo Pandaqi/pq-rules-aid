@@ -1,6 +1,6 @@
 import type { Format } from "../model/types";
 import { downloadBlob, nameFor } from "../render";
-import { SHARE_HASH_KEY, SHARE_MAX_LENGTH, encodeShare } from "../lib/share";
+import { SHARE_HASH_KEY, SHARE_MAX_LENGTH, encodeShare } from "../core/share";
 
 /** Save the current text with the extension that matches its format. */
 export function downloadText(text: string, format: Format, title: string): void {

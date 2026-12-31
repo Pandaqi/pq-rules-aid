@@ -1,12 +1,14 @@
-import type { DiagramOptions, Preset } from "../entries/core";
-import { Diagram } from "../entries/core";
+import { Diagram } from "../interact/controller";
+import type { DiagramOptions, DiagramPresetLike } from "../interact/controller";
 import type { ParseOptions, ParseResult, StringifyOptions } from "../parser";
 import { parse, stringify } from "../parser";
 import type { Diagnostic, Format, GraphDoc, Shape } from "../model/types";
 import { markSequence } from "../model/sequence";
 import { translate } from "../i18n/translate";
 import { downloadBlob, nameFor } from "../render";
-import { readShare } from "../lib/share";
+import { readShare } from "../core/share";
+
+type Preset = DiagramPresetLike & { kinds?: Record<string, { shape: Shape }> };
 
 export const rulesAidPreset: Preset = {
   id: "rules-aid",
@@ -43,7 +45,7 @@ export interface RulesAidOptions extends Omit<DiagramOptions, "preset"> {
 
 type LoadOptions = ParseOptions & { source?: boolean };
 
-const LOCALIZED_FILE = /^(.*)\.([a-z]{2}(?:-[a-z]{2,8})?)(\.ruletree(?:\.md)?)([?#].*)?$/i;
+const LOCALIZED_FILE = /^(.*)\.([a-z]{2}(?:-[a-z]{2,8})?)(\.(?:ruletree|rulesaid)(?:\.md)?)([?#].*)?$/i;
 
 /** `trees/turn.en.ruletree` -> `trees/turn.ruletree`. */
 export function baseSource(src: string): string | undefined {
@@ -69,13 +71,15 @@ export function localizedSource(src: string, locale: string): string | undefined
     return `${match[1]}.${code}${match[3]}${match[4] ?? ""}`;
   }
   if (code === "en") return src;
-  if (/\.ruletree\.md(?:[?#].*)?$/i.test(src)) {
-    return src.replace(/\.ruletree\.md/i, `.${code}.ruletree.md`);
-  }
-  if (/\.ruletree(?:[?#].*)?$/i.test(src)) {
-    return src.replace(/\.ruletree/i, `.${code}.ruletree`);
+  if (/\.(?:ruletree|rulesaid)(?:\.md)?(?:[?#].*)?$/i.test(src)) {
+    return src.replace(/\.(ruletree|rulesaid)/i, `.${code}.$1`);
   }
   return undefined;
+}
+
+function announce(element: HTMLElement, name: string, detail: unknown): void {
+  const Event = element.ownerDocument.defaultView?.CustomEvent ?? CustomEvent;
+  element.dispatchEvent(new Event(name, { detail }));
 }
 
 function looksLikeSource(value: string): boolean {
@@ -83,7 +87,7 @@ function looksLikeSource(value: string): boolean {
   if (!trimmed || trimmed.includes("\n")) return false;
   if (/^(https?:)?\/\//i.test(trimmed)) return true;
   if (/^\.\.?\//.test(trimmed) || trimmed.startsWith("/")) return true;
-  return /\.(ruletree|md)(?:[?#].*)?$/i.test(trimmed);
+  return /\.(ruletree|rulesaid|md)(?:[?#].*)?$/i.test(trimmed);
 }
 
 /**
@@ -219,6 +223,7 @@ export class RulesAid extends Diagram {
       const message = translate(this.messages, "error.fetch", { url: src });
       if (this.silentErrors) console.error("[pq-rules-aid]", error);
       else this.showError(message);
+      announce(this.element, "pq:error", { message });
       throw error;
     }
   }

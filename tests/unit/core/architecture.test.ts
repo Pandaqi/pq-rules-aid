@@ -12,7 +12,9 @@ const FORBIDDEN: Record<string, string[]> = {
   layout: ["render", "interact", "editor", "parser", "core"],
   render: ["parser", "interact", "editor"],
   interact: ["parser", "editor"],
-  core: ["parser", "presets", "rulebook", "editor"],
+  // src/core holds what a work needs without a browser, so it reads with the parser;
+  // entries/core.ts stays free of it (see below).
+  core: ["presets", "rulebook", "editor"],
   presets: ["rulebook", "editor"],
   index: ["editor", "rulebook"],
   rulebook: ["editor"],

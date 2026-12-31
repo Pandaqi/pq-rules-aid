@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rules Aid frontmatter",
+  "description": "The lines between --- at the top of a .ruletree or .rulesaid file. Other keys are kept as they are.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "start": { "type": "string", "description": "The @name of the first step." },
+    "format": { "enum": ["outline", "headings"] },
+    "indent": { "enum": ["spaces", "tabs"] },
+    "theme": { "type": "string" },
+    "direction": { "enum": ["down", "right", "up", "left"] },
+    "locale": { "type": "string" },
+    "motion": { "enum": ["auto", "full", "reduced", "none"] },
+    "author": { "type": "string" },
+    "version": { "type": "string" },
+    "topics": { "type": "string", "description": "Separated by commas." }
+  },
+  "additionalProperties": true
+}

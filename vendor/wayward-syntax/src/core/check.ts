@@ -10,6 +10,7 @@ function settings(here: Node, part: Part, out: Problem[]) {
   const seen = new Set<string>();
   for (const setting of here.settings) {
     const found = findKey(part.keys, setting.key);
+    if (!found && part.open?.(here)) continue;
     if (!found) {
       const near = closest(setting.key, Object.keys(part.keys));
       out.push(problem(setting.line, `"${setting.key}" is no setting here (kept, unused)`, near ? `Did you mean "${near}"?` : "See the reference page", "warning"));

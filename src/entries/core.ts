@@ -20,7 +20,9 @@ export type {
   ToolbarButtonHandle,
   ToolbarButtonSpec,
 } from "../interact/controller";
-export { VERSION } from "../lib/version";
+export { VERSION } from "../core/version";
+export { check, describe, newWork } from "../core/describe";
+export type { WorkInfo, Problem } from "../core/describe";
 export {
   fallbackLocale,
   formatDiagnostic,

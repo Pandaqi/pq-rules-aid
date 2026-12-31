@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";
-import { RulesAid } from "../../../src/presets/rules-aid";
+import { RulesAid } from "../../../src/ui/tree";
 
 function makeHost(window: Window): HTMLElement {
   const host = window.document.createElement("div");

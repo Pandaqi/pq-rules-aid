@@ -414,7 +414,7 @@ export function parse(text: string, options: ParseOptions = {}): ParseResult {
       format = "outline";
     } else if (front.format) {
       format = front.format;
-    } else if (options.filename && /\.ruletree\.md$/i.test(options.filename)) {
+    } else if (options.filename && /\.(ruletree|rulesaid)\.md$/i.test(options.filename)) {
       format = "headings";
     } else {
       format = "outline";

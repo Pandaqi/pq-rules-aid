@@ -13,6 +13,7 @@ export function named<T extends { also?: string[]; words?: Record<string, string
   list: Record<string, T>,
   raw: string,
 ): string | undefined {
+  if (raw !== "*" && Object.hasOwn(list, raw)) return raw;
   return Object.keys(list).find((name) => name !== "*" && sameName(name, list[name]!, raw));
 }
 
@@ -36,6 +37,7 @@ const item = (def: Part, kind: string): Part => {
     inside: own?.inside ?? def.inside,
     check: own?.check ?? def.check,
     expand: own?.expand ?? def.expand,
+    open: own?.open ?? def.open,
   };
 };
 

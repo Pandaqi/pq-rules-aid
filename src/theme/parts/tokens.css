@@ -13,7 +13,7 @@
   --pq-tree-ink: CanvasText;
   --pq-tree-muted: GrayText;
   --pq-tree-inverse: Canvas;
-  --pq-tree-accent: Highlight;
+  --pq-tree-accent: var(--accent, Highlight);
   --pq-tree-accent-strong: Highlight;
   --pq-tree-accent-soft: rgb(0 120 215 / 0.16);
   --pq-tree-on-accent: HighlightText;

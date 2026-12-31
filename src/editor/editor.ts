@@ -5,7 +5,7 @@ import type { EdgePatch, NodePatch } from "../model/ops";
 import { removeNode, updateEdge } from "../model/ops";
 import { childrenOf, getStart, nodeById } from "../model/doc";
 import { stringify } from "../parser";
-import { hashText } from "../lib/share";
+import { hashText } from "../core/share";
 import { translate } from "../i18n/translate";
 import { EditorPanel, type EditorPanelState } from "./panel";
 import { EditorDecorations } from "./decorations";
@@ -71,7 +71,7 @@ export class Editor implements EditorHandle {
     this.status.setAttribute("aria-live", "polite");
     this.fileInput = this.document.createElement("input");
     this.fileInput.type = "file";
-    this.fileInput.accept = ".ruletree,.md,.ruletree.md,text/plain";
+    this.fileInput.accept = ".ruletree,.rulesaid,.md,text/plain";
     this.fileInput.hidden = true;
     this.fileInput.addEventListener("change", () => {
       const file = this.fileInput.files?.[0];

@@ -1,0 +1,8 @@
+---
+title: Your turn
+start: draw
+---
+
+Draw one card @draw
+  Play it @play
+    --> @nowhere
