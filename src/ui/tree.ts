@@ -82,12 +82,12 @@ function announce(element: HTMLElement, name: string, detail: unknown): void {
   element.dispatchEvent(new Event(name, { detail }));
 }
 
-function looksLikeSource(value: string): boolean {
+export function looksLikeSource(value: string): boolean {
   const trimmed = value.trim();
   if (!trimmed || trimmed.includes("\n")) return false;
   if (/^(https?:)?\/\//i.test(trimmed)) return true;
   if (/^\.\.?\//.test(trimmed) || trimmed.startsWith("/")) return true;
-  return /\.(ruletree|rulesaid|md)(?:[?#].*)?$/i.test(trimmed);
+  return /\.(ruletree|rulesaid|md|markdown|txt|text)(?:[?#].*)?$/i.test(trimmed);
 }
 
 /**
